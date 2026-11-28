@@ -1,7 +1,7 @@
 ---
 title: Regression and Analysis of Variance
 description: A course on theory of linear regression
-publishDate: "2026-11-27"
+publishDate: "2026-11-27T23:00:00-08:00"
 order: 1
 ---
 
