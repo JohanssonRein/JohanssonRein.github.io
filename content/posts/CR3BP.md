@@ -8,7 +8,7 @@ draft: false
 
 How can a satellite relay messages from the far side of the Moon, where the Moon itself blocks a direct signal to Earth? One answer is to fly a loop near a place called **L₂**, beyond the Moon. To understand why that works, it helps to look at the Earth and Moon from a frame that turns with them.
 
-*Adapted from my MATH 574 project on dynamical systems.*
+*Adapted from my final report on dynamical systems (MATH 574) course I took at McGill University. If you want to learn more and are not afarid of math, check out my report [here](/posts/MATH_574_Project.pdf)*
 
 ## Ride along with the Moon
 
