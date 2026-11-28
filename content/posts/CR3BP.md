@@ -10,7 +10,7 @@ draft: false
 
 ### What we need to know from Two-Body problem?
 
-Unlike Three-Body problem, two-body problem is well-studied and we are able to find a closed form solution for a general two-body problem. However my interests will focus on three-body problem hence I will not cover all the details in two-body problem. I will leave the deviation in the appendix, and I will state some key results from the two-body problem.  
+Unlike Three-Body problem, two-body problem is well-studied and we are able to find a closed form solution for a general two-body problem. However my interests will focus on three-body problem, hence I will not cover all the details in two-body problem. I will leave the deviation in the appendix, and I will state some key results from the two-body problem.  
 **First of all, two-body problem is a planar motion, with circular orbits and constant angular velocity under regularity conditions.** It means that two bodies problem is $2D$, which greatly simplified the situation. We introduce two bodies with mass $m_1$ and $m_2$, and we introduce the notion of *centre of mass*, which means the net force acting at this point is $0$, and two bodies will orbit around this point in circular orbits, with the same constant angular velocity. Also if we use $r_1,r_2$ to denote the distance to the centre of mass from two bodies, Newton's law will tell us $\frac{m_1}{m_2} = \frac{r_2}{r_1}$. Usually we introduce the unit mass as well as unit distance for simplicity, where we make $m_1+m_2=1$, then of course $r_1+r_2=1$.  
 **To better investigate the motion, we will use rotating coordinate system.** Since we know both bodies orbits around the centre of mass with the same angular velocity, it is nice for us to use rotating coordinate system. Since $m_1,m_2$ and the centre of mass lie on a straight line at any time of the motion, we make this line as our new $x$ axis, denote by $x'$ and $y'$ is perpendicular to $x'$. We may think of the transformation $(x,y) \to (x',y')$ as a transformation, of rotating the axis by angle $\theta = \omega t$, $\omega$ is the angular velocity and $t$ is time. Just assume the rotation is counter-clockwise, as the figure shown below, we can easily find the transformation matrix by
 
@@ -52,13 +52,9 @@ $$
 \ddot x-2\dot y-x = -\frac{(1-\mu)(x+\mu)}{d^3} - \frac{\mu(x-1+\mu)}{r^3} \tag{3}
 $$
 
- 
-
 $$
 \ddot y +2\dot x-y = -\frac{(1-\mu)y}{d^3} - \frac{\mu y}{r^3} \tag{4}
 $$
-
- 
 
 $$
 \ddot z = -\frac{(1-\mu)z}{d^3} - \frac{\mu z}{r^3} \tag{5}
