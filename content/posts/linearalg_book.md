@@ -7,7 +7,7 @@ updatedDate: 28 November 2026
 pinned: true
 ---
 
-Check out the PDF copy of my book [here](/notes/linearalg/pdf)
+Check out the PDF copy of my book [here](/notes/linearalg.pdf)
 
 *I am quoting my original comments:*
 
