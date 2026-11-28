@@ -3,7 +3,7 @@ title: "The Circular Restricted Three-Body Problem"
 description: "Dynamical Systems, Systems of ODEs, Three Body Problem"
 publishDate: "2025-04-11"
 tags: ["dynamical systems", "celestial mechanics"]
-draft: true
+draft: false
 ---
 
 ## Circular Restricted Three-Body Problem
