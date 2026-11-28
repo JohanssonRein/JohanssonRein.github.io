@@ -7,7 +7,7 @@ export function satteriKatex() {
       displayMode,
       throwOnError: false,
     });
-    return { raw: html.replace(/\\/g, "\\\\"), mdxExpressions: false };
+    return { type: "html", value: html };
   }
 
   return defineMdastPlugin({
