@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear phase portrait</title>
+<style>
+:root { color-scheme: dark; font: 15px/1.45 system-ui,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #101c2a; color: #ecf4ff; padding: 14px; }
+header, .controls { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; }
+h1 { font-size: 1.15rem; margin: 0; }
+p { margin: .5rem 0; }
+.matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 6rem)); gap: .35rem; margin-block: .6rem; }
+input, select, button { font: inherit; border: 1px solid #7791ab; border-radius: 5px; color: inherit; background: #1b314a; padding: .3rem .5rem; }
+input { width: 100%; }
+canvas { display: block; width: 100%; height: clamp(220px, 65vw, 320px); background: #0a1420; margin: .6rem 0; touch-action: manipulation; }
+output { display: block; color: #8bf1d9; min-height: 2.9em; }
+small { color: #bdcfe1; }
+</style>
+</head>
+<body>
+<header><h1>Linear phase portrait</h1><label>Preset
+<select id="preset">
+<option value="saddle">Saddle</option><option value="center">Center</option>
+<option value="sink">Spiral sink</option><option value="source">Spiral source</option>
+<option value="custom">Custom</option>
+</select></label></header>
+<div class="matrix" role="group" aria-label="Matrix entries, row by row">
+<label>a₁₁ <input type="number" min="-5" max="5" step="any" value="1"></label>
+<label>a₁₂ <input type="number" min="-5" max="5" step="any" value="0"></label>
+<label>a₂₁ <input type="number" min="-5" max="5" step="any" value="0"></label>
+<label>a₂₂ <input type="number" min="-5" max="5" step="any" value="-1"></label>
+</div>
+<output id="spectrum" aria-live="polite"></output>
+<canvas id="plot" role="img" aria-label="Phase plane with trajectories and a highlighted initial point"></canvas>
+<div class="controls"><button id="play">Play</button><button id="reset">Reset time</button><span id="time">t = 0.00</span></div>
+<p><small>Click the plot to set the initial point. Blue curves follow different starting points. The orange dot follows your selected path.</small></p>
+<noscript>Enable JavaScript to explore the phase portrait.</noscript>
+<script>
+const canvas = document.querySelector("#plot");
+const ctx = canvas.getContext("2d");
+const inputs = [...document.querySelectorAll(".matrix input")];
+const preset = document.querySelector("#preset");
+const spectrum = document.querySelector("#spectrum");
+const play = document.querySelector("#play");
+const time = document.querySelector("#time");
+const presets = { saddle:[1,0,0,-1], center:[0,-1,1,0], sink:[-.4,-1,1,-.4], source:[.4,-1,1,.4] };
+const seeds = [[.9,.7],[-.9,.7],[.9,-.7],[-.9,-.7],[0,1.5],[1.5,0],[-1.5,0],[0,-1.5]];
+const duration = 6;
+let selected = [.38,.95], paths = [], selectedPath = [], state, elapsed = 0;
+let animation = null, last = null, width, height, scale;
+const fmt = v => Number(v.toFixed(6)).toString();
+
+function analyze([a,b,c,d]) {
+  const mean = (a+d)/2;
+  const q = ((a-d)/2)**2 + b*c;
+  const root = Math.sqrt(Math.abs(q));
+  const complex = q < 0;
+  const hi = complex ? mean : mean+root;
+  const lo = complex ? mean : mean-root;
+  let label;
+  if (hi > 0) label = lo < 0 ? "Unstable saddle" : complex ? "Unstable spiral" : "Unstable";
+  else if (hi < 0) label = complex ? "Asymptotically stable spiral" : "Asymptotically stable";
+  else if (complex) label = "Stable center · no decay";
+  else if (lo < 0 || [a,b,c,d].every(x=>x===0)) label = "Stable · no decay along zero modes";
+  else label = "Unstable · linear growth from a defective zero eigenvalue";
+  const values = complex ? `${fmt(mean)} ± ${fmt(root)}i` : `${fmt(hi)}, ${fmt(lo)}`;
+  return {a,b,c,d,mean,q,root,values,label};
+}
+
+// exp(tB) = exp(t tr(B)/2) [C I + S (B - tr(B) I/2)].
+function pointAt([x,y], t) {
+  const {a,b,c,d,mean,q,root} = state;
+  const v = root*t;
+  const C = q < 0 ? Math.cos(v) : Math.cosh(v);
+  const S = Math.abs(v) < 1e-5 ? t*(1+q*t*t/6) : (q < 0 ? Math.sin(v) : Math.sinh(v))/root;
+  const factor = Math.exp(mean*t);
+  return [factor*(C*x+S*((a-mean)*x+b*y)), factor*(C*y+S*(c*x+(d-mean)*y))];
+}
+function path(seed, start, stop) {
+  return Array.from({length:241}, (_,i)=>pointAt(seed,start+(stop-start)*i/240));
+}
+function draw() {
+  const X = x => width/2 + scale*x;
+  const Y = y => height/2 - scale*y;
+  ctx.clearRect(0,0,width,height);
+  ctx.strokeStyle="#52677d";
+  ctx.beginPath();
+  ctx.moveTo(0,Y(0)); ctx.lineTo(width,Y(0));
+  ctx.moveTo(X(0),0); ctx.lineTo(X(0),height); ctx.stroke();
+  ctx.fillStyle="#bdcfe1"; ctx.font="13px system-ui";
+  ctx.fillText("u₁",width-20,Y(0)-7); ctx.fillText("u₂",X(0)+8,15);
+  function trace(points,color) {
+    ctx.strokeStyle=color; ctx.beginPath();
+    points.forEach(([x,y],i) => i===0 ? ctx.moveTo(X(x),Y(y)) : ctx.lineTo(X(x),Y(y)));
+    ctx.stroke();
+  }
+  paths.forEach(points=>trace(points,"#5690c1"));
+  trace(selectedPath,"#ffc485");
+  if (state) {
+    const [x,y]=pointAt(selected,elapsed);
+    ctx.fillStyle="#ffc485"; ctx.beginPath();
+    ctx.arc(X(x),Y(y),4.5,0,2*Math.PI); ctx.fill();
+  }
+}
+function resize() {
+  ({width,height}=canvas.getBoundingClientRect());
+  const ratio=window.devicePixelRatio||1;
+  canvas.width=Math.round(width*ratio); canvas.height=Math.round(height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  scale=Math.min(width,height)/5.6;
+  draw();
+}
+function stop() {
+  if (animation!==null) cancelAnimationFrame(animation);
+  animation=null; last=null; play.textContent="Play";
+}
+function setTime(value) {
+  elapsed=value; time.textContent=`t = ${elapsed.toFixed(2)}`; draw();
+}
+function update() {
+  stop();
+  if (inputs.some(input=>input.value==="" || !input.validity.valid)) {
+    state=null; paths=[]; selectedPath=[]; play.disabled=true;
+    spectrum.textContent="Enter four numbers between −5 and 5.";
+    setTime(0); return;
+  }
+  play.disabled=false;
+  state=analyze(inputs.map(input=>input.valueAsNumber));
+  spectrum.textContent=`Eigenvalues: ${state.values} · ${state.label}`;
+  paths=seeds.map(seed=>path(seed,-3,duration));
+  selectedPath=path(selected,0,duration);
+  setTime(0);
+}
+function tick(now) {
+  const next = Math.min(duration, elapsed+(last===null ? 0 : (now-last)/1000));
+  last=now; setTime(next);
+  if (next===duration) stop();
+  else animation=requestAnimationFrame(tick);
+}
+play.addEventListener("click",()=>{
+  if (animation!==null) { stop(); return; }
+  if (elapsed===duration) setTime(0);
+  play.textContent="Pause";
+  animation=requestAnimationFrame(tick);
+});
+document.querySelector("#reset").addEventListener("click",()=>{stop();setTime(0);});
+preset.addEventListener("change",()=>{
+  if (preset.value==="custom") return;
+  presets[preset.value].forEach((value,i)=>{inputs[i].value=value;});
+  update();
+});
+inputs.forEach(input=>input.addEventListener("input",()=>{preset.value="custom";update();}));
+canvas.addEventListener("click",event=>{
+  if (!state) return;
+  const rect=canvas.getBoundingClientRect();
+  const dx=event.clientX-rect.left-width/2;
+  const dy=height/2-(event.clientY-rect.top);
+  selected=[Math.abs(dx)<5 ? 0 : dx/scale, Math.abs(dy)<5 ? 0 : dy/scale];
+  selectedPath=path(selected,0,duration);
+  stop();setTime(0);
+});
+resize(); update(); new ResizeObserver(resize).observe(canvas);
+</script>
+</body>
+</html>
