@@ -2,7 +2,6 @@
 title: Partial Differential Equations (PDES)
 description: An introduction to partial differential equations, a beginner's guide
 publishDate: "2026-11-27T22:30:00-08:00"
-order: 2
 ---
 
 This is my notes for a first course on partial differential equations (MATH 475). I took this course in September 2025 at McGill University as a fourth-year undergraduate.
