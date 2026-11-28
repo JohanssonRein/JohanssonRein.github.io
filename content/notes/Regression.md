@@ -7,7 +7,7 @@ order: 1
 
 This note is based on a linear regression course (MATH 533) I took at McGill University. The course itself is a graduate level course on linear regression and basics of analysis of variance.
 
-A pdf version of my note is available [here](/notes/regression.pdf)
+A pdf copy of my note is available [here](/notes/regression.pdf)
 
 Here is a brief summary of the topics included:
 
