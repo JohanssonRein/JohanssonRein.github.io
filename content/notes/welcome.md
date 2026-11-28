@@ -1,9 +1,20 @@
 ---
-title: Hello, Welcome
-description: An introduction to using the note feature in Astro Cactus
-publishDate: "2024-10-14T11:23:00Z"
+title: Partial Differential Equations (PDES)
+description: An introduction to partial differential equations, a beginner's guide
+publishDate: "2026-11-27"
+order: 1
 ---
 
-Hi, Hello. This is an example note feature included with Astro Cactus 🌵
+This is my notes for a first course on partial differential equations. I took this course in September 2025 at McGill University as a fourth-year undergraduate.
 
-They're for shorter, more concise posts that you'd like to share. They generally don't include headings, but hey, it's entirely up to you!
+A PDF copy of my note is available [here](/notes/PDE.pdf)
+
+A brief summary of my note is as follow:
+
+* Chapter 1: First-order Linear PDEs
+* Chapter 2: Wave Equations
+* Chapter 3: Dirac Delta Function and Distributions
+* Chapter 4: Heat Equations
+* Chapter 5: Laplace Equations
+* Chapter 6: Boundary Problems
+* Chapter 7: Fourier Series
