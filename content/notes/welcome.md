@@ -5,9 +5,9 @@ publishDate: "2026-11-27"
 order: 1
 ---
 
-This is my notes for a first course on partial differential equations. I took this course in September 2025 at McGill University as a fourth-year undergraduate.
+This is my notes for a first course on partial differential equations (MATH 475). I took this course in September 2025 at McGill University as a fourth-year undergraduate.
 
-A PDF copy of my note is available [here](/notes/PDE.pdf)
+A PDF copy of my note is available [here](/notes/MATH_475_Notes.pdf)
 
 A brief summary of my note is as follow:
 
