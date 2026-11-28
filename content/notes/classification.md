@@ -1,5 +1,5 @@
 ---
-title: Statistical Learning: Classification
+title: Statistical Learning, Classification
 description: An introduction to classification algorithms in statistical learning
 publishDate: "2026-11-28T07:10:00-08:00"
 category: "Statistics"
