@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth–Moon rotating frame</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.4 system-ui,sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { padding: 12px; background: #101c2a; color: #ecf4ff; border-radius: 10px; }
+  canvas { display: block; width: 100%; height: clamp(205px, 49vw, 275px); }
+  .controls { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+  button, select { font: inherit; padding: 4px 8px; border: 1px solid #7791ab; border-radius: 5px; color: inherit; background: #1b314a; }
+  input[type=range] { flex: 1; min-width: 90px; accent-color: #68ddc3; }
+  p { margin: 7px 0; font-size: .9rem; }
+</style>
+<main>
+  <canvas id="diagram" role="img" aria-label="Earth and Moon orbiting their center of mass, with five labeled Lagrange points. L1 is between them, L2 beyond the Moon, L3 beyond Earth, and L4 and L5 form triangles."></canvas>
+  <div class="controls">
+    <button id="play" type="button">Play</button>
+    <label>View
+      <select id="frame">
+        <option value="inertial">Inertial</option>
+        <option value="rotating">Rotating</option>
+      </select>
+    </label>
+    <label for="phase">Orbit angle</label>
+    <input id="phase" type="range" min="0" max="360" value="0">
+  </div>
+  <p id="explanation">Inertial view · Earth, Moon and the five equilibrium locations turn together.</p>
+  <p>Earth–Moon model. Body sizes and the animation speed are illustrative.</p>
+  <noscript>Enable JavaScript to play the animation.</noscript>
+</main>
+<script>
+  const canvas = document.getElementById("diagram");
+  const ctx = canvas.getContext("2d");
+  const phase = document.getElementById("phase");
+  const frame = document.getElementById("frame");
+  const button = document.getElementById("play");
+  const explanation = document.getElementById("explanation");
+  const mu = 0.01215;
+  const earth = -mu;
+  const moon = 1 - mu;
+
+  function balance(x) {
+    const a = x - earth;
+    const b = x - moon;
+    return x - (1 - mu) * a / Math.abs(a) ** 3 - mu * b / Math.abs(b) ** 3;
+  }
+
+  function root(left, right) {
+    for (let i = 0; i < 50; i++) {
+      const middle = (left + right) / 2;
+      if (balance(middle) < 0) left = middle;
+      else right = middle;
+    }
+    return (left + right) / 2;
+  }
+
+  const points = [
+    ["L₁", root(earth + 0.001, moon - 0.001), 0],
+    ["L₂", root(moon + 0.001, 2), 0],
+    ["L₃", root(-2, earth - 0.001), 0],
+    ["L₄", 0.5 - mu, Math.sqrt(3) / 2],
+    ["L₅", 0.5 - mu, -Math.sqrt(3) / 2],
+  ];
+  let angle = 0;
+  let animation = null;
+  let lastTime = null;
+
+  function draw() {
+    const { width, height } = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const scale = Math.min(width, height) / 2.85;
+    const rotation = frame.value === "rotating" ? 0 : angle * Math.PI / 180;
+    const c = Math.cos(rotation);
+    const s = Math.sin(rotation);
+    const point = (x, y) => [width / 2 + scale * (c*x - s*y), height / 2 - scale * (s*x + c*y)];
+
+    function dot(x, y, radius, color, label, dx, dy) {
+      const [px, py] = point(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, radius, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillStyle = "#ecf4ff";
+      ctx.font = "bold 13px system-ui";
+      ctx.fillText(label, px + dx, py + dy);
+    }
+    ctx.strokeStyle = "#56718e";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.arc(width / 2, height / 2, moon * scale, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    dot(earth, 0, 9, "#63aaff", "Earth", -15, 23);
+    dot(moon, 0, 5, "#c2cddd", "Moon", -13, 21);
+    for (const [label, x, y] of points) {
+      dot(x, y, 4, "#68ddc3", label, 5, -7);
+    }
+  }
+
+  function tick(now) {
+    if (lastTime !== null) angle = (angle + (now - lastTime) * 0.035) % 360;
+    lastTime = now;
+    phase.value = Math.round(angle);
+    draw();
+    animation = requestAnimationFrame(tick);
+  }
+
+  button.addEventListener("click", () => {
+    if (animation !== null) {
+      cancelAnimationFrame(animation);
+      animation = null;
+      button.textContent = "Play";
+    } else {
+      lastTime = null;
+      animation = requestAnimationFrame(tick);
+      button.textContent = "Pause";
+    }
+  });
+  phase.addEventListener("input", () => {
+    angle = Number(phase.value);
+    draw();
+  });
+  frame.addEventListener("change", () => {
+    explanation.textContent = frame.value === "rotating"
+      ? "Rotating view · The camera turns with the Moon, so all five points stay fixed."
+      : "Inertial view · Earth, Moon and the five equilibrium locations turn together.";
+    draw();
+  });
+  new ResizeObserver(draw).observe(canvas);
+  draw();
+</script>
+</html>
