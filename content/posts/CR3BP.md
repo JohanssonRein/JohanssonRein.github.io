@@ -20,7 +20,7 @@ Imagine watching from a camera that turns once each time the Moon completes an o
 <strong>Try this.</strong> Play the animation in the inertial view, then switch to the rotating view without pausing. The motion appears to stop because the camera is now turning with the Earth and Moon.
 </aside>
 
-<iframe src="/posts-assets/cr3bp/rotating-frame.html" title="Interactive Earth–Moon rotating frame" width="640" height="450" loading="lazy" style="display:block;width:100%;border:0;border-radius:.6rem"></iframe>
+<iframe src="/posts-assets/cr3bp/rotating-frame.html" title="Interactive Earth–Moon rotating frame" width="640" height="500" loading="lazy" style="display:block;width:100%;border:0;border-radius:.6rem"></iframe>
 
 [Open the interactive illustration on its own](/posts-assets/cr3bp/rotating-frame.html)
 
