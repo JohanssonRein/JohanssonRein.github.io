@@ -18,3 +18,5 @@ A brief summary of my note is as follow:
 * Chapter 5: Laplace Transform
 * Chapter 6: Power Series and Numerical Solutions
 
+Due to time constraint, this note is poorly typed and skipped many important topics. I am fully aware of this, and will try to type up all the missing materials in my free time.
+
