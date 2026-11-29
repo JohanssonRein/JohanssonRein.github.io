@@ -7,7 +7,7 @@ updatedDate: 28 November 2026
 pinned: true
 ---
 
-I am happy to announce that, my article [Statistical Inference for Survival Data](files/Intro_to_Survival_Analysis) is now published under the 9th issueof the Delta-Epsilon journal (Spring 2026).
+I am happy to announce that, my article [Statistical Inference for Survival Data](files/Intro_to_Survival_Analysis) is now published under the 9th issue of the Delta-Epsilon journal (Spring 2026).
 
 The Delta-Epsilon is McGill's Undergraduate Mathematics Journal run by undergraduate and graduate editors and reviewers. To access the full journal, visit [here](https://thedeltaepsilonmcgill.github.io/pdfs/DE9.pdf). Also visit 
 [here](https://sumsmcgill.ca/delta-epsilon/) for a list of previous journals.
