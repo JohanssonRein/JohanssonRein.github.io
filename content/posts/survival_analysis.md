@@ -26,11 +26,20 @@ Time-to-event data often presents characteristic features known as *censoring* a
 
 Let us take a look at 3 examples:
 
-* During 1982-1992, 863 patients underwent kidney transplantation at the Ohio state university transplant center, where researchers investigated the survival time of those patients after transplantation. Their maximum follow-up time was 9.47 years (Right censoring).
+<aside style="border-inline-start:4px solid #0891b2;background:rgba(6,182,212,.13);padding:.75rem 1rem;border-radius:.45rem;margin-block:1.1rem">
+  <strong>Right censoring · Survival after kidney transplantation</strong><br>
+  From 1982 to 1992, researchers followed 863 kidney transplant recipients at the Ohio State University transplant center. The longest follow-up was 9.47 years. For a patient who was alive at their last follow-up, we know their survival time exceeded that patient's follow-up time.
+</aside>
 
-* In 1978, Turnbull and Weiss studied the first usage of marijuana among California high school boys, and some answered with ``I used it before, but I cannot remember when'' (Left censoring). 
+<aside style="border-inline-start:4px solid #0891b2;background:rgba(6,182,212,.13);padding:.75rem 1rem;border-radius:.45rem;margin-block:1.1rem">
+  <strong>Left censoring · Age at first marijuana use</strong><br>
+  In 1978, Turnbull and Weiss studied first marijuana use among California high school boys. Some reported having used it before the interview but could not recall when. Their age at the interview gives an upper bound on their age at first use.
+</aside>
 
-* The National Longitudinal Survey of Youth investigated a random sample of females aged 14 to 21 yearly from 1979 to 1988. Females in the survey were asked about any pregnancies that have occurred since they were last interviewed (Interval censoring). 
+<aside style="border-inline-start:4px solid #0891b2;background:rgba(6,182,212,.13);padding:.75rem 1rem;border-radius:.45rem;margin-block:1.1rem">
+  <strong>Interval censoring · Pregnancy between interviews</strong><br>
+  From 1979 to 1988, the National Longitudinal Survey of Youth interviewed a random sample of young women annually. Participants were asked about pregnancies since their previous interview. When the exact date is unavailable, a report places the pregnancy’s onset between two interviews.
+</aside>
 
 For the simplicity of this post, let us only consider right censoring.
 
