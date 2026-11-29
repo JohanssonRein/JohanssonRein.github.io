@@ -7,7 +7,11 @@ updatedDate: 29 November 2026
 pinned: true
 ---
 
-![delta-epsilon](/images/delta_epsilon.png)
+<img
+  src="/images/delta_epsilon.png"
+  alt="Delta Epsilon journal cover"
+  style="display:block; width:100%; max-width:350px; height:auto; margin:1rem auto;"
+>
 
 I am happy to announce that, my article [Statistical Inference for Survival Data](files/Intro_to_Survival_Analysis) is now published under the 9th issue of the Delta-Epsilon journal (Spring 2026).
 
