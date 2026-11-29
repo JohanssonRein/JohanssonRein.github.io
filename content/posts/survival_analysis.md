@@ -3,7 +3,7 @@ title: "Statistical Inference for Survival Data"
 description: "An Introduction to Survival Analysis"
 publishDate: "2026-11-28"
 tags: ["statistics", "survival analysis"]
-draft: true
+draft: false
 ---
 
 Suppose we follow patients from the start of remission until relapse. Some relapse during follow-up. Others are still in remission when the study ends. For the latter group, we know how long remission had lasted by their last observation. We do not know its full duration. How can we use that partial information to estimate the chance of remaining in remission?
@@ -56,13 +56,6 @@ $$
 
 If six people are at risk and one experiences the event, the curve is multiplied by $5/6$. If one person is then censored, the curve stays at $5/6$. The censored person leaves the risk set, so the next event occurs among four people. That event multiplies the curve by $3/4$, bringing the estimate to $5/8$. When events and censorings share a recorded time, the usual convention counts the events before removing the censorings.
 
-<aside style="border-inline-start:4px solid #0d9488;background:rgba(13,148,136,.14);padding:.75rem 1rem;border-radius:.45rem;margin-block:1.35rem">
-<strong>Try this.</strong> Step through the six-person example below. Then treat the week-3 observation as an event and replay. The risk set shrinks in both versions, but only an event changes the curve at week 3.
-</aside>
-
-<iframe src="/posts-assets/survival-data/kaplan-meier.html" title="Interactive Kaplan–Meier example" height="610" width="640" loading="lazy" style="display:block;width:100%;border:0;border-radius:.6rem"></iframe>
-
-[Open the Kaplan–Meier demo on its own](/posts-assets/survival-data/kaplan-meier.html)
 
 The usual Kaplan–Meier analysis assumes censoring is independent of the event time within the group being analyzed. If people with worsening symptoms tend to leave follow-up early, the remaining risk set can give an overly optimistic picture. Also pay attention to the far right of a curve. A single event in a small risk set can produce a large step, and a flat tail can reflect limited follow-up. **Greenwood’s formula** estimates the variance of the curve by accumulating the contributions of the event times, with each term depending on both $d_j$ and $n_j$.
 
