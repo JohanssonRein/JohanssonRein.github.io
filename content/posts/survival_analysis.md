@@ -92,19 +92,25 @@ We split the time into sub-intervals: $[0,t_1),[t_1,t_2),\cdots,[t_m,+\infty)$.
 * If $t \in [0,t_1)$, it means that no deaths had been observed in that interval, and in this case the survival probability is simply $1$.
 
 * Next if $t \in [t_1,t_2)$, by definition, we have
-\begin{align*}
+
+$$
+\begin{aligned}
 S(t) &= \P(X\geq t_1)\\ &= \P(\text{Survived after $t_1$ })\\
 &=\frac{\text{Number of Individuals survived after $t_1$}}{\text{Number of individuals at risk at $t_1^-$}}\\
 &= \frac{n_1-d_1}{n_1}.
-\end{align*}
+\end{aligned}
+$$
 
 * Now we consider $t \in [t_2,t_3)$, then we have the conditional probability given by
-\begin{align*}
+
+$$
+\begin{aligned}
 S(t) &= \P(X\geq t_2)\\ &= \P(\text{Survived after $t_2$})\\
 &= \P(\text{Survived after $t_2$ | Survived after $t_1$}) \cdot \P(\text{Survived after $t_1$})\\
 &=\frac{\text{Number of Individuals survived after $t_2$}}{\text{Number of individuals at risk at $t=t_2^-$}} \times \frac{n_1-d_1}{n_1}\\
 &= \frac{n_2-d_2}{n_2} \times \frac{n_1-d_1}{n_1}.
-\end{align*}
+\end{aligned}
+$$
 
 Thus, we may use this plug in approach recursively, and we will get the **Kaplan-Meier Estimator** for the survival function $S(x)$:
 
