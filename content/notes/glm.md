@@ -8,3 +8,5 @@ category: "Statistics"
 This note is based on a generalized linear models course (MATH 523) I took at McGill University. 
 
 A pdf copy of my note is available [here](/notes/GLM.pdf)
+
+*The note is not yet complete and many topics are missing. I will type up the remaining topics during my free time.*
