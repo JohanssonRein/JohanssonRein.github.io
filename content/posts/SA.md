@@ -1,9 +1,9 @@
 ---
 title: "Statistical Inference for Survival Data now Published under Delta Epsilon"
-description: "Take a look at my newly written textbook in linear algebra (written in Chinese)"
+description: "Introductory paper on survival analysis"
 publishDate: "10 April 2026"
 tags: ["articles","survival analysis"]
-updatedDate: 28 November 2026
+updatedDate: 29 November 2026
 pinned: true
 ---
 
