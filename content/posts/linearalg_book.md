@@ -9,6 +9,8 @@ pinned: true
 
 Check out the PDF copy of my book [here](/notes/linearalg.pdf)
 
+To read it online, check out [this link](https://jiayuuwang.github.io/the-story-of-linear-algebra/)
+
 *I am quoting my original comments:*
 
 2024年的暑假, 我开始了这本《线性代数二三事》的编写. 我在2024年的6, 7两个月期间完成了本书第一, 二, 三章以及第四章第一节的编写. 随后由于学业紧张我一直没有时间重新回到编写工作中. 
