@@ -105,7 +105,7 @@ $$
 
 $$
 \begin{aligned}
-S(t) &= \P(X\geq t_2)\\ &= P(\text{Survived after $t_2$})\\
+S(t) &= P(X\geq t_2)\\ &= P(\text{Survived after $t_2$})\\
 &= P(\text{Survived after $t_2$ | Survived after $t_1$}) \cdot P(\text{Survived after $t_1$})\\
 &=\frac{\text{Number of Individuals survived after $t_2$}}{\text{Number of individuals at risk at $t=t_2^-$}} \times \frac{n_1-d_1}{n_1}\\
 &= \frac{n_2-d_2}{n_2} \times \frac{n_1-d_1}{n_1}.
@@ -142,27 +142,83 @@ $$
 
 The same risk-set idea extends to **multi-state models**. In a healthy–diseased–dead model, a person can leave the healthy state by developing disease or by dying first. The **Aalen–Johansen estimator** replaces each scalar step with a transition matrix. Its off-diagonal entry for a move from state $g$ to state $h$ is the number of those transitions divided by the number at risk in state $g$. Multiplying the matrices in time order gives estimated transition probabilities. 
 
+## The Log-rank Test
 
-### Example: leukemia remission
+In clinical trails, we often want to see if a medicine is effective. To do so we recruit two groups of patients, and we give group 1 the medcine and group 2 the placebo. 
+We then monitor their lifetime, and we can use Kaplan-Meier (or Nelson-Aalen) estimator to obtain the suvival curve for the two groups. How can we tell if the medcine is indeed effective?
 
-My report used remission data from 42 children with leukemia, 21 assigned to 6-mercaptopurine (6-MP) and 21 to placebo. The Kaplan–Meier figure shows the estimated probability of remaining in remission. The Nelson–Aalen figure shows cumulative hazard for the study event. The estimated remission curve is higher for 6-MP, and the cumulative hazard is lower.
+The log-rank test is a non-parametric hypothesis testing methods commonly used. It can be used to compare the survival data from $2$ or more groups (most commonly, treatment group \& placebo group), and conclude their statistical similarity. This usually involves a null hypothesis $\mathcal{H}_0$: *They are statistically equivalent at a certain significance level*, and an alternative hypothesis $\mathcal{H}_1$: *They are not statistically equivalent at a certain significance level*.
+
+We first define the expected number of failures $e_{if}$ for group $i=1,2$ at each observed failure time $f$ by 
+
+$$
+e_{1f} = \left( \frac{n_{1f}}{n_{1f}+n_{2f}} \right) \times \Big(d_{1f} + d_{2f} \Big),
+$$
+
+$$
+e_{2f} = \left( \frac{n_{2f}}{n_{1f}+n_{2f}} \right) \times \Big(d_{1f} + d_{2f} \Big).
+$$
+
+That is, $e_{if}$ is the proportion of individuals at risk in group $i$ multiplied by the total number of failures over both groups. Let $n_f = n_{1f} + n_{2f}$ and $d_{f} = d_{1f}+d_{2f}$, at time $t_{(f)}$, we obtain the following table:
+
+| Outcome at week $t_{(f)}$ | Group 1 | Group 2 | Total |
+| --- | ---: | ---: | ---: |
+| Event | $d_{1f}$ | $d_{2f}$ | $d_f$ |
+| No event at this time | $n_{1f}-d_{1f}$ | $n_{2f}-d_{2f}$ | $n_f-d_f$ |
+| Total at risk | $n_{1f}$ | $n_{2f}$ | $n_f$ |
+
+Under the null hypothesis, where the survival curve of group 1,2 are statistically equivalent, the random variable $d_{if}$ forms a hyper-geometric distribution, with expected value and variance given by
+
+$$
+\mathbb{E}[d_{if}] = e_{if} = \frac{n_{if}}{n_f}\cdot d_f \quad \mathbf{Var}[d_{if}] = v_{if} = n_{if} \cdot \frac{d_{f}}{n_f}\cdot \frac{n_f - d_f}{n_f}\cdot \frac{n_f - n_{if}}{n_f-1}.
+$$
+
+We further define the total difference between observed fails and the expected fails in each group by
+
+$$
+D_i - E_i = \sum_{f=1}^n \Big( d_{if} - e_{if} \Big), i=1,2,
+$$
+
+then the \textbf{log-rank statistic} is defined by
+
+$$
+Z^2 = \frac{(D_i - E_i)^2}{\mathbf{Var}(D_i)},
+$$
+for any group $i=1,2$.  *Under $\mathcal{H}_0$, the log-rank statistic $Z^2$ forms a $\chi$-squared distribution with one degree of freedom*.
+
+
+### Case study: Leukemia and 6-MP
+
+We will consider a study done by Freireich et al., where they studied the effectiveness of 6-mercaptopurine (6-MP) among children with leukemia. In their experiment, $21$ children were given 6-MP treatment (group $1$), and $21$ children were given a placebo (group $2$). The data collected is shown in Table below.
+
+| Week $t_{(f)}$ | Events $d_{1f}$ | Events $d_{2f}$ | At risk $n_{1f}$ | At risk $n_{2f}$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 1  | 0 | 2 | 21 | 21 |
+| 2  | 0 | 2 | 21 | 19 |
+| 3  | 0 | 1 | 21 | 17 |
+| 3  | 0 | 2 | 21 | 16 |
+| 5  | 0 | 2 | 21 | 14 |
+| 6  | 3 | 0 | 21 | 12 |
+| 7  | 1 | 0 | 17 | 12 |
+| 8  | 0 | 4 | 16 | 12 |
+| 10 | 1 | 0 | 15 | 8  |
+| 11 | 0 | 2 | 13 | 8  |
+| 12 | 0 | 2 | 12 | 6  |
+| 13 | 1 | 0 | 12 | 4  |
+| 15 | 0 | 1 | 11 | 4  |
+| 16 | 1 | 0 | 11 | 3  |
+| 17 | 0 | 1 | 10 | 3  |
+| 22 | 1 | 1 | 7  | 2  |
+| 23 | 1 | 1 | 6  | 1  |
+
+
+We use KM and NA estimators to estimate the survivor and hazard function for these data and generate the following plots:
 
 ![Kaplan–Meier remission curves for 6-MP and placebo with confidence intervals](/posts-assets/survival-data/remission-km.png)
 
 ![Nelson–Aalen cumulative hazard curves for 6-MP and placebo](/posts-assets/survival-data/remission-na.png)
 
-At week 1, each group had 21 children at risk and two events occurred, both in the placebo group. Under the null, the expected count for 6-MP was $2(21/42)=1$. Its contribution to observed minus expected is therefore $0-1=-1$. The full test repeats this comparison using the changing risk set at each distinct event time.
-
-## Cox regression and hazard ratios
-
-A **Cox proportional hazards model** lets us estimate the hazard rate while accounting for measured covariates:
-
-$$
-h(t\mid z)=h_0(t)\exp(z^\top\beta).
-$$
-
-Here $h_0(t)$ is an unspecified baseline hazard, and $z$ can contain treatment and other variables. For two participants with covariates $z_a$ and $z_b$, the hazard ratio is $\exp\{(z_a-z_b)^\top\beta\}$. The baseline cancels, so the model assumes the ratio is constant over time for fixed covariates. A hazard ratio of $0.7$ means a 30% lower instantaneous event rate among participants who are still at risk at that time. A probability of experiencing the event over a specified period requires more information.
-
+From the plots we can see that group 1 (6-MP) has a lower hazard rate and higher survival probability compared to group 2 (placebo), and hence we may conclude that 6-MP is important in leukemia remission. In order to conclude our hypothesis, a rigorous testing is required.  From the table above we are able to compute the log-rank statistic directly: $Z^2 = 10.37$. The $p$-value is given by $0.0013$, which provides strong evidence against the null hypothesis. Hence there is a significant difference in leukemia remission between 6-MP group and placebo group.
 
 ## Further reading
 
