@@ -92,6 +92,8 @@ The demo illustrates individual growth and oscillation modes. The actual planar 
 
 Jupiter’s Trojan asteroids offer a real-world example. Many gather around the regions ahead of and behind Jupiter in its orbit, near the Sun–Jupiter L₄ and L₅ points. They move around those regions over time.
 
+![Example halo orbits near Earth–Moon L₂](/photos/juptier.png)
+
 
 ## From balance points to useful orbits
 
