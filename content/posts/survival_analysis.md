@@ -95,7 +95,7 @@ We split the time into sub-intervals: $[0,t_1),[t_1,t_2),\cdots,[t_m,+\infty)$.
 
 $$
 \begin{aligned}
-S(t) &= \P(X\geq t_1)\\ &= \P(\text{Survived after $t_1$ })\\
+S(t) &= P(X\geq t_1)\\ &= P(\text{Survived after $t_1$ })\\
 &=\frac{\text{Number of Individuals survived after $t_1$}}{\text{Number of individuals at risk at $t_1^-$}}\\
 &= \frac{n_1-d_1}{n_1}.
 \end{aligned}
@@ -105,8 +105,8 @@ $$
 
 $$
 \begin{aligned}
-S(t) &= \P(X\geq t_2)\\ &= \P(\text{Survived after $t_2$})\\
-&= \P(\text{Survived after $t_2$ | Survived after $t_1$}) \cdot \P(\text{Survived after $t_1$})\\
+S(t) &= \P(X\geq t_2)\\ &= P(\text{Survived after $t_2$})\\
+&= P(\text{Survived after $t_2$ | Survived after $t_1$}) \cdot P(\text{Survived after $t_1$})\\
 &=\frac{\text{Number of Individuals survived after $t_2$}}{\text{Number of individuals at risk at $t=t_2^-$}} \times \frac{n_1-d_1}{n_1}\\
 &= \frac{n_2-d_2}{n_2} \times \frac{n_1-d_1}{n_1}.
 \end{aligned}
