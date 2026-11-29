@@ -4,6 +4,7 @@ description: "An Introduction to Survival Analysis"
 publishDate: "2026-01-10"
 tags: ["statistics", "survival analysis"]
 draft: false
+updatedDate: 28 November 2026
 ---
 
 Suppose we follow patients from the start of remission until relapse. Some relapse during follow-up. Others are still in remission when the study ends. For the latter group, we know how long remission had lasted by their last observation. We do not know its full duration. How can we use that partial information to estimate the chance of remaining in remission?
