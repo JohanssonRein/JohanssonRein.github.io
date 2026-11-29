@@ -1,7 +1,7 @@
 ---
 title: "Statistical Inference for Survival Data"
 description: "An Introduction to Survival Analysis"
-publishDate: "2026-01-13"
+publishDate: "2026-01-10"
 tags: ["statistics", "survival analysis"]
 draft: false
 ---
