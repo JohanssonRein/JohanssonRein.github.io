@@ -1,5 +1,5 @@
 ---
-title: "Statistical Inference for Survival Data now Published under Delta Epsilon"
+title: "Statistical Inference for Survival Data is now Published"
 description: "Introductory paper on survival analysis"
 publishDate: "10 April 2026"
 tags: ["articles","survival analysis"]
