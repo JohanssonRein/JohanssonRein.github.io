@@ -13,7 +13,7 @@ Suppose we follow patients from the start of remission until relapse. Some relap
 
 ## Censoring and Truncation
 
-Survival analysis studies A **time to event**, which is the elapsed time from a specified origin to a specified event. The origin might be the start of remission, and the event might be relapse or death. The word *survival* refers here to remaining free of whatever event we defined.
+Survival analysis studies **time to event**, which is the elapsed time from a specified origin to a specified event. The origin might be the start of remission, and the event might be relapse or death. The word *survival* refers here to remaining free of whatever event we defined.
 
 Time-to-event data often presents characteristic features known as *censoring* and *truncation*. In short, censoring occurs when the observation is incompletely determined for some subjects, and truncation occurs when only a group of chosen individuals are observed and the rest are systematically excluded from the study.
 
