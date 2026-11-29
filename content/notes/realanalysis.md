@@ -7,7 +7,7 @@ category: "Applied Mathematics"
 
 This is my notes for a measure theory based real analysis (MATH 454 Honors Analysis III) course. I took this course in September 2024 at McGill University as a third-year undergraduate.
 
-A PDF copy of my note is available [here](/notes/MATH_454_Lecture_Notes.pdf)
+A PDF copy of my note is available [here](/notes/Math_454_Lecture_Notes.pdf)
 
 A brief summary of my note is as follow: 
 
