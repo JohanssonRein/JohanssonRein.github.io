@@ -14,10 +14,10 @@ I am happy to announce that, my article [Statistical Inference for Survival Data
 The Delta-Epsilon is McGill's Undergraduate Mathematics Journal run by undergraduate and graduate editors and reviewers. To access the full journal, visit [here](https://thedeltaepsilonmcgill.github.io/pdfs/DE9.pdf). Also visit 
 [here](https://sumsmcgill.ca/delta-epsilon/) for a list of previous journals.
 
-The Delta-Epsilon journal is also run by the society of undergraduate mathematics students at McGill University. Their website is available [here](https://sumsmcgill.ca/). They have many nice learning resources for math and stats, where 
-their [notes bank](https://sumsmcgill.ca/sums-notesbank/) contains notes taken by students for almost every class offered by math/stats department. I also contributed 5 notes to the notes bank.
+The Delta-Epsilon journal is also run by the Society of Undergraduate Mathematics Students ([SUMS](https://sumsmcgill.ca/)) at McGill University. They have many nice learning resources for math and stats, including notes, LaTeX templates, past exams. Their [notes bank](https://sumsmcgill.ca/sums-notesbank/) contains notes taken by students for almost every class offered by math/stats department. I also contributed 5 notes to the notes bank.
 
 This is a milestone for me, as my first ever published, and well written paper. Hope you will like it!
 
 *Sincerely,*
+
 *Johnson*
