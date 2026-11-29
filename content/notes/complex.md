@@ -7,7 +7,7 @@ category: "Applied Mathematics"
 
 This is my notes for a complex analysis (MATH 249 Honors Complex Analysis) course. I took this course in January 2026 at McGill University as a fourth-year undergraduate.
 
-A PDF copy of my note is available [here](/notes/MATH_249_Lecture_Notes.pdf)
+A PDF copy of my note is available [here](/notes/MATH_249_Notes.pdf)
 
 A brief summary of my note is as follow: 
 
