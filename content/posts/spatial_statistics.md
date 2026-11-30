@@ -3,7 +3,7 @@ title: "Spatial Statistics and Modelling"
 description: ""
 publishDate: "20 April 2026"
 tags: ["bayesian statistics","spatial statistics"]
-updatedDate: 28 November 2026
+updatedDate: 30 November 2026
 pinned: false
 ---
 
