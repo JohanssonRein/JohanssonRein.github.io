@@ -14,6 +14,22 @@ We are interested in the rental market in the province of Alberta. We would like
 We will be working with spatial data, which means the observations are not necessarily independent. Think about the rainfall data: The rainfall collected at UBC and downtown Vancouver may not be independent because they are 
 geographically close to each other. However, we may assume the rainfall collected at UBC and at UofT have very small correlations. 
 
+Our final result is listed below. Scroll down if you are interested in the theory behind it.
+
+<iframe
+  src="/posts-assets/spatialGP/calgary_spatial.html"
+  title="Interactive Calgary spatial-effect map"
+  width="100%"
+  height="560"
+  loading="lazy"
+  style="border: 0;"
+></iframe>
+
+*In the plot above, yellow represents positive spatial effect: Meaning the actual price is higher than a linear model can predict; while blue represents
+negative spatial effect, meaning the actual price is lower than a linear model can predict*
+
+
+
 ## Spatial Hierarchal Model
 
 To investigate the rental price $y_i$, it is usually common to model the log-observed-price $\log(y_i)$. Suppose we have observations $(\vec x_1(s_1),y_1),\cdots,(\vec x_n(s_n),y_n)^\top$, 
