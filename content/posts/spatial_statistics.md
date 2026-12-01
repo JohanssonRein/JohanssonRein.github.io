@@ -26,8 +26,9 @@ Our final result is listed below. Scroll down if you are interested in the theor
 ></iframe>
 
 *In the plot above, yellow represents positive spatial effect: Meaning the actual price is higher than a linear model can predict; while blue represents
-negative spatial effect, meaning the actual price is lower than a linear model can predict*
+negative spatial effect, meaning the actual price is lower than a linear model can predict. Red dots represent testing data, blue dots represent training data*
 
+To view the plot in full screen, use [this link](https://johanssonrein.github.io/posts-assets/spatialGP/calgary_spatial.html)
 
 
 ## Spatial Hierarchal Model
