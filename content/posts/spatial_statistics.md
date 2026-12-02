@@ -16,6 +16,8 @@ geographically close to each other. However, we may assume the rainfall collecte
 
 Our final result is listed below. Scroll down if you are interested in the theory behind it.
 
+You can find the written report [here](/notes/STAT_535_Project.pdf)
+
 <iframe
   src="/posts-assets/spatialGP/calgary_spatial.html"
   title="Interactive Calgary spatial-effect map"
