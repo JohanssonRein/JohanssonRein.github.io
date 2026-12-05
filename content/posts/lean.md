@@ -20,6 +20,8 @@ You may have heard about the proof on Generalised Riemann Hypothesis (GRH), wher
 Think about the easiest example, if $a,b$ are real numbers, and $a+1<b$, how can we prove $a<b$? In `lean`, this can be done by the following:
 
 ```lean
+import Mathlib
+
 example (a b : ℝ) (h : a+1<b) : a<b := by
   linarith
 ```
