@@ -20,12 +20,12 @@ You may have heard about the proof on Generalised Riemann Hypothesis (GRH), wher
 Think about the easiest example, if $a,b$ are real numbers, and $a+1<b$, how can we prove $a<b$? In `lean`, this can be done by the following:
 
 ```lean
-example (a b : \R) (h : a+1<b) : a<b := by
+example (a b : ℝ) (h : a+1<b) : a<b := by
   linarith
 ```
 Let me decode the above expression carefully:
 
-* `(a b: \R)` is our assumption, where we assume $a,b$ are real numbers;
+* `(a b: ℝ)` is our assumption, where we assume $a,b$ are real numbers;
 * ` (h : a+1<b)` is our hypothesis, where `h` stands for the hypothesis, and the content is `a+1<b`;
 * `... : a<b` means we want to prove $a<b$, i.e our desired result.
 * ` := by ` is the way we will construct our proof. In this example the proof can be done by `linarith`, which attempts to find a contradiction between hypotheses that are *linear (in)equalitiesis*.
