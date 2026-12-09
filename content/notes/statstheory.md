@@ -6,7 +6,7 @@ category: "Statistics"
 updatedDate: 7 December 2026
 ---
 
-*Latest update: I added some part on the EM algorithm (section 4.2)*
+*Latest update: James-Stein estimator, SURE formula (4.1)*
 
 This note is based on a statistical theory course (STAT 560) I took at the University of British Columbia. The note is still under construction, and I will update it regularly.
 
