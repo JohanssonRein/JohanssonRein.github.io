@@ -6,7 +6,7 @@ category: "Statistics"
 updatedDate: 7 December 2026
 ---
 
-*Latest update: James-Stein estimator, SURE formula (4.1)*
+*Latest update: Empirical Risk Minimization, Cross Validation, and some examples of computing risks for Bayes estimator*
 
 This note is based on a statistical theory course (STAT 560) I took at the University of British Columbia. The note is still under construction, and I will update it regularly.
 
