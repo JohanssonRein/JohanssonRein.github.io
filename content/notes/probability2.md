@@ -3,7 +3,7 @@ title: Probability Theory II
 description: A measure-theoretic graduate-level course on probability theory
 publishDate: "2026-11-28T13:00:00-08:00"
 category: "Statistics"
-updatedDate: 7 December 2026
+updatedDate: 13 December 2026
 ---
 
 *Latest update: I have added the proofs to some theorems*
