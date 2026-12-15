@@ -6,7 +6,7 @@ category: "Statistics"
 updatedDate: 13 December 2026
 ---
 
-*Latest update: I have added the proofs to some theorems*
+*Latest update: I changed the format of my notes, also wrote a few pages on laws of large numbers*
 
 This note is based on a graduate level course on probability theory (STAT 547 Probability) I took at The University of British Columbia. 
 A pdf copy of my note is available [here](/notes/probability2.pdf)
