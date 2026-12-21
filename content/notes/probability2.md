@@ -6,7 +6,7 @@ category: "Statistics"
 updatedDate: 13 December 2026
 ---
 
-*Latest update: I changed the format of my notes, rearranged several sections*
+*Latest update: Rearranged several sections, added one chapter on weak convergence of measures, and one section on elementary topology*
 
 This note is based on a graduate level course on probability theory (STAT 547 Probability) I took at The University of British Columbia. 
 A pdf copy of my note is available [here](/notes/probability2.pdf)
