@@ -5,13 +5,14 @@ import re,difflib
 base=Path(__file__).resolve().parent
 def words(s):
     return re.findall(r'[^\W\d_]+',s)
-for chapter in (1,2):
+for chapter in (1,2,3):
     src=(base/f'section{chapter}.tex').read_text(encoding='utf8')
     sections=re.split(r'\\subsection\{[^}]+\}',src)[1:]
+    sections[0]=src.split(r'\subsection{')[0].split(r'\colorlet{boldcolor}')[-1].split('\n',1)[-1]+sections[0]
     for i,s in enumerate(sections,1):
         path=base.parents[1]/f'dist/posts/probability-{chapter}-{i:02}/index.html'
         body=BeautifulSoup(path.read_text(encoding='utf8'),'html.parser').select_one('#chapter')
-        for el in body.select('.series,nav,.inline-formula,.display-formula,.show-proof,.hide-proof'):
+        for el in body.select('.series,nav,.inline-formula,.display-formula,.show-proof,.hide-proof,.unfinished'):
             el.decompose()
         for a in body.select('sup a[id^=fnref]'):
             a.replace_with(body.select_one(a['href']).extract())
@@ -20,9 +21,9 @@ for chapter in (1,2):
         for cap in body.select('figcaption'):
             cap.replace_with(cap.get_text(' ').removeprefix('Figure'))
         s=re.sub(r'(?<!\\)%.*','',s)
-        s=re.sub(r'\\\[.*?\\\]|\\begin\{align\*\}.*?\\end\{align\*\}|\$(?:\\text\{[^}]*\}|[^$])*?\$',' ',s,flags=re.S)
+        s=re.sub(r'\\\[.*?\\\]|\\begin\{align\*\}.*?\\end\{align\*\}|\$(?:\\text\{(?:[^{}]|\{[^{}]*\})*\}|[^$])*?\$',' ',s,flags=re.S)
         s=re.sub(r'\\romannumeral (\d)',lambda m: ('','i','ii','iii','iv')[int(m[1])],s)
-        s=re.sub(r'\\(?:begin|end)\{[^}]+\}(?:\[breakable\]|\[H\])?|\\(?:label|ref|textcolor)\{[^}]+\}|\\includegraphics[^\n]+|\\item\[[^]]*\]|\\romannumeral \d',' ',s)
+        s=re.sub(r'\\(?:begin|end)\{[^}]+\}(?:\[breakable\]|\[H\])?|\\(?:label|eqref|ref|textcolor)\{[^}]+\}|\\includegraphics[^\n]+|\\item\[[^]]*\]|\\romannumeral \d',' ',s)
         left=words(re.sub(r'\\[a-zA-Z]+',' ',s))
         right=words(body.get_text(' '))
         if left!=right:

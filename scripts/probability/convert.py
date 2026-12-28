@@ -1,4 +1,4 @@
-"""Regenerate Chapters 1 and 2 with Python 3.10+ from any directory."""
+"""Regenerate Chapters 1–3 with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
 import json, re, html
@@ -13,6 +13,7 @@ def roman(m):
     return ['','i','ii','iii','iv'][int(m[1])]
 
 def convert(i,body):
+    unfinished = bool(re.search(r'&\\leq\s*\\end\{align\*\}\s*\\end\{proof\}\s*$',body))
     notes, tokens, blocks, stack = [], [], [], []
     def token(value):
         tokens.append(value)
@@ -46,6 +47,7 @@ def convert(i,body):
         s=re.sub(r'\\text\{([^{}]*)\}',r'\1',s)
         s=html.escape(s.replace(r"\&","&"),quote=False).replace('~',' ').replace("''",'"').replace('\\\\','<br/>')
         s=re.sub(r'\\text(bf|it)\{([^{}]*)\}',lambda m: '<strong>'+m[2]+'</strong>' if m[1]=='bf' else '<em>'+m[2]+'</em>',s)
+        s=re.sub(r'\\eqref\{([^}]+)\}',r'(§ref:\1§)',s)
         s=re.sub(r'\\ref\{([^}]+)\}',r'§ref:\1§',s)
         s=re.sub(r'§note(\d+)§',r'<sup><a id="fnref-\1" href="#fn-\1">\1</a></sup>',s)
         s=s.replace('{conditional probability}','conditional probability')
@@ -105,6 +107,8 @@ def convert(i,body):
                 start,close=f'<{element}>',f'</{element}>'
             elif arg=='proof':
                 suffix=' · '+inline(opt) if opt else ''
+                if chapter==3 and opt=='Proof of 1' and unfinished:
+                    suffix+=' <span class="unfinished">(incomplete)</span>'
                 start=('<details class="proof">\n<summary class="proof-title">'
                        '<span class="show-proof">See the proof</span>'
                        '<span class="hide-proof">Hide the proof</span>'+suffix+'</summary>')
@@ -131,10 +135,16 @@ def link(m):
 index=root/'content/notes/probability2.md'
 intro=index.read_text(encoding='utf8')
 labels,files,figures={},{},0
-for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces')]:
+for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces'),(3,'Law of Large Numbers','law-of-large-numbers')]:
     source = (here/f'section{chapter}.tex').read_text(encoding='utf8')
     parts = re.split(r'\\subsection\{([^}]+)\}', re.sub(r'(?<!\\)%.*','',source))
-    titles = [t.replace(r'$\sigma$', 'σ').replace('$L^p$', 'Lᵖ') for t in parts[1::2]]
+    # Keep the chapter introduction with the first subsection.
+    parts[2]=parts[0].split(r'\colorlet{boldcolor}')[-1].split('\n',1)[-1]+parts[2]
+    if chapter==3:
+        source_label='prop:4.6'
+        # The reference to almost sure convergence for monotone sequences is stale.
+        labels.setdefault(source_label,labels['prop:2.21'])
+    titles = [t.replace(r'$\sigma$', 'σ').replace('$L^p$', 'Lᵖ').replace('$L^2$', 'L²') for t in parts[1::2]]
     pages = [dict(title=f'{chapter}.{i} {t}',href=f'/posts/probability-{chapter}-{i:02}/') for i,t in enumerate(titles,1)]
     counts, outputs = Counter(figure=figures), []
     for i,body in enumerate(parts[2::2],1):
@@ -147,7 +157,7 @@ for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'P
 title: "{page['title']}"
 description: "Probability Theory I · {title} · {page['title']}"
 publishDate: "2026-12-27T12:00:00-08:00"
-tags: ["Probability Theory"]
+lectureNote: true
 ---
 
 import Chapter from "../../src/components/probability/Chapter.astro";

@@ -1,4 +1,4 @@
-# Probability Theory I · Chapters 1 and 2
+# Probability Theory I · Chapters 1–3
 
 Run these commands from the repository root with Python 3.10+ and the site's locked pnpm dependencies installed.
 
@@ -6,12 +6,14 @@ Run these commands from the repository root with Python 3.10+ and the site's loc
 python scripts/probability/convert.py
 pnpm run build
 python scripts/probability/check.py
-pnpm exec astro preview --host 127.0.0.1 --port 4382
+pnpm exec astro preview --host 127.0.0.1 --port 4383
 ```
 
-Edit section1.tex or section2.tex here. Regeneration overwrites all 18 probability posts and the two marked blocks in content/notes/probability2.md. Keep subsection order stable to preserve URLs. The exercises follow 1.10 and 2.8. Check the publication date in convert.py before release.
+Edit section1.tex, section2.tex or section3.tex here. Regeneration overwrites all 21 probability sections and the three marked blocks in content/notes/probability2.md. Keep subsection order stable to preserve URLs. The exercises follow 1.10 and 2.8. Check the publication date in convert.py before release.
 
-This parser targets the first two chapters. Update Formula.astro for changes to main.tex macros and Chapter.astro for changes to statement colours. The three figures are dn.jpg, mon.jpg and markov.png in public/probability/. The source repeats fig:placeholder, so figures use distinct sequential HTML IDs. Extend the figure mapping before adding more images. New LaTeX environments, nested commands and changes to chapter structure may require parser changes.
+The lectureNote flag keeps sections out of blog listings while preserving direct URLs. Chapter 3 opens with the introductory definition in 3.1. Its stale prop:4.6 reference points to prop:2.21. The proof ending in a dangling inequality is marked incomplete until the source is finished.
+
+This parser targets the first three chapters. Update Formula.astro for changes to main.tex macros and Chapter.astro for changes to statement colours. The three figures are dn.jpg, mon.jpg and markov.png in public/probability/. The source repeats fig:placeholder, so figures use distinct sequential HTML IDs. Extend the figure mapping before adding more images. New LaTeX environments, nested commands and changes to chapter structure may require parser changes.
 
 For an additional prose comparison, run python scripts/probability/audit.py with beautifulsoup4 installed. It compares alphabetic word sequences after stripping math, markup, and generated labels and returning footnotes to their source positions. It ignores punctuation and numbers.
 

@@ -55,7 +55,7 @@ export async function GET(context: APIContext) {
 }
 
 export async function getStaticPaths() {
-	const posts = await getAllPosts();
+	const posts = await getAllPosts({ includeNotes: true });
 	return posts
 		.values()
 		.filter(({ data }) => !data.ogImage)

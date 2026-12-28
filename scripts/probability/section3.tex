@@ -1,0 +1,418 @@
+\newpage
+
+\section{\textsc{Law Of Large Numbers}}
+
+\colorlet{boldcolor}{YellowGreen}
+
+Let $(\Omega,\H,\P)$ be a probability space, $\{ X_n\}_{n=1}^\infty$ be a sequence of random variables. We assume random variables are real-valued: $X_n : \Omega \to \mathbb{R}$ for all $n$. From now on, define
+\[
+S_n := \sum_{i=1}^n X_i.
+\]
+
+\begin{definition}
+Assuming $\E[X_n]$ exists, we say that \textbf{law of large numbers} (LLN) holds for $X_n$ if
+\[
+\frac{S_n - \E[S_n]}{n} \to 0.
+\]
+\begin{itemize}
+\item If the convergence is in probability, we say $\{X_n\}$ satisfies the \textbf{weak law of large numbers} (WLLN);
+\item If the convergence is almost surely, we say $\{ X_n\}$ satisfies the \textbf{strong law of large numbers} (SLLN).
+\end{itemize}
+\end{definition}
+
+
+
+
+\subsection{LLN for $L^2$ bounded random variables}
+
+The first type of LLN is established on $L^2$ bounded sequence of random variables, i.e., $\sup_n \E[X_n^2]<\infty$.
+
+\begin{theorem}[\textbf{Chebychev's WLLN 1}]
+\label{thm:WLLN1}
+Let $\{X_n\}_{n=1}^\infty$ be a sequence of random variables on $(\Omega,\H,\P)$ such that $\{X_n\}$ is bounded in $L^2$, and $\{X_n\}$ is \textbf{uncorrelated}, i.e., $\Cov(X_i,X_j) = \E[X_iX_j]-\E[X_i]\E[X_j]=0$ for all $i\neq j$. Then WLLN holds for $\{ X_n\}$:
+\[
+\frac{S_n - \E[S_n]}{n} \overset{\P}{\to} 0.
+\]
+\end{theorem}
+
+\textbf{Remark.} Note that we do not require independent and identically distributed (i.i.d) condition commonly seen. All we need is bounded in $L^2$ and uncorrelated. This result naturally extends to bounded and i.i.d random variables.
+
+\begin{proof}
+Without loss of generality, assume $\E[X_n]=0$ for all $n\in\mathbb{N}$. Otherwise replace $X_n$ by $Y_n:=X_n-\E[X_n]$. Using uncorrelated property, $\E[X_iX_j]=0,\forall i\neq j$. Hence
+\[
+\E[S_n^2] = \E\left[ \left( \sum_{i=1}^n X_i \right)^2 \right] = \sum_{i=1}^n \E[X_i^2] \leq n\cdot\sup_n \E[X_n^2]<\infty,
+\]
+whereas by Markov inequality, for alll $\epsilon>0$,
+\[
+\P\left( \left| \frac{S_n}{n} \right| >\epsilon\right) \leq \frac{\E[S_n^2]}{n^2\epsilon^2} \leq \frac{\sup_n \E[X_n^2]}{n\epsilon^2}\to0
+\]
+as $n\to\infty$. Meaning we have $S_n/n \overset{\P}{\to} 0$ in probability, concluding the proof, because note that we assume $\E[X_n]=0$ so we in fact have $(S_n-\E[X_n])/n \overset{\P}{\to} 0$.
+\end{proof}
+
+In fact under the $L^2$ boundedness and uncorrelated conditions we can establish the strong law of large numbers.
+
+\begin{theorem}[\textbf{Raychman's SLLN 1}]
+Under the same assumptions as Chebychev's WLLN 1 (Theorem~\ref{thm:WLLN1}), that is, $\{X_n\}$ is bounded $L^2$ and uncorrelated. Then SLLN holds for $\{X_n\}$:
+\[
+\frac{S_n - \E[S_n]}{n} \overset{a.s}{\to} 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Using the same technique as in Chebychev's WLLN 1, assume $\E[X_n]=0$ for all $n \in\mathbb{N}$. From the previous proof, we know that $\forall \epsilon>0$,
+\[
+\P\left( \left| \frac{S_n}{n} \right| >\epsilon \right) \leq \frac{A}{\epsilon^2 n}
+\]
+where $A = \sup_n \E[X_n]$. Hence let a subsequence of $\{ X_n \}$ be $\{ X_1,X_4,X_9,\cdots \} := \{X_{n^2}, n\in\mathbb{N}\}$, then
+\[
+\sum_{n=1}^\infty \P\left( \left| \frac{S_{n^2}}{n^2} \right| >\epsilon \right) \leq \sum_{n=1}^\infty\frac{A}{\epsilon^2 n^2}<\infty.
+\]
+
+Hence by Borel-Cantelli lemma (BC 1),
+\[
+\P\left( \left| \frac{S_{n^2}}{n^2} \right| > \epsilon \text{ i.o}\right) = 0, \eqtag{eq:5.1.1}
+\]
+meaning $S_{n^2}/{n^2} = 0$ almost surely. Now for $n\geq 1$, let
+\[
+D_n := \max_{n^2 \leq k \leq (n+1)^2} |S_k - S_{n^2}|,
+\]
+then
+\begin{align*}
+\E[D_n^2] &= \E\Big[ \max_{n^2\leq k\leq (n+1)^2} |S_k - S_{n^2} |^2 \Big]\\
+&\leq \sum_{k=n^2}^{(n+1)^2} \E\Big[|S_k - S_{n^2} |^2\Big]\\
+&\leq \sum_{k=n^2}^{(n+1)^2} \left( \sum_{j=n^2}^k \E[X_j^2]\right)\\
+&\leq A \cdot \mathcal{O}(n^2)\leq Cn^2
+\end{align*}
+for some constant $C\in\mathbb{R}$. Using Markov inequality again
+\[
+\P\left( \frac{D_n}{n^2} > \epsilon \right) \leq \frac{\E[D_n^2]}{\epsilon^2 n^4} \leq \frac{C}{\epsilon^2 n^2}.
+\]
+
+Therefore by Borel-Cantelli lemma (BC 1),
+\[
+\P\left( \frac{D_n}{n^2} > \epsilon \text{ i.o} \right) = 0 \implies \frac{D_n}{n^2} \overset{a.s}{\to} 0. \eqtag{eq:5.1.2}
+\]
+
+Observe that in Equation~\eqref{eq:5.1.1} and \eqref{eq:5.1.2}, we have that
+\[
+E_1:= \left\{ \omega \in \Omega: \lim_{n\to\infty} \frac{S_{n^2}(\omega)}{n^2} = 0 \right\}; \quad E_2 := \left\{ \omega \in \Omega: \lim_{n\to\infty} \frac{D_n(\omega)}{n^2} = 0\right\}
+\]
+where $\P(E_1)=\P(E_2)=1$, hence $\P(E_1\cap E_2)=1$. 
+Now let
+\[
+E := \left\{ \omega \in \Omega : \lim_{n\to\infty} \frac{S_n}{n} = 0\right\}
+\]
+and it suffices to show $\P(E)=1$.
+For all $k\geq 1$, there exists a unique $n_k$ such that $n_k^2 \leq k \leq (n_k+1)^2$, and $n_k \to \infty$ as $k\to\infty$, and for all $\omega \in E_1\cap E_2$,
+\begin{align*}
+0\leq\left| \frac{S_k(\omega)}{k} \right| &\leq \frac{|S_k(\omega)- S_{n_{k^2}}(\omega)|}{n_k^2} + \frac{|S_{n_{k^2}}(\omega)|}{n_k^2}
+\leq \frac{D_{n_k}(\omega)}{n_k^2} + \frac{S_{n_{k^2}}(\omega)}{n_k^2} \to 0
+\end{align*}
+as $k\to\infty$. Hence the squeeze theorem implies that $\lim_k S_k(\omega)/k = 0$ for all $\omega \in E_1\cap E_2 \subset E$. Using monotoncity of probability, $1:=\P(E_1\cap E_2) \leq \P(E):=1$.
+\end{proof}
+
+\subsection{Weak LLN for independent random variables}
+
+Next, we will establish the LLN without assumptions on the second moment.
+
+\begin{definition}[\textbf{Equivalent sequences}]
+Assume $\{ X_n\}_{n=1}^\infty, \{ Y_n \}_{n=1}^\infty$ are two sequences of random variables defined on $(\Omega,\H,\P)$, we say two sequences are \textbf{equivalent} if
+\[
+\sum_{n=1}^\infty \P(X_n \neq Y_n) < \infty.
+\]
+\end{definition}
+
+\textbf{Remark.} 
+\begin{itemize}
+\item[1] Using Borel-Cantelli lemma (BC 1), if $\{X_n\}, \{Y_n\}$ are equivalent, then
+$
+\P(X_n \neq Y_n \text{ i.o}) = 0
+$;
+\item[2] Pointwisely, it means that for almost every $\omega \in \Omega$, there exists an $N>0$ such that $X_n(\omega)= Y_n(\omega)$ for all $n \geq N$. In this case, $\sum_n (X_n - Y_n)$ converges almost surely; and for all sequences $\{b_n\}\subset\mathbb{R}^+$ such that $b_n \nearrow\infty$,
+\[
+\frac{1}{b_n}\sum_{j=1}^n(X_j-Y_j) \overset{a.s}{\to} 0.
+\]
+\end{itemize}
+
+\begin{theorem}[\textbf{WLLN 2}]
+\label{thm:WLLN2}
+Let $\{X_n\}_{n=1}^\infty$ be a sequence of random variables on $\Omega$ such that $X_n$ are identically distributed and \textbf{pairwise independent}\footnote{A sequence of random variables $\{X_n\}, X_n:\Omega\to E$ is pairwise independent if for every $i\neq j$ and $A,B \in\EE$, $\P(X_i \in A, X_j \in B) = \P(X_i\in A)\P(X_j\in B)$. i.e., we only require independence given any two pairs. For mutual independence, we require any distinct collection $\{X_{n_1},\cdots,X_{n_k}\}$ to be independent. Since the latter is a stronger condition, mutual independence implies pairwise independence. The commonly mentioned independent and identically distributed (i.i.d) random variables refer to mutual independence.} and $\E[X_1] = \mu \in\mathbb{R}$ (that is, $X_n \in L^1$ for all $n\in\mathbf{N}$), then WLLN holds for $\{X_n\}$:
+\[
+\frac{S_n}{n} \overset{\P}{\to} \mu.
+\]
+\end{theorem}
+
+The proof is rather involved, get ready for it!
+
+\begin{proof}
+Notice now we cannot talk about second moment. Let us now define a new sequence $\{ Y_n\}$ by truncating $\{X_n\}$:
+\[
+Y_n := \mathbb{1}_{|X_n|\leq n}\cdot X_n = \begin{cases} X_n & \text{ if $|X_n|\leq n$} \\ 0 & \text{ otherwise}
+\end{cases},
+\]
+and it is easy to see that $Y_n \in L^2$ and $Y_n$ are pairwise independent. Furthermore, $Y_n$ are uncorrelated. For all $n\in\mathbb{N}$, define
+\[
+T_n = \sum_{j=1}^n Y_j
+\]
+and we first want to show WLLN holds for $\{Y_n\}$. That is, we want to show
+\[
+\P\left( \frac{T_n - \E[T_n]}{n} >\epsilon \right) \to 0,\quad \text{as $n\to\infty$},
+\]
+where Chebychev inequality yields ($Y_n \in L^2$, so is $T_n$)
+\[
+\P\left( \frac{T_n - \E[T_n]}{n} >\epsilon \right) \leq \frac{\Var(T_n)}{n^2\epsilon^2}.
+\]
+
+Hence if we can show that $\Var(T_n) = o(n^2)$\footnote{Recall that if $X_n=o(n^2)$ then $X_n/n^2 \to 0$. This is known as "small $o$ notation". Compared to big $\mathcal{O}$, we say $X_n = \mathcal{O}(n)$ if $X_n \leq Cn$ for some constant $C\in\mathbb{R}$.}, Chebyshev inequality will imply convergence in probability.
+Note that
+\[
+\Var(T_n) = \E\Big[(T_n - \E[T_n])^2\Big] = \sum_{j=1}^n \E\Big[ (Y_j - \E[Y_j] )^2\Big] \leq \sum_{j=1}^n \E[Y_j^2],
+\]
+so let us prove that $\sum_{j=1}^n \E[Y_j^2] = o(n^2)$. Observe that
+\begin{align*}
+\sum_{j=1}^n \E[Y_j^2] &= \sum_{j=1}^n \E[X_j^2]\cdot\mathbb{1}_{|X_j|\leq j}\\
+&=\underbrace{\sum_{j=1}^{\sqrt{n}} \E[X_j^2]\cdot\mathbb{1}_{|X_j|\leq j}}_\text{A1} + \underbrace{\sum_{j=\sqrt{n}+1}^n \E[X_j^2]\cdot\mathbb{1}_{|X_j|\leq\sqrt{n}}}_\text{A2} + \underbrace{\sum_{j=\sqrt{n}+1}^n \E[X_j^2]\cdot\mathbb{1}_{\sqrt{n} < |X_j| \leq j}}_\text{A3}
+\end{align*}
+where
+\begin{itemize}
+\item[A1] $\displaystyle{\leq \sum_{j=1}^{\sqrt{n}} j \cdot \E|X_1| = \mathcal{O}(n) = o(n^2)}$;
+\item[A2] $\displaystyle{\leq \sum_{j=\sqrt{n}+1}^n \sqrt{n}\cdot \E|X_1| = \mathcal{O}(n^{3/2}) = o(n^2)}$;
+\item[A3] $\displaystyle{\leq \sum_{j=\sqrt{n}+1}^n j\cdot\E|X_j|\cdot\mathbb{1}_{|X_j|>\sqrt{n}} = \underbrace{\E|X_1|\cdot\mathbb{1}_{|X_1|\geq\sqrt{n}}}_\text{$\to 0$} \cdot\underbrace{\sum_{j=\sqrt{n}+1}^n j}_\text{$=\mathcal{O}(n^2)$} = o(n^2)}$.
+\end{itemize}
+
+Hence $\Var(T_n) = o(n^2)$, and therefore
+\[
+\frac{T_n -\E[T_n]}{n} \overset{\P}{\to} 0.
+\]
+
+To establish WLLN on $\{X_n\}$, we need to show $S_n/n - \mu \overset{\P}{\to} 0$. Note that
+\[
+\left| \frac{S_n}{n} - \mu \right| =\left| \frac{S_n - n\mu}{n} \right|
+\leq \underbrace{\frac{|S_n-T_n|}{n}}_\text{B1} + \underbrace{\frac{|T_n - \E[T_n]|}{n}}_\text{B2} + \underbrace{\frac{|\E[T_n] - n\mu|}{n}}_\text{B3},
+\]
+where B2 $\overset{\P}{\to} 0$ is already proven. To establish the convergence on B1, let us introduce a technical lemma:
+\begin{lemma}
+$\{X_n\}$ and $\{Y_n\}$ are equivalent.
+\end{lemma}
+\begin{proof}[Proof of lemma]
+It is easy to see that
+\[
+\sum_{n=1}^\infty \P(X_n\neq Y_n) = \sum_{n=1}^\infty\P(|X_n|>n) = \sum_{n=1}^\infty \P(|X_1|>n),
+\]
+and using monotone convergence theorem, 
+\[
+\sum_{n=1}^\infty \P(|X_1|>n) = \lim_{n\to\infty} \sum_{i=1}^n \E\Big[\mathbb{1}_{|X_1|>i} \Big] = \E\left[ \lim_{n\to\infty} \sum_{i=1}^n \mathbb{1}_{|X_1|>i} \right]\leq\E|X_1|.
+\]
+
+Since $\E|X_1|<\infty$, so by definition $\{X_n\}, \{Y_n\}$ are equivalent. 
+\end{proof}
+
+Once the equivalence between $X_n$ and $Y_n$ is established, trivially B1 $\overset{a.s}{\to} 0$. Finally for B3, we have that
+\begin{align*}
+\text{B3} =\frac{1}{n} \left| \sum_{j=1}^n (\E[Y_j] -\E[X_j])\right| = \frac{1}{n}\left| \sum_{j=1}^n \E[Y_j-X_j] \right| =\frac{1}{n}\left|\sum_{j=1}^n \E|X_j|\cdot\mathbb{1}_{|X_j|> j}\right|
+&\leq \frac{1}{n} \sum_{j=1}^n \E|X_j|\cdot\mathbb{1}_{|X_j|>j}\\
+&=\frac{1}{n}\sum_{j=1}^n\E|X_1|\cdot\mathbb{1}_{|X_1|>j}.
+\end{align*}
+
+To finally show its convergence, let us introduce another technical lemma:
+\begin{lemma}
+Let $\{a_n\}_{n=1}^\infty \subset \mathbb{R}$ be a sequence of real numbers such that $\lim_n a_n =0$. Then $n^{-1}\sum_{j=1}^n a_j \to 0$ as $n\to\infty$. 
+\end{lemma}
+\begin{proof}[Proof of lemma]
+To see this, take any $\epsilon>0$, there exists $N\in\mathbb{N}$ such that $|a_n|<\epsilon$ for all $n\geq N$, and
+\[
+\left|\frac{1}{n}\sum_{j=1}^n a_j \right| \leq \underbrace{\frac{1}{n}\sum_{J=1}^N|a_j|}_\text{$\to 0$ as $n\to\infty$}+ \underbrace{\frac{1}{n}\sum_{j=N+1}^n|a_j|}_\text{$\leq\epsilon$}
+\]
+hence the result follows. 
+\end{proof}
+
+Then apply the result to $X_n$: Since $X_1\in L^1$, so $\lim_n \E|X_1|\cdot\mathbb{1}_{|X_1|>n} = 0$, therefore
+\[
+\frac{1}{n}\sum_{j=1}^n \E|X_1|\cdot\mathbb{1}_{|X_1|>j} \to 0
+\]
+as $n\to\infty$. Hence B3 $\to 0$. Therefore
+\[
+ \frac{S_n}{n} - \mu \overset{\P}{\to} 0.
+\]
+\end{proof}
+
+\begin{theorem}[\textbf{Kolmogorov and Feller's WLLN 3}]
+Let $\{X_n\}$ be a sequence of pairwise independent random variables. Assume there exists a sequence $\{b_n\} \subset\mathbb{R}$ with $b_n \nearrow\infty$ such that as $n\to\infty$
+\begin{itemize}
+\item[1] $\displaystyle{\sum_{j=1}^n \P(|X_j| > b_n) \to 0}$;
+\item[2] $\displaystyle{\frac{1}{b_n^2}\sum_{j=1}^n \E[X_j^2]\cdot\mathbb{1}_{|X_j|\leq b_n} \to 0}$.
+\end{itemize}
+
+Then WLLN holds in general setting for $X_n$, i.e., if
+\[
+a_n = \sum_{j=1}^n \E[X_j]\cdot\mathbb{1}_{|X_j|\leq b_n}\quad \text{then $\displaystyle{\frac{S_n-a_n}{b_n} \overset{\P}{\to} 0}$.}
+\]
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+This proof is similar to WLLN 2.
+For all $n\geq 1, \forall j=1,\cdots,n$, let
+\[
+Y_{n,j} := X_j\cdot\mathbb{1}_{|X_j|\leq b_n} :=\begin{cases} X_j & \text{ if $|X_j|\leq b_n$} \\ 0&\text{otherwise}
+\end{cases}, \quad T_n = \sum_{j=1}^n Y_{n,j}
+\]
+and first prove that $\frac{T_n - \E[T_n]}{b_n} \overset{\P}{\to} 0$, then conclude $S_n, T_n$ are equivalent.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Strong LLN for independent random variables}
+
+We need 2 technical lemmas to be established first.
+
+\begin{lemma}[\textbf{Kolmogorov's inequality}]
+Let $\{X_n\}$ be a sequence of independent random variables such that $\E[X_n]=0, \E[X_n^2]<\infty$ for all $n\in\mathbb{N}$, then for any $\epsilon>0$, 
+\begin{align*}
+\P\left( \max_{1\leq j\leq n} |S_j| > \epsilon \right) \leq \frac{\E[S_n^2]}{\epsilon^2}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For each $j\in[1,n]$, define
+\[
+A_j = \{ |S_j|>\epsilon, |S_i|<\epsilon, \forall 1\leq i\leq j-1\}.
+\]
+
+In other words, $A_j$ is the event that $|S_n|>\epsilon$ first happens at $n=j$. Then $A_j$ are disjoint. Let $A = \bigcup_{j=1}^n A_j$, then
+\begin{align*}
+\E[S_n^2] \geq \E[S_n^2\mathbb{1}_A] =\sum_{j=1}^n \E\Big[S_n^2\mathbb{1}_{A_j}\Big]=\sum_{j=1}^n \left( \E\Big[(S_n-S_j)^2\mathbb{1}_{A_j}\Big] +2\E\Big[(S_n-S_j)S_j \mathbb{1}_{A_j}\Big] + \E\Big[S_j^2\mathbb{1}_{A_j}\Big]\right).
+\end{align*}
+
+Note that the first two terms in the last equation are positive, hence
+\[
+\E[S_n^2] \geq \sum_{i=1}^n\E\Big[S_j^2\mathbb{1}_{A_j}\Big] = \sum_{j=1}^n \P(S_j^2|A_j)\P(A_j) \geq \epsilon^2 \sum_{j=1}^n \P(A_j) = \epsilon^2\P(A)
+\]
+as desired.
+\end{proof}
+
+\begin{theorem}
+If $\{X_n\}$ is a sequence of independent random variables such that $\E[Y_n]=0$ and $\sum_{n} \E[Y_n^2]<\infty$, then $\sum_n Y_n$ converges almost surely. That is, let $T_n = \sum_{j=1}^n Y_j$, then $\lim_n T_n$ exists in $\mathbb{R}$ almost surely.
+\end{theorem}
+
+\begin{proof}
+Fix $N>0$, define a sequence $\{K_m\}_{m=1}^\infty$ by
+\[
+K_n := \sum_{j=1}^n Y_{N+j}.
+\]
+
+By Kolmogorov's inequality, for all $\epsilon>0$,
+\[
+\P\left( \max_{1\leq j\leq n} |K_j|>\epsilon\right) \leq\frac{1}{\epsilon^2} \E[K_n^2] = \frac{1}{\epsilon^2}\sum_{j=1}^n \E[Y^2_{N+j}].
+\]
+
+Note that $\max_{1\leq j\leq n}|K_j| \nearrow \sup_{j\geq 1}|K_j|$, so by continuity from below, 
+\[
+\P\left( \sup_{j\geq 1} |K_j|>\epsilon\right) =\lim_{n\to\infty} \P\left( \max_{1\leq j\leq n}|K_j|>\epsilon\right)\leq \frac{1}{\epsilon^2}\sum_{j=1}^\infty \E[Y_{N+j}^2]
+=\frac{1}{\epsilon^2}\sum_{j=N+1}^\infty \E[Y_j^2]
+\]
+where the last term goes to $0$\footnote{Recall that, the tail of a convergent series converges to zero.} as $N\to\infty$. Set
+\[
+W_N := \sup_{n\geq N+1} \left| \sum_{k=N+1}^n Y_k \right|, \quad W'_N := \sup_{n'\geq n\geq N+1} \left| \sum_{k=n}^{n'} Y_k \right|=\sup_{n'\geq n\geq N+1}\left| T_{n'} - T_n \right|,
+\]
+then by construction $\P(W_N > \epsilon) \to 0$ as $N\to\infty$, and $W_N' \leq 2W_N$ by triangle inequality. Therefore $W'_N \overset{\P}{\to} 0$. Since $W'_N$ is decreasing in $N$, we have a monotonic sequence converging in probability, meaning it converges almost surely (Proposition~\ref{prop:4.6}). That is, $\{ T_n\}$ is Cauchy almost surely. Since $\mathbb{R}$ is complete, $\lim_n T_n$ exists almost surely.
+\end{proof}
+
+
+\begin{theorem}[\textbf{Kolmogorov's SLLN 2}]
+Let $\{X_n\}_{n=1}^\infty$ be a sequence of independent random variables with $\E[X_n^2]<\infty$ for all $n\in\mathbb{N}$. If there exists a sequence $\{b_n\}_{n=1}^\infty \subset\mathbb{R}^+$ with $b_n \nearrow\infty$ such that
+\[
+\sum_{i=1}^n \frac{\Var(X_n)}{b_n^2} <\infty,
+\]
+then the SSLN holds for $\{X_n\}$ in the sense that
+\[
+\frac{S_n - \E[S_n]}{b_n} \overset{a.s}{\to} 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $Y_n = \frac{X_n-\E[X_n]}{b_n}$, then $\{Y_n\}$ is independent, $\E[Y_n]=0$, $\sum_{n=1}^\infty \E[Y_n^2] = \sum_{n=1}^\infty \frac{\Var(X_n)}{b_n} <\infty$. Then by the previous theorem,
+\[
+\sum_{n=1}^\infty Y_n = \sum_{n=1}^\infty \frac{X_n-\E[X_n]}{b_n} \text{ converges almost surely.}
+\]
+
+To conclude this, we introduce a technical lemma:
+\begin{lemma}[Kronecker's lemma]
+Let $\{x_n\} \subset\mathbb{R}$ be a sequence of real numbers, $\{a_n\}\subset\mathbb{R}^+$ be a sequence of positive real numbers, and assume $a_n \nearrow \infty$. Then
+\[
+\sum_{n=1}^\infty \frac{x_n}{a_n} \text{ converges} \implies \frac{1}{a_n} \sum_{j=1}^n x_j \to 0 \text{ as $n\to\infty$}.
+\]
+\end{lemma}
+\begin{proof}[Proof of lemma]
+Assume $\sum_n \frac{x_n}{a_n} = s$, and let $s_0=0$, $s_n := \sum_{k=1}^n\frac{x_k}{a_k}$. By assumption, $s_n \to s$. Observe that
+\[
+s_k-s_{k-1} = \frac{x_k}{a_k}
+\]
+therefore
+\begin{align*}
+\sum_{k=1}^n x_k&=\sum_{k=1}^n a_k(s_k-s_{k-1})\\
+&=\sum_{k=1}^n a_k s_k - \sum_{k=1}^n a_k s_{k-1}\\
+&=\sum_{k=1}^n a_ks_k - \sum_{k=0}^{k-1} a_{k+1}s_k\\
+&=a_ns_n - \sum_{k=1}^{n-1}(a_{k+1}-a_k)s_k.
+\end{align*}
+
+Divide both sides by $a_n$ yields
+\[
+\frac{1}{a_n}\sum_{k=1}^n x_k = s_n - \frac{1}{a_n}\sum_{k=1}^{n-1}(a_{k+1}-a_k)s_k.
+\]
+
+Since $s_n \to s$, so it suffices to show that
+\[
+\frac{1}{a_n}\sum_{k=1}^{n-1}(a_{k+1}-a_K)s_k \to s.
+\]
+
+By adding and subtracting $s$, we have that
+\begin{align*}
+\frac{1}{a_n}\sum_{k=1}^n x_k &= s_n - \frac{1}{a_n}\sum_{k=1}^{n-1} (a_{k+1}-a_k)(s_k-s) - \frac{s}{a_n}\sum_{k=1}^{n-1}(a_{k+1}-a_k)\\
+&=(s_n-s) + \frac{a_1}{a_n}\cdot s - \frac{1}{a_n}\sum_{k=1}^{n-1}(a_{k+1}-a_k)(s_k-s)
+\end{align*}
+therefore triangle inequality yields
+\[
+\left| \frac{1}{a_n}\sum_{k=1}^n x_k \right| \leq \underbrace{|s_n-s|}_\text{A1}+\underbrace{\frac{a_1}{a_n}\cdot|s|}_\text{A2} + \underbrace{\frac{1}{a_n}\sum_{k=1}^{n-1}(a_{k+1}-a_k)\cdot|s_k-s|}_\text{A3}
+\]
+where A1 $\to 0$ by definition, and A2 $\to 0$ because $a_n \nearrow \infty$. Fix any $\epsilon>0$, there exists $N \in\mathbb{N}$ such that $|s_n-s|<\epsilon$ whenever $n\geq N$. Hence as $n$ gets large,
+\begin{align*}
+\text{A3} &= \frac{1}{a_n}\sum_{k=1}^{N-1}(a_{k+1}-a_k)\cdot|s_k-s| + \frac{1}{a_n} \sum_{k=N}^\infty (a_{k+1}-a_k)\cdot|s_k-s|\\
+&\leq \frac{1}{a_n}\cdot C_N +\epsilon \to 0.
+\end{align*}
+\end{proof}
+Hence by Kronecker's lemma, SLLN 2 holds for $\{X_n\}$.
+\end{proof}
+
+\begin{theorem}[\textbf{Kolmogorov's SLLN 3}]
+Let $\{X_n\}$ be a sequence of i.i.d random variables.
+\begin{itemize}
+\item[1] If $\E|X_1|<\infty$ then $\displaystyle{\frac{S_n}{n} \overset{a.s}{\to} \E[X_1]}$;
+\item[2] If $\E|X_1|=\infty$, then $\displaystyle{\limsup_{n\to\infty} \frac{|S_n|}{n} = \infty}$ almost surely.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof of 1]
+Truncate the $X_n$ by $Y_n := X_n\cdot\mathbb{1}_{|X_n|\leq n}$. Then we claim that $\{X_n\},\{Y_n\}$ are equivalent. To see this,  note that
+\[
+\sum_{n=1}^\infty \P(X_n \neq Y_n) = \sum_{n=1}^\infty \P(|X_n|>n) = \sum_{n=1}^\infty \P(|X_1|>n)<\infty
+\]
+since $\E|X_1|<\infty$. Hence by Borel-Cantelli lemma (BC 1), $\P(\{ X_n \neq Y_n \text{ i.o.} \})=0$, proving equivalence. Furthermore, $Y_n$ are independent, $\E[Y_n^2]<\infty$. Therefore
+\begin{align*}
+\sum_{n=1}^\infty \frac{\Var(Y_n)}{n^2} \leq \sum_{i=1}^n \frac{\E[Y_n^2]}{n^2}
+=\sum_{n=1}^\infty \frac{\E[X_n^2]\cdot\mathbb{1}_{|X_n|\leq n}}{n^2}&\leq\sum_{n=1}^\infty \frac{1}{n^2}\sum_{j=1}^n \E[X_n^2]\cdot\mathbb{1}_{j-1\leq|X_n|\leq j}\\
+&\leq
+\end{align*}
+\end{proof}

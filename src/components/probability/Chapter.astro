@@ -57,6 +57,9 @@ const {index, title, slug, total, previous, next} = Astro.props;
 [data-theme="dark"] .measure-notes{--plum:#e899e6}
 [data-series="probability-spaces"] .statement, .measure-notes[data-series="probability-spaces"] {--plum:#006eb8}
 [data-theme="dark"] .measure-notes[data-series="probability-spaces"] {--plum:#83cfff}
+[data-series="law-of-large-numbers"] .statement, .measure-notes[data-series="law-of-large-numbers"] {--plum:#547616}
+[data-theme="dark"] .measure-notes[data-series="law-of-large-numbers"] {--plum:#b7dc71}
+.measure-notes .proof:has(>summary .unfinished)::after {display:none}
 </style>
 
 

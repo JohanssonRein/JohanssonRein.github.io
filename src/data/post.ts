@@ -1,9 +1,9 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 
 /** filter out draft posts based on the environment */
-export async function getAllPosts(): Promise<CollectionEntry<"post">[]> {
+export async function getAllPosts({ includeNotes = false } = {}): Promise<CollectionEntry<"post">[]> {
 	return await getCollection("post", ({ data }) => {
-		return import.meta.env.PROD ? !data.draft : true;
+		return (includeNotes || !data.lectureNote) && (!import.meta.env.PROD || !data.draft);
 	});
 }
 

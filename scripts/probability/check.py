@@ -7,7 +7,7 @@ def read(path):
 index='/notes/probability2/'
 docs={index:read(root/'dist/notes/probability2/index.html')}
 total=refs=0
-for path in sorted((root/'content/posts').glob('probability-[12]-*.mdx')):
+for path in sorted((root/'content/posts').glob('probability-[123]-*.mdx')):
     url='/posts/'+path.stem+'/'
     assert url in docs[index]
     doc=read(root/'dist'/url.strip('/')/'index.html')
@@ -15,22 +15,27 @@ for path in sorted((root/'content/posts').glob('probability-[12]-*.mdx')):
     tex=[json.loads(t) for t in re.findall(r'<Formula(?: display)? tex=\{(.*?)\} />',read(path))]
     rendered=[html.unescape(t) for t in re.findall(r'<annotation encoding="application/x-tex">(.*?)</annotation>',doc,re.S)]
     assert tex==rendered,(url,len(tex),len(rendered))
-    if 'probability-2-' in url:
+    if 'probability-3-' in url:
         print(path.stem,len(tex),doc.count('class="proof"'))
     total+=len(tex)
     assert 'katex-error' not in doc
     assert doc.count('class="statement-title"')==read(path).count('<Statement ')
     assert doc.count('<details class="proof"><summary class="proof-title">')==read(path).count('<details class="proof">')
 for url,doc in docs.items():
-    for target,anchor in re.findall(r'href="(/posts/probability-[12]-\d+/|/notes/probability2/|)#([^"]+)"',doc):
+    for target,anchor in re.findall(r'href="(/posts/probability-[123]-\d+/|/notes/probability2/|)#([^"]+)"',doc):
         if not target and not anchor.startswith(('fn-','fnref-','eq-')): continue
         assert docs[target or url].count(f'id="{anchor}"')==1,(url,target,anchor)
         if target.startswith('/posts'): refs+=1
     for src in re.findall(r'src="(/probability/[^"]+)"',doc):
         assert (root/'dist'/src[1:]).is_file()
 posts=''.join(docs.values())
-source=''.join(read(Path(__file__).with_name(f'section{c}.tex')) for c in (1,2))
-assert refs==source.count(r'\ref{')
+source=''.join(read(Path(__file__).with_name(f'section{c}.tex')) for c in (1,2,3))
+assert refs==source.count(r'\ref{')+len(re.findall(r'\\eqref\{',source))-source.count(r'\eqref{eq:2.7.1}')
+home=read(root/'dist/index.html')
+assert '/posts/probability-' not in home.split('>Posts</a></h2>')[1].split('>Notes</a></h2>')[0]
+for listing in [root/'dist/rss.xml',root/'dist/posts/index.html',*(root/'dist/posts').glob('[0-9]*/index.html')]:
+    assert '/posts/probability-' not in read(listing),listing
+assert ('class="unfinished"' in posts) == bool(re.search(r'&\\leq\s*\\end\{align\*\}\s*\\end\{proof\}\s*$',source))
 for kind,marker in [('proof','class="proof"'),('figure','<figure id="figure-'),('tcolorbox','<aside>')]:
     assert posts.count(marker)==source.count('\\begin{'+kind+'}'),kind
 print(len(docs)-1,'posts,',total,'formulas,',refs,'references checked.')
