@@ -12,6 +12,34 @@ def number(kind):
 def roman(m):
     return ['','i','ii','iii','iv'][int(m[1])]
 
+def insert_solutions(body, chapter):
+    path=here/f'solutions{chapter}.tex'
+    text=re.sub(r'(?<!\\)%.*','',path.read_text(encoding='utf8')) if path.exists() else ''
+    pattern=r'\\begin\{solution\}\[(\d+)\](.*?)\\end\{solution\}'
+    if re.sub(pattern,'',text,flags=re.S).strip():
+        raise ValueError(f'Incomplete solution block in {path}')
+    answers={}
+    for key,value in re.findall(pattern,text,re.S):
+        if int(key) in answers or not value.strip() or 'Write your solution here.' in value:
+            raise ValueError(f'Check solution {key} in {path}')
+        answers[int(key)]=value.strip()
+    depth=number=0
+    ends=[]
+    for m in re.finditer(r'\\(?:begin|end)\{(?:enumerate|itemize)\}|\\item\b',body):
+        if m[0].startswith(r'\begin'):
+            depth+=1
+            continue
+        if depth==1:
+            if number: ends.append((number,m.start()))
+            if m[0]==r'\item': number+=1
+        if m[0].startswith(r'\end'): depth-=1
+    if answers.keys()-set(range(1,number+1)):
+        raise ValueError(f'Unknown exercise in {path}')
+    for j,pos in reversed(ends):
+        if j in answers:
+            body=body[:pos]+'\n\\begin{solution}\n'+answers[j]+'\n\\end{solution}\n'+body[pos:]
+    return body
+
 def convert(i,body):
     unfinished = bool(re.search(r'&\\leq\s*\\end\{align\*\}\s*\\end\{proof\}\s*$',body))
     notes, tokens, blocks, stack = [], [], [], []
@@ -95,8 +123,9 @@ def convert(i,body):
             blocks.append('<h3>'+inline(arg)+'</h3>')
         elif op=='item':
             if stack[-1][1]: blocks.append('</li>')
+            if stack[-1][0]=='enumerate': counts['exercise']+=1
             stack[-1][1]=True
-            blocks.append(f'<li class="marked" data-mark="{opt}">' if opt else '<li>')
+            blocks.append(f'<li class="marked" data-mark="{opt}">' if opt else (f'<li id="exercise-{counts["exercise"]}">' if stack[-1][0]=='enumerate' else '<li>'))
         elif op=='end':
             kind,item,close=stack.pop()
             assert kind==arg
@@ -105,6 +134,11 @@ def convert(i,body):
             if arg in ('itemize','enumerate','tcolorbox'):
                 element=dict(itemize='ul',enumerate='ol',tcolorbox='aside')[arg]
                 start,close=f'<{element}>',f'</{element}>'
+            elif arg=='solution':
+                start=('<details class="proof solution">\n<summary class="proof-title">'
+                       '<span class="show-proof">See the solution</span>'
+                       '<span class="hide-proof">Hide the solution</span></summary>')
+                close='</details>'
             elif arg=='proof':
                 suffix=' · '+inline(opt) if opt else ''
                 if chapter==3 and opt=='Proof of 1' and unfinished:
@@ -146,6 +180,11 @@ for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'P
         labels.setdefault(source_label,labels['prop:2.21'])
     titles = [t.replace(r'$\sigma$', 'σ').replace('$L^p$', 'Lᵖ').replace('$L^2$', 'L²') for t in parts[1::2]]
     pages = [dict(title=f'{chapter}.{i} {t}',href=f'/posts/probability-{chapter}-{i:02}/') for i,t in enumerate(titles,1)]
+    split=re.split(r'\\begin\{center\}\s*\{\\Large\{\\textbf\{\\textsc\{Exercises for Chapter \d+\}\}\}\}\s*\\end\{center\}',parts[-1],maxsplit=1)
+    if len(split)==2:
+        parts[-1]=split[0]
+        parts.extend(['Exercises',insert_solutions(split[1],chapter)])
+        pages.append(dict(title=f'Exercises for Chapter {chapter}',href=f'/posts/probability-{chapter}-exercises/'))
     counts, outputs = Counter(figure=figures), []
     for i,body in enumerate(parts[2::2],1):
         outputs.append(convert(i,body))
@@ -164,7 +203,7 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter title="{title}" slug="{slug}" total="{len(pages)}" index="{i+1}" {nav}>
+<Chapter title="{title}" slug="{slug}" total="{len(titles)}" index="{i+1 if i<len(titles) else 'Exercises'}" {nav}>
 {body}
 </Chapter>
 """

@@ -25,6 +25,7 @@ A pdf copy of my note is available [here](/notes/probability2.pdf)
 - [1.8 Kernels](/posts/probability-1-08/)
 - [1.9 Product spaces](/posts/probability-1-09/)
 - [1.10 Decomposition of measures](/posts/probability-1-10/)
+- [Exercises for Chapter 1](/posts/probability-1-exercises/)
 <!-- probability-1 -->
 
 <!-- probability-2 -->
@@ -39,6 +40,7 @@ A pdf copy of my note is available [here](/notes/probability2.pdf)
 - [2.6 Lᵖ convergence and uniform integrability](/posts/probability-2-06/)
 - [2.7 Tail σ-algebra](/posts/probability-2-07/)
 - [2.8 Sums of independent random variables](/posts/probability-2-08/)
+- [Exercises for Chapter 2](/posts/probability-2-exercises/)
 <!-- probability-2 -->
 
 <!-- probability-3 -->

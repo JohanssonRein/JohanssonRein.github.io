@@ -2,9 +2,9 @@
 const {index, title, slug, total, previous, next} = Astro.props;
 ---
 <div class="measure-notes not-prose" data-series={slug} id="chapter">
-<a class="series" href={"/notes/probability2/#"+slug}>{title} · {index} / {total}</a>
+<a class="series" href={"/notes/probability2/#"+slug}>{title} · {index === "Exercises" ? index : index + " / " + total}</a>
 <slot/>
-<nav aria-label="Chapter sections">
+<nav id={next?.href.endsWith("-exercises/") ? "sec-" + next.href.split("-").at(-2) + "." + index + ".1" : undefined} aria-label="Chapter sections">
 {previous && <a href={previous.href}>← {previous.title}</a>}
 {next && <a href={next.href}>{next.title} →</a>}
 </nav>
@@ -47,6 +47,7 @@ const {index, title, slug, total, previous, next} = Astro.props;
   .measure-notes .proof::details-content {content-visibility:visible}
   .measure-notes .proof-title span {display:none}
   .measure-notes .proof-title::before {content:"Proof"}
+  .measure-notes .solution > .proof-title::before {content:"Solution"}
 }
 .measure-notes .display-formula {display:block;overflow-x:auto;overflow-y:hidden;padding-block:.2em}
 .measure-notes .inline-formula {display:inline}
