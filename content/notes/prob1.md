@@ -1,5 +1,5 @@
 ---
-title: Probability Theory I
+title: Introduction to Probability
 description: A first course on probability theory
 publishDate: "2026-11-28T13:10:00-08:00"
 category: "Statistics"
