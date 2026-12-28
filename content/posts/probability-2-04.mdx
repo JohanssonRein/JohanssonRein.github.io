@@ -1,0 +1,148 @@
+---
+title: "2.4 Concentration inequalities"
+description: "Probability Theory I · Probability Spaces · 2.4 Concentration inequalities"
+publishDate: "2026-12-27T12:00:00-08:00"
+tags: ["Probability Theory"]
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="4" previous={{"title": "2.3 Independence", "href": "/posts/probability-2-03/"}} next={{"title": "2.5 Almost sure convergence and convergence in probability", "href": "/posts/probability-2-05/"}}>
+<p>In this section, we would like to discuss some commonly used inequalities in probability theory. Below, denote <Formula tex={"(\\Omega,\\H,\\P)"} /> a probability space.</p>
+
+<Statement kind="theorem" id="theorem-2.7">
+<span slot="title">Theorem 2.7 | <strong>Chebyshev's inequality</strong></span>
+
+<p>For any random variable <Formula tex={"X:\\Omega \\to\\mathbb{R}"} /> such that <Formula tex={"\\E X"} />, <Formula tex={"\\E|X|^2"} /> exists and any <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\P\\Big( |X - \\E X| \\geq \\epsilon\\Big ) \\leq \\frac{\\Var(X)}{\\epsilon^2}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Apply generalised Markov's inequality with <Formula tex={"f(x)=x^2 (x>0)"} />, we have</p>
+
+<Formula display tex={"\\P\\Big( |X-\\E X| \\geq \\epsilon \\Big) \\leq \\frac{\\E|X-\\E X|^2}{\\epsilon^2} := \\frac{\\Var(X)}{\\epsilon^2}."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.8">
+<span slot="title">Theorem 2.8 | <strong>Chernoff bound</strong></span>
+
+<p>For a random variable <Formula tex={"X:\\Omega \\to \\mathbb{R}"} />, and any <Formula tex={"t\\in\\mathbb{R}"} />,</p>
+
+<Formula display tex={"\\P(X\\geq t) \\leq \\inf_{s\\geq 0} e^{-st} \\E[ e^{sX}]."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By generalised Markov's inequality, let <Formula tex={"f(x) = e^{sx}, s\\geq 0"} />, we have</p>
+
+<Formula display tex={"\\P(X\\geq t) \\leq \\frac{\\E [e^{sX}] }{e^{st}}, \\forall s\\geq 0,"} />
+
+<p>and thus the inequality also holds by taking the infimum over <Formula tex={"s"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.9">
+<span slot="title">Theorem 2.9 | <strong>Hoeffding inequality</strong></span>
+
+<p>Let <Formula tex={"X: \\Omega \\to \\mathbb{R}"} /> be a random variable such that <Formula tex={"\\E X=0"} />, and <Formula tex={"X \\in [a,b]"} /> almost surely, then</p>
+
+<Formula display tex={"\\E e^{sX} \\leq e^{\\frac{s^2(b-a)^2}{8}}."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.18">
+<span slot="title">Definition 2.18 | <strong>Sub-Gaussian</strong></span>
+
+<p>A random variable <Formula tex={"X"} /> is said to be <strong>sub-Gaussian</strong> if there exists <Formula tex={"\\sigma^2<\\infty"} /> such that</p>
+
+<Formula display tex={"\\E e^{sX} \\leq e^{\\frac{\\sigma^2 s^2}{2}}, \\quad \\forall s\\in\\mathbb{R}."} />
+
+<p>We also say <Formula tex={"X"} /> is <Formula tex={"\\sigma^2"} /> sub-Gaussian.</p>
+
+</Statement>
+
+<p>We may combine Hoeffding inequality and sub-Gaussian random variables:</p>
+
+<Statement kind="proposition" id="proposition-2.14">
+<span slot="title">Proposition 2.14</span>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n"} /> be independent <Formula tex={"\\sigma_i^2"} /> sub-Gaussian random variables, then</p>
+
+<Formula display tex={"\\P\\left(\\frac{1}{n}\\sum_{i=1}^n X_i \\geq t \\right) \\leq \\exp\\left( -\\frac{n^2t^2}{2\\sum_i \\sigma_i^2} \\right)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Chernoff bound,</p>
+
+<Formula display tex={"\\begin{aligned}\\P\\left( \\frac{1}{n} \\sum_{i=1}^n X_i \\geq t \\right) &\\leq \\inf_{s\\geq 0} e^{-nst} \\E\\left[ \\exp\\left( s\\sum_{i=1}^n X_i\\right)\\right] = \\inf_{s\\geq 0} e^{-nst}\\prod_{i=1}^n  \\E\\Big[ \\exp(s X_i)\\Big]\\end{aligned}"} />
+
+<p>where the last equality is obtained by the fact that <Formula tex={"X_1,\\cdots,X_n"} /> are independent. By sub-Gaussian assumption, we further have</p>
+
+<Formula display tex={"\\E\\Big[ \\exp(sX_i) \\Big] \\leq \\exp\\left(\\frac{\\sigma_i^2 s^2}{2} \\right),"} />
+
+<p>hence</p>
+
+<Formula display tex={"\\P\\left( \\frac{1}{n}\\sum_{i=1}^n X_i \\geq t \\right) \\leq \\inf_{s\\geq 0} \\exp(-nst) \\cdot \\exp\\left( \\frac{s^2\\sum_i \\sigma_i^2}{2}\\right)."} />
+
+<p>The function</p>
+
+<Formula display tex={"\\frac{\\sum_i\\sigma_i^2}{2} s^2 -nts"} />
+
+<p>is quadratic in <Formula tex={"s"} />, and is also convex<sup><a id="fnref-1" href="#fn-1">1</a></sup>. Hence the unique minimizer is obtained at</p>
+
+<Formula display tex={"s_* = \\frac{nt}{\\sum_i \\sigma_i^2},"} />
+
+<p>therefore</p>
+
+<Formula display tex={"\\P\\left( \\frac{1}{n}\\sum_{i=1}^n X_i \\geq t \\right) \\leq \\exp\\left( -\\frac{-n^2t^2}{\\sum_i\\sigma_i^2} + \\frac{n^2t^2}{2\\sum_i \\sigma_i^2}\\right)"} />
+
+<p>as desired.</p>
+
+</details>
+
+<p>The above bound can be generalised in the following way:</p>
+
+<Formula display tex={"\\begin{aligned}\\P\\left( \\left| \\frac{1}{n}\\sum_{i=1}^n X_i \\right| \\geq t \\right) &\\leq \\P\\left(  \\frac{1}{n}\\sum_{i=1}^n X_i  \\geq t \\right) + \\P\\left( -\\frac{1}{n}\\sum_{i=1}^n X_i  \\geq t \\right)\\\\\n&\\leq 2\\cdot \\exp\\left( -\\frac{n^2t^2}{2\\sum_i \\sigma_i^2} \\right).\\end{aligned}"} />
+
+<Statement kind="theorem" id="theorem-2.10">
+<span slot="title">Theorem 2.10 | <strong>Jensen's inequality</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a random variable and <Formula tex={"\\E|X|<\\infty"} />, assume a function <Formula tex={"f"} /> is convex where <Formula tex={"\\E f(X)"} /> is defined, then <Formula tex={"\\E[ f(X)] \\geq f(\\E X)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We use the fact that if <Formula tex={"f(x)"} /> is convex, then</p>
+
+<Formula display tex={"f(x) = \\limsup_n (a_n x+ b_n)."} />
+
+<p>Let <Formula tex={"f_n(X) = a_n X + b_n"} /> be a sequence of functions, then by definition <Formula tex={"f-f_n \\geq 0"} /> for all <Formula tex={"n"} />. By Fatou's lemma</p>
+
+<Formula display tex={"\\E\\left[\\liminf_n (f-f_n)\\right] \\leq \\liminf_n \\E\\Big[ f-f_n\\Big]"} />
+
+<p>i.e</p>
+
+<Formula display tex={"\\E\\left[\\limsup_n f_n(X) \\right] \\geq \\limsup_n \\E\\Big[f_n(X)\\Big]."} />
+
+<p>By definition, the term on the left is precisely <Formula tex={"\\E[f(X)]"} />, and using linearity of expectation,</p>
+
+<Formula display tex={"\\limsup_n \\E\\Big[ f_n(X)\\Big] = \\limsup_n (a_n\\E[X] + b_n) := f(\\E[X])."} />
+
+</details>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> <Formula tex={"f(x)"} /> is convex if <Formula tex={"f''(x)>0"} />, <Formula tex={"f(x)"} /> is concave if <Formula tex={"f''(x)<0"} />.</aside>
+</Chapter>

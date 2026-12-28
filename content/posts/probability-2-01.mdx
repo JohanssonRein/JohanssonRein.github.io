@@ -1,0 +1,431 @@
+---
+title: "2.1 Probability spaces and distributions"
+description: "Probability Theory I · Probability Spaces · 2.1 Probability spaces and distributions"
+publishDate: "2026-12-27T12:00:00-08:00"
+tags: ["Probability Theory"]
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="1" next={{"title": "2.2 Expectation and Lᵖ spaces", "href": "/posts/probability-2-02/"}}>
+<Statement kind="definition" id="definition-2.1">
+<span slot="title">Definition 2.1</span>
+
+<p>A probability space is defined as <Formula tex={"(\\Omega,\\H,\\P)"} />, where</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"\\Omega"} /> is the <strong>sample space</strong>, where elements <Formula tex={"\\omega \\in \\Omega"} /> are called <strong>outcomes</strong>;</p>
+
+</li>
+
+<li>
+
+<p><Formula tex={"\\H"} /> is the <Formula tex={"\\sigma"} />-algebra of <Formula tex={"\\Omega"} />, where elements inside <Formula tex={"\\H"} /> are called <strong>events</strong>;</p>
+
+</li>
+
+<li>
+
+<p><Formula tex={"\\P"} /> is the probability measure defined on <Formula tex={"(\\Omega,\\H)"} /> satisfying <Formula tex={"\\P(\\Omega)=1"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Since <Formula tex={"\\P"} /> is a measure, hence <Formula tex={"\\P"} /> naturally satisfies all the properties of a measure.</p>
+
+<Statement kind="proposition" id="proposition-2.1">
+<span slot="title">Proposition 2.1</span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, then</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"\\P(\\Omega)=1"} />, and <Formula tex={"\\P(\\varnothing)=0"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Monotonicity</strong>: If <Formula tex={"A\\subset B, A,B\\in\\H"} />, then <Formula tex={"0\\leq\\P(A)\\leq\\P(B)"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Countable additivity</strong>: If <Formula tex={"\\{A_n\\} \\subset \\H"} /> are disjoint, then <Formula tex={"\\displaystyle{\\P\\left(\\bigcup_{n=1}^\\infty A_n \\right) = \\sum_{n=1}^\\infty \\P(A_n)}"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Countable sub-additivity</strong>: If <Formula tex={"\\{A_n \\} \\subset \\H"} />, then <Formula tex={"\\displaystyle{\\P\\left(\\bigcup_n A_n \\right) \\leq \\sum_n \\P(A_n)}"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Continuity from below</strong>: If <Formula tex={"\\{A_n\\} \\subset \\H"} /> and <Formula tex={"A_n \\nearrow A"} />, then <Formula tex={"\\P(A_n) \\nearrow \\P(A)"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Continuity from above</strong>: If <Formula tex={"\\{A_n\\} \\subset \\H"} /> and <Formula tex={"A_n \\searrow A"} />, then <Formula tex={"\\P(A_n) \\searrow \\P(A)"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>All proofs are immediate by properties of a measure. One remark is that for the continuity from above proof, a general measure space <Formula tex={"(E,\\EE,\\mu)"} /> would require <Formula tex={"\\mu(A_1)<\\infty"} />. Since we are dealing with probability measure, there is no such restriction.</p>
+
+</details>
+
+<p>Moreover, a probability measure <Formula tex={"\\P"} /> has the following properties:</p>
+
+<ul>
+
+<li>
+
+<p><strong>Compliment rule</strong>: For every <Formula tex={"A\\in\\H"} />, <Formula tex={"\\P(A^C)=1-\\P(A)"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Principle of inclusion &amp; exclusion</strong>: For every <Formula tex={"A,B\\in\\H"} />,</p>
+
+<Formula display tex={"\\P(A\\cup B) = \\P(A) + \\P(B) - \\P(A\\cap B)."} />
+
+<p>More generally, let <Formula tex={"A_1,\\cdots,A_n \\in \\H"} />, then</p>
+
+</li>
+</ul>
+
+<Formula display tex={"\\P \\left( \\bigcup_{k=1}^n A_k \\right) = \\sum_{k=1}^{n} \\P(A_k) - \\sum_{k_1<k_2}\\P(A_{k_1} \\cap A_{k_2}) + \\cdots + (-1)^{n+1} \\sum_{k_1<\\cdots<k_n} \\P(A_{k_1} \\cap \\cdots \\cap  A_{k_n})."} />
+
+<Statement kind="definition" id="definition-2.2">
+<span slot="title">Definition 2.2 | <strong>Almost surely</strong></span>
+
+<p>If an event <Formula tex={"A \\in \\H"} /> has probability one, i.e., <Formula tex={"\\P(A)=1"} />, we say <Formula tex={"A"} /> happens <strong>almost surely</strong>, abbreviated a.s. In general, a property <Formula tex={"P(\\omega)"} /> is said to hold almost surely if there exists <Formula tex={"N\\in\\H"} /> with <Formula tex={"\\P(N)=0"} /> such that <Formula tex={"\\P(\\omega)"} /> holds for every <Formula tex={"\\omega \\in \\Omega\\setminus N"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.3">
+<span slot="title">Definition 2.3 | <strong>Random variable</strong></span>
+
+<p>Let <Formula tex={"(\\Omega,\\H)"} />, <Formula tex={"(E,\\EE)"} /> be measurable spaces, an <Formula tex={"E"} />-valued random variable is a mapping <Formula tex={"X: \\Omega \\to E"} />, such that</p>
+
+<Formula display tex={"X^{-1}(A):=\\{\\omega \\in \\Omega: X(\\omega) \\in A \\} \\in \\H, \\quad \\forall A\\in\\EE."} />
+
+<p>That is, <Formula tex={"X"} /> is <Formula tex={"\\H"} /> measurable.</p>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> When <Formula tex={"(E,\\EE) = (\\R,\\B(\\R))"} />, <Formula tex={"X"} /> is called a real-valued random variable (or simply a random variable). When <Formula tex={"(E,\\EE) = (\\R^d,\\B(\\R^d))"} />, <Formula tex={"X"} /> is called a random vector.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-2.2">
+<span slot="title">Proposition 2.2</span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, then the following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"X:\\Omega\\to\\mathbb{R}"} /> is a random variable;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\{X \\leq r\\} \\in \\H"} /> for every <Formula tex={"r\\in\\mathbb{R}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"\\{X\\leq q\\} \\in \\H"} /> for every <Formula tex={"q\\in\\mathbb{Q}"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that the implications 1 <Formula tex={"\\implies"} /> 2 <Formula tex={"\\implies"} /> 3 is trivial. Observe that</p>
+
+<Formula display tex={"\\B(\\R) =\\sigma\\{ (-\\infty,q]: q\\in\\mathbb{Q} \\}"} />
+
+<p>so 3 <Formula tex={"\\implies 1"} /> follows.</p>
+
+</details>
+
+<Statement kind="example" id="example-2.1">
+<span slot="title">Example 2.1 | <strong>Coin toss</strong></span>
+
+<p>Consider we toss a coin, denote <Formula tex={"H"} /> as the event that a head shows up and <Formula tex={"T"} /> as the event that a tail shows up. Then <Formula tex={"\\Omega = \\{H,T\\}"} />, and <Formula tex={"\\H = \\{ \\varnothing, \\{H\\},\\{T\\},\\{H,T\\}\\}"} />. Define</p>
+
+<Formula display tex={"X(\\omega) =\\begin{cases} 1 & \\text{if $\\omega = H$} \\\\ 0 & \\text{if $\\omega = T$}\n\\end{cases},"} />
+
+<p>then we claim that <Formula tex={"X"} /> is a random variable. To see this, take any <Formula tex={"r\\in\\mathbb{R}"} />,</p>
+
+<Formula display tex={"X^{-1}((-\\infty,r])=\n\\begin{cases}\n\\varnothing & \\text{ if $r<0$}\\\\\n\\{T\\} & \\text{ if $0\\leq r< 1$}\\\\\n\\{ H,T\\} & \\text{ if $r\\geq 1$}\n\\end{cases},"} />
+
+<p>and clearly <Formula tex={"\\varnothing, \\{T\\},\\{H,T\\} \\in \\H"} />.</p>
+
+</Statement>
+
+<p>We say a random variable <Formula tex={"X"} /> is <strong>simple</strong>, if it takes only finitely many values in <Formula tex={"E"} />; it is said to be <strong>discrete</strong> if it takes countably many values in <Formula tex={"E"} />.</p>
+
+<Statement kind="definition" id="definition-2.4">
+<span slot="title">Definition 2.4</span>
+
+<p>Let <Formula tex={"X:\\Omega \\to E"} /> be an <Formula tex={"E"} />-valued random variable. The <Formula tex={"\\sigma"} />-algebra generated by <Formula tex={"X"} /> is defined as</p>
+
+<Formula display tex={"\\sigma(X) := \\{X^{-1}(A) : A\\in\\EE\\}."} />
+
+<p>Equivalently, <Formula tex={"\\sigma(X)"} /> is the smallest <Formula tex={"\\sigma"} />-algebra on <Formula tex={"\\Omega"} /> with respect to which <Formula tex={"X"} /> is measurable.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.5">
+<span slot="title">Definition 2.5 | <strong>Distribution</strong></span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, let <Formula tex={"X:\\Omega\\to E"} /> be an <Formula tex={"E"} />-valued random variable. The <strong>distribution</strong>, or <strong>law</strong> of <Formula tex={"X"} /> is the pushforward probability measure</p>
+
+<Formula display tex={"\\L_X := \\P \\circ X^{-1}"} />
+
+<p>on <Formula tex={"(E,\\EE)"} />. In particular, for every <Formula tex={"A\\in\\EE"} />,</p>
+
+<Formula display tex={"\\L_X(A) = \\P\\circ X^{-1}(A) = \\P(X^{-1}(A)) = \\P(X\\in A)."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.6">
+<span slot="title">Definition 2.6 | <strong>Cumulative Distribution function</strong></span>
+
+<p>Let <Formula tex={"X:\\Omega \\to \\R"} /> be a random variable, the <strong>cumulative distribution function</strong> (or distribution function, or simply CDF) of <Formula tex={"X"} />, denote by <Formula tex={"F_X"} />, is defined as</p>
+
+<Formula display tex={"F_X(x := \\L_X((-\\infty,x]) = \\P(X\\leq x)."} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.3">
+<span slot="title">Proposition 2.3</span>
+
+<p>Let <Formula tex={"X"} /> be a real real valued random variable with distribution function <Formula tex={"F_X"} />. Then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"F_X"} /> is nondecreasing;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\lim_{x\\to-\\infty} F_X(x)=0"} /> and <Formula tex={"\\lim_{x\\to\\infty} F_X(x)=1"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"F_X(x)"} /> is right continuous;</p>
+
+</li>
+
+<li class="marked" data-mark="4">
+
+<p><Formula tex={"F_X(x)"} /> admits left limits satisfying</p>
+
+<Formula display tex={"F_X(x-) := \\lim_{t\\uparrow x} F_X(t) = \\P(X<x);"} />
+
+</li>
+
+<li class="marked" data-mark="5">
+
+<p>For every <Formula tex={"x\\in\\mathbb{R}"} />,</p>
+
+<Formula display tex={"\\P(X=x) = F_X(x) - F_X(x-)."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed with the proof as follow:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>For all <Formula tex={"x<y, x,y\\in\\mathbb{R}"} />, we have <Formula tex={"(-\\infty,x] \\subset (-\\infty,y]"} />. Hence the desired result immediately follows by the monotonicity of <Formula tex={"\\L_X"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For every <Formula tex={"n\\in\\mathbb{N}"} />, define <Formula tex={"A_n := \\{X\\leq -n\\}"} />, hence <Formula tex={"\\{A_n\\}"} /> is decreasing and <Formula tex={"A_n \\searrow A"} /> where <Formula tex={"A = \\varnothing"} />. Using continuity from above we have</p>
+
+<Formula display tex={"\\lim_{n\\to-\\infty} F_X(n) := \\P\\left(\\bigcap_{n=1}^\\infty A_n\\right) = \\P(A) = 0."} />
+
+<p>Similarly, let <Formula tex={"B_n = \\{X \\leq n\\}"} />, then <Formula tex={"\\{B_n\\}"} /> is increasing and <Formula tex={"B_n \\nearrow \\Omega"} />, hence using continuity from below we have</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} F_X(n) := \\P\\left(\\bigcup_{n=1}^\\infty B_n \\right) = \\P(\\Omega)=1;"} />
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>Suppose <Formula tex={"x_n \\downarrow x"} />, then <Formula tex={"\\{X\\leq x_n\\} \\downarrow \\{X\\leq x\\}"} />, by continuity from above, <Formula tex={"F_X(x_n) \\to F_X(x)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="4">
+
+<p>Suppose <Formula tex={"x_n \\uparrow x"} />, with <Formula tex={"x_n < x"} />, then <Formula tex={"\\{X\\leq x_n \\} \\uparrow \\{X< x\\}"} />, by continuity from below, <Formula tex={"F_X(x-) = \\P(X<x)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="5">
+
+<p>This follows immediately from <Formula tex={"\\{X\\leq x\\} = \\{X< x\\} \\cup \\{X=x\\}"} />.</p>
+
+</li>
+</ul>
+
+</details>
+
+<p>We denote the class of functions <Formula tex={"F"} /> that is right continuous with left limits as <strong>Càdlàg functions</strong>, which stands for "continue à droite, limite à gauche<sup><a id="fnref-1" href="#fn-1">1</a></sup>".</p>
+
+<Statement kind="corollary" id="corollary-2.1">
+<span slot="title">Corollary 2.1</span>
+
+<p>The distribution of a real valued random variable is uniquely determined by its distribution function.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is immediate by monotone class theorem.</p>
+
+</details>
+
+<Statement kind="example" id="example-2.2">
+<span slot="title">Example 2.2</span>
+
+<p>Here are some examples of distribution functions:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"X"} /> is a uniform random variable on <Formula tex={"(a,b)"} />, where <Formula tex={"a<b,a,b\\in\\mathbb{R}"} />, if</p>
+
+<Formula display tex={"F_X(x)=\\begin{cases} 0 &\\text{ if $x\\leq a$}\\\\ \\frac{x-a}{b-a} & \\text{ if $x\\in (a,b)$} \\\\ 1 & \\text{ if $x\\geq b$}\n\\end{cases};"} />
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"X"} /> is an exponential random variable with parameter <Formula tex={"\\lambda>0"} /> if</p>
+
+<Formula display tex={"F_X(x) = \\begin{cases} 0 &\\text{ if $x\\leq 0$} \\\\\n1-e^{-\\lambda x} & \\text{ if $x>0$}\n\\end{cases};"} />
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"X"} /> is a Gaussian random variable with parameters <Formula tex={"\\mu,\\sigma^2"} /> if</p>
+
+<Formula display tex={"F_X(x) = \\int_{-\\infty}^x \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{(t-\\mu)^2}{2\\sigma^2}} dt,\\quad \\forall x\\in\\mathbb{R}"} />
+
+<p>where <Formula tex={"\\mu\\in\\mathbb{R},\\sigma^2>0"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Let <Formula tex={"(E_n,\\EE_n)"} /> be measurable spaces, where <Formula tex={"n=1,\\cdots,N"} />, recall the definition of a <strong>product space</strong>:</p>
+
+<Formula display tex={"\\left(\\prod_{i=1}^n E_i, \\bigotimes_{i=1}^n\\EE_i\\right),"} />
+
+<p>where <Formula tex={"\\prod_i E_i = E_1 \\times E_2\\times\\cdots\\times E_n"} />. The <Formula tex={"\\sigma"} />-algebra generated on it, denote as <Formula tex={"\\bigotimes_i \\EE_i"} />, is the <Formula tex={"\\sigma"} />-algebra generated by all the measurable rectangles of the form <Formula tex={"A_1\\times \\cdots \\times A_n"} />, where <Formula tex={"A_i \\in \\EE_i"} />. i.e,</p>
+
+<Formula display tex={"\\bigotimes_{i=1}^n \\EE_i := \\sigma \\{ A_1\\times \\cdots \\times A_n : A_i \\in \\EE_i, \\forall n \\}."} />
+
+<Statement kind="proposition" id="proposition-2.4">
+<span slot="title">Proposition 2.4</span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space and let <Formula tex={"(E_i,\\EE_i)"} />, <Formula tex={"i=1,\\cdots,n"} /> be measurable spaces. The mapping</p>
+
+<Formula display tex={"X: \\Omega \\to \\prod_{i=1}^n E_i"} />
+
+<p>defined by <Formula tex={"X(\\omega):=(X_1(\\omega),\\cdots,X_n(\\omega))"} /> is measurable if and only if each <Formula tex={"X_i : \\Omega \\to E_i"} /> is measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Suppose <Formula tex={"X_1,\\cdots,X_n"} /> are measurable. For every rectangle <Formula tex={"A_1\\times\\cdots A_n \\in \\otimes_i \\EE_i"} />,</p>
+
+<Formula display tex={"X^{-1}\\left( \\prod_{i=1}^n A_i \\right) = \\{ \\omega \\in \\Omega : X_i(\\omega) \\in A_i ,\\forall i\\} = \\bigcap_{i=1}^n X_i^{-1}(A_i) \\in \\H."} />
+
+<p>Conversely, let <Formula tex={"\\pi_i"} /> denote the <Formula tex={"i"} />-th coordinate projection. Since <Formula tex={"X_i = \\pi_i \\circ X"} />, the result follows from measurability of coordinate projections.</p>
+
+</details>
+
+<p>Hence, if <Formula tex={"X_1,\\cdots,X_n"} /> are random variables defined on the probability space <Formula tex={"(\\Omega,\\H,\\P)"} />, then <Formula tex={"X = (X_1,\\cdots,X_n)"} /> is also a random variable (in fact, this is a random vector).</p>
+
+<Statement kind="definition" id="definition-2.7">
+<span slot="title">Definition 2.7 | <strong>Joint distributions</strong></span>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n"} /> be random variables defined on <Formula tex={"(\\Omega,\\H,\\P)"} />. The <strong>joint distribution</strong> of <Formula tex={"X_1,\\cdots,X_n"} /> is the pushforward probability measure</p>
+
+<Formula display tex={"\\L_{(X_1,\\cdots,X_n)} := \\P\\circ(X_1,\\cdots,X_n)^{-1}."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.8">
+<span slot="title">Definition 2.8 | <strong>Marginal distribution</strong></span>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n"} /> be random variables defined on <Formula tex={"(\\Omega,\\H,\\P)"} />. The <strong>marginal distribution</strong> of <Formula tex={"X_i:\\Omega \\to E_i"} /> is defined by</p>
+
+<Formula display tex={"\\L_{X_i}= \\L_{(X_1,\\cdots,X_n)}\\circ \\pi_i^{-1}"} />
+
+<p>where <Formula tex={"\\pi_i"} /> is the <Formula tex={"i"} />-th coordinate projection.</p>
+
+</Statement>
+
+<p>By definition, let <Formula tex={"X = (X_1,\\cdots,X_n)"} />, and</p>
+
+<Formula display tex={"\\L_{(X_1,\\cdots,X_n)}\\circ \\pi_i^{-1} := (\\P\\circ X^{-1})\\circ \\pi_i^{-1} = \\P\\circ (\\pi_i \\circ X)^{-1} = \\P\\circ X_i^{-1} = \\L_{X_i}."} />
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> Right continuous with left limit in French, it is also denoted as RCLL functions.</aside>
+</Chapter>

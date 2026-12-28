@@ -1,0 +1,492 @@
+---
+title: "2.5 Almost sure convergence and convergence in probability"
+description: "Probability Theory I · Probability Spaces · 2.5 Almost sure convergence and convergence in probability"
+publishDate: "2026-12-27T12:00:00-08:00"
+tags: ["Probability Theory"]
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="5" previous={{"title": "2.4 Concentration inequalities", "href": "/posts/probability-2-04/"}} next={{"title": "2.6 Lᵖ convergence and uniform integrability", "href": "/posts/probability-2-06/"}}>
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space. For a real valued sequence <Formula tex={"\\{x_n\\}_{n=1}^\\infty"} />, we say <Formula tex={"x_n"} /> converges to <Formula tex={"x"} /> if <Formula tex={"\\lim_{n\\to\\infty} x_n"} /> exists, and</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} x_n = x."} />
+
+<p>Now assume <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> is a sequence of random variables. If there exists a random variable <Formula tex={"X"} /> such that</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} X_n(\\omega) = X(\\omega)"} />
+
+<p>for <em>every</em> <Formula tex={"\\omega \\in \\Omega"} />, we say <Formula tex={"X_n"} /> converge to <Formula tex={"X"} /> <strong>pointwise</strong>.</p>
+
+<Statement kind="definition" id="definition-2.19">
+<span slot="title">Definition 2.19</span>
+
+<p>Let <Formula tex={"\\{ X_n \\}_{n=1}^\\infty"} /> be a sequence of real valued random variables defined on <Formula tex={"(\\Omega,\\H,\\P)"} />. Then <Formula tex={"X_n"} /> converges <strong>almost surely</strong> to <Formula tex={"X"} />, written as <Formula tex={"X_n \\overset{a.s}{\\to} X"} /> if</p>
+
+<Formula display tex={"\\P\\Big( \\omega \\in \\Omega: \\lim_{n\\to\\infty} X_n(\\omega) = X(\\omega) \\Big) = 1"} />
+
+<p>i.e, the set of values such that <Formula tex={"X_n(\\omega)"} /> and <Formula tex={"X(\\omega)"} /> agree in limit has probability <Formula tex={"1"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.15">
+<span slot="title">Proposition 2.15 | <strong>Continuous Mapping Theorem</strong></span>
+
+<p>Suppose <Formula tex={"X_n \\overset{a.s}{\\to} X"} />, and <Formula tex={"f:\\R\\to\\R"} /> is <Formula tex={"\\B(\\R)"} /> measurable. Let <Formula tex={"D_f"} /> denote the set of discontinuity points of <Formula tex={"f"} />, if <Formula tex={"\\P(X\\in D_f)=0"} />, then</p>
+
+<Formula display tex={"f(X_n)\\overset{a.s}{\\to} f(X)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let</p>
+
+<Formula display tex={"A:=\\{\\omega\\in\\Omega: X_n(\\omega) \\to X(\\omega)\\} ,\\quad B:= \\{\\omega\\in\\Omega : X(\\omega) \\notin D_f\\}."} />
+
+<p>By assumption, <Formula tex={"\\P(A)=1,\\P(B)=1"} />, hence <Formula tex={"\\P(A\\cap B)=1"} />. For every <Formula tex={"\\omega \\in A\\cap B"} />, continuity of <Formula tex={"f"} /> at <Formula tex={"X(\\omega)"} /> yields <Formula tex={"\\lim_n f(X_n(\\omega)) = f(X(\\omega))"} />.</p>
+
+</details>
+
+<p>Note that continuous mapping theorem also works for multivariate functions. If <Formula tex={"X_{kn} \\overset{a.s}{\\to} X_k"} /> for <Formula tex={"k=1,\\cdots,K"} /> and <Formula tex={"f:\\mathbb{R}^K \\to \\mathbb{R}"} /> is continuous, then</p>
+
+<Formula display tex={"f(X_{1n},\\cdots,X_{Kn}) \\overset{a.s}{\\to} f(X_1,\\cdots,X_K)."} />
+
+<Statement kind="theorem" id="theorem-2.11">
+<span slot="title">Theorem 2.11 | <strong>Characterizations of almost sure convergence</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of real valued random variables, then <Formula tex={"X_n \\overset{a.s}{\\to} X"} /> if and only if <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\mathbb{1}_{(\\epsilon,\\infty)} \\circ |X_n - X| < \\infty \\text{ a.s}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Suppose <Formula tex={"X_n\\overset{a.s}{\\to} X"} />, then <Formula tex={"\\forall \\epsilon>0"} />, <Formula tex={"\\exists N =N(\\omega,\\epsilon) \\in \\mathbb{N}"} /> such that <Formula tex={"|X_n-X|<\\epsilon, \\forall n \\geq N"} />. Hence</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\mathbb{1}_{(\\epsilon,\\infty)}\\circ|X_n-X| \\leq N<\\infty \\text{ a.s}."} />
+
+<p>Assume the other direction, let</p>
+
+<Formula display tex={"A_k = \\left\\{ \\omega \\in \\Omega: \\sum_{n=1}^\\infty \\mathbb{1}_{(1/k,\\infty)} \\circ |X_n(\\omega)-X(\\omega)| <\\infty \\right\\},"} />
+
+<p>then <Formula tex={"\\P(A_k)=1, \\P(A_k^C)=0"} /> for all <Formula tex={"k\\in\\mathbb{N}"} />. Let <Formula tex={"A = \\bigcap_{k=1}^\\infty A_k"} />, by countable subadditivity,</p>
+
+<Formula display tex={"\\P(A^C) = \\P\\left( \\bigcup_{k=1}^\\infty A_k^C \\right) \\leq \\sum_{k=1}^\\infty \\P(A_k^C) \\equiv 0,"} />
+
+<p>so <Formula tex={"\\P(A)=1"} />. Fix <Formula tex={"\\omega \\in A"} />, and <Formula tex={"\\forall \\epsilon>0"} />, choose <Formula tex={"k"} /> large enough such that <Formula tex={"k >1/\\epsilon"} />, where <Formula tex={"1/k <\\epsilon"} />, and by construction <Formula tex={"\\omega \\in A_k"} /> as well. Hence there <Formula tex={"\\exists N"} /> such that</p>
+
+<Formula display tex={"|X_n(\\omega) - X(\\omega)| \\leq \\frac{1}{k} <\\epsilon"} />
+
+<p>for all <Formula tex={"n\\geq N"} />. Hence <Formula tex={"X_n \\to X"} />, and since it holds for all <Formula tex={"\\omega \\in A"} /> (on a set with probability <Formula tex={"1"} />), so <Formula tex={"X_n \\overset{a.s}{\\to} X"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.16">
+<span slot="title">Proposition 2.16</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables, if <Formula tex={"\\forall \\epsilon>0"} />, <Formula tex={"\\sum_n \\P(|X_n - X|>\\epsilon) <\\infty"} />, then <Formula tex={"X_n\\overset{a.s}{\\to} X"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Borel-Cantelli lemma,</p>
+
+<Formula display tex={"\\sum_n \\P(|X_n-X|>\\epsilon) <\\infty"} />
+
+<p>implies that <Formula tex={"\\P(|X_n-X|>\\epsilon \\text{ i.o.})=0"} />, hence the result follows.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.17">
+<span slot="title">Proposition 2.17</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables. If <Formula tex={"\\exists \\{\\epsilon_n\\}"} /> such that <Formula tex={"\\epsilon_n \\searrow 0"} /> and <Formula tex={"\\sum_n \\P(|X_n-X|>\\epsilon_n)<\\infty"} />, then <Formula tex={"X_n \\overset{a.s}{\\to} X"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For any <Formula tex={"\\epsilon>0"} />, <Formula tex={"\\exists N \\in \\mathbb{N}"} /> such that <Formula tex={"\\forall n \\geq N"} />, we have <Formula tex={"\\epsilon_n < \\epsilon"} />. Then</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{n=1}^\\infty \\P(|X_n-X|>\\epsilon) &= \\sum_{n=1}^{N-1} \\P(|X_n-X|>\\epsilon) +\\sum_{n=N}^\\infty \\P(|X_n-X|>\\epsilon)\\\\\n&\\leq (N-1) + \\sum_{n=N}^\\infty \\P(|X_n-X|>\\epsilon_n)\\\\\n&< \\infty,\\end{aligned}"} />
+
+<p>then we have the desired result by applying the previous proposition.</p>
+
+</details>
+
+<Statement kind="example" id="example-2.3">
+<span slot="title">Example 2.3</span>
+
+<p>Let</p>
+
+<Formula display tex={"X_n \\overset{\\text{indep}}{\\sim} \\text{Bern}\\left(\\frac{1}{n}\\right),\\qquad Y_n \\overset{\\text{indep}}{\\sim} \\text{Bern}\\left(\\frac{1}{n^2}\\right)."} />
+
+<p>Show that:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\sum_n Y_n <\\infty"} /> almost surely;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\sum_n X_n \\overset{a.s}{\\to} \\infty"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of 1</summary>
+
+<p>Using Borel-Cantelli lemma,</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{n=1}^\\infty \\P(Y_n=1) = \\sum_{n=1}^\\infty \\frac{1}{n^2}<\\infty,\\end{aligned}"} />
+
+<p>meaning that the event <Formula tex={"\\{ Y_n = 1\\}"} /> happens finitely often, hence <Formula tex={"\\sum_n Y_n<\\infty"} /> almost surely.</p>
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of 2</summary>
+
+<p>By Borel-Cantelli lemma,</p>
+
+<Formula display tex={"\\sum_{i=1}^n \\P(X_n=1) = \\sum_{i=1}^\\infty \\frac{1}{n} = \\infty,"} />
+
+<p>hence <Formula tex={"\\P( \\{X_n=1\\} \\text{ i.o}) =1"} />, meaning the event <Formula tex={"\\{X_n=1\\}"} /> happens infinitely often, so <Formula tex={"\\sum_N X_n \\to \\infty"} /> almost surely.</p>
+
+</details>
+
+<p>Another type of convergence we would like to investigate is <strong>convergence in probability</strong>, which is in general, more often used than convergence almost surely.</p>
+
+<Statement kind="definition" id="definition-2.20">
+<span slot="title">Definition 2.20</span>
+
+<p>A sequence <Formula tex={"X_n"} /> converges to <Formula tex={"X"} /> in probability, denote as <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, if <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\P(\\omega : |X_n(\\omega) - X(\\omega)|>\\epsilon) = 0."} />
+
+</Statement>
+
+<p>In general metric spaces (with metric <Formula tex={"d(\\cdot,\\cdot)"} />), convergence in probability can also be written as <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\P(d(X_n,X)>\\epsilon) = 0."} />
+
+<Statement kind="proposition" id="proposition-2.18">
+<span slot="title">Proposition 2.18</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables. <Formula tex={"X_n \\overset{\\P}{\\to} X"} /> if and only if <Formula tex={"\\E[ 1 \\wedge |X_n-X|] \\to 0"} />.<sup><a id="fnref-1" href="#fn-1">1</a></sup></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"Z_n = |X_n-X|"} />, for every <Formula tex={"\\epsilon\\in(0,1)"} />, observe that</p>
+
+<Formula display tex={"\\epsilon \\mathbb{1}_{Z_n>\\epsilon} \\leq 1\\wedge Z_n \\leq \\epsilon + \\mathbb{1}_{Z_n>\\epsilon},"} />
+
+<p>taking expectations yields</p>
+
+<Formula display tex={"\\epsilon\\P(Z_n>\\epsilon) \\leq \\E[1\\wedge Z_n] \\leq \\epsilon+\\P(Z_n>\\epsilon)."} />
+
+<p>Now suppose <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} \\E[1\\wedge Z_n ] \\leq\\epsilon."} />
+
+<p>For the other direction, if <Formula tex={"\\E[1\\wedge Z_n]\\to 0"} />, then</p>
+
+<Formula display tex={"\\begin{aligned}\\P(|X_n-X|>\\epsilon) \\leq \\frac{\\E[1\\wedge|X_n-X|]}{\\epsilon}.\\end{aligned}"} />
+
+</details>
+
+<p>Convergence in probability and convergence almost surely can be related according to the following theorem:</p>
+
+<Statement kind="theorem" id="theorem-2.12">
+<span slot="title">Theorem 2.12</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables.</p>
+
+<ul>
+
+<li>
+
+<p>If <Formula tex={"X_n \\overset{a.s}{\\to} X"} />, then <Formula tex={"X_n \\overset{\\P}{\\to} X"} />;</p>
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then there exists a subsequence <Formula tex={"\\{n_k\\}_{k=1}^\\infty \\subset \\mathbb{N}"} /> such that <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · First proof</summary>
+
+<p>Assume <Formula tex={"X_n \\overset{a.s}{\\to} X"} />, then <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\mathbb{1}_{(\\epsilon,\\infty)} \\circ|X_n-X|<\\infty,"} />
+
+<p>hence <Formula tex={"\\mathbb{1}_{(\\epsilon,\\infty)} \\circ |X_n-X| \\overset{a.s}{\\to} 0"} />. Then, by dominated convergence theorem,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\P(|X_n-X|>\\epsilon) = \\lim_{n\\to\\infty} \\E\\Big[ \\mathbb{1}_{(\\epsilon,\\infty)} \\circ |X_n-X| \\Big] = \\E\\Big[ \\lim_{n\\to\\infty} \\mathbb{1}_{(\\epsilon,\\infty)}\\circ |X_n-X| \\Big] = 0."} />
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Second proof</summary>
+
+<p>Assume <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then for each <Formula tex={"k\\in\\mathbb{N}"} />, there exists <Formula tex={"n_k \\in \\mathbb{N}"} /> such that</p>
+
+<Formula display tex={"\\P\\left( |X_n - X| > \\frac{1}{k} \\right) \\leq \\frac{1}{k^2}"} />
+
+<p>for all <Formula tex={"x \\geq n_k"} />. Denote a new sequence by <Formula tex={"\\{ n_{k}\\}_{k=1}^\\infty"} /> with <Formula tex={"n_k"} /> defined as above. Then for any <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\sum_{k=1}^\\infty \\P\\left( |X_{n_k} - X| > \\frac{1}{k} \\right) \\leq \\sum_{k=1}^\\infty \\frac{1}{k^2} < \\infty."} />
+
+<p>By Borel-Cantelli lemma (BC1),</p>
+
+<Formula display tex={"\\P\\left( |X_{n_k} - X| >\\frac{1}{k} \\text{ i.o.} \\right)=0"} />
+
+<p>therefore almost surely, there exists <Formula tex={"K"} /> such that <Formula tex={"|X_{n_k} - X|\\leq 1/k"} /> for all <Formula tex={"k \\geq K"} />, and <Formula tex={"1/k \\to 0"} /> yields <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> Almost sure convergence implies convergence in probability, the converse is not quite true in the sense that it only holds for a subsequence. To see why convergence in probability does not imply convergence almost surely, consider the sample space <Formula tex={"\\Omega=(0,1]"} /> equipped with Lebesgue measure and a sequence of events:</p>
+
+<Formula display tex={"A_1=(0,1] \\quad A_2=(0,1/2], A_3=(1/2,1]\\quad A_4=(0,1/3], A_5=(1/3,2/3], A_6=(2/3,1] \\cdots"} />
+
+<p>and <Formula tex={"X_n(\\omega) \\sim \\mathbb{1}_{A_n}(\\omega)"} /> for all <Formula tex={"n"} />. For every <Formula tex={"\\epsilon\\in(0,1)"} />, since <Formula tex={"X_n"} /> is binary, we have that</p>
+
+<Formula display tex={"\\P(|X_n - 0|>\\epsilon) = \\P(X_n=1)=\\frac{1}{k}\\to 0,"} />
+
+<p>for some <Formula tex={"k\\in\\mathbb{N}"} />, and <Formula tex={"k\\to\\infty"} /> as <Formula tex={"n\\to\\infty"} />. Now fix <Formula tex={"\\omega\\in(0,1]"} />, recall that</p>
+
+<Formula display tex={"\\limsup_n X_n = \\inf_n \\sup_{m\\geq n} X_m"} />
+
+<p>so for any <Formula tex={"n\\in\\mathbb{N}"} />, we can always find an <Formula tex={"m"} /> so that <Formula tex={"\\omega"} /> is contained in <Formula tex={"A_m"} />, meaning <Formula tex={"\\sup_{m\\geq n} X_m=1"} />, so <Formula tex={"\\limsup_n X_n=1"} />. On the other hand, recall that</p>
+
+<Formula display tex={"\\liminf_n X_n = \\sup_n \\inf_{m\\geq n} X_m"} />
+
+<p>so no matter how large the <Formula tex={"n"} /> is, <Formula tex={"\\inf_{m\\geq n} X_n=0"} /> because there is always one interval such that it does not contain <Formula tex={"\\omega"} /> (assuming <Formula tex={"\\omega"} /> is fixed), hence <Formula tex={"\\liminf_n X_n=0"} />. Therefore the limit of <Formula tex={"X_n"} /> does not exist, so convergence almost surely fails.</p>
+
+<p>But if we pick the subsequence so that each <Formula tex={"X_{n_k} \\sim \\mathbb{1}((0,1/k])"} />, we then have almost sure convergence along this subsequence.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-2.19">
+<span slot="title">Proposition 2.19 | <strong>Subsequence principle</strong></span>
+
+<p>The following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"X_n \\overset{\\P}{\\to} X"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>Every subsequence of <Formula tex={"\\{X_n\\}"} /> has a further subsequence that converges to <Formula tex={"X"} /> almost surely.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For 1 <Formula tex={"\\implies 2"} />, we know that there exists a subsequence <Formula tex={"X_{n_k}"} /> such that <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />, hence every subsequence of <Formula tex={"X_{n_k}"} /> also converge to <Formula tex={"X"} /> almost surely.<br/></p>
+
+<p>For 2 <Formula tex={"\\implies"} /> 1, assume for contradiction, that <Formula tex={"X_n \\overset{P}{\\nrightarrow} X"} />, meaning there exists <Formula tex={"\\epsilon>0,\\delta>0"} /> such that<sup><a id="fnref-2" href="#fn-2">2</a></sup></p>
+
+<Formula display tex={"\\forall N \\in \\mathbb{N},\\quad \\exists n \\geq N, \\text{ such that} \\quad \\P(|X_n-X|>\\epsilon) \\geq\\delta"} />
+
+<p>hence a subsequence <Formula tex={"\\{ X_{n_k} \\}"} /> can be constructed such that</p>
+
+<Formula display tex={"\\P\\Big( |X_{n_k} - X| >\\epsilon \\Big) \\geq \\delta, \\forall k\\in\\mathbb{N}."} />
+
+<p>By assumption, <Formula tex={"\\{ X_{n_k}\\}"} /> further admits a subsequence <Formula tex={"\\{ X_{n_{k_{\\ell}}} \\}"} /> such that <Formula tex={"X_{n_{k_{\\ell}}} \\overset{a.s}{\\to} X"} />. Therefore <Formula tex={"X_{n_{k_{\\ell}}} \\overset{\\P}{\\to} X"} />, in particular for the same <Formula tex={"\\epsilon"} /> chosen above, we have</p>
+
+<Formula display tex={"\\lim_{\\ell\\to\\infty}\\P\\Big( |X_{n_{k_{\\ell}}} - X| > \\epsilon \\Big) = 0,"} />
+
+<p>which is a contradiction.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.13">
+<span slot="title">Theorem 2.13 | <strong>Cauchy Criterion</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables, then <Formula tex={"X_n"} /> converges in probability if and only if <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\lim_{m,n\\to\\infty} \\P(|X_m - X_n| > \\epsilon) = 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula tex={"X_n \\overset{\\P}{\\to} X"} /> for some <Formula tex={"X"} />, then for any <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\P(|X_m-X_n| >\\epsilon) \\leq \\P(|X_m-X|>\\epsilon/2) + \\P(|X_n - X| > \\epsilon/2) \\to 0\\end{aligned}"} />
+
+<p>by assumption.<br/></p>
+
+<p>Assume the other direction holds, then for each <Formula tex={"k \\in \\mathbb{N}"} />, there exists <Formula tex={"N_k \\in \\mathbb{N}"} />, such that</p>
+
+<Formula display tex={"\\P(|X_m-X_n| > 2^{-k}) \\leq 2^{-k}"} />
+
+<p>for all <Formula tex={"m,n \\geq N_k"} />. In particular, we can choose an increasing sequence <Formula tex={"\\{ n_k\\}_{k=1}^\\infty"} /> such that <Formula tex={"n_k \\geq N_k"} /> for all <Formula tex={"k"} />, and therefore</p>
+
+<Formula display tex={"\\P(|X_{n_{k+1}} - X_{n_k} | > 2^{-k} ) \\leq 2^{-k}."} />
+
+<p>Define <Formula tex={"A_k := \\{ |X_{n_{k+1}} - X_{n_k} | > 2^{-k}\\}"} />, then by Borel-Cantelli lemma,</p>
+
+<Formula display tex={"\\sum_{k=1}^\\infty \\P(A_k) \\leq \\sum_{k=1}^\\infty 2^{-k} <\\infty"} />
+
+<p>implies that <Formula tex={"\\P(A_k \\text{ i.o.}) = 0"} />, hence with probability one, <Formula tex={"|X_{n_{k+1}} - X_{n_k}| \\leq 2^{-k}"} /> for <Formula tex={"k"} /> large enough. Using triangle inequality, for any <Formula tex={"i>j"} />, and <Formula tex={"i,j"} /> large enough,</p>
+
+<Formula display tex={"\\begin{aligned}|X_{n_i} - X_{n_j}| &\\leq \\sum_{k=j}^{i-1} |X_{n_{k+1}} - X_{n_k}| \\leq \\sum_{k=j}^{i-1} 2^{-k} \\to 0.\\end{aligned}"} />
+
+<p>Hence <Formula tex={"\\{ X_{n_k}\\}_{k=1}^\\infty"} /> is Cauchy in <Formula tex={"\\mathbb{R}"} /> a.s., and since <Formula tex={"\\mathbb{R}"} /> is complete, <Formula tex={"\\lim_{k\\to\\infty} X_{n_k}"} /> exists. Denote as <Formula tex={"X=\\lim_{k\\to\\infty} X_{n_k}"} />, and therefore <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />, furthermore <Formula tex={"X_{n_k} \\overset{\\P}{\\to} X"} />. Finally,</p>
+
+<Formula display tex={"\\begin{aligned}\\P(|X_n-X| > \\epsilon) &\\leq\\P(|X_n -X_{n_k}| >\\epsilon/2) + \\P(|X_{n_k}-X| >\\epsilon/2)\\\\\n&\\leq\\epsilon\\end{aligned}"} />
+
+<p>by our assumption and the fact that <Formula tex={"\\{ X_{n_k}\\}"} /> is Cauchy.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.20">
+<span slot="title">Proposition 2.20 | <strong>Continuous Mapping Theorem Cont'd</strong></span>
+
+<p>Suppose <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then for a continuous function <Formula tex={"f"} />, <Formula tex={"f(X_n) \\overset{\\P}{\\to} f(X)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then for any subsequence <Formula tex={"\\{ X_{n_k}\\} \\subset \\{X_n\\}"} />, <Formula tex={"X_{n_k} \\overset{\\P}{\\to} X"} />. Hence there exists a subsubsequence <Formula tex={"\\{X_{n_{k_{j}}} \\} \\subset \\{X_{n_{k}}\\}"} /> such that <Formula tex={"X_{n_{k_{j}}} \\overset{a.s}{\\to} X"} />, hence for any continuous function <Formula tex={"f"} />, <Formula tex={"f(X_{n_{k_j}}) \\overset{a.s}{\\to} f(X)"} />. Hence <Formula tex={"f(X_n) \\overset{\\P}{\\to} f(X)"} /> by Proposition <a href="/posts/probability-2-05/#proposition-2.19">2.19</a>.</p>
+
+</details>
+
+<p>Note that continuous mapping theorem also works for multivariate functions. If <Formula tex={"X_{kn} \\overset{\\P}{\\to} X_k"} /> for <Formula tex={"k=1,\\cdots,K"} /> and <Formula tex={"f:\\mathbb{R}^K \\to \\mathbb{R}"} /> is continuous, then</p>
+
+<Formula display tex={"f(X_{1n},\\cdots,X_{Kn}) \\overset{\\P}{\\to} f(X_1,\\cdots,X_K)."} />
+
+<p>Also continuous mapping theorem also works for functions <Formula tex={"f"} /> with discontinuity points <Formula tex={"D_f"} /> as long as <Formula tex={"\\P(X\\in D_f)=0"} />. Using this result, we have the following:</p>
+
+<p>Let <Formula tex={"X_n \\overset{\\P}{\\to} X, Y_n \\overset{\\P}{\\to} Y"} />. Then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"X_n \\pm Y_n \\overset{\\P}{\\to} X\\pm Y"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"X_n Y_n \\overset{\\P}{\\to} XY"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"X_n/Y_n \\overset{\\P}{\\to} X/Y"} /> provided that <Formula tex={"Y, Y_n \\neq 0"} /> almost surely.</p>
+
+</li>
+</ul>
+
+<Statement kind="proposition" id="proposition-2.21">
+<span slot="title">Proposition 2.21 | <strong>Almost sure convergence for monotone sequences</strong></span>
+
+<p>Suppose <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, and <Formula tex={"\\{X_n\\}"} /> is almost surely monotone (that is, <Formula tex={"\\P(X_1\\leq X_2\\leq\\cdots)=1"} /> or <Formula tex={"\\P(X_1\\geq X_2\\geq\\cdots)=1"} />). Then <Formula tex={"X_n \\overset{a.s}{\\to} X"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Without loss of generality, assume <Formula tex={"X_n"} /> is decreasing almost surely. We know there exists a subsequence <Formula tex={"\\{X_{n_k}\\}_{k=1}^\\infty \\subset \\{X_n\\}"} /> such that <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />. Let</p>
+
+<Formula display tex={"A := \\{ \\omega \\in \\Omega : X_n(\\omega) \\text{ is decreasing in $n$} \\}, \\quad B := \\{ \\omega \\in \\Omega: X_{n_k}(\\omega)\\to X(\\omega)\\},"} />
+
+<p>then <Formula tex={"\\P(A)=1, \\P(B)=1"} />, so <Formula tex={"\\P(A\\cap B)=1"} />. Fix any <Formula tex={"\\omega \\in A\\cap B"} />, for every <Formula tex={"n_k \\leq n < n_{k+1}"} />,</p>
+
+<Formula display tex={"X_{n_{k+1}}(\\omega) \\leq X_n(\\omega)\\leq X_{n_k}(\\omega),"} />
+
+<p>hence applying squeeze theorem we have <Formula tex={"X_n(\\omega) \\to X(\\omega)"} /> on a set of probability <Formula tex={"1"} />, i.e., <Formula tex={"X_n\\overset{a.s}{\\to} X"} />.</p>
+
+</details>
+
+<Statement kind="example" id="example-2.4">
+<span slot="title">Example 2.4</span>
+
+<p>Consider</p>
+
+<Formula display tex={"X_n \\overset{\\text{indep}}{\\sim} \\text{Bern}\\left(\\frac{1}{n}\\right),"} />
+
+<p>show that: <Formula tex={"X_n\\overset{\\P}{\\to} 0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For any <Formula tex={"\\epsilon\\in(0,1)"} />, since <Formula tex={"X_n \\in \\{0,1\\}"} />,</p>
+
+<Formula display tex={"\\P(|X_n-0|>\\epsilon) := \\P(X_n=1) = \\frac{1}{n} \\to 0"} />
+
+<p>as <Formula tex={"n\\to\\infty"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.22">
+<span slot="title">Proposition 2.22</span>
+
+<p>Suppose <Formula tex={"X_n \\overset{\\P}{\\to} X"} /> and <Formula tex={"Y_n \\overset{\\P}{\\to} Y"} />, then <Formula tex={"X\\overset{a.s}{=}Y"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is straightforward. For every <Formula tex={"\\epsilon>0"} />, by triangle inequality,</p>
+
+<Formula display tex={"\\P(|X-Y|>\\epsilon) \\leq \\P(|X-X_n|>\\epsilon/2)+\\P(|Y-X_n|>\\epsilon/2) \\to 0"} />
+
+<p>meaning <Formula tex={"\\P(|X-Y|>\\epsilon) = 0"} /> for every <Formula tex={"\\epsilon>0"} />. Consequently</p>
+
+<Formula display tex={"\\P(X\\neq Y) = \\P\\left( \\bigcup_{k=1}^\\infty \\left\\{ |X-Y|>\\frac{1}{k} \\right\\} \\right) \\leq \\sum_{k=1}^\\infty \\P\\left( |X-Y|>\\frac{1}{k}\\right)=0."} />
+
+</details>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> Recall that <Formula tex={"f \\wedge g := \\min\\{f,g\\}"} /> and <Formula tex={"f\\lor g :=\\max\\{f,g\\}"} /></aside>
+
+<aside id="fn-2"><a href="#fnref-2">2 ↩</a> Recall the logic rules <Formula tex={"\\neg (\\forall x, P(x)) \\Longleftrightarrow \\exists x, \\neg P(x)"} />.</aside>
+</Chapter>

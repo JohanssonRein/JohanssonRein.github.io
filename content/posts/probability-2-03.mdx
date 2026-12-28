@@ -1,0 +1,364 @@
+---
+title: "2.3 Independence"
+description: "Probability Theory I · Probability Spaces · 2.3 Independence"
+publishDate: "2026-12-27T12:00:00-08:00"
+tags: ["Probability Theory"]
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="3" previous={{"title": "2.2 Expectation and Lᵖ spaces", "href": "/posts/probability-2-02/"}} next={{"title": "2.4 Concentration inequalities", "href": "/posts/probability-2-04/"}}>
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space. For two events <Formula tex={"A,B \\in \\H"} />, we say <Formula tex={"A,B"} /> are <strong>independent</strong> if</p>
+
+<Formula display tex={"\\P(A \\cap B) = \\P(A)\\P(B)."} />
+
+<p>For a sequence of events <Formula tex={"\\{A_n\\}"} />, we say <Formula tex={"A_n"} /> are <strong>pairwise independent</strong> if</p>
+
+<Formula display tex={"\\P(A_i \\cap A_j) = \\P(A_i)\\P(A_j)"} />
+
+<p>whenever <Formula tex={"i\\neq j"} />.</p>
+
+<p>Another type of independence is mutually independent:</p>
+
+<Statement kind="definition" id="definition-2.13">
+<span slot="title">Definition 2.13</span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be the probability space and <Formula tex={"\\{A_i\\}_{i \\in I} \\subset \\H"} /> is an arbitrary collection of events. We say <Formula tex={"\\{A_i\\}_{i\\in I}"} /> is (mutually) independent if for any finite collection <Formula tex={"J \\subset I"} />,</p>
+
+<Formula display tex={"\\P\\left( \\bigcap_{j \\in J} A_j \\right) = \\prod_{j \\in J} \\P(A_j)."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.14">
+<span slot="title">Definition 2.14 | <strong>Independence of <Formula tex={"\\sigma"} />-algebras</strong></span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, let <Formula tex={"\\{ \\F_i \\}_{i\\in I}"} /> be a collection of sub-<Formula tex={"\\sigma"} />-algebras of <Formula tex={"\\H"} /> (That is, <Formula tex={"\\F_i"} /> is a <Formula tex={"\\sigma"} />-algebra containing <Formula tex={"\\Omega"} /> and <Formula tex={"\\F_i \\subset\\H"} />). We say that the collection <Formula tex={"\\{\\F_i\\}_{i\\in I}"} /> is independent, if for every finite subset <Formula tex={"J\\subset I"} />,</p>
+
+<Formula display tex={"\\P\\left( \\bigcup_{j\\in J} A_j \\right) = \\prod_{j\\in J} \\P(A_j)"} />
+
+<p>for every choice of <Formula tex={"A_j \\in \\F_j, j\\in J"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.7">
+<span slot="title">Proposition 2.7</span>
+
+<p>A collection of sub-<Formula tex={"\\sigma"} />-algebras <Formula tex={"\\{ F_i\\}_{i\\in I}"} /> is independent if and only if for every finite subset <Formula tex={"J \\subset I"} />, and nonnegative <Formula tex={"\\F_j"} /> measurable random variable <Formula tex={"X_j"} /> where <Formula tex={"j\\in J"} />, we have</p>
+
+<Formula display tex={"\\E\\left[ \\prod_{j\\in J} X_j \\right] = \\prod_{j\\in J} \\E\\big[ X_j \\big]."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula tex={"(\\Longleftarrow)"} /> is trivial by considering <Formula tex={"X_j = \\mathbb{1}_{A_j}"} /> for <Formula tex={"A_j \\in \\F_j"} />. <Formula tex={"(\\Longrightarrow)"} />: First establish the result based on indicators, then simple functions. For general nonnegative random variables, use simple function approximation and apply dominated convergence theorem.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-2.15">
+<span slot="title">Definition 2.15 | <strong>Independence of random variables</strong></span>
+
+<p>Let <Formula tex={"\\{X_i\\}_{i\\in I}"} /> be a sequence of random variables defined on <Formula tex={"(\\Omega,\\H,\\P)"} /> such that <Formula tex={"X_i:\\Omega\\to E_i"} />. We say that <Formula tex={"\\{X_i\\}_{i\\in I}"} /> is independent if the family of <Formula tex={"\\sigma"} />-algebras <Formula tex={"\\{\\sigma(X_i)\\}_{i\\in I}"} /> is independent.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.16">
+<span slot="title">Definition 2.16</span>
+
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, suppose <Formula tex={"\\{ \\F_n\\}"} /> is a sequence of <Formula tex={"\\sigma"} />-algebras, <Formula tex={"\\F_n \\subset \\H"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. Then <Formula tex={"\\{ \\F_n \\}"} /> is independent (or is an independency) if for any choice of <Formula tex={"F_n \\in \\F_n"} />, the sequence <Formula tex={"\\{ F_n \\}"} /> is independent.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.8">
+<span slot="title">Proposition 2.8</span>
+
+<p>Let <Formula tex={"\\F_1,\\cdots,\\F_n \\subset \\H"} /> be sub-<Formula tex={"\\sigma"} />-algebras. Denote <Formula tex={"\\C_i"} /> as a <Formula tex={"p"} />-system such that <Formula tex={"\\F_i = \\sigma(\\C_i)"} /> and <Formula tex={"\\Omega\\in\\F_i"} />. Then <Formula tex={"\\F_1,\\cdots,\\F_n"} /> are independent if and only if</p>
+
+<Formula display tex={"\\P(A_1 \\cap \\cdots \\cap A_n ) = \\P(A_1)\\cdots\\P(A_n)"} />
+
+<p>for all <Formula tex={"A_i \\in \\C_i"} />.</p>
+
+</Statement>
+
+<p>This theorem tell us that, to check if some <Formula tex={"\\sigma"} />-algebras are independent, we only need to show that the generating <Formula tex={"p"} />-system is independent.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />): This follows immediately from the definition.<br/></p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />): First fix <Formula tex={"A_2\\in\\C_2,\\cdots,A_n\\in\\C_n"} />, let <Formula tex={"B = \\bigcap_{i=2}^n A_i"} />, where by assumption we have that</p>
+
+<Formula display tex={"\\P(B) = \\prod_{i=2}^n \\P(A_i)."} />
+
+<p>Now define</p>
+
+<Formula display tex={"\\D_1:=\\{A \\in \\F_1 : \\P(A\\cap B) = \\P(A)\\P(B)\\},"} />
+
+<p>where it is straightforward to verify that <Formula tex={"\\D_1"} /> is a <Formula tex={"d"} />-system containing <Formula tex={"\\C_1"} />. Hence by monotone class theorem</p>
+
+<Formula display tex={"\\F_1 = \\sigma(\\C_1) \\subset \\D_1,"} />
+
+<p>and consequently the desired equality holds for all <Formula tex={"A_1\\in\\F_1"} />, <Formula tex={"A_2\\in\\C_2,\\cdots,A_n\\in\\C_n"} />. Repeating the same argument successively for the remaining coordinates completes the proof.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.3">
+<span slot="title">Corollary 2.3</span>
+
+<p>A collection of events <Formula tex={"\\{A_i\\}_{i\\in I}"} /> where <Formula tex={"A_i \\in \\H"} /> is independent if and only if the family <Formula tex={"\\{\\sigma(A_i)\\}_{i\\in I}"} /> is independent.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Recall that</p>
+
+<Formula display tex={"\\sigma(A_i) = \\{ \\varnothing, \\Omega, A_i, A_i^C\\},"} />
+
+<p>where the result follow immediately by considering <Formula tex={"\\C_i = \\{\\Omega, A_i\\}"} /> and apply Proposition <a href="/posts/probability-2-03/#proposition-2.8">2.8</a>.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.9">
+<span slot="title">Proposition 2.9 | <strong>Grouping property of independence</strong></span>
+
+<p>A collection of sub-<Formula tex={"\\sigma"} />-algebras <Formula tex={"\\{ \\F_t: t\\in T\\}"} /> is independent if and only if for any subpartition<sup><a id="fnref-1" href="#fn-1">1</a></sup> <Formula tex={"\\{ T_s: s\\in S\\}"} /> of <Formula tex={"T"} />, <Formula tex={"\\{ \\tilde{\\F}_s : s\\in S\\}"} /> is independent, where <Formula tex={"\\tilde{\\F}_s := \\sigma(\\bigcup_{t\\in T_s} \\F_t)"} /></p>
+
+</Statement>
+
+<p>The main take away from this proposition is that, we can group together subsets of independency and still have an independency. In a simple setting, if <Formula tex={"X,Y,Z"} /> are independent then <Formula tex={"(X,Y)"} /> and <Formula tex={"Z"} /> are independent.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) is easy by considering the partition <Formula tex={"T_s := \\{s\\}, S=T"} />.<br/></p>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) Using the previous proposition, it suffices to show that for any finite subcollection <Formula tex={"\\{ \\widetilde{\\F}_{s_1},\\cdots,\\widetilde{\\F}_{s_n} \\} \\subset \\{ \\widetilde{\\F}_s : s \\in S\\}"} />, we have</p>
+
+<Formula display tex={"\\P(F_1\\cap\\cdots\\cap F_n) = \\P(F_1)\\cdots\\P(F_n)"} />
+
+<p>where <Formula tex={"F_i \\in \\C_i"} />, which is a <Formula tex={"p"} />-system containing <Formula tex={"\\Omega"} /> and generating <Formula tex={"\\widetilde{\\F}_{s_i}"} />. Let us define</p>
+
+<Formula display tex={"\\C_i := \\left\\{ \\bigcap_{j=1}^k A_j, k\\in\\mathbb{N}, j\\in T_{s_i}, A_j \\in \\F_j \\right\\},"} />
+
+<p>which is the collection of finite intersections of all <Formula tex={"A_j"} /> from distinct <Formula tex={"\\F_j"} />. We claim <Formula tex={"\\C_i"} /> is a <Formula tex={"p"} />-system containing <Formula tex={"\\Omega"} /> and generating <Formula tex={"\\widetilde{\\F}_{s_i}"} />, and each <Formula tex={"F_i \\in \\C_i"} /> is a finite intersection from <Formula tex={"\\{\\F_t: t\\in T\\}"} />, where we assumed independence.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.10">
+<span slot="title">Proposition 2.10</span>
+
+<p>A collection of <Formula tex={"\\sigma"} />-algebras <Formula tex={"\\{\\F_t: t\\in T\\}"} /> is independent if and only if <Formula tex={"\\{ \\G_t : t\\in T\\}"} /> is independent for all sub-<Formula tex={"\\sigma"} />-algebra <Formula tex={"G_t \\subset \\F_t"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proofs follows immediately from the definition.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.4">
+<span slot="title">Corollary 2.4 | <strong>Measurable transformations preserve independence</strong></span>
+
+<p>Suppose <Formula tex={"\\{X_i\\}_{i\\in I}"} /> is a collection of independent random variables, and for each <Formula tex={"i\\in I"} />, <Formula tex={"f_i : E_i \\to F_i"} /> is measurable. Then the collection <Formula tex={"\\{ f_i(X_i) \\}_{i\\in I}"} /> is independent.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"\\sigma(f_i(X_i)) \\subset \\sigma(X_i)"} />, the result follows immediately from Proposition <a href="/posts/probability-2-03/#proposition-2.10">2.10</a>.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.11">
+<span slot="title">Proposition 2.11</span>
+
+<p>Let <Formula tex={"\\{ \\F_n\\}_{n=1}^\\infty"} /> be a sequence of sub-<Formula tex={"\\sigma"} />-algebras. Let</p>
+
+<Formula display tex={"\\bigvee_{n=1}^\\infty \\F_i := \\sigma\\left( \\bigcup_{i=1}^n \\F_i\\right),"} />
+
+<p>then <Formula tex={"\\{\\F_n\\}"} /> is independent if and only if <Formula tex={"\\bigvee_{i=1}^n\\F_i"} /> and <Formula tex={"\\F_{n+1}"} /> are independent for every <Formula tex={"n\\geq 1"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) is easy by the propositions we established.<br/></p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Let <Formula tex={"A_i \\in \\F_i"} /> for <Formula tex={"i=1,\\cdots,n"} />. Since</p>
+
+<Formula display tex={"\\bigcap_{i=1}^n A_i \\in \\bigvee_{i=1}^n \\F_i,"} />
+
+<p>we obtain</p>
+
+<Formula display tex={"\\P\\left( \\bigcap_{i=1}^n A_i \\right) = \\P\\left(\\bigcap_{i=1}^{n-1} A_i \\right) \\P(A_n) = \\cdots = \\prod_{I=1}^n \\P(A_i)."} />
+
+<p>Taking <Formula tex={"A = \\Omega"} /> for any omitted indices establishes independence for every finite subcollection.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.12">
+<span slot="title">Proposition 2.12 | <strong>Characterisation by expectations</strong></span>
+
+<p>Let <Formula tex={"X_i"} /> be an <Formula tex={"E_i"} />-valued random variable for <Formula tex={"i=1,\\cdots,n"} />. Then <Formula tex={"X_1,\\cdots,X_n"} /> are independent if and only if</p>
+
+<Formula display tex={"\\E\\left[ \\prod_{i=1}^n f_i(X_i) \\right] = \\prod_{i=1}^n \\E\\big[f_i(X_i)\\big]"} />
+
+<p>for all nonnegative measurable functions <Formula tex={"f_i: E_i \\to [0,\\infty)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) Suppose <Formula tex={"X_1,\\cdots,X_n"} /> are independent. For indicator functions <Formula tex={"f_i = \\mathbb{1}_{A_i}"} /> where <Formula tex={"A_i \\in \\EE_i"} />, we have</p>
+
+<Formula display tex={"\\E\\left[ \\prod_{i=1}^n \\mathbb{1}_{A_i}(X_i)\\right] = \\P\\left( \\bigcap_{i=1}^n \\{X_i \\in A_i \\}\\right) = \\prod_{i=1}^n \\P(X_i \\in A_i) = \\prod_{i=1}^n \\E\\big[\\mathbb{1}_{A_i}(X_i)\\big]."} />
+
+<p>By linearity, the identity extends to nonnegative simple functions. For general nonnegative measurable functions <Formula tex={"f"} />, choose a sequence of nonnegative simple functions such that <Formula tex={"f_n \\nearrow f"} /> and apply monotone convergence theorem.<br/></p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Note that indicator functions <Formula tex={"\\mathbb{1}_{X_i}"} /> are clearly <Formula tex={"\\EE_i"} /> measurable, hence by using indicators the equation above reduces to</p>
+
+<Formula display tex={"\\P(X_1\\cap\\cdots\\cap X_n) = \\P(X_1)\\cdots\\P(X_n)."} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.13">
+<span slot="title">Proposition 2.13</span>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n"} /> be random variables taking values in <Formula tex={"(E_i,\\EE_i)"} />, let <Formula tex={"\\L_{X_i}"} /> denote the law of <Formula tex={"X_i"} />. Then <Formula tex={"X_1,\\cdots,X_n"} /> are independent if and only if</p>
+
+<Formula display tex={"\\L_{(X_1,\\cdots,X_n)} = \\L_{X_1}\\otimes \\cdots \\otimes \\L_{X_n}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every measurable rectangles <Formula tex={"B_1\\times\\cdots\\times B_n \\in \\EE_1\\otimes\\cdots\\otimes\\EE_n"} />, we have</p>
+
+<Formula display tex={"\\L_{(X_1,\\cdots,X_n)}(B_1\\times\\cdots\\times B_n) = \\P\\left( \\bigcap_{i=1}^n \\{X_i\\in B_i\\} \\right)."} />
+
+<p>On the other hand,</p>
+
+<Formula display tex={"(\\L_{X_1}\\otimes\\cdots\\otimes\\L_{X_n})(B_1\\times\\cdots\\times B_n) = \\prod_{i=1}^n \\P(X_i \\in B_i)."} />
+
+<p>Hence independence is equivalent to the two probability measures agreeing on all measurable rectangles. By uniqueness of the product measure, the result follows.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> Suppose <Formula tex={"X_1,\\cdots,X_n"} /> are independent. By the change of variable formula, and for every nonnegative measurable function <Formula tex={"g"} /> on <Formula tex={"E_1\\times\\cdots\\times E_n"} />,</p>
+
+<Formula display tex={"\\E[g(X_1,\\cdots,g(X_n)] = \\int_{E_1\\times\\cdots\\times E_n} g d\\L_{(X_1,\\cdots,X_n)} = \\int_{E_1}\\cdots\\int_{E_n} g(x_1,\\cdots,x_n) d\\L_{X_n}\\cdots d\\L_{X_1}."} />
+
+</aside>
+
+<p>For a sequence of events <Formula tex={"\\{H_n\\}"} />, define</p>
+
+<Formula display tex={"\\{ H_n \\text{ i.o.} \\} := \\limsup_{n\\to\\infty} H_n = \\bigcap_{n=1}^\\infty\\bigcup_{m\\geq n} H_m."} />
+
+<p>Recall that we interpret the limsup of a sequence of sets as "something that happens infinitely often". We use i.o. to denote "infinitely often" here. A very useful theorem for independent random variables is established below:</p>
+
+<Statement kind="theorem" id="theorem-2.6">
+<span slot="title">Theorem 2.6 | <strong>Borel-Cantelli lemma</strong></span>
+
+<p>Let <Formula tex={"\\{ H_n\\}_{n=1}^\\infty"} /> be a sequence of events defined on <Formula tex={"(\\Omega,\\F,\\P)"} />.</p>
+
+<ul>
+
+<li class="marked" data-mark="BC1">
+
+<p>If <Formula tex={"\\sum_{n=1}^\\infty \\P(H_n) < \\infty"} />, then <Formula tex={"\\P(\\{ H_n \\text{ i.o.} \\}) = 0"} />, i.e, the probability that <Formula tex={"H_n"} /> happens infinity often (in short, denote as i.o.) is <Formula tex={"0"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="BC2">
+
+<p>If <Formula tex={"\\{ H_n\\}_{n=1}^\\infty"} /> are (mutually) independent, and <Formula tex={"\\sum_{n=1}^\\infty \\P(H_n) = \\infty"} />, then <Formula tex={"\\P(\\{ H_n \\text{ i.o.} \\})=1"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong></p>
+
+<ul>
+
+<li>
+
+<p>In BC1, independence is not needed, whereas BC2 requires independence.</p>
+
+</li>
+
+<li>
+
+<p><Formula tex={"\\P(\\{ H_n \\text{ i.o.} \\})=0"} /> or <Formula tex={"1"} /> is equivalent as saying <Formula tex={"\\P(\\limsup_n H_n) = 0"} /> or <Formula tex={"1"} />.</p>
+
+</li>
+</ul>
+
+</aside>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of BC1</summary>
+
+<p>Note that</p>
+
+<Formula display tex={"\\sum_n \\P(H_n) = \\sum_n \\E\\mathbb{1}_{H_n} = \\E\\left[\\sum_n \\mathbb{1}_{H_n} \\right] < \\infty"} />
+
+<p>where the last "<Formula tex={"="} />" is obtained using monotone convergence theorem. Hence <Formula tex={"\\sum_n \\mathbb{1}_{H_n}"} /> is finite on a set of probability <Formula tex={"1"} />, i.e, <Formula tex={"\\P(\\{ H_n \\text{ i.o.} \\})=0"} />.</p>
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of BC2</summary>
+
+<p>Note that</p>
+
+<Formula display tex={"\\{ H_n \\text{ i.o.} \\} = \\bigcap_{n=1}^\\infty \\bigcup_{m\\geq n} H_m,"} />
+
+<p>using DeMorgan's law, we therefore have</p>
+
+<Formula display tex={"\\{ H_n \\text{ i.o.} \\}^C = \\bigcup_{n=1}^\\infty \\bigcap_{m\\geq n} H_m^C,"} />
+
+<p>and it suffices to show that <Formula tex={"\\P\\Big( \\bigcap_{m\\geq n} H_m^C \\Big) = 0"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. Fix <Formula tex={"n \\in\\mathbb{N}"} />, using continuity from above and independence, we have</p>
+
+<Formula display tex={"\\begin{aligned}\\P\\left( \\bigcap_{m=n}^\\infty H_m^C\\right) &=\\lim_{N\\to\\infty} \\P\\left( \\bigcap_{m=n}^N H_m^C \\right) = \\lim_{N\\to\\infty} \\prod_{m=n}^N\\P(H_m^C) = \\lim_{N\\to\\infty} \\prod_{m=n}^\\infty \\Big(1-\\P(H_m)\\Big).\\end{aligned}"} />
+
+<p>By a well-known Taylor expansion, <Formula tex={"1-x\\leq e^{-x}"} /> for all <Formula tex={"x\\in\\mathbb{R}"} />, hence applying our assumption,</p>
+
+<Formula display tex={"\\prod_{m=n}^\\infty \\Big( 1- \\P(H_m) \\Big) \\leq \\exp\\left( \\sum_{m=n}^\\infty -\\P(H_m) \\right) = \\exp(-\\infty) = 0,"} />
+
+<p>therefore</p>
+
+<Formula display tex={"\\P\\left(\\{ H_n \\text{ i.o.} \\}^C\\right) \\leq \\sum_{n=1}^\\infty \\P\\left( \\bigcap_{m=n}^\\infty H_m^C \\right) = 0"} />
+
+<p>as desired.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-2.17">
+<span slot="title">Definition 2.17</span>
+
+<p>A sequence of random variables <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> is said to be <strong>independent and identically distributed</strong> (i.i.d) if <Formula tex={"\\{X_n\\}"} /> is independent and for some probability measure <Formula tex={"\\mu"} /> on <Formula tex={"(\\R,\\B(\\R))"} />, <Formula tex={"\\L_{X_n}=\\mu"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. Their joint distribution is therefore denote as</p>
+
+<Formula display tex={"\\L_{(X_1,\\cdots,X_n)} := \\mu^{\\otimes n}, \\quad n\\geq 1."} />
+
+</Statement>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> A subpartition <Formula tex={"\\{ T_s : s\\in S\\}"} /> of <Formula tex={"T"} /> is a collection of non-empty, pairwise disjoint subsets of <Formula tex={"T"} />, where <Formula tex={"T_s \\cap T_{s'} =\\varnothing"} /> whenever <Formula tex={"s\\neq s'"} /> and <Formula tex={"\\bigcup_{s\\in S} T_s \\subset T"} />. The main difference with partition is that their union does not need to cover the entire space.</aside>
+</Chapter>

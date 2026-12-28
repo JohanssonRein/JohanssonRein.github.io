@@ -9,7 +9,7 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter index="7" previous={{"title": "1.6 Standard Borel spaces", "href": "/posts/probability-1-06/"}} next={{"title": "1.8 Kernels", "href": "/posts/probability-1-08/"}}>
+<Chapter title="Basics of Measure Theory" slug="measure-theory" total="10" index="7" previous={{"title": "1.6 Standard Borel spaces", "href": "/posts/probability-1-06/"}} next={{"title": "1.8 Kernels", "href": "/posts/probability-1-08/"}}>
 <p>Let <Formula tex={"(E,\\EE), (F,\\F)"} /> be two measurable spaces, and define a measurable function <Formula tex={"h: F \\to E"} />. Furthermore let <Formula tex={"\\nu"} /> be a measure on <Formula tex={"(F,\\F)"} />, we may define the <strong>pushforward measure</strong> by <Formula tex={"\\nu \\circ h^{-1}"} />, where <Formula tex={"\\nu \\circ h^{-1}"} /> is a measure on <Formula tex={"(E,\\EE)"} />, and for all <Formula tex={"A \\in \\EE"} />,</p>
 
 <span id="eq-1.1"><Formula display tex={"\\nu \\circ h^{-1} (A) = \\nu(h^{-1}(A)).\\tag{1.1}"} /></span>

@@ -2,12 +2,13 @@
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 const {tex, display=false} = Astro.props;
-const macros = Object.fromEntries([..."BCDFHLMST"].map(c=>["\\"+c,"\\mathcal{"+c+"}"]));
+const macros = Object.fromEntries([..."BCDFGHLMST"].map(c=>["\\"+c,"\\mathcal{"+c+"}"]));
 Object.assign(macros, {
+  "\\E":"\\mathbb{E}", "\\Var":"\\mathbb{V}\\mathbf{ar}", "\\V":"\\Vert",
   "\\EE":"\\mathcal{E}", "\\R":"\\mathbb{R}", "\\N":"\\mathbb{N}", "\\P":"\\mathbb{P}",
   "\\Leb":"\\text{Leb}", "\\pl":"\\partial", "\\subset":"\\subseteq", "\\supset":"\\supseteq",
   "\\phi":"\\varphi", "\\epsilon":"\\varepsilon", "\\hat":"\\widehat", "\\tilde":"\\widetilde"
 });
-const html = katex.renderToString(tex,{displayMode:display,macros,throwOnError:true});
+const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#eq-\d+\.\d+$/.test(ctx.url),macros,throwOnError:true});
 ---
 <span class={display ? 'display-formula' : 'inline-formula'} set:html={html} />

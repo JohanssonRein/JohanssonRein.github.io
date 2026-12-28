@@ -1,0 +1,176 @@
+---
+title: "2.7 Tail σ-algebra"
+description: "Probability Theory I · Probability Spaces · 2.7 Tail σ-algebra"
+publishDate: "2026-12-27T12:00:00-08:00"
+tags: ["Probability Theory"]
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="7" previous={{"title": "2.6 Lᵖ convergence and uniform integrability", "href": "/posts/probability-2-06/"}} next={{"title": "2.8 Sums of independent random variables", "href": "/posts/probability-2-08/"}}>
+<Statement kind="definition" id="definition-2.23">
+<span slot="title">Definition 2.23</span>
+
+<p>Given <Formula tex={"(\\Omega,\\H,\\P)"} /> and a sequence of sub-<Formula tex={"\\sigma"} />-algebras <Formula tex={"\\{ \\F_n \\} \\subset \\H"} />, we define the <strong>tail <Formula tex={"\\sigma"} />-algebra</strong> associated with <Formula tex={"\\{\\F_n\\}"} /> to be</p>
+
+<Formula display tex={"\\mathcal{T} := \\bigcap_{n=1}^\\infty \\sigma \\left( \\bigcup_{m\\geq n} \\F_m \\right)=\\bigcap_{n=1}^\\infty \\bigvee_{m\\geq n} \\F_m,"} />
+
+<p>where</p>
+
+<Formula display tex={"\\mathcal{T}_n := \\sigma\\left( \\bigcup_{m\\geq n} \\F_m \\right) = \\bigvee_{m\\geq n}\\F_m."} />
+
+<p>If <Formula tex={"A \\in \\mathcal{T}"} />, <Formula tex={"A"} /> is called a <strong>tail event</strong>.</p>
+
+</Statement>
+
+<p>The tail <Formula tex={"\\sigma"} />-algebra captures the information about the "remote future", i.e, it captures the information of events that are not affected by anything that occurs in finite time.</p>
+
+<aside>
+
+<p><strong>Remark.</strong> Note that <Formula tex={"\\mathcal{T}_n"} /> is decreasing, hence</p>
+
+<Formula display tex={"\\mathcal{T}_1\\supset \\mathcal{T}_2 \\supset \\cdots \\supset\\mathcal{T}."} />
+
+<p>In particular,</p>
+
+<ul>
+
+<li>
+
+<p>For a sequence of events <Formula tex={"\\{A_n\\}"} />, taking <Formula tex={"\\F_n = \\sigma(A_n)"} /> yields</p>
+
+<Formula display tex={"\\mathcal{T} = \\bigcap_{n=1}^\\infty \\sigma(A_n,A_{n+1},\\cdots)=\\bigcap_{n=1}^\\infty \\sigma\\left( \\bigcup_{m\\geq n} \\sigma(A_m)\\right);"} />
+
+</li>
+
+<li>
+
+<p>For a sequence of random variables <Formula tex={"\\{X_n\\}"} />, taking <Formula tex={"\\F_n = \\sigma(X_n)"} /> yields</p>
+
+<Formula display tex={"\\mathcal{T} = \\bigcap_{n=1}^\\infty \\sigma(X_n,X_{n+1},\\cdots)\\bigcap_{n=1}^\\infty \\sigma\\left( \\bigcup_{m\\geq n} \\sigma(X_m)\\right)."} />
+
+</li>
+</ul>
+
+</aside>
+
+<Statement kind="example" id="example-2.5">
+<span slot="title">Example 2.5</span>
+
+<p>Let <Formula tex={"\\{A_n\\}"} /> be a sequence of events, let <Formula tex={"\\mathcal{T}"} /> be its associated tail <Formula tex={"\\sigma"} />-algebra. Then</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} A_n \\in \\mathcal{T},\\quad \\liminf_{n\\to\\infty} A_n \\in \\mathcal{T}."} />
+
+<p>To see this, for every fixed <Formula tex={"N \\in\\mathbb{N}"} />,</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} A_n = \\bigcap_{n=N}^\\infty \\bigcup_{m\\geq n} A_m \\in \\mathcal{T}_N."} />
+
+<p>Since <Formula tex={"N"} /> is arbitrary, therefore</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} A_n \\in \\bigcap_{N=1}^\\infty \\mathcal{T}_N = \\mathcal{T},"} />
+
+<p>whereas the proof for <Formula tex={"\\liminf_n A_n"} /> is analogous.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.24">
+<span slot="title">Definition 2.24</span>
+
+<p>A sub-<Formula tex={"\\sigma"} />-algebra <Formula tex={"\\mathcal{G} \\subset\\H"} /> is said to be <strong><Formula tex={"\\P"} />-trivial</strong> if <Formula tex={"\\P(A) \\in \\{0,1\\}"} /> for every <Formula tex={"A\\in\\mathcal{G}"} />.</p>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> Trivially, <Formula tex={"\\{ \\Omega,\\varnothing\\}"} /> is <Formula tex={"\\P"} />-trivial.</p>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-2.15">
+<span slot="title">Theorem 2.15 | <strong>Kolmogorov's 0-1 Law</strong></span>
+
+<p>Let <Formula tex={"\\{ \\F_n\\}"} /> be a sequence of independent sub-<Formula tex={"\\sigma"} />-algebras of <Formula tex={"\\H"} />, and let <Formula tex={"\\mathcal{T}"} /> be the associated tail <Formula tex={"\\sigma"} />-algebra. Then</p>
+
+<Formula display tex={"\\P(A) \\in \\{0,1\\} \\quad \\text{for every $A\\in\\mathcal{T}$}."} />
+
+<p>In other words, <Formula tex={"\\mathcal{T}"} /> is <Formula tex={"\\P"} />-trivial.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"n\\in\\mathbb{N}"} />, define</p>
+
+<Formula display tex={"\\mathcal{T}_n := \\bigvee_{m\\geq n} \\F_m ;\\quad \\mathcal{G}:= \\bigvee_{m=1}^\\infty \\F_m."} />
+
+<p>By the grouping property of independent <Formula tex={"\\sigma"} />-algebras, <Formula tex={"\\F_1,\\cdots,\\F_n,\\mathcal{T}_{n+1}"} /> are independent for every <Formula tex={"n\\geq 1"} />. Since <Formula tex={"\\mathcal{T} \\subset \\mathcal{T}_{n+1}"} />, it follows that <Formula tex={"\\F_1,\\cdots,\\F_n,\\T"} /> are independent for every <Formula tex={"n\\geq 1"} />. Consequently, the family <Formula tex={"\\{\\F_n : n\\in\\mathbb{N}\\} \\cup \\{\\T\\}"} /> is independent. Applying the grouping property again, <Formula tex={"\\mathcal{G},\\T"} /> are independent.<br/></p>
+
+<p>Let <Formula tex={"A \\in \\T"} />, since <Formula tex={"\\T\\subset\\mathcal{G}"} />, we also have <Formula tex={"A \\in \\mathcal{G}"} />, hence</p>
+
+<Formula display tex={"\\P(A)=\\P(A\\cap A) = \\P(A)\\P(A)=\\P(A)^2,"} />
+
+<p>and consequently <Formula tex={"\\P(A)\\in\\{0,1\\}"} />.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> The tail <Formula tex={"\\sigma"} />-algebra is independent of every finite initial segment of the sequence, and consequently independent of the entire <Formula tex={"\\sigma"} />-algebra generated by the sequence. Since it is itself contained in this <Formula tex={"\\sigma"} />-algebra, every tail event is independent of itself.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-2.26">
+<span slot="title">Proposition 2.26</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of real-valued random variables and <Formula tex={"\\T"} /> be its associated tail <Formula tex={"\\sigma"} />-algebra. Then</p>
+
+<Formula display tex={"A:= \\left\\{ \\omega \\in \\Omega: \\lim_{n\\to\\infty} X_n(\\omega) \\text{ exists in $\\R$} \\right\\} \\in \\T."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"\\R"} /> is complete, a sequence of real numbers converges if and only if it is Cauchy. Thus for every fixed <Formula tex={"m\\in\\N"} />,</p>
+
+<Formula display tex={"A = \\bigcap_{k=1}^\\infty \\bigcup_{N\\geq m}\\bigcap_{i,j\\geq N} \\left\\{ |X_i-X_j|<\\frac{1}{k}\\right\\}."} />
+
+<p>Observe that for every <Formula tex={"i,j\\geq N\\geq m"} />,</p>
+
+<Formula display tex={"\\left\\{ |X_i - X_j|<\\frac{1}{k} \\right\\} \\in \\sigma(X_m,X_{m+1},\\cdots) = \\T_m."} />
+
+<p>Therefore <Formula tex={"A \\in \\T_m"} />. Since <Formula tex={"m"} /> is arbitrary,</p>
+
+<Formula display tex={"A \\in \\bigcap_{m=1}^\\infty \\T_m = \\T."} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> Kolmogorov's <Formula tex={"0-1"} /> law tells us, tail events are unaffected by changing finitely many terms of a sequence. Another important class of events consists of those that are unaffected by permutations.</p>
+
+<Statement kind="definition" id="definition-2.25">
+<span slot="title">Definition 2.25</span>
+
+<p>A permutation <Formula tex={"\\pi:\\N\\to\\N"} /> is called a <strong>finite permutation</strong> if</p>
+
+<Formula display tex={"\\#\\{n\\in \\N : \\pi(n) \\neq n\\}<\\infty."} />
+
+<p>An event determined by a sequence of random variables <Formula tex={"\\{X_n\\}"} /> is called a <strong>symmetric event</strong> if its occurrence is invariant under every finite permutation of the sequence.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.16">
+<span slot="title">Theorem 2.16 | <strong>Hewitt-Savage 0-1 law</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of independent and identically distributed random variables. Then every symmetric event <Formula tex={"A"} /> has probability either <Formula tex={"0"} /> or <Formula tex={"1"} />.</p>
+
+</Statement>
+
+<p>We shall omit the proof.</p>
+
+</aside>
+</Chapter>

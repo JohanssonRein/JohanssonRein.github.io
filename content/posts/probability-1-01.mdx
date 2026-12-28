@@ -9,7 +9,7 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter index="1" next={{"title": "1.2 σ-algebras", "href": "/posts/probability-1-02/"}}>
+<Chapter title="Basics of Measure Theory" slug="measure-theory" total="10" index="1" next={{"title": "1.2 σ-algebras", "href": "/posts/probability-1-02/"}}>
 <p>We assume <Formula tex={"E"} /> is a state space (which is, a non-empty set), let <Formula tex={"\\{ A_i \\}_{i \\in \\mathcal{I}}"} /> be a collection of subsets in <Formula tex={"E"} />, then the <strong>intersection</strong> and <strong>union</strong> of those sets are defined as</p>
 
 <Formula display tex={"\\bigcup_{i \\in \\mathcal{I}} A_i := \\{ x \\in E, \\exists i: x \\in A_i \\}; \\quad \\bigcap_{i\\in\\mathcal{I}} A_i := \\{ x \\in E, \\forall A_i: x\\in A_i\\}."} />
