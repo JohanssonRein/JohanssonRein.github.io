@@ -1,9 +1,8 @@
 # Probability Theory I · Chapters 1–3
 
-Run these commands from the repository root with Python 3.10+ and the site's locked pnpm dependencies installed.
+The website build regenerates the probability pages before Astro runs. Saving a solution to master on GitHub triggers deployment. For a local preview, run these commands from the repository root with Python 3.10+ and the site's locked pnpm dependencies installed.
 
 ```powershell
-python scripts/probability/convert.py
 pnpm run build
 python scripts/probability/check.py
 pnpm exec astro preview --host 127.0.0.1 --port 4383
