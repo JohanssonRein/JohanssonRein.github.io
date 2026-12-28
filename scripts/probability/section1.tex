@@ -1,0 +1,2674 @@
+\newpage
+\section{\textsc{Basics of Measure Theory}}
+
+\colorlet{boldcolor}{Plum}
+
+\subsection{Preliminaries}
+
+We assume $E$ is a state space (which is, a non-empty set), 
+let $\{ A_i \}_{i \in \mathcal{I}}$ be a collection of subsets in $E$, then the \textbf{intersection} and \textbf{union} of those sets are defined as
+\[
+\bigcup_{i \in \mathcal{I}} A_i := \{ x \in E, \exists i: x \in A_i \}; \quad \bigcap_{i\in\mathcal{I}} A_i := \{ x \in E, \forall A_i: x\in A_i\}.
+\]
+The union can be understood as ''\textit{there exists}'', and the intersection can be understood as ''\textit{for all}''. The \textbf{complement} of $A$, denote as $A^C$, is defined by $A^C := E \setminus A$. The DeMorgan's law on sets states that if we have a collection of sets $A_i \in \mathcal{C}$, then
+\[
+\left( \bigcup_{A \in \mathcal{C}} A \right)^C = \bigcap_{A \in \mathcal{C}} A^C; \quad \left( \bigcap_{A \in \mathcal{C}} A \right)^C = \bigcup_{A \in \mathcal{C}} A^C.
+\]
+
+\begin{definition}
+Given a sequence $\{ x_n \}_{n \in \mathbb{N}} \subset \mathbb{R}$, the \textbf{limsup} and \textbf{liminf} of that sequence are defiend by
+\[
+\limsup_n x_n := \lim_{n\to\infty} \sup_{k \geq n} x_k ; \quad \liminf_n x_n = \lim_{n\to\infty} \inf_{k\geq n} x_k
+\]
+where both quantities take values in the extended real line $\overline{\mathbb{R}}:=\mathbb{R} \cup \{ -\infty,\infty\}$.
+\end{definition}
+
+Note that $\sup_{k\geq n} x_k$ is decreasing as a function of $n$, hence limsup can also be written as
+\[
+\limsup_n x_n = \inf_n \sup_{k\geq n} x_k.
+\]
+
+Similarly for liminf, since $\inf_{k\geq n} x_k$ is increasing as a function of $n$, we then have
+\[
+\liminf_n x_n = \sup_n \inf_{k\geq n} x_k.
+\]
+
+The limit of $\lim_n x_n$ exists if and only if
+\[
+\limsup_n x_n = \liminf_n x_n = \lim_n x_n
+\]
+and is finite. The definition of limsup and liminf can be extended to sets:
+
+\begin{definition}
+Let $\{A_n\}_{n\in\mathbb{N}} \subset E$ be a sequence of sets, then the limsup and liminf of that sequence are defined by
+\[
+\limsup_n A_n = \bigcap_n \bigcup_{k\geq n} A_k; \quad \liminf_n A_n = \bigcup_n \bigcap_{k\geq n} A_k.
+\]
+\end{definition}
+
+We can interpret them as follow:
+\begin{itemize}
+\item $x \in \limsup_n A_n$ if and only if $\forall n \in \mathbb{N}$, $\exists k \geq n$, such that $x \in A_k$. We say $x\in A_k$ \textit{infinitely often}, commonly denote as $\{ x \in A_k \text{ i.o.}\}$;
+\item $x\in \liminf_n A_n$ if and only if there $\exists n \in \mathbb{N}$, such that $x \in A_k$ for all $k \geq n$. We say $x \in A_k$ \textit{eventually}.
+\end{itemize}
+
+Similarly, $\lim_n A_n$ exists if and only if 
+\[
+\limsup_n A_n = \liminf_n A_n = \lim_n A_n.
+\]
+
+\begin{example}
+Let $\{A_n\}$ be defined as
+\[
+A_n = \begin{cases} [0,1]\cup\{2\} & \text{ if $n=2^m$ for some $m\in\mathbb{N}$}\\
+[0,1] & \text{otherwise}
+\end{cases}.
+\]
+
+Then for any $N\in\mathbb{N}$, we can always find some $m$ such that there exists $n=2^m$ for $n\geq N$, we hence claim that the limsup of $\{A_n\}$ is $[0,1]\cup\{2\}$, i.e., the occurrence of $[0,1]\cup\{2\}$ happens infinitely often. On the other hand, we claim the liminf is $[0,1]$, since we cannot guarantee an $N \in \mathbb{N}$ such that $2 \in A_n$ for all $n\geq N$ (the appearance of $\{2\}$ gets more and more sparse as $n$ grows). But there exists $N_0$, such that $[0,1] \subset A_n$ for all $n \geq N_0$ (this happens eventually).
+\end{example}
+
+By using DeMorgan's law, we have
+\begin{align*}
+\left( \limsup_n A_n \right)^C = \left( \bigcap_n \bigcup_{k\geq n} A_k \right)^C=\bigcup_n \left( \bigcup_{k\geq n} A_k \right)^C=\bigcup_n \bigcap_{k\geq n} A_k^C := \liminf_n A_n^C,
+\end{align*}
+and, we can play around with other notations. 
+
+\begin{proposition}
+$x \in \limsup_n A_n$ if and only if $\limsup_n \mathbb{1}\{x \in A_n\} = 1$; and $x \in \liminf_n A_n$ if and only if $\liminf_n \mathbb{1}\{x \in A_n \}=1$.
+\end{proposition}
+
+\begin{proof}
+We first assume $x \in \limsup_n A_n$, which means $\forall n$, $x \in \bigcup_{k \geq n} A_k$. Hence we may construct a subsequence $\{ A_{n_k} \}_{k=1}^\infty$ where $n_k \in \mathbb{N}$ such that $x \in A_{n_k}, \forall k$, which implies $\limsup_n \mathbb{1}\{x \in A_n \}=1$. The other direction follows by reversing the steps. The proof for liminf follows the same procedure.
+\end{proof}
+
+\begin{proposition}
+We say a sequence $\{ A_n\}_{n\in\mathbb{N}}$ is \textbf{monotonically increasing} if $A_1 \subset A_2 \subset \cdots$, in this case $\lim_{n} A_n$ exists and
+\[
+\lim_n A_n = \bigcup_n A_n.
+\]
+\end{proposition}
+
+\begin{proof}
+We have that
+\[
+\limsup_n A_n = \bigcap_{n\geq 1}\bigcup_{k \geq n} A_k = \bigcap_{n\geq 1} \bigcup_{k\geq 1} A_k = \bigcup_n A_n,
+\]
+since $\{ A_n\}$ is increasing. Also,
+\[
+\liminf_n A_n = \bigcup_{n\geq 1} \bigcap_{k\geq n} A_k = \bigcup_{n\geq 1} A_n,
+\]
+since $\{ A_n\}$ is increasing.
+\end{proof}
+
+In fact by using DeMorgan's law $\bigcup A_n^C = \big(\bigcap A_n\big)^C$, where $\{ A_n\}$ is monotonically increasing, we may further conclude that if $\{ A_n\}_{n=1}^\infty$ is \textbf{monotonically decreasing} (meaning $A_1 \supset A_2 \supset \cdots$), then $\lim_n A_n$ exists and $\lim_n A_n = \bigcap_n A_n$.
+
+\subsection{$\sigma$-algebras}
+
+\begin{definition}
+Let $E$ be a \textit{non-empty} set, $\EE$ be a collection of some subsets of $E$, $\EE$ is called a  \textbf{$\sigma$-algebra} on $E$ if the following holds:
+\begin{itemize}
+\item $E \in \EE$;
+\item If $A \in \EE$, then $A^C = E\setminus A \in \EE$ (it is closed under complements);
+\item If $\{ A_n\}_{n\in\mathbb{N}} \subset \EE$, then $\bigcup_{n \in \mathbb{N}} A_n \in \EE$ (it is closed under countable unions).
+\end{itemize}
+We denote $(E,\EE)$ to be a \textbf{measurable space}.
+\end{definition}
+
+From the definition above, some properties of $\sigma$-algebra follow immediately:
+
+\begin{itemize}
+\item $\varnothing \in \EE$: This is because $E^C \in \EE$;
+\item $\bigcap_{n\in\mathbb{N}} A_n \in \EE$: This is because $\left( \bigcup_{n\in\mathbb{N}} A_n^C \right)^C \in \EE$;
+\item It is also closed under finite unions and intersections.
+\end{itemize}
+
+
+\begin{example}
+Below are some examples of $\sigma$-algebras:
+\begin{itemize}
+\item \textbf{The trivial $\sigma$-algebra}: For any non-empty set $E$, we say $\EE = \{ E,\varnothing \}$ is a $\sigma$-algebra (the smallest $\sigma$-algebra on $E$);
+\item For any non-empty set $E$, its power set $2^E$ is also a $\sigma$-algebra (the biggest $\sigma$-algebra on $E$);
+\item Given a collection of sets $\C$, denote $\sigma(\C)$ as the \textit{smallest} $\sigma$-algebra that contains $\C$. i.e., if $\C_1$ is another $\sigma$-algebra on $\C$, then $\sigma(\C) \subset \C_1$. We denote $\sigma(\C)$ the $\sigma$-algebra \textbf{generated by $\C$};
+\item Let $E$ be the state space, $A\subset E$. Then 
+\[
+\sigma(\{ A\}) = \{ \varnothing, E, A, A^C\};
+\]
+\item Given two measurable space $(E,\EE), (F,\F)$, the product space $E\times F := \{(e, f): e\in E, f\in F\}$, and 
+\[
+\EE \otimes\F := \sigma\{ A \times B : A \in\EE, B \in \F\}.
+\]
+\end{itemize}
+\end{example}
+
+
+\begin{definition}
+A collection $\C$ on $E$ is called a \textbf{$p$-system} if $A,B \in \C$ implies $A \cap B \in \C$.
+\end{definition}
+
+Sometimes $p$-system is also referred as $\pi$-system.
+
+\begin{definition}
+A collection $\D$ on $E$ is called a \textbf{$d$-system} if it satisfies the following:
+\begin{itemize}
+\item $E \in\D$;
+\item If $A,B \in \D$ and $A \subset B$, then $B\setminus A \in \D$;
+\item If $A_n \nearrow A$ ($\{ A_n\}$ is non-decreasing with limit $A$), and $A_n \in \D$ for all $n$, then $A := \bigcup_{n=1}^\infty A_n \in \D$.
+\end{itemize}
+\end{definition}
+
+Sometimes $d$-system is also referred as $\lambda$-system.
+
+\begin{theorem}[\textbf{Dynkin's $p-d$ theorem}\footnote{It is also known as Dynkin's $\pi-\lambda$ theorem}]
+\label{thm:1.1}
+A collection $\D$ on $E$ is a $\sigma$-algebra on $E$ if and only if it is both a $p$-system and a $d$-system on $E$.
+\end{theorem}
+\begin{proof}
+$(\Longrightarrow)$: Suppose $\D$ is a $\sigma$-algebra on $E$, then trivially it is a $p$-system since $A \cap B = (A^C \cup B^C)^C \in \D$. Since $E \in \D$, take any $A \in E$, $A \subset E$, so $E\setminus A \in \D$. Finally consider an arbitrary sequence $\{ A_n\}_{n=1}^\infty \subset \D$, define $B_n = \bigcup_{i=1}^n A_i$, then $B_n \nearrow B$ where $B =\bigcup_{n=1}^\infty A_n$. We know that $B\in\D$, and also for all $n$, $B_n \in \D$.\\
+
+$(\Longleftarrow)$: Suppose $\D$ is both a $p$-system and a $d$-system, then we already have $E \in \D$. If $A \in \D$, $A \subset E$, then $E\setminus A =A^C \in \D$. Finally let $\{ A_n\}_{n=1}^\infty$ be an arbitrary sequence, define $B_n = \bigcup_{i=1}^n A_i$, then $\{ B_n\}$ is non-decreasing, and $B_n \in \D$. This is because
+\[
+B_n =\bigcup_{i=1}^n A_i = \left( \bigcap_{i=1}^n A_i^C \right)^C \in \D,
+\]
+since $\D$ is a $p$-system, and  it is closed under finite intersection. Then by property of a $d$-system, we have $\lim_{n\to\infty} \bigcup_{i=1}^n B_i \in \D$, and note that $\bigcup_n B_n = \bigcup_n A_n$, which means $\D$ is closed under countable union, and it is hence a $\sigma$-algebra.
+\end{proof}
+
+\begin{theorem}[\textbf{Monotone class theorem}]
+\label{thm:2.2.1}
+If $\C$ is a $p$-system, $\D$ is a $d$-system and $\C \subset \D$, then $\sigma(\C) \subset \D$.
+\end{theorem}
+
+We need two lemmas to establish this proof.
+
+\begin{lemma}
+Let $\D$ be a $d$-system on $E$, and fix $D \in\D$. Deifne
+\[
+\hat{\D} = \{ A \in \D: A \cap D \in \D \},
+\]
+then $\hat{\D}$ is a $d$-system on $E$.
+\end{lemma}
+
+\begin{proof}
+We proof by verifying three properties of a $d$-system:
+\begin{itemize}
+\item It is easy to see that $E \in \D, E \cap D = D \in \D$, so $E \in \hat{\D}$; 
+\item Let $A_1, A_2 \in \hat{\D}$, $A_1 \subset A_2$, then 
+$A_1 \cap D \in \D, A_2 \cap D \in \D$, $A_1 \cap D \subset A_2 \cap D$, hence
+\[
+(A_2 \setminus A_1) \cap D = (A_2 \cap D) \setminus (A_1 \cap D) \in {\D},
+\]
+therefore $A_2\setminus A_1 \in\hat{\D}$;
+\item Let $A_n \nearrow A$, where $A_n \in \hat{\D}$, then $A_n \cap D \nearrow A \cap D$, and
+\[
+A\cap D = \bigcup_{n=1}^\infty A_n \cap D \in{\D},
+\]
+so $A \in\hat{\D}$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}
+If $\D_1, \D_2$ are two $d$-systems on $E$, then so is $\D_1 \cap \D_2$.
+\end{lemma}
+
+We shall omit this proof since it is trivial.\\
+
+We now prove the monotone class theorem:
+
+\begin{proof}
+Let $\D'$ be the smallest $d$-system containing $\C$, i.e., $\C \subset \D'$, then we have $\sigma(\C) \subset \sigma(\D')$. Hence it suffices to show $\sigma(\D') = \D'$. If $\D'$ is a $\sigma$-algebra, then clearly $\sigma(\D')=\D'$. Hence by Theorem~\ref{thm:1.1}, it remains to prove $\D'$ is a $p$-system. Fix $B \in \C$, and define
+\[
+\D_1' = \{ A \in \D' : A \cap B \in \D'\},
+\]
+then by construction and the previous lemma, $\D_1'$ is a $d$-system, hence $\subset \D' \subset D'_1$, which implies $\forall A \in \D', B \in \C, A \cap B \in \D'$. Now fix $A \in \D'$, define
+\[
+\D_2' := \{ B \in \D' A \cap B \in \D'\},
+\]
+which is again a $d$-system, and $\C \subset D_2'$, which means $\D' \subset \D_2'$. Now we have that $\forall A,B \in \D'$, $A \cap B \in \D'$, so $\D'$ is a $p$-system.
+\end{proof}
+
+Next we introduce one important $\sigma$-algebra on real numbers $\mathbb{R}$:
+
+\begin{definition}
+The \textbf{Borel $\sigma$-algebra}, denote as $\mathcal{B}(\mathbb{R})$, is defined as
+\[
+\mathcal{B}(\mathbb{R}):= \sigma\{ \text{all open sets in $\mathbb{R}$} \} = \sigma\{(a,b):a<b\}.
+\]
+\end{definition}
+
+In fact, it can be shown that $\mathcal{B}(\mathbb{R})$ is also equal to $\sigma((a,b)); \sigma([a,b]), \sigma([a,b)), \sigma((a,b])$, etc. We give one of them a proof:
+\begin{proposition}
+The Borel $\sigma$-algebra is also generated by $\sigma\{ [a,b) : a<b \}$.
+\end{proposition}
+
+\begin{proof}
+To establish that $\B(\R) = \sigma\{ [a,b):a<b\}$, we will justify $\subset$ and $\supset$ separately. 
+\begin{itemize}
+\item $\B(\R) \subset \sigma\{ [a,b) : a<b\}$: We will show that all the open sets can be expressed in terms of half open, half closed intervals. Note that
+\[
+(a,b) := \bigcup_{n=1}^\infty \left[ a + \frac{1}{n} , b\right) \in \sigma\{ [a,b) : a<b\}.
+\]
+\item $B(\R) \supset \sigma\{[a,b):a<b\}$: We show that all sets of the form $[a,b)$ can be expressed in terms of open sets. Note that
+\[
+[a,b) := \bigcap_{n=1}^\infty \left( a - \frac{1}{n}, b \right) \in \B(\R).
+\]
+\end{itemize}
+\end{proof}
+
+
+
+
+
+Open sets are the elements inside a \textbf{topology} $\mathcal{T}$. The definition of a topology follows.
+
+\begin{definition}
+\label{def:topo}
+We say $\mathcal{T}$ is a topology over $S$, if
+\begin{itemize}
+\item $\varnothing, S \in \mathcal{T}$;
+\item If $A,B \in \mathcal{T}$, then $A \cap B \in \mathcal{T}$;
+\item Given an arbitrary collection $A_i \in \mathcal{T}, i \in \mathcal{I}$, then $\bigcup_{i\in\mathcal{I}} A_i \in \mathcal{T}$.
+\end{itemize}
+\end{definition}
+
+If $S=\mathbb{R}$, then
+\[
+\mathcal{T}:= \left\{ \bigcup_{i \in\mathcal{I}} (a_i,b_i); a_i<b_i; a_i,b_i \in \mathbb{R} \right\} \cup \{ \varnothing\}.
+\]
+
+
+\subsection{Measurable Functions}
+
+A function $f: X \to Y$ is a mapping such that for any $x \in X$, there is a unique $y \in Y$ such that $f(x)=y$. We now give the definition of a measurable function:
+
+\begin{definition}
+Given two measurable spaces $(E,\EE), (F,\F)$, the function $f:(E,\EE) \to (F,\F)$ is \textbf{measurable} (or $\EE$ measurable), denote as $f \in m\EE$, if for any $B \in \F$, its pre-image is in $\EE$, i.e.,
+\[
+f^{-1}(B)=\{ x \in E: f(x) \in B\} \in\EE,\quad \forall B \in \F.
+\]
+\end{definition}
+
+We often work with (extended) real valued functions $f:{\mathbb{R}} \to \overline{\mathbb{R}}$, where $\overline{\mathbb{R}}$ is the extended real line ($\overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty\} \cup \{\infty\}$). In this setting, we consider $[-\infty,a), (b,\infty]$ as open sets. The $\sigma$-algebra we consider is simply the Borel $\sigma$-algebra $\mathcal{B}(\mathbb{R})$.
+
+\begin{proposition}
+\label{prop:2.3.1}
+The function $f: (E,\EE) \to (F,\F)$ is measurable if and only if there exists a collection $\F_0$ on $F$ with $\sigma(\F_0)=\F$, and $f^{-1}(B) \in \EE$ for all $B \in \F_0$.
+\end{proposition}
+
+\begin{proof}
+$\Longrightarrow$ is trivial. For the other direction, we consider a collection $\F_0$ of subsets of $F$ with $\sigma(\F_0)=\F$. Denote
+\[
+\F_1:=\{ B \in\F, f^{-1}(B) \in \EE \},
+\]
+then it is straightforward to show that $\F_1$ is a $\sigma$-algebra on $F$, hence $\F_1 = \sigma(\F_1)\supset \sigma(\F_0)=\F$.
+\end{proof}
+
+\begin{definition}
+Let $E$ be a set, $(F,\F)$ be a measurable space, and $f:E\to F$ a function. The $\sigma$-algebra generated by $f$, denoted by $\sigma(f)$, is the smallest $\sigma$-algebra on $E$ with respect to which $f$ is measurable. 
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} Equivalently,
+\[
+\sigma(f) := \{ f^{-1}(B) : B \in \F \}.
+\]
+It is not hard to see that the collection $\{ f^{-1}(B) : B\in\F\}$ is a $\sigma$-algebra on $E$. Let $\EE$ be any $\sigma$-algebra on $E$, then by measurability of $f$, $f^{-1}(B) \in \EE$ for all $B \in\F$, meaning $\sigma(f)\subset\EE$, making it the smallest $\sigma$-algebra.\\
+
+More generally, let $I$ be an arbitrary index set, for each $i\in I$, denote $(F_i,\F_i)$ a measurable space and $f_i:E\to F_i$ a function. The $\sigma$-algebra generated by the collection of functions $f = \{ f_i\}_{i\in I}$ is therefore the smallest $\sigma$-algebra on $E$ such that every $f_i$ is measurable. We equivalently have
+\[
+\sigma(f_i : i\in I) := \sigma\left(\bigcup_{i\in I} \sigma(f_i) \right) = \sigma\{ f_i^{-1}(B): B\in\F_i, i\in I\}.
+\]
+\end{tcolorbox}
+
+\begin{proposition}
+The function $f:\mathbb{R} \to \overline{\mathbb{R}}$ is measurable on $\mathcal{B}(\mathbb{R})$ if and only if for all $r \in \mathbb{R}$,
+\[
+f^{-1}([-\infty, r]) :=\{x \in \mathbb{R}: f(x) \leq r\} \in\mathcal{B}(\mathbb{R}).
+\]
+\end{proposition}
+
+\begin{proof}
+$\Longrightarrow$ is trivial. For the other direction, by Proposition~\ref{prop:2.3.1}, it suffices to show the Borel $\sigma$-algebra can also be generated by sets of the form $(a,b]$. For any $r \in \mathbb{R}$, we have that
+\[
+[-\infty, r] = \bigcap_{n=1}^\infty \left[-\infty, r+\frac{1}{n} \right) \in\mathcal{B}(\mathbb{R}).
+\]
+\textit{Recall in our setting $[-\infty,r)$ is open.}
+\end{proof}
+
+
+Measurable functions have the following property as well:
+
+\begin{proposition}
+Let $f,g$ be measurable functions on $(E,\EE)$, $\{ f_n\}$ be a sequence of measurable functions on $(E,\EE)$. Then
+\begin{itemize}
+\item For any $a,b \in \mathbb{R}$, $af+bg;  fg$ are measurable;
+\item $\inf_n f_n; \sup_n f_n;\limsup_n f_n; \liminf_n f_n$ are measurable;
+\end{itemize}
+\end{proposition}
+
+We only give the proof for a few cases.
+\begin{proof}
+For $af+bg$, consider any $r \in \mathbb{R}$, 
+\begin{align*}
+(af+bg)^{-1}([-\infty,r)) &= \{ x \in E : af(x)+bg(x) < r \}\\
+&=\{x\in E: af(x) < r-bg(x)\}\\
+&=\bigcup_{q\in\mathbb{Q}}\{x\in E:af(x)<q< r-bg(x)\}\\
+&=\bigcup_{q\in\mathbb{Q}}\Bigg( \{x\in E: af(x)< q\} \bigcap\{x\in E: r-bg(x)> q\}\Bigg) \in \EE.
+\end{align*}
+
+\end{proof}
+
+\begin{proof}
+For $\sup_n f_n$, take any $r \in\mathbb{R}$,
+\begin{align*}
+\sup_n f_n^{-1}({[-\infty,r]}) &:=\{x\in E: \sup_n f_n(x) \leq r \}\\
+&=\left\{x\in E: \bigcap_{n=1}^\infty f_n(x)\leq r \right\}\\
+&=\bigcap_{n=1}^\infty \{x\in E: f_n(x) \leq r \} \in \EE.
+\end{align*}
+
+Using the fact that $\inf_n f_n(x)=-\sup_n(-f_n(x))$, one can easily show that $\inf_n f_n$ is also measurable. Then $\liminf_n f_n, \limsup_n f_n$ can be written as
+\[
+\limsup f_n = \inf_n \sup_{m \geq n} f_m , \quad \liminf f_n = \sup_n \inf_{m \geq n} f_m,
+\]
+and hence they are also measurable.
+\end{proof}
+
+
+
+We now introduce a class of measurable functions called \textbf{simple functions}:
+
+\begin{definition}[\textbf{Simple Functions}]
+A function $f: E \to \R$ is said to be simple, if it takes the form
+\[
+f(x)=\sum_{i=1}^n a_i \mathbb{1}_{A_i},
+\]
+where $a_1,\cdots,a_n\in\mathbb{R}$, $A_i \subset \EE$. 
+\end{definition}
+
+
+The $\mathbb{1}_{A}(\cdot)$ is the \textbf{indicator function} on set $A$, it is defined by
+\[
+\mathbb{1}_A(x) = \begin{cases} 1 & x \in A \\ 0 & \text{otherwise} \end{cases}.
+\]
+
+Clearly, for a simple function $f$, there exists $b_1,\cdots,b_m \in\mathbb{R}$ and $B_1,\cdots,B_m\in\EE$ a partition of $\EE$, such that $f(x) = \sum_{j=1}^m b_j \mathbb{1}_{B_j}(x)$. It is called the \textbf{canonical form} of the simple function $f$.
+
+\begin{tcolorbox}
+\textbf{Remark.} Simple functions are measurable.
+\end{tcolorbox}
+
+The reason for introducing simple functions is because it can be used to approximate measurable functions.
+
+\begin{theorem}
+A positive function $f:E\to \mathbb{R}_+$ is $\EE$ measurable if and only if it is the limit of an increasing sequence of positive simple functions.
+\end{theorem}
+
+\begin{proof}
+$(\Longleftarrow)$ is trivial since the limit of measurable functions is again measurable.
+For the other direction,
+we start by introducing a sequence of function $\{d_n\}$: For any $x \in \overline{\mathbb{R}}^+$, define
+\[
+d_n(x) := \sum_{k=1}^{n2^n} \frac{k-1}{2^n}\cdot\mathbb{1}_{\left[\frac{k-1}{2^n}, \frac{k}{2^n}\right)}(x) + n\cdot\mathbb{1}_{[n,\infty]}(x).
+\]
+
+The graph of $d_n(x)$ is given as follow:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/simple function dn.jpg}
+    \caption{The graphical illustration of $d_n(x)$, with $n$ specifically chosen to be $1$ and $2$.}
+    \label{fig:placeholder}
+\end{figure}
+
+We claim that for each $n$, $d_n(x)$ is a non-decreasing, right continuous simple function, and $\forall x \in \overline{\mathbb{R}}^+$, $d_n(x) \nearrow x$. Now we compose $d_n(\cdot)$ with $f$, and let
+\[
+f_n(x)=d_n(f(x)).
+\]
+
+Then by the properties of $d_n(x)$ and $f$, $f_n$ is measurable, positive, and simple. Furthermore
+\[
+f(x)=\lim_{n\to\infty} f_n(x),
+\]
+and $f$ is measurable, which is the limit of a sequence of positive simple functions.
+\end{proof}
+
+In general, given a function $f$, we may decompose $f$ as
+\[
+f = f^+ - f^-,
+\]
+where $f^+ := \max\{ f, 0 \}$, and $f^{-} :\max\{ -f, 0 \}$.
+
+\begin{definition}
+Let $\mathcal{M}$ be a collection of (numerical) functions on $E$. Denote $\mathcal{M}^+$ as the subcollection containing positive functions in $\mathcal{M}$, and $\mathcal{M}_b$ as the subcollection of bounded functions in $\mathcal{M}$. Then $\mathcal{M}$ is called a \textbf{monotone class} if
+\begin{itemize}
+\item $1 \in \mathcal{M}$;
+\item If $f,g\in \mathcal{M}_b$, $a,b\in\mathbb{R}$ then $af+bg \in \mathcal{M}$;
+\item If $\{ f_n \}_{n=1}^\infty \in \mathcal{M}^+$ and $f_n \nearrow f$, then $f \in\mathcal{M}$.
+\end{itemize}
+\end{definition}
+
+We  have a monotone class theorem for functions. The theorem next can be used to show that a certain property holds for all $\EE$ measurable functions.
+
+\begin{theorem}[\textbf{Monotone class theorem for functions}]
+Let $\mathcal{M}$ be a monotone class of functions on $E$. Suppose that for some $p$-system $\C$ generating $\EE$, such that $\mathbb{1}_A \in \mathcal{M}$ for every $A \in \C$, then $\mathcal{M}$ includes all positive $\EE$ measurable functions and all bounded $\EE$ measurable functions.
+\end{theorem}
+
+\begin{proof}
+Let $\D := \{ A \in \EE : 1_A \in \mathcal{M} \}$. Then it is easy to prove that $\D$ is a $d$-system. By assumption, $\D \supset \C$, and $\C$ is a $p$-system that generates $\EE$, then by monotone class theorem we have $\D \supset \EE$, hence $\mathbb{1}_A \in \mathcal{M}$ for every $A \in \EE$. In this case using the definition of a monotone class of functions, all simple functions are contained in $\mathcal{M}$. Let $f$ be a positive $\EE$-measurable functions, then there exists a sequence of positive simple functions $\{ f_n \}_{n=1}^\infty \subset \mathcal{M}^+$ such that $f_n \nearrow f$, hence $f \in \mathcal{M}$. Finally let $f$ be bounded $\EE$-measurable functions, use $f = f^+ - f^{-}$, we know both $f^+, f^{-}$ are positive and bounded, hence $f \in \mathcal{M}$.
+\end{proof}
+
+
+\subsection{Measures}
+
+Let $(E,\EE)$ be a measurable space, a \textbf{measure} on $(E,\EE)$ is a function $\mu: \EE \to [0,\infty]$ with certain properties. We now formally define a measure:
+
+\begin{definition}
+\label{def:2.4.1}
+A measure $\mu$ on $(E,\EE)$ is a non-negative mapping $\mu: \EE \mapsto [0,\infty]$ such that
+\begin{itemize}
+\item[1] $\mu(\varnothing)=0$;
+\item[2] (\textbf{Countable additivity}) If $\{ A_n\}_{n=1}^\infty \subset \EE$ are disjoint, then
+\[
+\mu\left(\bigcup_{n=1}^\infty A_n \right) = \sum_{n=1}^\infty \mu(A_n).
+\]
+\textit{Note that countable additivity automatically implies finite additivity.}
+\end{itemize}
+\end{definition}
+
+With measure $\mu$ on the measurable space $(E,\EE)$ defined, we denote the triple $(E,\EE,\mu)$ a \textbf{measure space}.\\
+
+We will see some examples of different measures.
+
+\begin{example}
+Below, denote $(E,\EE)$ the measurable space.
+
+\begin{itemize}
+\item \textbf{Dirac measure}: Fix $x \in E$, and for any $A\in \EE$, the Dirac measure on $x$ is defined by
+\[
+\delta_x(A):=\begin{cases} 1 & x \in A; \\0 & x\notin A\end{cases}.
+\]
+\item \textbf{Counting measure}: Fix $D \subset E$, and for any $A \in \EE$, the counting measure on $D$ is defined by
+\[
+\nu_D(A) =\begin{cases} |D\cap A| & \text{if $|D\cap A|$ is finite}; \\ \infty& \text{otherwise} \end{cases}
+\]
+\item \textbf{Discrete measure}: Fix $D\subset E$ be countable, and $\forall x \in D$, define $\omega_x \geq 0$, then for any $A \in\EE$, the discrete measure on $D$ is defined by
+\[
+\mu(A)=\sum_{x\in D} \omega_x \delta_x(A).
+\]
+\item \textbf{Lebesgue measure}: The Lebesgue measure, $\Leb(\cdot)$ on $(\mathbb{R},\mathcal{B}(\mathbb{R}))$, maps each interval to its length. That is, for any $a,b\in\mathbb{R}, a<b$,
+\[
+\Leb((a,b))=\Leb([a,b])=\Leb((a,b])=\Leb([a,b))=b-a,
+\]
+and singletons have Lebesgue measure $0$.
+\item \textbf{Probability measure}: If $\mu$ is a probability measure on $(E,\EE)$, then $\mu(E)=1$, and $E$ is referred as the sample space.
+\end{itemize}
+\end{example}
+
+Based on Definition~\ref{def:2.4.1}, we are able to derive more properties about a measure $\mu$ on $(E,\EE)$:
+
+\begin{proposition}
+Let $(E,\EE,\mu)$ be a measure space, then the followings hold:
+\begin{itemize}
+\item \textbf{Monotonicity}: If $A \subset B \in \EE$, then $\mu(A)\leq \mu(B)$;
+\item \textbf{Countable subadditivity}: Let $\{ A_n\}_{n=1}^\infty \in \EE$ be an arbitrary sequence of sets, then
+\[
+\mu\left( \bigcup_{n=1}^\infty A_n \right) \leq \sum_{n=1}^\infty \mu(A_n).
+\]
+\end{itemize}
+\textit{Note that countable subadditivity automatically implies finite subadditivity}.
+\end{proposition}
+
+\begin{proof}
+Assume $A \subset B \in \EE$. If one of them has measure $\infty$ then the result follows trivially. Hence suppose $\mu(A),\mu(B)<\infty$, moreover
+\[
+\mu(B) = \mu(A)+\mu(B\setminus A) \geq \mu(A).
+\]
+
+Let $B_1 := A_1$, and $B_n := A_n \backslash \left( \bigcup_{i=1}^{n-1} A_i \right)$ for every $n \geq 2$, then we know that $\lbrace B_n, n \geq 1 \rbrace \subset \EE$ and $B_n$'s are disjoint. More importantly, by our construction we have $\bigcup_{n=1}^{\infty} B_n = \bigcup_{n=1}^{\infty} A_n$. Thus by countable additivity, we have
+\[
+\mu \left( \bigcup_{n=1}^{\infty} A_n \right) = \mu \left( \bigcup_{n=1}^{\infty} B_n \right) = \sum_{n=1}^{\infty} \mu(B_n) \leq \sum_{n=1}^{\infty} \mu(A_n).
+\]
+
+\end{proof}
+
+Consider a monotonic sequence $\{ A_n\}_{n=1}^\infty \in\EE$, then we also have the following:
+
+
+\begin{proposition}[\textbf{Continuity From Below}]
+Given $\{ A_n\}_{n=1}^\infty \in \EE$, and $A_n \subset A_{n+1}$ ($A_n$ is increasing) for every $n$. Denote $\lim_n A_n = A$, then
+\[
+\mu\left(\bigcup_{n=1}^{\infty} A_n \right) = \lim_{n \rightarrow \infty} \mu(A_n)=\mu(A).
+\]
+\end{proposition}
+\begin{proof}
+Set $B_1 = A_1$, $B_n = A_n \backslash A_{n-1}$ for all $n \geq 2$. By definition $\lbrace B_n, n \geq 1 \rbrace \subset \EE$ are disjoint, and we have
+$\bigcup_{n=1}^{\infty} B_n = \bigcup_{n=1}^{\infty} A_n$; also for each $N \geq 1$, $\bigcup_{n=1}^N B_n = A_N$, which means
+\begin{align*}
+\mu \left( \bigcup_{n=1}^{\infty} A_n \right) = 
+\mu \left( \bigcup_{n=1}^{\infty} B_n \right) = 
+\sum_{n=1}^{\infty} \mu(B_n) &= \lim_{N \rightarrow \infty} \sum_{n=1}^{N} \mu(B_n)\\
+&= \lim_{N \rightarrow \infty} \mu \left( \bigcup_{n=1}^N B_n \right)\\
+&= \lim_{n \rightarrow \infty} \mu(A_n).
+\end{align*}
+\end{proof}
+
+\begin{proposition}[\textbf{Continuity From Above}]
+Given $\{ A_n\}_{n=1}^\infty \in \EE$ such that $A_{n+1} \subset A_n$ for every $n \geq 1$ ($A_n$ is decreasing). If $\mu(A_1) < \infty$, denote $\lim_n A_n = A$, then
+\[
+\mu \left( \bigcap_{n=1}^{\infty} A_n \right) = 
+\lim_{n \rightarrow \infty} \mu(A_n)=\mu(A).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $B_n = A_1 \backslash A_n$, then we know that the sequence $\lbrace B_n , n\geq 1 \rbrace$ is increasing, then we have
+\[
+\bigcup_{n=1}^{\infty} B_n = A_1 \backslash \bigcap_{n=1}^{\infty} A_n,
+\]
+thus,
+\[
+\mu \left( A_1 \backslash \bigcap_{n=1}^{\infty} A_n \right)= \mu \left( \bigcup_{n=1}^{\infty} B_n \right)
+= \lim_{n \rightarrow \infty} \mu(B_n) = \lim_{n \rightarrow \infty} \mu(A_1 \backslash A_n).
+\]
+
+Given that the measure of $A_n$ is always finite, so
+$\mu(A_1 \backslash A_n ) = \mu(A_1) - \mu(A_n)$ and
+\[
+\mu \left( A_1 \backslash \bigcap_{n=1}^{\infty} A_n \right)= \mu(A_1) - \mu \left( \bigcap_{n=1}^{\infty} A_n \right),
+\]
+we then have 
+\[
+\mu(A_1) - \mu \left( \bigcap_{n=1}^{\infty} A_n \right)
+= \lim_{n \rightarrow \infty} \left(\mu(A_1) - \mu(A_n)\right),
+\]
+which is
+\[
+\mu \left( \bigcap_{n=1}^{\infty} A_n \right) = 
+\lim_{n \rightarrow \infty} \mu(A_n).
+\]
+\end{proof}
+
+
+\begin{definition}[\textbf{Finite, $\sigma$-finite, $\Sigma$-finite measures}]
+Let $\mu$ be a measure on $(E,\EE)$. $\mu$ is said to be:
+\begin{itemize}
+\item \textbf{Finite}: If $\mu(E)<\infty$;
+\item \textbf{$\sigma$-finite}: If there exists a countable partition $\{ E_n\}_I$ of $E$ such that $\mu(E_n)<\infty$ for all $n \in I$;
+\item \textbf{$\Sigma$-finite}: If there exists a sequence of measures $\{ \mu_n\}$ such that $\mu_n$ is finite for all $n$ and $\mu = \sum_n \mu_n$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}
+Let $(E,\EE,\mu)$ be a measure space. Then
+\[
+\text{$\mu$ is finite $\implies$ $\mu$ is $\sigma$-finite $\implies$ $\mu$ is $\Sigma$-finite.}
+\]
+\end{proposition}
+
+\begin{proof}
+$\mu$ finite $\implies$ $\mu$ $\sigma$-finite is trivial. Now suppose $\mu$ is $\sigma$-finite with partition $\{ E_n\}$ such that $\mu(E_n) < \infty, \forall n$. Define a sequence of measures $\mu_n$ by $\mu_n (B) = \mu(E_n \cap B), \forall B \in \EE$. Then by monotonicity, $\mu(E_n \cap B) < \mu(E_n)<\infty$, and 
+\[
+\sum_n \mu_n = \sum_n \mu(E_n \cap B) := \mu\left(\bigcup_n E_n \cap B\right) = \mu(E \cap B) = \mu(B).
+\]
+\end{proof}
+
+Given a measurable space $(E,\EE)$, we are able to define many different measures. How can we tell them apart?
+
+\begin{theorem}[\textbf{Monotone class theorem for measures}]
+Let $(E,\EE)$ be a measurable space, where $2$ finite measures $\mu,\nu$ are defined and satisfy $\mu(E)=\nu(E)$. If $\mu$ and $\nu$ agree on a $p$-system generating $\EE$, then $\mu \equiv \nu$.
+\end{theorem}
+
+\begin{proof}
+Let $\C$ be a $p$-system generating $\EE$, (i.e., $\EE=\sigma(\C)$). We assume $\mu(A)=\nu(A), \forall A \in \C$ and both $\mu,\nu$ are finite. Then we will show $\mu(A)=\nu(A)$ extend to all $A\in \EE$. This is equivalent as showing
+\[
+\D = \{ A \in\EE: \mu(A)=\nu(A)\} \supset\EE.
+\]
+
+Since $\D \supset \EE \supset \C$, it is enough to show $\D$ is a $d$-system (by Monotone class theorem~\ref{thm:2.2.1}). First it is obvious that $E \in \D, \mu(E)=\nu(E) <\infty$. Let $A,B \in \D, A \supset B$, then 
+\[
+\mu(A \setminus B)=\mu(A) - \mu(B) = \nu(A)-\nu(B)=\nu(A\setminus B),
+\]
+hence $A\setminus B \subset \D$. Finally let $\{ A_n\}_{n=1}^\infty \subset \D$, $A_n \nearrow A$, then using the continuity of $\mu,\nu$, we can easily show that $\mu(A)=\nu(A)$. Hence $\D$ is a $d$-system.
+\end{proof}
+
+\begin{corollary}
+Let $\mu,\nu$ be probability measures on $(\overline{\mathbb{R}}, \mathcal{B}(\overline{\mathbb{R}}))$, then $\nu=\mu$ if and only if $\mu([-\infty,r])=\nu([-\infty,r])$ for every $r\in\mathbb{R}$.
+\end{corollary}
+
+This later on illustrates that the cumulative distribution function (CDF) for a random variable is unique.
+
+\begin{definition}
+Let $\mu$ be a measure on $(E,\EE)$, a singleton $x$ is said to be an \textbf{atom} of $\mu$ if $\mu\{x\} >0$. The measure $\mu$ is said to be \textbf{diffuse} if it has no atoms. Furthermore, $\mu$ is said to be \textbf{purely atomic} if the set of its atoms $D$ is countable and $\mu(E\setminus D)=0$.
+\end{definition}
+
+\begin{proposition}
+Let $\mu$ be a $\Sigma$-finite measure on $(E,\EE)$, then $\mu$ admits a unique decomposition $\mu=\lambda+\nu$ where $\lambda$ is diffuse and $\nu$ is purely atomic.
+\end{proposition}
+
+
+
+\begin{definition}
+Let $(E,\EE,\mu)$ be a measure space. A measurable set $B \in E$ is said to be \textbf{negligible} if $\mu(B)=0$. Any subset $F\subset B$ (not necessarily measurable) is also said to be negligible. The measurable space is said to be \textbf{complete} if every negligible set is measurable.
+\end{definition}
+
+If a property holds for all but a negligible set in $E$, we would say it holds for almost every $x$ (or almost everywhere). We will very commonly use the notation ``almost everywhere'', and \textbf{a.e.} in short. If a measurable space is not complete, we may extend $\mu$ onto an enlarged $\EE$, then the new measure space $(E,\bar{\EE},\bar{\mu})$ is called the \textbf{completion} of $(E,\EE,\mu)$. 
+
+\begin{theorem}[\textbf{Completion of a measure space}]
+Let $(E,\EE,\mu)$ be a measure space, $\F$ be the collection of all negligible sets of $E$. Let $\bar{\EE}$ be the $\sigma$-algebra generated by $\EE \cup \F$, then $\forall B  \in \bar{\EE}$, $B=A \cup F$ where $A \in \EE, F \in \F$; Furthermore $\bar{\mu}(A \cup F) = \mu(A)$ defines a unique measure $\bar{\mu}$ on $\bar{\EE}$, $\bar{\mu}(A)=\mu(A),\forall A \in \EE$, and $(E,\bar{\EE},\bar{\mu})$ is complete.
+\end{theorem}
+
+In this sense, the Lebesgue measure on $\mathbb{R}$ can be extended to $\mathcal{B}(\bar{\mathbb{R}})$.
+
+
+\subsection{Integration}
+
+\subsubsection{Construction of integral}
+
+
+Given a measure space $(E,\EE,\mu)$, we like to define the integral of a function $f$ over $E$ with respect to the measure $\mu$. We shall denote this as
+\[
+\mu(f) = \int_E f d\mu =\int_E f(x)\mu(dx).
+\]
+
+
+
+The goal of this section is to define the integral of measurable functions. Recall that any non-negative measurable function can be approximated by a sequence of increasing simple functions. Hence we start by defining integrals for simple functions.
+
+\paragraph{\textbf{\textcolor{purple}{(\romannumeral 1) Integral of simple functions}}}
+
+\begin{definition}
+\label{def:intsim}
+Let $(E,\EE,\mu)$ be a measure space. Let $\S_+$ be the class of nonnegative simple functions, and let $f \in \S_+$ with its canonical form $f=\sum_{i=1}^n a_i \mathbb{1}_{A_i}$. Then the integral of $f$ over $E$ is
+\[
+\mu(f) = \int\sum_{i=1}^n a_i \mathbb{1}_{A_i} d\mu = \sum_{i=1}^na_i \mu(A_i).
+\]
+\end{definition}
+
+Throughout this note, we adopt the convention that $0\cdot\infty = 0$.
+
+\begin{proposition}
+The integral for nonnegative simple functions is well defined. i.e., if
+\[
+f(x) = \sum_{i=1}^n a_i\mathbb{1}_{A_i}(x) = \sum_{j=1}^m b_j\mathbb{1}_{B_j}(x),
+\]
+then
+\[
+\sum_{i=1}^n a_i \mu(A_i) = \sum_{j=1}^m b_j \mu(B_j).
+\]
+\end{proposition}
+
+\begin{proof}
+Without loss of generality, assume $\{A_i\}, \{B_j\}$ are (pairwise) disjoint, and are two partitions of $E$ (otherwise we can always rearrange the partition and let $a_i=0, b_j=0$ for some $i,j$). Then let $C_{ij} = A_i\cap B_j$, where
+\[
+A_i = \bigcup_{j=1}^m C_{ij}, \quad B_j = \bigcup_{i=1}^n C_{ij}
+\]
+and $C_{ij}$ are disjoint. For each pair $(i,j)$, if $C_{ij}\neq\varnothing$, then choosing any $x\in C_{ij}$ yields $a_i=b_j$. If $C_{ij}=\varnothing$, then $\mu(C_{ij})=0$. Consequently in either case we have
+\[
+a_i\mu(C_{ij}) = b_j\mu(C_{ij}),
+\]
+therefore by finite additivity
+\[
+\sum_{i=1}^n a_i \mu(A_i) = \sum_{J=1}^m b_j\mu(B_j).
+\]
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{proposition}
+\label{prop:5.1.1}
+Let $(E,\EE,\mu)$ be a measure space, $a,b\in\mathbb{R}^+$. Let $f,g$ be positive simple functions,  then the following properties of integrals hold.
+\begin{itemize}
+\item \textbf{Linearity}: $\mu(af+bg) = a\mu(f)+b\mu(g)$;
+\item \textbf{Non-negativity}: $\mu(f)\geq 0$ and $\mu(f)=0$ if and only if $f\equiv 0$ $\mu$-a.e.;
+\item \textbf{Monotonicity}: If $f\leq g$, then $\mu(f)\leq\mu(g)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Let us suppose $f=\sum_{i=1}^n a_i\mathbb{1}_{A_i}$ and $g=\sum_{j=1}^m b_i\mathbb{1}_{B_j}$. W.L.O.G, assume $\{A_i\}$s and $\{B_j\}$s are disjoint and $\bigcup_i A_i = \bigcup_j B_j$ (otherwise we can always rearrange the partition). Then define $C_{ij}=A_i \cap B_j$, then we have
+\[
+f=\sum_{j=1}^m \sum_{i=1}^n a_i\mathbb{1}_{A_i \cap B_j}, \quad g= \sum_{j=1}^m\sum_{i=1}^n b_j\mathbb{1}_{B_j \cap A_i}.
+\]
+
+Hence
+\begin{align*}
+\mu(f+g)&=\sum_{i=1}^n\sum_{j=1}^m (a_i+b_j)\mu(A_i\cap B_j)\\
+&=\sum_{i=1}^n a_i\mu(A_i) +\sum_{j=1}^m b_j\mu(B_j)\\
+&=\mu(f)+\mu(g).
+\end{align*}
+
+Therefore the result holds trivially for $af+bg$ since one can let $a_i'\equiv a\cdot a_i, b_j' \equiv b\cdot b_j$. The non-negativity result is trivial, since
+\[
+\mu(f)=\sum_{i=1}^n a_i\mu(A_i) \geq 0, \quad\mu(A_i)\geq 0, a_i\geq 0.
+\]
+
+Then for monotonicity, simply let $h=g-f$, then $h\geq 0$ and is also simple, where we may use the result from non-negativity.
+\end{proof}
+
+\paragraph{\textbf{\textcolor{purple}{(\romannumeral 2) Integral of non-negative functions}}}
+
+\begin{definition}
+\label{def:intng}
+Let $f$ be a nonnegative measurable function. Then the integral of $f$ with respect to $\mu$ over $E$ is defined as
+\[
+\mu(f):=\int_E fd\mu := \sup\left\{ \int_E hd\mu, \text{ where $h\in\S_+$  and $h\leq f$} \right\}.
+\]
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} Two observations can be made based on Definition~\ref{def:intng}.
+\begin{itemize}
+\item[1] If $f\in\S_+$, then Definition~\ref{def:intng} agrees with Definition~\ref{def:intsim}.
+\item[2] The monotonicity property immediately follows. If $0\leq f\leq g$ and $f,g\in m\EE_+$, then
+\[
+\{ h\in \S_+ : h\leq f\} \subset \{ h\in\S_+ : h\leq g\}
+\]
+leading to $\mu(d)\leq \mu(g)$.
+\end{itemize}
+\end{tcolorbox}
+
+The integral of a nonnegative measurable function $f$ is the supremum taken over all the intergals of simple functions $h$ such that $h\leq f$. On the other hand,  the integral of $f$ can also be defined as the limit of the integral of a sequence of increasing simple functions:
+
+
+\begin{theorem}
+\label{thm:1.7}
+Suppose $f\in m\EE_+$, if $\{f_n\}$ is a sequence of positive increasing simple functions with $f_n \nearrow f$, then
+\[
+\lim_{n\to\infty} \int f_nd\mu = \int fd\mu.
+\]
+\end{theorem}
+
+\begin{proof}
+By monotonicity, we have
+\[
+\lim_{n\to\infty} \int f_n d\mu \leq \int fd\mu,
+\]
+hence it suffices to establish "$\geq$". Let $g \in \S_+$ such that $g\leq f$. Fix $c\in (0,1)$ and define
+\[
+A_n := \{x \in E: f_n(x) \geq cg(x)\}.
+\]
+
+Indeed, if $g(x)=0$, then $x \in A_n$ for every $n$, otherwise $f(x) \geq g(x) > c g(x)$, where $f_n(x) \nearrow f(x)$ so there exists $N\in\mathbb{N}$ such that $x\in A_n$ for every $n\geq N$, consequently
+$A_n \nearrow E$, hence
+\[
+\int_E f_nd\mu \geq c\int_E g\cdot\mathbb{1}_{A_n}d\mu.
+\]
+
+Let $g=\sum_{i=1}^m a_i\mathbb{1}_{B_i}$, continuity from below yields
+\[
+\lim_{n\to\infty} \int_E g\cdot\mathbb{1}_{A_n}d\mu = \lim_{n\to\infty} \sum_{i=1}^m a_i \mu(B_i \cap A_n) = \sum_{i=1}^m a_i\mu(B_i) :=\int_E gd\mu,
+\]
+therefore
+\[
+\lim_{n\to\infty} \int_E f_nd\mu \geq c\int_E gd\mu.
+\]
+
+Finally, letting $c\nearrow 1$ and taking the supremum over all such $g$ proves the desired result.
+\end{proof}
+
+
+
+
+\begin{proposition}
+Let $f,g\in\EE_+$, then the following hold.
+\begin{itemize}
+\item[1] (\textbf{Non-negativity}) $\mu(f) \geq 0$, and $\mu(f)=0$ if and only if $f\equiv 0$ ($\mu$-a.e);
+\item[2] (\textbf{Linearity}) $\mu(af+bg) = a\mu(f)+b\mu(g)$, provided $a,b\in\mathbb{R}^+$;
+\item[3] (\textbf{Monotonicity}) If $f\leq g$ $\mu$-a.e., then $\mu(f)\leq \mu(g)$. 
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+By definition it is clear that $\mu(f)\geq 0$. 
+Assume $f=0$ $\mu$-a.e., then for every $h \in \S_+, h\leq f$, we have $h=0$ $\mu$-a.e., hence using nonnegativity of integral of simple functions,
+\[
+\int fd\mu := \sup\left\{ \int fd\mu : h \in\S_+, h\leq f\right\} := \mu(h)\equiv 0.
+\]
+
+Now assume $\mu(f)=0$. Let $A = \{ x\in E: f(x)>0\}$, and
+for each $n\geq 1$, define
+\[
+A_n := \left\{ x\in E : f(x)\geq\frac{1}{n}\right\}
+\]
+then $A_n$ is increasing, and $A_n \nearrow A$. Since $f(x) \geq \frac{1}{n}\mathbb{1}_{A_n}(x)$, so
+\[
+0:=\mu(f) \geq \mu\left(\frac{1}{n}\cdot\mathbb{1}_{A_n}(x)\right) = \frac{1}{n}\mu(A_n)\geq 0,
+\]
+hence $\mu(A_n)=0$ for all $n\in\mathbb{N}$. Therefore by continuity from below
+\[
+\mu(A) = \mu\left(\bigcup_{n=1}^\infty A_n\right) = 0,
+\]
+meaning $f=0$ $\mu$-a.e.\\
+
+
+For linearity, let $f_n,g_n \in\S_+$, such that $f_n\nearrow f, g_n\nearrow g$. Then by properties of limits,
+\[
+af_n + bg_n \nearrow af+bg.
+\]
+
+By Theorem~\ref{thm:1.7}, and property of simple function integration,
+\[
+\mu(af+bg) = \lim_{n\to\infty} \mu(af_n+bg_n) = a\mu(f)+b\mu(g).
+\]
+
+For monotonicity, it follows immediately from the definition.
+\end{proof}
+
+
+
+
+\paragraph{\textbf{\textcolor{purple}{(\romannumeral 3) Integral of general measurable functions}}}
+
+We would like to extend our result to more general $f$. We assume $f: E \to \mathbb{R}$ instead.
+
+\begin{definition}
+Let $f\in m\EE$, define
+\[
+f^+ := \max\{ f, 0\}, \quad f^- = \max\{ -f, 0\},
+\]
+hence $f^+, f^- \in m\EE_+$, and $f := f^+-f^-$, $|f|:=f^+ + f^-$.
+The integral of $f$ with respect to $\mu$ over $E$ is defined as
+\[
+\mu(f) = \int_E fd\mu := \int_E f^+d\mu - \int_E f^-d\mu,
+\]
+provided that at least one of $\mu(f^+),\mu(f^-)$ is finite. If both quantities are infinite, the integral of $f$ is undefined.
+\end{definition}
+
+
+We will be more careful here: The integral of a general measurable function $f$ is the difference of two terms. Things can get bad if both of them are $\infty$.
+
+\begin{definition}[\textbf{Integrability}]
+Let $f\in m\EE$, we say $f$ is \textbf{integrable}, denote as $f\in L^1(\mu)$ if 
+\[
+\int |f|d\mu <\infty.
+\]
+
+Equivalently, $f\in L^1(\mu)$ if and only if
+$\mu(f^+)<\infty$ and $\mu(f^-)<\infty$.
+\end{definition}
+
+\begin{theorem}[\textbf{Triangle inequality}]
+Let $f\in m\EE$, and $f\in L^1(\mu)$. Then
+\[
+\left| \int fd\mu \right| \leq \int |f|d\mu.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $f = f^+ - f^-$, then $|f| = f^+ + f^-$, and  by "baby triangle inequality",
+\begin{align*}
+\left|\int fd\mu \right| = \left| \int (f^+ - f^-) d\mu \right|\leq\left| \int f^+ d\mu \right| + \left| \int f^- d\mu \right| = \int f^+ d\mu + \int f^-d\mu := \int |f|d\mu.
+\end{align*}
+\end{proof}
+
+\begin{proposition}
+Let $f,g\in m\EE$, further suppose $f,g \in L^1(\mu)$. Then the following hold.
+\begin{itemize}
+\item[1] (\textbf{Linearity}) For $a,b\in\mathbb{R}$, $\mu(af+bg) = a\mu(f)+b\mu(g)$;
+\item[2] (\textbf{Monotonicity}) If $f\leq g$ $\mu$-a.e., then $\mu(f)\leq \mu(g)$. 
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+For linearity, first observe that $L^1(\mu)$ is a vector space over $\mathbb{R}$, so $af+bg\in L^1(\mu)$. Write
+\end{proof}
+
+
+
+\subsubsection{Convergence Theorems}
+\label{sec:1.5.2}
+
+\begin{theorem}[\textbf{Monotone convergence theorem (Beppo Levi theorem)}]
+Let $\{ f_n\} \in m\EE_+$ be increasing, then $f:=\lim_{n\to\infty} f_n$ exists (possibly infinite), and
+\[
+\lim_{n\to\infty} \int f_nd\mu = \int \lim_{n\to\infty} f_nd\mu=\int fd\mu.
+\]
+\end{theorem}
+
+
+
+
+\begin{proof}
+Since $f_n \nearrow f$, by monotonicity of integral it is clear that
+\[
+\lim_{n \to \infty} \int  f_n d\mu\leq \int fd\mu,
+\]
+hence it suffices to show the reverse inequality. Now for each $n \geq 1$, define $\lbrace \phi_{n,k} : k \geq 1 \rbrace$ to be a sequence of simple functions such that $\phi_{n,k} \nearrow_{k\to\infty} f_n$. Define
+\[
+g_k := \max \lbrace \phi_{1,k} , \phi_{2,k}, \cdots, \phi_{k,k} \rbrace.
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/MON.jpg}
+    \caption{Graphical illustration of $\phi_{n,k}$ and $g_n$.}
+    \label{fig:placeholder}
+\end{figure}
+
+It is easy to see that $g_k$ is also simple and increasing, and furthermore $g_k \leq f$, $\forall k$. Hence by taking the limit, $\lim_{k\to\infty} g_k \leq f$. On the other hand,
+\[
+\lim_{k\to\infty} g_k \geq\lim_{k\to\infty} \phi_{n,k} =f_n\implies \lim_{k\to\infty} g_k\geq\lim_{n,k\to\infty}\phi_{n,k} =f,
+\]
+hence $\lim_{k\to\infty} g_k = f$, which means $f$ is the limit of the increasing sequence of simple functions $g_k$, hence 
+\[
+\int fd\mu = \lim_{k\to\infty} \int g_k d\mu.
+\]
+
+Finally according to our construction, $\phi_{1,k} , \phi_{2,k},\cdots, \leq f_k$, i.e.., $g_k\leq f_k$, hence by monotonicity of $\mu$, $\mu(g_k)\leq \mu(f_k)$, $\forall k$. Hence by taking the limit,
+\[
+\int fd\mu:= \lim_{k\to\infty}\int g_k d\mu \leq \lim_{k\to\infty} \int f_k d\mu.
+\]
+
+ 
+\end{proof}
+
+
+\begin{proposition}[\textbf{Fatou's lemma}]
+Let $\{ f_n \} \subset \EE_+$, then
+\[
+\int\liminf_n f_nd\mu \leq \liminf_n \int f_n d\mu.
+\]
+\textit{Note that we do not require $f_n$ to be increasing!}
+\end{proposition}
+
+\begin{proof}
+In order to apply monotone convergence theorem, we can construct a sequence of increasing functions out of $f_n$. Let
+\[
+g_n := \inf_{m \geq n} f_m,
+\]
+then $g_n$ is increasing and positive. Hence
+\[
+\lim_{n\to\infty} \int g_n d\mu = \int \lim_{n\to\infty} g_nd\mu.
+\]
+
+Recall the definition of $g$, for any $m \geq n$, $f_m \geq g_n$. Hence by linearity of $\mu$ we have
+\[
+\int f_m d\mu \geq \int g_n d\mu,\quad \forall m\geq n,
+\]
+i.e..,
+\[
+\int g_n d\mu \leq \inf_{m\geq n} \int f_m d\mu.
+\]
+
+By taking the limit, as $n\to\infty$, we have
+\[
+\int g_nd\mu :=\int \liminf_n f_n d\mu \leq \liminf_n \int f_nd\mu.
+\]
+\end{proof}
+
+\begin{proposition}[\textbf{Reverse Fatou}]
+\label{prop:1.5.1}
+Let $\{f_n\}$ be a sequence of measurable functions, and let $\mu(g)<\infty$.
+\begin{itemize}
+\item If $f_n \leq g$ for all $n$, then
+\[
+\mu(\limsup_n f_n) \geq \limsup_n \mu(f_n);
+\]
+\item If $f_n \geq -g$ for all $n$, then
+\[
+\mu(\liminf_n f_n) \leq \liminf_n \mu(f_n).
+\]
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+If $f_n \leq g$, then $g-f_n \geq 0$. By Fatou's lemma and linearity,
+\[
+\mu g - \mu \limsup_n f_n = \mu(\liminf_n (g-f_n)) \leq \liminf_n \mu(g-f_n) = \mu g - \limsup_n \mu(f_n),
+\]
+which is because $\liminf (g-f_n) = -\limsup -(g-f_n) = g -\limsup f_n$. Hence
+\[
+\mu(\limsup_n f_n) \geq \limsup_n \mu(f_n).
+\]
+
+The other inequality is similar: If $f_n \geq -g$, then $f_n+g \geq 0$, by Fatou's lemma
+\[
+\mu g + \mu \liminf_n f_n = \mu(\liminf_n (f_n+g)) \leq \liminf_n \mu(g+f_n) = \mu g+ \liminf \mu f_n,
+\]
+hence
+\[
+\mu(\liminf_n f_n) \leq \liminf_n \mu(f_n).
+\]
+\end{proof}
+
+
+
+\begin{theorem}[\textbf{Dominated convergence theorem}]
+Let $\{ f_n \}$ be a sequence of  measurable functions such that 
+\begin{itemize}
+\item[1] $f_n \to f$ $\mu$-a.e.;
+\item[2] There exists a measurable $g\in L^1(\mu)$ such that $|f_n| \leq g$ $\mu$-a.e. for all $n\in\mathbb{N}$.
+\end{itemize}
+Then $f_n,f\in L^1(\mu)$ and
+\[
+\lim_{n\to\infty} \int_E|f_n-f|d\mu = 0,
+\]
+in particular $\displaystyle{\lim_{n\to\infty} \int_E f_nd\mu = \int_E fd\mu.}$
+\end{theorem}
+
+\begin{proof}
+Since $-g \leq f_n \leq g$,  by Proposition~\ref{prop:1.5.1}, we already have
+\[
+\mu(\limsup_n f_n) \geq \limsup_n \mu(f_n),\quad\mu(\liminf_n f_n) \leq \liminf_n \mu(f_n).
+\]
+
+Since $f_n \to f$, i.e., the limit exists, so $\liminf_n f_n = \limsup_n f_n$, and furthermore
+\[
+\mu(\underbrace{\liminf_n f_n}_\text{$f$}) \leq \liminf_n \mu(f_n) \leq \limsup_n \mu(f_n) \leq \mu(\underbrace{\limsup_n f_n}_\text{$f$}),
+\]
+hence
+\[
+\liminf_n \mu(f_n) = \limsup_n \mu(f_n),
+\]
+and so
+\[
+\mu\lim_n f_n = \lim_n \mu(f_n).
+\]
+
+Now observe that
+\[
+|f_n-f| \leq |f_n| + |f| \leq 2g,
+\]
+and apply the result we just established again to $|f_n-f|$.
+\end{proof}
+
+\begin{tcolorbox}
+\textbf{Remark.} In the statement of dominated convergence theorem, we require $g\in L^1(\mu)$ and $|f_n|\leq g$. The first condition cannot be dropped. Consider the example where
+\[
+f_n(x) = \mathbb{1}_{[n,n+1]}(x), \quad f(x)=0.
+\]
+
+Then it is clear that $f_n \to f$. However,
+\[
+\lim_{n\to\infty} \int_{\mathbb{R}} f_n(x) dx \equiv 1,\quad \int_E\lim_{n\to\infty} f_n(x) dx = 0.
+\]
+
+This is because there does not exists a $g\in L^1(\mu)$ so $|f_n|\leq g$. (Because each $f_n$ is a constant $1$ on $[n,n+1]$ so in order for $g$ to dominate $f_n$ for all $n$, $g$ must satisfy $g(x)\geq 1, \forall x$, whereas $g$ would not be $\mu$-integrable.
+\end{tcolorbox}
+
+\begin{theorem}[\textbf{Scheffé's lemma}]
+Let $(E,\EE,\mu)$ be a measurable space, $\{ f_n\}$ a sequence of $\mu$-integrable measurable functions. Further suppose $f \in L^1(\mu)$ and measurable, and $\lim_n f_n = f$ $\mu$-a.e., then the following are equivalent:
+\begin{itemize}
+\item[1] $\displaystyle{\lim_{n\to\infty} \int_E |f_n-f|d\mu = 0;}$
+\item[2] $\displaystyle{\lim_{n\to\infty} \int_E |f_n|d\mu = \int_E |f|d\mu.}$
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+($\Longrightarrow$) By triangle inequality,
+\[
+\left| \int_E |f_n|d\mu - \int_E |f|d\mu\right| \leq \int_E\big| |f_n| - |f| \big|d\mu \leq \int_E |f_n - f|d\mu.
+\]
+
+($\Longleftarrow$) Define
+\[
+g_n := |f_n| + |f| - |f_n - f|,
+\]
+where $g_n \geq 0$ by triangle inequality. Moreover since $f_n \to f$ $\mu$-a.e., we have $g_n \to 2|f|$ $\mu$-a.e. By Fatou's lemma,
+\[
+2\int_E |f| d\mu \leq \liminf_{n\to\infty} \int_E g_nd\mu = 2\int_E|f|d\mu - \limsup_{n\to\infty}\int_E |f_n-f|d\mu
+\]
+and consequently
+\[
+\limsup_{n\to\infty} \int_E |f_n-f|d\mu\leq 0,
+\]
+which established the desired result.
+\end{proof}
+
+\begin{theorem}[\textbf{Characterization of the integral}]
+\label{thm:1.5.1}
+Let $(E,\EE)$ be a measurable space, $L: m\EE_+ \to [0,\infty]$ be a mapping. There exists a unique measure $\mu$ on $(E,\EE)$ such that for every $f\in m\EE_+$,
+\[
+L(f) = \mu(f)=\int_E fd\mu
+\]
+if and only if
+\begin{itemize}
+\item[1] $L(0) = 0$;
+\item[2] $L(af+bg) = aL(f)+bL(g)$, $\forall f,g\in m\EE_+, a,b\in\mathbb{R}_+$;
+\item[3] If $f_n \nearrow f$, $\{ f_n \} \subset m\EE_+$, then $L(f_n) \nearrow L(f)$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Suppose such $\mu$ exists and $\mu(f) = L(f)$, then by using the properties of integral, properties on $L$ can be easily verified.\\
+
+Instead
+suppose $L$ satisfies the above three properties. Define $\mu$ by
+\[
+\mu(A) = L(\mathbb{1}_A),
+\]
+then $\mu(\varnothing)=L(\mathbb{1}_{\varnothing}) = L(0)=0$, and for $\{ A_n \} \subset \EE$ disjoint,
+\[
+\mu\left( \bigcup_n A_n \right) = L(\mathbb{1}_{\bigcup A_n}) = L\left( \sum_n \mathbb{1}_{A_n}\right) = \sum_n L(\mathbb{1}_{A_n}) = \sum_n \mu(A_n),
+\]
+hence we claim that $\mu$ is a  measure on $(E,\EE)$. By linearity of $L$, we have that for any simple function $f \in m\EE_+$, $\mu(f)=L(f)$, and hence for any $f \in m\EE_+$, $\mu(f)=L(f)$. This is because we can find a sequence of simple functions $\{f_n\}$ and that $f_n \nearrow f$, and apply monotone convergence theorem. The uniqueness directly comes from the definition that $\mu(A) = L(\mathbb{1}_A)$ for all $A \in \EE$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:1.13.}
+Let $(E,\EE,\mu)$ be a measure space, $I\subset\R$ an open interval, and $f: I\times\R$  a $\B(\R)\otimes\EE$ measurable function satisfying
+\begin{itemize}
+\item[1] For every $t\in I$, $f(t,\cdot) \in L^1(\mu)$;
+\item[2] For $\mu$-a.s. $x\in E$, the mapping $x\mapsto f(t,x)$ is differentiable on $I$;
+\item[3] There exists $G\in L^1(\mu)$ such that for $\mu$-a.e. $x\in E$,
+\[
+\left| \frac{\pl f(t,x)}{\pl t}\right| \leq G(x),\forall t\in I.
+\]
+\end{itemize}
+Then the function
+\[
+F(t):=\int_E f(t,x)\mu(dx)
+\]
+is differentiable on $I$ and
+\[
+\frac{d}{dt}\int_Ef(t,x)\mu(dx) = \int_E\frac{\pl f}{\pl t}(t,x)\mu(dx).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $t_0\in I$, for each $n\in\N$, define
+\[
+f_n(x) :=\frac{f(t_0+\frac{1}{n},x) - f(t_0,x)}{\frac{1}{n}}.
+\]
+
+Then by definition,
+\[
+\frac{\pl f(x,t)}{\pl x}\Bigg|_{t=t_0} = \lim_{n\to\infty} f_n(x).
+\]
+
+Furthermore, for each $n$, by mean value theorem, there exists $t_n \in I$ such that
+\[
+f_n(x) = \frac{\pl f(x,t)}{\pl x}\Bigg|_{t=t_n} \leq G(x)
+\]
+by assumption. Hence by dominated convergence theorem,
+\[
+F'(t) = \lim_{n\to\infty} \frac{F(t+\frac{1}{n}) - F(t)}{\frac{1}{n}} = \lim_{n\to\infty} \int_E f_n(x)\mu(dx) = \int_E\frac{\pl f(t,x)}{\pl x} \mu(dx).
+\]
+\end{proof}
+
+
+
+
+
+
+
+
+\subsection{Standard Borel spaces}
+
+The goal of this section is to establish some connections between an abstract measurable space $(E,\EE)$ and $(\R,\B(\R))$. 
+
+\subsubsection{Elementary topology}
+
+First, we define what a \textbf{metric space} is. A metric space $(E,d)$ consists of a set $E$ and a nonnegative  function $d:E\times E \to [0,\infty)$ such that
+\begin{itemize}
+\item[1] $d(x,y) \geq 0$ for all $x,y \in E$, and $d(x,y)=0$ if and only if $x=y$;
+\item[2] For all $x,y\in E$, $d(x,y)=d(y,x)$;
+\item[3] For all $x,y,z\in E$, $d(x,z) \leq d(x,y)+d(y,z)$.
+\end{itemize}
+
+The function $d$ is called a \textbf{metric} on $E$. For any subset $D\subset E$, $D$ itself can also be regarded as a metric space equipped with the induced metric $d_D:= d|_{D\times D}$.\\
+
+\textbf{(\romannumeral 1) Convergence of sequences:} Let $(E,d)$ be a metric space, and define a sequence $\{x_n\}_{n\geq 1}\subset E$.
+\begin{itemize}
+\item[1] We say the $x_n$ \textbf{converges} to $x\in E$, denoted by $x_n\to x$, if $\lim_n d(x_n,x)=0$;
+\item[2] We say the sequence $\{ x_n\}$ is \textbf{Cauchy}, if for every $\epsilon>0$, there exists $N\in\N$ such that $d(x_n,x_m)<\epsilon$ for all $n,m\geq N$.
+\end{itemize}
+
+\textbf{(\romannumeral 2) Density: } Let $(E,d)$ be a metric space, a subset $D\subset E$ is said to be \textbf{dense} in $E$ if for every $x\in E$ and every $\epsilon>0$, there exists $y\in D$ such that $d(x,y)<\epsilon$. \\
+
+A metric space $(E,d)$  is said to be \textbf{separable} if it admits a countable dense subset.\\
+
+A metric space $(E,d)$ is said to be \textbf{complete} if every Cauchy sequence in $E$ converges to some $x\in E$.\\
+
+\textbf{(\romannumeral 3) Boundedness: }
+Let $(E,d)$ be a metric space, $A\subset E$.
+\begin{itemize}
+\item[1] $A$ is said to be \textbf{bounded} if there exists $M<\infty$ such that
+\[
+d(x,y)\leq M,\quad \forall x,y\in A;
+\]
+\item[2] $A$ is said to be \textbf{totally bounded} if for every $\epsilon>0$, there exist finitely many points $x_1,\cdots,x_m \in E$ such that
+\[
+A\subset \bigcup_{i=1}^m B_d(x_i,\epsilon).
+\]
+\end{itemize}
+
+ 
+
+Next, we define what a \textbf{topology} is. 
+\begin{definition}
+A topology $\mathcal{T}$ on a set $S$ is a collection such that
+\begin{itemize}
+\item[1] $\varnothing \in \mathcal{T}, S \in \mathcal{T}$;
+\item[2] $\mathcal{T}$ is closed under finite intersections;
+\item[3] $\mathcal{T}$ is closed under arbitrary unions.
+\end{itemize}
+\end{definition}
+
+We denote $(S,\mathcal{T})$ a \textbf{topological} space, and elements in $\mathcal{T}$ are called \textbf{open sets}. Let $(E,d)$ be a metric space. For every $x\in E$ and $r>0$, define the \textbf{open ball} as
+\[
+B_d(x,r):=\{ y\in E: d(x,y) < r \}.
+\]
+
+Similarly, we define the \textbf{closed ball} as
+\[
+\overline{B}_d(x,r) := \{ y\in E: d(x,y)\leq r\}.
+\]
+
+For a non-empty set $A\subset E$, the \textbf{distance} from $x\in E$ to $A$ is defined as
+\[
+d(x,A) := \inf_{y\in A} d(x,y).
+\]
+
+A subset $U\subset E$ is \textbf{open} (with respect to $d$) if $\forall x\in U$, $\exists r>0$ such that $B_d(x,r)\subset U$. The collection of all such open sets 
+\[
+\tau_d:=\{ U\subset E: \forall x\in U,\exists r>0, B_d(x,r)\subset U\}
+\]
+is called the \textbf{topology induced by $d$}. A set $C\subset E$ is \textbf{closed}, if its complement $E\setminus C$ is open.\\
+
+For a topological space $(E,\tau)$ and $A\subset E$, we define
+\begin{itemize}
+\item[1] The \textbf{interior} of $A$ by $\displaystyle{A^\circ := \bigcup \{ G\subset A: \text{ $G$ is open} \}}$;
+\item[2] The \textbf{closure} of $A$ by $\displaystyle{\overline{A} := \bigcap\{ F\supset A: \text{ $F$ is closed} \}}$;
+\item[3] The \textbf{boundary} of $A$ by $\pl A := \overline{A}\setminus A^\circ$.
+\end{itemize}
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} It follows immediately from definition that
+\[
+A^\circ \subset A \subset \overline{A}.
+\]
+\end{tcolorbox}
+
+\begin{proposition}
+Let $(E,d)$ be a metric space and $A\subset E$, then
+\begin{itemize}
+\item[1] $x\in\overline{A}$ if and only if there exists a sequence $\{x_n\} \subset A$ such that $x_n \to x$;
+\item[2] $A$ is closed if and only if every convergence sequence in $A$ has its limit in $A$.
+\item[3] $A$ is dense in $E$ if and only if $\overline{A}=E$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Exercise.
+\end{proof}
+
+\textbf{(\romannumeral 4) Continuity:} Let $(E,d_E), (F,d_F)$ be metric spaces. A function $f:E\to F$ is said to be continuous at $x\in E$ if for every $\epsilon>0$, there exists $\delta>0$, such that
+\[
+d_E(x,y)<\delta \implies d_F(f(x),f(y))<\epsilon.
+\]
+
+We say that $f$ is (pointwise) \textbf{continuous} if it is continuous at every $x\in E$.
+
+
+
+
+\begin{proposition}
+\label{prop:1.19.}
+Let $(E,d_E), (F,d_F)$ be metric spaces, for a function $f:E\to F$, the following are equivalent:
+\begin{itemize}
+\item[1] $f$ is continuous;
+\item[2] For every open set $U\subset F$, $f^{-1}(U)$ is open in $E$;
+\item[3] For every closed set $C\subset F$, $f^{-1}(C)$ is closed in $E$;
+\item[4] For every sequence $x_n \to x$ in $E$, $f(x_n) \to f(x)$ in $F$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+Exercise.
+\end{proof}
+
+\begin{proposition}
+Let $(E,d)$ be a complete metric space and $A\subset E$. Then $A$ is complete (with induced metric $d_A$) if and only if $A$ is closed.
+\end{proposition}
+\begin{proof}
+($\Longrightarrow$) Suppose $A$ is complete, let $x\in\overline{A}$, then there exists a sequence $\{x_n\}\subset A$ such that $x_n \to x$. Furthermore, $\{x_n\}$ is Cauchy, so $x_n \to x \in A$, hence $A$ is closed.\\
+
+($\Longleftarrow$) Suppose $A$ is closed. Let $\{x_n\}\subset A$ be a Cauchy sequence. Since $E$ is complete, $x_n \to x$ for some $x\in E$. By property of a closed set, $x\in A$. Hence $A$ is complete.
+\end{proof}
+
+\begin{definition}
+A topological space $(E,\tau)$ is said to be \textbf{Hausdorff} if for every pair of distinct points $x,y\in E$, there exists open sets $U,V\in\tau$ such that
+\[
+x\in U,\quad y\in V,\quad U\cap V=\varnothing.
+\]
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} Every metric space $(E,d)$ is Hausdorff under its induced topology.
+\end{tcolorbox}
+
+
+\begin{definition}[\textbf{Compactness}]
+Let $(E,\tau)$ be a topological space. A subset $K\subset E$ is said to be \textbf{compact} if every open cover of $K$ admits a finite subcover. That is, whenever
+\[
+K \subset \bigcup_{\alpha\in I} G_\alpha, \quad G_\alpha \in \tau,
+\]
+there exists a \textit{finite} subset $J\subset I$ such that
+\[
+K\subset \bigcup_{\alpha\in J} G_\alpha.
+\]
+\end{definition}
+
+\begin{theorem}
+Let $(E,d)$ be a metric space and $K\subset E$. The following are equivalent:
+\begin{itemize}
+\item[1] $K$ is compact;
+\item[2] $K$ is sequentially compact, i.e., every sequence in $K$ admits a subsequence converging to an element of $K$;
+\item[3] $K$ is complete and totally bounded.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Exercise.
+\end{proof}
+
+\begin{theorem}[\textbf{Heine-Borel theorem}]
+A subset $K\subset\R^d$ is compact if and only if it is closed and bounded.
+\end{theorem}
+
+\begin{proposition}
+Let $(E,\tau)$ be a topological space.
+\begin{itemize}
+\item[1] Every closed subset of a compact set is compact;
+\item[2] Every finite union of compact sets is compact;
+\item[3] The continuous image of a compact set is compact;
+\item[4] If $E$ is Hausdorff, every compact subset of $E$ is closed.
+\end{itemize}
+\end{proposition}
+
+
+
+\begin{definition}
+Let $(E,\tau)$ be a topological space. A collection $\mathcal{U} \subset \tau$ is called a \textbf{basis} for $\tau$ if every open set in $E$ is a union of elements of $\mathcal{U}$. A topological space admitting a countable basis is said to be \textbf{second countable}.
+\end{definition}
+
+\begin{proposition}
+Every separable metric space is second countable. More precisely, if $D\subset E$ is a countable dense subset, then
+\[
+\mathcal{U} := \{ B_d(x,r) : x\in D, r\in\mathbb{Q}_{>0} \}
+\]
+is a countable basis for $\tau_d$.
+\end{proposition}
+
+Next, we introduce Polish spaces.
+
+\begin{definition}[\textbf{Polish space}]
+A topological space $(E,\tau)$ is \textbf{Polish} if there exists a complete separable metric $d$ on $E$ inducing the topology $\tau$.
+\end{definition}
+
+
+
+
+
+
+\subsubsection{Standard Borel spaces}
+
+\begin{definition}[\textbf{Borel $\sigma$-algebra}]
+Let $(E,\tau)$ be a topological space, where $\tau$ denotes the collection of all open subsets of $E$. The Borel $\sigma$-algebra on $E$, denoted by $\B(E)$, is the $\sigma$-algebra generated by all open sets in $E$. That is,
+\[
+\B(E) := \sigma(\tau).
+\]
+
+Elements in $\B(E)$ are called \textbf{Borel sets}.
+\end{definition}
+
+\begin{proposition}
+Let $(E,d_E),(F,d_F)$ be metric spaces. If $f:E\to F$ is continuous, then $f$ is $\B(E)$ measurable.
+\end{proposition}
+
+\begin{proof}
+The proof is immediate since continuous functions map open sets to open sets.
+\end{proof}
+
+If $(E,d)$ is a separable metric space and $D\subset E$ is a countable dense subset, then
+\[
+\B(E) = \sigma\{ B(x,r) : x \in D, r \in \mathbb{Q}_{>0} \}.
+\]
+
+In particular, the Borel $\sigma$-algebra of every Polish space is countably generated, i.e., there exists a countable collection $\mathcal{C} \subset \B(E)$ such that $\B(E)=\sigma(\mathcal{C})$. Applying this result to $(\R,\B(\R))$ (since $(\R,\tau)$ is Polish where $\tau$ is the collection of all open sets in $\mathbb{R}$), we see that the Borel $\sigma$-algebra can be generated by
+\[
+\B(\R) := \sigma\{ (a,b) : a,b\in\mathbb{Q}, a<b \},
+\]
+which is a stronger result (since we do not require $a,b\in\mathbb{R}$).
+
+
+\begin{proposition}
+Let $(E,\EE)$ be a measurable space. The following are equivalent.
+\begin{itemize}
+\item[1] $\EE$ is countably generated;
+\item[2] There exists a measurable function $f:E\to[0,1]$ such that $\EE=\sigma(f)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+2 $\implies 1$ is obvious: since $\B([0,1])$ is countably generated, so is $\EE = f^{-1}(\B([0,1]))$.\\
+
+1 $\implies 2$: Let $\EE = \sigma(A_1,\cdots)$ where $A_n \in \EE$, and let
+\[
+f(x):=\sum_{n=1}^\infty \frac{2}{3^n}\mathbb{1}_{A_n}(x),
+\]
+then for each fixed $n\in\N$, the partial sum is a simple function, hence $\EE$ measurable, and the limit of increasing simple functions is also measurable, i.e., $f\in m\EE$. Observe that
+\[
+0\leq f(x)\leq\sum_{n=1}^\infty \frac{2}{3^n}=1,
+\]
+so $\sigma(f)\subset\EE$. On the other hand, for each fixed $n\in\N$, we have
+\[
+\sum_{k=n+1}^\infty\frac{2}{3^k} = \frac{1}{3^n},
+\]
+so
+\[
+A_1 = \left\{ x\in E: f(x)\geq\frac{2}{3}\right\} \in\sigma(f).
+\]
+
+Suppose inductively that $A_1,\cdots,A_{n-1}\in\sigma(f)$, then
+\[
+A_n =\left\{x\in E: f(x)-\sum_{k=1}^{n-1}\frac{2}{3^k}\mathbb{1}_{A_k}(x) \geq\frac{2}{3^n}\right\} \in\sigma(f),
+\]
+therefore $\EE\subset\sigma(f)$.
+\end{proof}
+
+
+
+\begin{definition}
+Let $(E,\EE),(F,\F)$ be measurable spaces. A bijection $\phi : E\to F$ is called a \textbf{measurable isomorphism} if both $\phi$ and $\phi^{-1}$ are measurable. In this case, we say $(E,\EE),(F,\F)$ are measurably isomorphic, and write $(E,\EE) \cong (F,\F)$.
+\end{definition}
+
+
+With all the preparations, we are ready to define a \textbf{standard Borel space}.
+
+\begin{definition}[\textbf{Standard Borel space}]
+A measurable space $(E,\EE)$ is called a standard Borel space if there exists a Polish space $F$ such that
+\[
+(E,\EE) \cong (F,\B(F)).
+\]
+\end{definition}
+
+The main theorem of this section is stated below:
+
+\begin{theorem}[\textbf{Borel isomorphism theorem}]
+\label{thm:BISO}
+Every standard Borel space $(E,\EE)$ is measurably isomorphic to a Borel subset of $[0,1]$. In particular, if $E$ is uncountable, then
+\[
+(E,\EE) \cong (\R,\B(\R)).
+\]
+\end{theorem}
+
+The proof of Borel isomorphism theorem requires detailed development of descriptive set theory, hence we shall omit. One consequence we want to mention is that 
+\[
+(\R,\B(\R)) \cong (\R^d, \B(\R^d)) \cong (\R^{\mathbb{N}}, \B(\R^{\mathbb{N}})).
+\]
+
+\begin{proposition}
+\label{prop:1.18}
+Let $(E,\EE)$ be a standard Borel space, then there exists a Borel set $B \in \B(\R)$ and a measurable isomorphism $\phi : E \to B$ such that for every $\EE$ measurable function $f:E\to\R$, there exists a $\B(\R)$ measurable function $g:\R\to\R$ such that $f = g\circ \phi$.
+\end{proposition}
+
+\begin{proof}
+By the Borel isomorphism theorem, there exists a measurable isomorphism $\phi: E \to B$ where $B \in \B(\R)$. Define
+\[
+g(x) :=\begin{cases} f(\phi^{-1}(x)) & \text{ if $x\in B$} \\ 0 & \text{ if $x\notin B$}\end{cases},
+\]
+then $g$ is $\B(\R)$ measurable. For every $y\in E$,
+\[
+g(\phi(y)) = f(\phi^{-1}(\phi(y))) := f(y),
+\]
+hence $f = g\circ\phi$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+\subsection{Radon-Nikodym theorem}
+
+Let $(E,\EE), (F,\F)$ be two measurable spaces, and define a measurable function $h: F \to E$. Furthermore let $\nu$ be a measure on $(F,\F)$, we may define the \textbf{pushforward measure} by $\nu \circ h^{-1}$, where $\nu \circ h^{-1}$ is a measure on $(E,\EE)$, and for all $A \in \EE$,
+\[
+\nu \circ h^{-1} (A) = \nu(h^{-1}(A)).\eqtag{eq:1.6.1}
+\]
+
+\begin{proposition}
+$v \circ h^{-1}$ is a measure on $(E,\EE)$.
+\end{proposition}
+
+\begin{proof}
+Since $h: F \to E$ is measurable, hence $h^{-1}(\varnothing) = \varnothing,$ hence $\nu \circ h^{-1}(\varnothing) = 0$. By non-negativity of $\nu$, $\nu \circ h^{-1}(A) \geq 0$ for all $A \in \EE$. Let $\{A_n\} \subset \EE$ be disjoint, then using the measurability of $h$,
+\[
+(\nu \circ h)^{-1}\left(\bigcup_n A_n \right) = \nu \circ \bigcup_n h^{-1}(A_n) = \sum_n \nu \circ h^{-1}(A_n),
+\]
+since $h^{-1}(A_n)$ are disjoint.
+\end{proof}
+
+Given the new measure $\nu\circ h^{-1}$, we are interested in the integral with respect to this measure.
+
+\begin{theorem}[\textbf{Change of variable formula for pushforward measures}]
+\label{thm:10}
+Let $(E,\EE),(F,\F)$ be measurable spaces and $h: F \to E$ be $\F$ measurable. Then for every $f \in m\EE_+$, 
+\[
+\int_E f(x) (\nu \circ h^{-1})(dx) = \int_F f(h(y)) \nu(dy).
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:1.5.1}, we let $L(f) := \nu (f \circ h)$, then clearly $L(0) = 0$, $L(af+bg) = aL(f)+bL(g)$, and $L(f_n) \nearrow L(f)$ of $f_n \nearrow f$, $f_n \in m\EE_+$ by monotone convergence theorem. Hence there exists a unique measure $\mu$ on $(E,\EE)$ such that $L(f) = \mu(f)$. We claim that this $\mu$ is exactly $\nu \circ h^{-1}$, since $\forall A \in \EE$,
+\[
+L(\mathbb{1}_A) = \mu(A) = \nu(\mathbb{1}_A \circ h) = \nu (h^{-1}(A)).
+\]
+\end{proof}
+
+\begin{corollary}
+Let $(E,\EE,\mu)$ be a measure space, $(E,\EE)$ is standard Borel. Let $\phi: E \to B\subset\mathbb{R}$ be a measurable isomorphism. Define a measure $\nu$ on $(\R,\B(\R))$ by
+\[
+\nu := \mu \circ \phi^{-1}.
+\]
+
+Then for every nonnegative $\EE$ measurable function $f:E\to[0,\infty]$, or for every $\EE$ measurable function $f \in L^1(\mu)$, there exists a $\B(\R)$ measurable function $g$ such that
+\[
+\int_E f(x)\mu(dx) = \int_{\R} g(y)\nu(dy).
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:1.18}, $f = g\circ\phi$. Applying the change of variable formula for pushforward measures gives
+\[
+\int_E f(x)\mu(dx) = \int_\R g(\phi(x))\mu(dx) = \int_\R g(y) (\mu\circ\phi^{-1})(dy) = \int_\R g(y)\nu(dy).
+\]
+\end{proof}
+
+
+
+\begin{definition}
+\label{def:1.6.1}
+Let $(E,\EE,\mu)$ be a measure space, $p(x) \in m\EE_+$, define
+\[
+\nu(A) = \int_A p(x) \mu(dx),
+\]
+we say $\mu$ is a measure referred to the indefinite integral of $p$ with respect to $\mu$.
+\end{definition}
+
+It is easy to verify that $\nu(A)$ is a measure, since
+\[
+\nu(\varnothing) = \int \mathbb{1}_{\varnothing}(x)p(x)\mu(dx) = 0,
+\]
+and if we let $\{A_n\} \subset \EE$ be disjoint, then
+\[
+\nu\left(\bigcup_{n=1}^\infty A_n \right) = \int_{\bigcup A_n} p(x) \mu(dx) =\int \sum_{n=1}^\infty \mathbb{1}_{A_i} p(x) \mu(dx),
+\]
+and by applying monotone convergence theorem, one will get the desired result.
+
+\begin{proposition}
+Let $\nu$ be defined as in Definition~\ref{def:1.6.1}, then for all $f \in m\EE_+$, $\nu(f) = \mu(pf)$.
+\end{proposition}
+
+
+\begin{proof}
+Let $L(f) = \mu(pf)$, it is easy to verify that the conditions for Theorem~\ref{thm:1.5.1} hold. So there exists a unique measure $\tilde{\mu}$ such that $L(f) = \tilde{\mu} f$. Then
+$
+\nu(A) = L(\mathbb{1}_A) = \tilde{A}
+$, and hence $\nu f = \tilde{\mu} f = L(f)$.
+\end{proof}
+
+\begin{definition}
+Let $\mu, \nu$ be two measures on $(E,\EE)$. We say $\nu$ is \textbf{absolutely continuous} with respect to $\mu$ (or $\mu$ dominates $\nu$), denote as $\nu\ll\mu$, if $\mu(A)=0$ implies $\nu(A)=0$, for all $A \in\EE$.
+\end{definition}
+
+\begin{theorem}[\textbf{Radon-Nikodym}]
+\label{thm:RNbaby}
+Let $\mu,\nu$ be two $\sigma$-finite measures on $(E,\EE)$, where $\nu\ll\mu$. Then there exists a unique $p \in m\EE_+$ (up to almost everywhere equivalence), such that for all $f \in m\EE_+$, 
+\[
+\nu(f) = \mu(pf), \text{ i.e.} \int f(x) \nu(dx) = \int p(x) f(x) \mu(dx).
+\]
+We also denote $p = \frac{d\nu}{d\mu}$, as the \textbf{Radon-Nikodym} derivative of $\nu$ with respect to $\mu$.
+\end{theorem}
+
+The proof of this theorem will be introduced in Section~\ref{sec:1.9}.\\
+
+Radon-Nikodym derivative is closely related to density functions in probability. See the remark below:
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} Assume $(\Omega,\H,\P)$ is a probability space and $X:\Omega \to \mathbb{R}$ is a random variable. The distribution (or law) of $X$, denoted as $\L_X$, (sometimes $\mu_X$, or simply $\mu$ if the content is clear), is defined to be
+\[
+\L_X = \P\circ X^{-1}.
+\]
+
+As we can see, the distribution of $X$ is in fact 
+the pushforward measure, such that
+\[
+\L_X(A) =(\P\circ X^{-1})(A) = \P(X\in A)
+\]
+for all $A \in \mathcal{B}(\mathbb{R})$. By construction $\L_X(\mathbb{R})=1$ hence $\L_X$ is $\sigma$-finite. If $\L_X$ is absolutely continuous with respect to the Lebesgue measure $\text{Leb}(\cdot)$\footnote{Note that for Lebesgue measure, although we use this notation, but $dx$ is still commonly used inside an integral. Also, the Lebesgue measure is $\sigma$-finite.}, then by Radon-Nikodym theorem, there exists a unique (up to almost everywhere equivalence) nonnegative measurable function such that
+\[
+f = \frac{d \L_X}{d \text{Leb}}
+\]
+where $f$ is the Radon-Nikodym derivative of $\L_X$ with respect to Lebesgue measure. In fact, we call $f$ the \textbf{probability density function} (pdf) of $X$, and by definition,
+\[
+\P(X \in A) = \L_X(A) = \int_A f(x) dx.
+\]
+for all $A \in \mathcal{B}(\mathbb{R})$.  Now, let $g:\mathbb{R}\to\mathbb{R}$ be measurable, and $g\in L^1(\L_X)$, and $X \in L^1(\P)$. Consider the change of variable formula (a slight modification of Theorem~\ref{thm:10}, also see end of chapter exercises) for pushforward measures: 
+\[
+\int_\Omega g \circ X d\P = \int_{\mathbb{R}} g d(\P\circ X^{-1}).
+\]
+
+Let $g(x)\equiv x$, by Radon-Nikodym theorem, we arrive at
+\[
+\int_\Omega Xd\P = \int_{\mathbb{R}} xd\L_X := \int_{\mathbb{R}}x f(x)dx
+\]
+where the above is defined to be the \textbf{expectation} of $X$, and this formula could be very familiar to you!\\
+
+
+For those familiar with elementary probability theory, we define pdf for continuous random variables and probability mass functions (pmf) for discrete random variables. The distribution of a discrete random variable is a discrete measure: Let
+\[
+D := \{ x\in\mathbb{R} : \P(X=x)>0 \},
+\]
+then for any $A \in\mathcal{B}(\mathbb{R})$,
+\[
+\L_X(A)=\sum_{x \in D} \omega_x \delta_x(A).
+\]
+
+We claim that $\L_X \not\ll \text{Leb}$, since for every $x\in D$, $\text{Leb}(\{x\})=0$, while $\L_X(\{x\}) =\omega_x>0$. Nevertheless, let $\kappa$ denote the counting measure on $D$, then
+\[
+\frac{d\L_X}{d\kappa} = \P(X=x), \quad x\in D,
+\]
+where $\frac{d\L_X}{d\kappa}$ is the \textbf{probability mass function} of $X$.
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+\begin{proposition}
+If $\frac{d\nu}{d\mu}$ exists, then $\nu\ll\mu$.
+\end{proposition}
+
+\begin{proof}
+$\frac{d\nu}{d\mu}$ exists means that
+\[
+\int f(x) \nu(dx) = \int f(x) p(x)\mu(dx).
+\]
+
+Let $f(x)=\mathbb{1}_A$, then
+\[
+\nu(A) = \int \mathbb{1}_A(x) p(x) \mu(dx).
+\]
+
+Hence $\mu(A)=0$ implies the integral is $0$ a.e, hence $\nu\ll\mu$.
+\end{proof}
+
+
+\begin{proposition}
+\label{prop:C1Q9}
+Suppose $\frac{d\nu}{d\mu}$ exists, $\mu$ is $\sigma$-finite. Then
+\begin{itemize}
+\item[1] $\nu$ is $\sigma$-finite iff $\frac{d\nu}{d\mu}<\infty$ $\mu$-a.e;
+\item[2] $\mu\ll\nu$ iff $\frac{d\nu}{d\mu} >0$ %\mu$-a.e.
+\end{itemize}
+\end{proposition}
+
+
+
+First proof: End of chapter exercise ($9$).
+
+\begin{proof}[Second proof]
+Assume $\mu\ll\nu$, let $A_0 = \{x: p(x)=0\}$, then
+\[
+\nu(A) = \int \mathbb{1}_{A_0}(x) p(x)\mu(dx) = 0
+\]
+implies $\mu(A_0)=0$, i.e., $p(x)>0$ $\mu$-a.e, suppose $p(x)>0$ $\mu$-a.e, then for any $A$ with $\nu(A)=0$,
+\[
+\int \mathbb{1}_{A}(x) p(x) \mu(dx)=\nu(A)=0.
+\]
+
+Hence $\mu(A)=0$.
+\end{proof}
+
+\begin{proposition}
+Let $\nu,\mu,\lambda$ be measures on $(E,\EE)$, $f,g\in m\EE_+$, define
+\[
+(f\nu+f\mu)(A) = \int_A f(x) \nu(dx)+\int_A g(x)\mu(dx).
+\]
+
+If $\frac{d\nu}{d\lambda},\frac{d\mu}{d\lambda}$ exist, then so is $\frac{df\nu+g\mu}{d\lambda}$, and
+\[
+\frac{d(f\nu+g\mu)}{d\lambda} = f\frac{d\nu}{d\lambda}+g\frac{d\mu}{d\lambda} \quad \text{$\lambda$-a.e}.
+\]
+\end{proposition}
+
+\begin{proof}
+For any $h(x) \in m\EE_+$, we can show that
+\[
+(f\nu+g\mu)(h) = \int h(x) f(x) \nu(dx)+\int f(x) g(x)\mu(dx).
+\]
+
+By the existence of Radon-Nikodym derivative and linearity of integration,
+\begin{align*}
+(f\nu+g\mu)(h) &= \int h(x) f(x) \frac{d\nu}{d\lambda}\lambda(dx) + \int h(x) g(x) \frac{d\mu}{d\lambda}\lambda(dx)\\
+&=\int h(x)\left( f(x)\frac{d\nu}{d\lambda} + g(x)\frac{d\mu}{d\lambda} \right)\lambda(dx),
+\end{align*}
+hence the Radon-Nikodym derivative is $p = \frac{df\nu+g\mu}{d\lambda}$,
+\end{proof}
+
+
+\begin{proposition}[\textbf{Chain Rule}]
+If $\frac{d\nu}{d\mu},\frac{d\mu}{d\lambda}$ exist, then so is $\frac{d\nu}{d\lambda}$ and
+\[
+\frac{d\nu}{d\lambda} = \frac{d\nu}{d\mu} \frac{d\mu}{d\lambda} \quad \text{$\lambda$-a.e}.
+\]
+\end{proposition}
+
+\begin{proof}
+For any $f\in m\EE_+$, 
+\[
+\nu(f) = \int f(x) \nu(dx) = \int f(x) \frac{d\nu}{d\mu}(x)\mu(dx) = \int f(x) \frac{d\nu}{d\mu} \frac{d\mu}{d\lambda}(x) \lambda(dx),
+\]
+hence $\nu(f) = \lambda(pf)$ where
+\[
+p(x) = \frac{d\nu}{d\mu}\frac{d\mu}{d\lambda} = \frac{d\nu}{d\lambda}.
+\]
+\end{proof}
+
+
+\begin{proposition}
+Suppose $\mu$ is $\sigma$-finite, $\frac{d\nu}{d\mu},\frac{d\mu}{d\nu}$ exist, then
+\[
+\frac{d\mu}{d\nu} = \frac{1}{\frac{d\nu}{d\mu}} \quad\text{ $\mu$ a.e and $\nu$ a.e}.
+\]
+\end{proposition}
+
+\begin{proof}
+For any $f\in m\EE_+$, we have
+\[
+\int f(x) \mu(dx) \int f(x) \frac{d\mu}{d\nu} \nu(dx) = \int f(x) \frac{d\mu}{d\nu} \frac{d\nu}{d\mu} \mu(dx),
+\]
+hence $\frac{d\mu}{d\nu}\frac{d\nu}{d\mu} = 1$ $\mu$-a.e. Since $\frac{d\nu}{d\mu}$ exists, $\nu\ll\mu$, it also holds for $\nu$-a.e.
+\end{proof}
+
+\begin{proposition}
+If $\frac{d\nu}{d\mu}$ exists, and $\mu,\nu$ are $\sigma$-finite, then
+\[
+\frac{d\nu}{d(\nu+\mu)} = \frac{\frac{d\nu}{d\mu}}{\frac{d\nu}{d\mu}+1}, \quad (\mu+\nu) \text{ a.e}.
+\]
+\end{proposition}
+
+\begin{proof}
+For all $f \in m\EE_+$,
+\[
+\nu(f) = \int f(x) \nu(dx) = \int f(x) \cdot\frac{d\nu}{d\mu} \mu(dx).
+\]
+
+Since both $\mu,\nu$ are $\sigma$-finite, hence $\frac{d\nu}{d\mu} <\infty$ a.e, so $\frac{1}{1+\frac{d\nu}{d\mu}}$ exists, and
+\begin{align*}
+\int f(x)\cdot\frac{d\nu}{d\mu} \mu(dx) &= \int f(x) \frac{\frac{d\nu}{d\mu}}{\frac{d\nu}{d\mu}+1} \left( \frac{d\nu}{d\mu}+1 \right) \mu(dx)\\
+&=\int f(x) p(x) \mu(dx) + \int f(x) p(x) \nu(dx)\\
+&=\int f(x)p(x)(\mu+\nu)(dx),
+\end{align*}
+where 
+\[
+p(x)=\frac{d\nu}{d(\nu+\mu)} = \frac{\frac{d\nu}{d\mu}}{\frac{d\nu}{d\mu}+1}
+\]
+is the Radon-Nikodym derivative of $\nu$ with respect to $\nu+\mu$.
+\end{proof}
+
+
+
+
+\subsection{Kernels}
+
+\begin{definition}
+Given two measurable spaces $(E,\EE), (F,\F)$, a mapping $K: E \times \F \to \overline{\mathbb{R}}_+$ is called a \textbf{transition kernel} (or simply kernel) from $(E,\EE)$ into $(F,\F)$, if
+\begin{itemize}
+\item The mapping $x \mapsto K(x,B)$ is $\EE$ measurable for all $B \in \F$;
+\item The mapping $B \mapsto K(x,B)$ is a measure on $(F,\F)$ for all $x\in E$. We have
+\[
+K(x,B) = \int K(x,dy) \mathbb{1}_B.
+\]
+\end{itemize}
+\end{definition}
+
+We sometimes denote $\mu_x(B):=K(x,B)$ as the measure on $(F,\F)$ depending on $x$. Then since $K(x,B)$ is a measure on $(F,\F)$, we may define the integral of $f \in m\F_+$ with respect to $K$ as $Kf$, or $\mu_x(f)$.
+
+\begin{proposition}
+\label{prop: 1.7.1}
+Given a measurable function $f \in m\F_+$, and a transition kernel $K$ from $(E,\EE)$ into $(F,\F)$, then
+\[
+Kf(x) := \mu_x(f)(x) = \int_F f(y) \mu_x(dy) = \int_F K(x,dy)f(y)
+\]
+is $\EE_+$ measurable.
+\end{proposition}
+
+\begin{proof}
+Since $f \in m\F_+$ is measurable, then we can find a sequence of positive simple functions $\{ f_n \}\subset m\F_+$ such that $f_n \nearrow f$. Then
+\[
+\int_F K(x,dy) f(y) = \int_F \lim_{n\to\infty} K(x,dy) \cdot f_n(y)=\lim_{n\to\infty} \int_F K(x,dy) \cdot f_n(y),
+\]
+by monotone convergence theorem. Write $f_n(y) = \sum a_{n_i} \mathbb{1}_{A_{n_i}}$, then by linearity of integral over finite sum, we have
+\[
+\int_F K(x,dy) f(y) = \lim_{n\to\infty} \sum a_{n_i} \int_F K(x,dy) \cdot \mathbb{1}_{A_{n_i}}:= \lim_{n\to\infty} \sum a_{n_i} K(x, A_{n_i}).
+\]
+
+Since $K$ is a kernel, so for each fixed $A_{n_i}$, the map $x \mapsto K(x,A_{n_i})$ is $\EE_+$ measurable, hence so is its limit.
+\end{proof}
+
+\begin{proposition}
+\label{prop: 1.7.2}
+Given a transition kernel $K$ from $(E,\EE)$ into $(F,\F)$, then for every measure $\mu$ on $(E,\EE)$ and any $B \in \F$,
+\[
+\mu K(B) := \int_E \mu(dx) K(x,B)
+\]
+defines a measure $\mu K$ on $(F,\F)$. 
+\end{proposition}
+
+\begin{proof}
+Note that for a fixed $x$, $K(x,B)$ is a measure on $(F,\F)$, so $K(x,\varnothing)=0$, and $K(x,B)\geq 0$ for all $B \in \F$. Hence
+\[
+\mu K(\varnothing) = \int \mu(dx) \cdot 0 \equiv 0,
+\]
+and $\mu K(B) \geq 0$ by non-negativity of measures. Let $\{ B_n\}_{n=1}^\infty$ be a sequence of disjoint sets in $\F$, then since $K(x,B)$ is a measure, we have that
+\begin{align*}
+\mu K\left( \bigcup_{n=1}^\infty B_n \right) &= \int \mu(dx)  \sum_{n=1}^\infty K(x,B_n).
+\end{align*}
+
+Let $f_n = \sum_{i=1}^n K(x,B_i)$, by non-negativity of $K$, $f_n$ is positive, and furthermore $f_n \nearrow f:=\sum_{n=1}^\infty K(x,B_n)$. So by monotone convergence theorem,
+\[
+\int \mu(dx) \cdot\lim_{n\to\infty} \sum_{i=1}^n K(x,B_i) = \lim_{n\to\infty} \sum_{i=1}^n \int \mu(dx) K(x,B_i) \equiv \sum_{n=1}^\infty \int \mu(dx)K(x,B_n).
+\]
+
+Hence $K(x,B)$ is a measure on $(F,\F)$.
+\end{proof}
+
+For any $f \in m\F_+$, in fact
+\[
+\mu K(f) = \mu(Kf) =\int \mu(dx) K(x,dy) f(y) =  \int_E \mu(dx) \int_F K(x,dy) f(y).
+\]
+
+The composition of kernels is again a kernel.
+
+
+\begin{proposition}
+\label{prop:1.7.3}
+Let $K$ be a kernel from $E$ to $F$, $L$ be a kernel from $F$ to $G$, then $KL$ is a kernel from $E$ to $G$ defined by
+\[
+KL(x,B) = \int K(x,dy) L(y,B), \quad\forall x \in E, B \in\mathcal{G}.
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to verify that $x \mapsto KL(x,B)$ is $\EE_+$ measurable and $B \mapsto KL(x,B)$ is a measure on $(G,\mathcal{G})$. The proofs for those two cases are almost identical to Proposition~\ref{prop: 1.7.1} and \ref{prop: 1.7.2}.
+\end{proof}
+
+
+
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark}. Transition kernels can be used to define conditional distribution. Suppose $(\Omega, \F,\P)$ is the probability space, and let $X:\Omega \to E, Y :\Omega \to H$ be two random variables, $(E,\EE),(H,\mathcal{H})$ be two measurable spaces. We are interested in the conditional distribution of $Y$ given $X$. In fact, if we define
+\[
+K(x,B) = \P(Y \in B | X=x),
+\]
+where $x\in E, B \in \mathcal{H}$, then $K$ is indeed a kernel from $(E,\EE)$ to $(H,\mathcal{H})$. Define a measure $\mu$ on $(E,\EE)$ as
+\[
+\mu(A) = \P(X \in A), \quad\forall A \in \EE,
+\]
+then using Proposition~\ref{prop: 1.7.2}, we have for all $B \in\mathcal{H}$,
+\[
+\mu K(B) = \int_E \mu(dx) K(x,B) = \int_E \P(dx) \P(Y \in B | X=x) \equiv \P(Y \in B).
+\]
+
+So $\mu K$ can be viewed as the marginal distribution of $Y$. Furthermore, for all $\mathcal{H}_+$ measurable functions $f$,
+\[
+K f(x) := \int K(x,dy) f(y) = \int \P_{Y|X=x}(dy) f(y) \equiv \mathbb{E}[f(Y) | X=x],
+\]
+which is the conditional expectation of $f(Y)$ given $X=x$. Finally, we already know that $\mu K$ is the marginal density of $Y$, so
+\[
+(\mu K)f := \int f(y) \P_Y(dy) = \mathbb{E}[f(Y)],
+\]
+on the other hand,
+\[
+\mu(Kf) = \int \mu(dx) Kf(x) = \int \P_X(dx) \mathbb{E}[f(Y)|X=x] = \mathbb{E}_X[\mathbb{E}[f(Y)|X]] \equiv \mathbb{E}[f(Y)].
+\]
+
+Hence we have $\mu(Kf) = (\mu K)f$, and the latter is also known as the law of total expectation.
+\end{tcolorbox}
+
+At the end of this section, we give a definition for different kernels, just like we classify finite, $\sigma$-finite, $\Sigma$-finite measures.
+
+\begin{definition}
+Let $K$ be a (transition) kernel from $(E,\EE)$ to $(F,\F)$. Then 
+\begin{itemize}
+\item $K$ is a \textbf{probability kernel} if $\forall x \in E$, $K(x,F)=1$;
+\item $K$ is \textbf{finite}, if $K(x,F)<\infty, \forall x \in E$;
+\item $K$ is \textbf{bounded}, if $\sup_{x\in E} K(x,F)<\infty$;
+\item $K$ is \textbf{$\sigma$-finite}, if the measure $B \mapsto K(x,B)$ is $\sigma$-finite;
+\item $K$ is \textbf{$\sigma$-bounded}, if there exists a partition of $F$, denote as $\{ F_n\}$ such that $\sup_{x\in E} K(x,F_n) <\infty, \forall n$;
+\item $K$ is \textbf{$\Sigma$-finite}, if $K=\sum_n K_n$ for some finite kernels $K_n$;
+\item $K$ is \textbf{$\Sigma$-bounded}, if $K = \sum_n K_n$ for some bounded kernels $K_n$.
+\end{itemize}
+\end{definition}
+
+\subsection{Product spaces}
+
+\begin{definition}
+Let $(E,\EE),(F,\F)$ be measurable spaces, $A\subset E, B \subset F$, we write
+\[
+A \times B := \{(x,y)| x \in A, y \in B\},
+\]
+and $A \times B$ is called the \textbf{product} of $A$ and $B$. If $A \in \EE, B \in \F$, $A \times B$ is called a \textbf{measurable rectangle}, and we define a \textbf{product $\sigma$-algebra} on $E\times F$ by $\EE \otimes F$, such that
+\begin{align*}
+\EE \otimes \F &:= \sigma \{ \text{collection of all measurable rectangles on $E \times F$} \}\\
+&=\sigma\{ A\times B : A \in \EE, B \in \F\}.
+\end{align*}
+\end{definition}
+
+
+The measurable space $(E\times F, \EE \otimes \F)$ is called the product space of $(E,\EE)$ and $(F,\F)$. Also note that the collections of rectangles is a generating $p$-system. Simply because if $A_1\times B_1, A_2\times B_2 \in \EE\otimes\F$, then
+\[
+(A_1\times B_1)\cap(A_2\times B_2) = (A_1\cap A_2)\times(B_1\cap B_2)\in\EE\otimes\F.
+\]
+
+\begin{proposition}[\textbf{Coordinate projections}]
+Let $(E,\EE),(F,\F)$ be measurable spaces. Define the coordinate projections by
+\[
+\pi_1 : E\times F \to E, \quad \pi_1(x,y)=x,
+\]
+and
+\[
+\pi_2 : E\times F \to F, \quad \pi_2(x,y)=y.
+\]
+Then $\EE\otimes\F$ is the smallest $\sigma$-algebra for which both $\pi_1,\pi_2$ are measurable. In particular, $\EE\otimes\F = \sigma(\pi_1,\pi_2)$.
+\end{proposition}
+
+\begin{proof}
+By definition, for every $A\in \EE, B\in\F$,
+\[
+\pi^{-1}_1(A) = A\times F,\quad \pi_2^{-1}(B) = E\times B,
+\]
+hence $\sigma(\pi_1,\pi_2)\subset\EE\otimes\F$. On the other hand, let $A\times B \in \EE\otimes\F$, then
+\[
+A\times B = \pi_1^{-1}(A) \cap \pi^{-1}_{2}(B) \in \sigma(\pi_1,\pi_2).
+\]
+\end{proof}
+
+\begin{corollary}
+Let $(\Omega,\H)$ be a measurable space. $X:\Omega \to E$ and $Y:\Omega\to F$ be two functions. Then
+\[
+(X,Y) :\Omega \to E\times F
+\]
+is measurable if and only if $X, Y$ are measurable.
+\end{corollary}
+
+We may also define the product Borel $\sigma$-algebra. Recall that for a topological space $(E,\tau)$, the Borel $\sigma$-algebra on $E$ is defined as $\B(E):=\sigma(\tau)$. What if we want to define the $\sigma$ algebra on a product of topological (or metric) spaces? 
+
+\begin{proposition}
+If $E,F$ are separable metric spaces, then
+\[
+\B(E)\otimes\B(F) =\B(E\times\F).
+\]
+\end{proposition}
+
+
+
+As an immediate consequence,
+\[
+\B(\R^d) = \underbrace{\B(\R)\otimes\cdots\otimes\B(\R)}_\text{$d$ times}.
+\]
+
+
+
+
+
+
+Now suppose we have a function $f(x,y) : E \times F \to \mathbb{R}$, we say $f$ is \textbf{jointly measurable} if it is $\EE \otimes \F$ measurable, denote as $f\in m(\EE\otimes\F)$,  if $f^{-1}(B) \in \EE \otimes \F$, for any $B \in \mathcal{B}({\mathbb{R}})$. It is said to be \textbf{separately measurable} if $x\mapsto f(x,y)$ is $\EE$ measurable and $y\mapsto f(x,y)$ is $\F$ measurable.\\
+
+
+
+If $f$ is $\EE \otimes \F$ measurable, then $x \mapsto f(x,y)$ is measurable in $(E,\EE)$, and $y \mapsto f(x,y)$ is measurable in $(F,\F)$. That is, \textbf{joint measurability with respect to the product $\sigma$ implies separate measurability with respect to the coordinate $\sigma$-algebra}. Note that the converse is not true. A construction is done by Sierpiński under the \textbf{continuum hypothesis} (CH).
+
+\begin{example}
+Let $A \subset\mathbb{R}$ be a non-Borel set. That is, $A \notin \B(\R)$ (using the axiom of choice (AC), such non-measurable set exists, for example the Vitali set). Define $M:=\{(x,x): x\in A\}$, and let $f=\mathbb{1}_M$. For every fixed $x_0 \in\mathbb{R}$,
+\[
+f(x_0,y) :=\begin{cases} \mathbb{1}_{\{x\}}(y) & \text{ if $x\in A$}\\ 0 &\text{ if $x\notin A$}
+\end{cases}.
+\]
+
+Then $f$ is separately measurable, but not jointly Borel measurable.
+\end{example}
+
+\begin{proposition}
+Let $(E,\EE),(F,\F)$ be two measurable spaces, let $f:E\times F \to \mathbb{R}$ be $\EE\otimes\F$ measurable, then
+\begin{itemize}
+\item[\romannumeral 1] $\forall x_0 \in E$ fixed, the function $y \mapsto f(x_0,y)$ is $\F$ measurable;
+\item[\romannumeral 2] $\forall y_0 \in F$ fixed, the function $x \mapsto f(x,y_0)$ is $\EE$ measurable.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+We proceed with monotone class theorem. Let
+\[
+\mathcal{H} := \big\{ f \in m(\EE\otimes\F) : \text{\romannumeral 1, \romannumeral 2\hspace{0.2cm} hold for $f$}\big\}.
+\]
+
+We start by verifying $\mathcal{H}$ is a monotone class. First $\mathcal{H}$ is a vector space, and obviously $1 \in\mathcal{H}$. Also if $\{ f_n\} \subset\mathcal{H}$ and $f_n \nearrow f$, then we know $f\in\mathcal{H}$ since the limit of measurable functions is measurable. Next define
+\[
+\mathcal{I} := \{ A \times B : A \in \EE, B \in \F \}
+\]
+then it is easy to see that $\mathcal{I}$ is a $p$-system generating $\EE\otimes\F$. Suppose $M = A\times B \in\mathcal{I}$, then we claim that the indicator function $\mathbb{1}_M(x,y) \in \mathcal{H}$, because
+\[
+\mathbb{1}_M(x,y) = \mathbb{1}_{A\times B}(x,y) = \mathbb{1}_A(x)\cdot\mathbb{1}_B(y),
+\]
+so by monotone class theorem, $\mathcal{H}$ contains the $\sigma$ algebra generated by $\EE\times\F$ measurable functions, hence $\mathcal{H}$ contains all $\EE\times\F$ measurable functions.
+\end{proof}
+
+
+Suppose $(E,\EE),(F,\F)$ be two measurable spaces, $\mu,\nu$ are \textbf{finite} measures on $(E,\EE),(F,\F)$ respectively. Given a $\EE\otimes \F$ measurable function $f: E\times F\to\mathbb{R}$, we define the following two functions:
+\begin{itemize}
+\item[1] For $x \in E$, define the integral where we integrate the second coordinate out:
+\[
+M_x = I_1^f(x):=\int_F f(x,y)\nu(dy);
+\]
+and $M_x$ is also called the \textbf{$x$-section of $M$};
+\item[2] For $y\in F$, define the integral where we integrate the first coordinate out:
+\[
+M^y = I_2^f(y) := \int_E f(x,y) \mu(dx).
+\]
+and $M^y$ is also called the \textbf{$y$-section of $M$}.
+\end{itemize}
+
+The Fubini theorem states that, under certain conditions we can interchange the order of integration. The goal of this section is to establish this result.
+
+\begin{proposition}
+Suppose $f \in m(\EE\otimes\F)$ and $f$ is bounded (we also denote $f \in b(\EE\otimes\F)$ as bounded and measurable functions), then $M_x\in b\EE, M^y \in b\F$. Moreover,
+\[
+\int_E M_x \mu(dx) \overset{(*)}{=} \int_F M^y\nu(dy).
+\]
+
+That is, the order of integration does not matter:
+\[
+\int_E\left(\int_F f(x,y) \nu(dy)\right)\mu(dx) = \int_F\left(\int_E f(x,y)\mu(dx)\right)\nu(dy).
+\]
+\end{proposition}
+
+\begin{proof}
+The proof again relies on monotone class theorem. Define
+\[
+\mathcal{H} := \{ f \in b(\EE\otimes\F) : M_x,M^y \in b(\EE\otimes\F),  \text{ (*) also holds for $f$} \}.
+\]
+
+It is straightforward to verify that $\mathcal{H}$ is a monotone class. 
+
+
+
+
+Let $M = A\times B$ where $A \in \EE, B\in\F$, then
+$
+\mathbb{1}_M(x,y) = \mathbb{1}_A(x)\cdot\mathbb{1}_B(y).
+$ Hence for all $x \in E$:
+\[
+M_x = I_1^{\mathbb{1}_M}(x) = \int_F \mathbb{1}_{M}(x,y)\nu(dy) = \mathbb{1}_A(x)\nu(B)
+\]
+and for all $y\in F$:
+\[
+M_y = I_2^{\mathbb{1}_M}(x,y) = \int_E \mathbb{1}_M(x,y) \mu(dx) = \mathbb{1}_B(y) \mu(A).
+\]
+
+Hence $\mathbb{1}_M(x,y) \in\mathcal{H}$, and by monotone class theorem it holds for all functions in $\mathcal{H}$.
+\end{proof}
+
+
+
+
+\begin{theorem}[\textbf{Existence and uniqueness of product measure}]
+Let $(E,\EE,\mu)$, $(F,\F,\nu)$ be measurable spaces and assume $\mu,\nu$ are finite. Then there exists a unique measure $\lambda = \mu\otimes\nu$ on the product space $(E\times F,\EE\otimes\F)$ such that
+\[
+\lambda(A\times B) = \mu(A)\nu(B)
+\]
+for every $A\in\EE, B\in\F$. Moreover for every $M \in \EE\otimes\F$,
+\[
+\lambda(M) = \int_E \nu(M_x) \mu(dx) = \int_F \mu(M^y) \nu(dy).
+\]
+\end{theorem}
+
+\begin{proof}
+For every $M\in\EE\otimes\F$, define
+\[
+\lambda(M) :=\int_E\left(\int_F\mathbb{1}_M(x,y) \nu(dy)\right)\mu(dx)=\int_E \nu(M_x) \mu(dx).
+\]
+
+By construction, $\lambda(\varnothing)=0$. Let $\{M_n\}_{n=1}^\infty \subset \EE\otimes\F$ be a sequence of disjoint sets, then by countable additivity and monotone convergence theorem, we have
+\[
+\lambda\left(\bigcup_{n=1}^\infty M_n\right) = \int_E \nu\left(\bigcup_{n=1}^\infty (M_n)_x \right)\mu(dx) = \int_E\sum_{n=1}^\infty \nu((M_n)_x) \mu(dx) = \sum_{n=1}^\infty \lambda(M_n).
+\]
+
+Thus $\lambda$ is a measure on $(E\times F,\EE\otimes\F)$. For every measurable rectangle $A\times B \in \EE\otimes\F$,
+\[
+\lambda(A\times B) = \int_E\mathbb{1}_A(x)\nu(B)\mu(dx) = \mu(A)\nu(B),
+\]
+and the uniqueness follows from monotone class theorem for measures, since measurable rectangles form a $p$-system generating $\EE\otimes\F$ and contains $E\times F$.
+\end{proof}
+
+\begin{definition}
+Let $(E,\EE,\mu),(F,\F,\nu)$ be two measure spaces. Given a measurable function $f:E\times F\to\overline{\R}$, define its \textbf{sections} by
+\[
+f_x: F\to\overline{\R},\quad f_x(y) := f(x,y),
+\]
+and
+\[
+f^y : E\to\overline{\R},\quad f^y(x) := f(x,y).
+\]
+\end{definition}
+
+Hence, if $f(x,y)$ is measurable then $f_x$ is $\F$ measurable and $f^y$ is $\EE$ measurable. In particular, if $f=\mathbb{1}_M$ for some $M\in\EE\otimes\F$, then
+\[
+(\mathbb{1}_M)_x=\mathbb{1}_{M_x};\quad (\mathbb{1}_M)_y = \mathbb{1}_{M_y}.
+\]
+
+
+\begin{theorem}[\textbf{Tonelli's theorem}]
+\label{thm:tonelli}
+Let $(E,\EE,\mu),(F,\F,\nu)$ be two measure spaces and assume $\mu,\nu$ are both finite. Suppose $f \in m(\EE\otimes\F)_+$. Then
+\begin{itemize}
+\item[1] The mapping $x\mapsto \nu(f_x)$ is $\EE$ measurable;
+\item[2] The mapping $y\mapsto \mu(f^y)$ is $\F$ measurable;
+\item[3] We have
+\[
+\int_{E\times F} f(x,y) d(\mu\otimes\nu)(x,y) = \int_E\left(\int_F f(x,y)\nu(dy)\right)\mu(dx) = \int_F\left(\int_E f(x,y)\mu(dx)\right)\nu(dy).
+\]
+\end{itemize}
+\end{theorem}
+
+\begin{tcolorbox}
+\textbf{Remark.} Tonelli's theorem does not require the integrability of $f$, hence all three integrals above may equal to $\infty$.
+\end{tcolorbox}
+
+\begin{proof}
+First suppose $f$ is simple. That is, $f=\mathbb{1}_M$ where $M\in\EE\otimes \F$. Then
+\[
+\nu(f_x) = \nu(M_x),\quad \mu(f^y) = \mu(M^y)
+\]
+hence 1,2 automatically hold. Similarly,
+\[
+(\mu\otimes \nu)(M) =\int_E \nu(M_x)dx = \int_F\mu(M^y)\nu(dy).
+\]
+
+Now suppose $f=\sum_{i=1}^n a_i \mathbb{1}_{M_i}$ where $a_i\geq 0, M_i \in \EE\otimes\F$, then the desired results hold by linearity of integral.
+
+Finally let $f\in m(\EE\otimes\F)_+$, then approximate $f$ by a sequence of increasing simple functions, and apply monotone convergence theorem.
+\end{proof}
+
+Fubini's theorem generalises the idea to integrable functions. But before that we need to make one remark.
+
+\begin{theorem}[\textbf{Fubini's theorem}]
+\label{thm:fubini}
+Let $(E,\EE,\mu), (F,\F,\nu)$ be measure spaces and assume $\mu,\nu$ are both finite. Suppose $f \in L^1(\mu\otimes\nu)$, then
+\begin{itemize}
+\item[1] $f_x \in L^1(\nu)$ for $\mu$-a.e.;
+\item[2] $f^y \in L^1(\mu)$ for $\nu$-a.e.;
+\item[3] The mappings $x\mapsto \nu(f_x)$ and $y\mapsto\mu(f^y)$ are defined almost everywhere and integrable, that is:
+\[
+\int_{E\times F} f(x,y) d(\mu\otimes\nu)(x,y) = \int_E\left(\int_F f(x,y)\nu(dy)\right)\mu(dx) = \int_F\left(\int_E f(x,y)\mu(dx)\right)\nu(dy).
+\]
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Since $f\in L^1(\mu\otimes\nu)$, hence $(\mu\otimes\nu)(|f|)<\infty$. Applying Tonelli's theorem to $|f|$ yields
+\[
+\int_{E\times F} |f| d(\mu\otimes\nu) = \int_E \nu(|f_x|)\mu(dx) = \int_F \mu(|f^y|) \nu(dy) <\infty,
+\]
+hence $\nu(|f_x|), \mu(|f_y|)<\infty$ a.e., which proves 1 and 2. Apply Tonelli's theorem to $f^+$ and $f^-$, the mapping
+\[
+x\mapsto \nu(f_x) = \nu((f^+)_x) - \nu((f^-)_x)
+\]
+is measurable almost everywhere (exclude the case when both quantity equal $\infty$). By triangle inequality,
+\[
+\int_E |\nu(f_x)|\mu(dx) \leq \int_E \nu(|f_x|)\mu(dx) = \int_{E\times F} |f| d(\mu\otimes\nu)<\infty,
+\]
+so $f_x\in L^1(\mu)$. Similarly one can show $f^y \in L^1(\nu)$. Finally by linearity of integral and Tonelli's theorem,
+\begin{align*}
+\int_{E\times F} f d(\mu\otimes\nu) &= \int_{E\times F} f^+ d(\mu\otimes\nu) - \int f^- d(\mu\otimes\nu)\\
+&=\int_E \nu((f^+)_x) \mu(dx) - \int_E \nu((f^-)_x)\mu(dx)\\
+&=\int_E \nu(f)\mu(dx),
+\end{align*}
+and the other equality follows by symmetry.
+\end{proof}
+
+Note that Tonelli's theorem and Fubini's theorem can be extended to $\sigma$-finite measures. See the end of chapter exercise for more detail.
+
+\begin{tcolorbox}
+\textbf{Remark.} An application of Fubini-Tonelli theorem on discrete measures is the interchangeability of sums. Consider the counting measure on $\mathbb{N}$ and apply the $\sigma$-finite version of Fubini-Tonelli theorem, we have:
+\begin{itemize}
+\item (\textbf{Tonelli's theorem}) If $a_{ij}\geq 0$ for all $i,j\in\mathbb{N}$, then
+\[
+\sum_{i=1}^\infty\sum_{j=1}^\infty a_{ij} = \sum_{j=1}^\infty\sum_{i=1}^\infty a_{ij};
+\]
+\item (\textbf{Fubini's theorem}) If $\sum_{i=1}^\infty\sum_{j=1}^\infty |a_{ij}|<\infty$, then
+\[
+\sum_{i=1}^\infty\sum_{j=1}^\infty a_{ij} = \sum_{j=1}^\infty\sum_{i=1}^\infty a_{ij}.
+\]
+\end{itemize}
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+\subsection{Decomposition of measures}
+\label{sec:1.9}
+
+This section generalises the definition of measures we saw previously. We start by defining \textbf{signed measures}, where we allow the measure to assign negative numbers to a set.
+
+\begin{definition}
+Let $(X,\mathcal{M})$ be a measurable space, then $\nu : \mathcal{M} \to [-\infty,\infty]$ is a \textbf{signed measure} if
+\begin{itemize}
+\item[1] $\nu(\varnothing) = 0$;
+\item[2] The range of $\nu$ is $\mathbb{R} \setminus \{ \infty\}$ or $\mathbb{R} \setminus \{ -\infty \}$, but not both;
+\item[3] For a sequence of disjoint sets $\{ E_n \}_{n=1}^{\infty} \subset \mathcal{M}$, we have
+\[
+\nu \left( \bigcup_{n=1}^{\infty} E_n \right) = \sum_{n=1}^{\infty} \nu(E_n).
+\]
+\end{itemize}
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.}
+\begin{itemize}
+\item For simplicity, we will assume the signed measure does not take the value $-\infty$. That is, $\nu: \mathcal{M} \to (-\infty,\infty]$;
+\item Based on countable additivity, if $\nu(\bigcup_n E_n) <\infty$, then $\sum_n \nu(E_n)$ converges absolutely;
+\item Signed measures also satisfy some properties of a regular measure, for example, continuity from above and below. 
+\end{itemize}
+\end{tcolorbox}
+
+\begin{definition}
+Let $\nu:\mathcal{M} \to (-\infty,\infty]$ be a signed measure on $(X,\mathcal{M})$. 
+\begin{itemize}
+\item[1] A set $E \in \mathcal{M}$ is said to be \textbf{positive}, denote as $E \geq 0$, if for all measurable $F \subset E$ (that is, $F \in\M$), we have $\nu(F)\geq 0$;
+\item[2] A set $E \in \mathcal{M}$ is said to be \textbf{negative}, denote as $E \leq 0$, if for all measurable $F \subset E$ (that is, $F \in\M$), we have $\nu(F)\leq 0$.
+\end{itemize}
+\end{definition}
+
+Further, we say $E \in \M$ is \textbf{null} if $\nu(F)=0$ for all measurable $F \subset E$. Our first theorem on signed measures is as follow:
+
+\begin{theorem}[\textbf{Hahn decomposition theorem}]
+Let $\nu:\M \to (-\infty,\infty]$ be a signed measure on $(X,\M)$. Then there exists a unique positive set $P \geq 0$, and a unique negative set $N \leq 0$, where $P,N \in\M$ such that
+\[
+X= P \cup N,\quad\text{ and $P\cap N=\varnothing$}.
+\]
+\end{theorem}
+
+\begin{definition}
+Let $\nu,\mu:\M \to (-\infty,\infty]$ be two signed measures on $(X,\M)$. We say $\nu$ is \textbf{singular} with respect to $\mu$, written as $\nu \perp \mu$, if there exists measurable sets $E,F \in \M$ such that $E\cup F=X$, $\nu(E)=0,\mu(F)=0$.
+\end{definition}
+
+\begin{theorem}[\textbf{Jordan decomposition theorem}]
+Let $\nu:\M \to(-\infty,\infty]$ be a signed measure on $(X,\M)$. Then there exists unique standard measures $\nu^+,\nu^- : \M \to [0,\infty]$ on $(X,\M)$ such that
+\[
+\nu := \nu^+ - \nu^-, \quad \nu^+ \perp \nu^-.
+\]
+\end{theorem}
+
+\begin{proof}
+By Hahn decomposition theorem, there exists unique $P\geq 0, N\leq 0$ such that $P,N \in\M$, $P \cup N = X, P \cap N = \varnothing$. For all $E \in \M$, define
+\[
+\nu^+(E) := \nu(E \cap P); \quad v^-(E):=-\nu(E\cap N).
+\]
+
+By construction, $\nu^+,\nu^-$ are both standard measures (in the sense that $\nu^+,\nu^- : \M \to [0,\infty]$), and $\nu^+ \perp \nu^-$. Therefore 
+\[
+\nu(E) = \nu(E\cap P) + \nu(E\cap N) = \nu^+(E) - \nu^-(E),
+\]
+as desired.
+\end{proof}
+
+With this decomposition in mind, we can define integrability with respect to a signed measure.
+
+\begin{definition}
+Let $\nu:\M \to (-\infty,\infty]$ be a signed measure on $(X,\M)$. A function $f: X \to \mathbb{R}$ is integrable with respect to $\nu$, denote as $f\in L^1(\nu)$, if $f \in L^1(\nu^+)\cap L^1(\mu^-)$. That is,
+\[
+\int_X fd\nu = \int_X f d\nu^+ - \int_X fd\nu^-<\infty
+\]
+where both $\nu^+(f),\mu^-(f)<\infty$.
+\end{definition}
+
+We next define absolute continuity of signed measures. Their definition is the same as regular measures:
+
+\begin{definition}
+Let $\nu,\mu: \M \to (-\infty,\infty]$ be two signed measures on $(X,\M)$. We say $\nu$ is \textbf{absolutely continuous} with respect to $\mu$, denote as $\nu\ll\mu$, if $\mu(E)=0$ implies $\nu(E)=0$ for all $E\in\M$.
+\end{definition}
+
+The goal of this section is to establish a proof of Radon Nikodym theorem. Note that the theorem below is still not the most generalised version, but for the purpose of this note it is more than enough to know the one below. The result can be extended to general signed measures (see end of chapter exercises).
+
+\begin{theorem}[\textbf{Lebesgue-Radon-Nikodym theorem, LRN 1}]
+\label{thm:RN}
+Let $\nu,\mu:\M\to[0,\infty)$ be two finite measures on $(X,\M)$. Then 
+\begin{itemize}
+\item[1] There exist  unique finite measures $\lambda,\rho:\M\to[0,\infty)$ such that
+\[
+\mu \perp \lambda,\quad \rho\ll\mu,\quad \nu=\rho+\lambda;
+\]
+\item[2] There exists a unique (up to $\mu$-almost everywhere equivalence) non-negative function $f:X\to\mathbb{R}^+$ with $f \in L^1(\mu)$ such that $f=\frac{d\rho}{d\mu}$, i.e.,
+\[
+\rho(E) =\int_E fd\mu
+\]
+and in particular $d\nu = d\lambda+fd\mu$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+For all $E\in\M$, define
+a collection of measurable functions $f:X\to[0,\infty]$ as follow
+\[
+\F := \left\{ f:X\to[0,\infty] : f\in L^1(\mu); \int_E fd\mu \leq \nu(E) \right\}.
+\]
+Then clearly $0\in \F$. If $f,g\in\F$, then $\forall E\in\M$, let $A:=\{f\geq g\}$, denote $f\lor g:=\max\{f ,g\}$, then
+\begin{align*}
+\int_E (f\lor g) d\mu &= \int_{E\cap A} fd\mu + \int_{E\cap A^C} gd\mu\\
+&\leq \nu(E\cap A)+\nu(E\cap A^C)\\
+&=\nu(E).
+\end{align*}
+
+By using indiction, $\F$ is closed under finite maxima. Define
+\[
+a:=\sup_{f\in\F}\int_X fd\mu,
+\]
+where by construction $a\geq 0, a<\infty$. We now will show such an $f$ satisfies $f\in\F$. By the definition of supremum, there exists a sequence $\{f_n\}_{n=1}^\infty \subset\F$ such that
+\[
+\lim_{n\to\infty}\int_X f_nd\mu :=a.
+\]
+
+For each $n\in\mathbb{N}$, let $g_n = \max\{ f_1,\cdots,f_n\}$. Then $\{g_n\}$ is increasing, $g_n \in\F$, and consequently
+\[
+a=\lim_{n\to\infty} \int_X g_nd\mu.
+\]
+Let $f:=\lim_n g_n = \sup_n f_n$,
+by monotone convergence theorem
+\[
+\int_X fd\mu = \int_X \lim_{n\to\infty} g_nd\mu \leq\lim_{n\to\infty} \int_Xg_nd\mu \leq\nu(E),
+\]
+hence $f\in \F$ where the integral of $f$ over $X$ is "maximized" according to our construction. Now for alll $E\in\M$, define
+\[
+\rho(E) := \int_E fd\mu,\quad \lambda(E):=\nu(E)-\rho(E),
+\]
+we have that $\nu = \rho+\lambda$. By construction $\lambda(E)\geq 0$, and is finite, and moreover $\rho\ll\mu$. To finally establish $\lambda\perp\mu$,  we introduce a technical lemma here:
+\begin{lemma}
+Let $(X,\M)$ be a measurable space, suppose $\mu,\nu:\M\to[0,\infty)$ are both positive and finite, then either $\nu \perp\mu$, or there exists $\epsilon>0$, $A \in \M$ with
+$\mu(A)>0$ such that for every $B \subset A$, $B \in \M$, we have $\nu(B) \geq \epsilon\cdot\mu(B).$
+\end{lemma}
+\begin{proof}[Proof of lemma]
+For each $n\in\mathbb{N}$, define
+\[
+\lambda_n := \nu - \frac{1}{n}\mu,
+\]
+then $\lambda$ is a finite signed measure. By Hahn decomposition theorem, there exists a (measurable) partition of $X$, such that
+\[
+X = P_n \cup N_n,\quad P_n \geq 0, N_n\leq 0.
+\]
+
+Let
+\[
+P := \bigcup_{n=1}^\infty P_n, \quad N:= \bigcap_{n=1}^\infty N_n := P^C.
+\]
+
+By construction, $N \subset N_n,\forall n\in\mathbb{N}$, by the negativity of $N_n$, we have that
+\[
+\lambda_n(N) = \nu(N) -\frac{1}{n}\mu(N) \leq 0,
+\]
+hence
+\[
+0\leq\nu(N)\leq\frac{1}{n}\mu(N)\leq\frac{1}{n}\mu(X)\to0
+\]
+therefore $\nu(N)=0$. On the other hand:
+\begin{itemize}
+\item[Case 1] \textbf{If $\mu(P)=0$}: Then $\nu(P^C) = \nu(N) = 0$, concluding $\nu\perp\mu$;
+\item[Case 2] \textbf{If $\mu(P)>0$}: By countable subadditivity,
+\[
+0\leq\mu(P)=\mu\left(\bigcup_{n=1}^\infty P_n\right) \leq\sum_{n=1}^\infty \mu(P_n),
+\]
+hence there exists $n_0\in\mathbb{N}$ such that $\mu(P_{n_0})>0$. By positivity of $P_{n_0}$, we have that
+\[
+\lambda_{n_0}(A) = \nu(A) - \frac{1}{n_0}\mu(A)\geq 0
+\]
+for all measurable $A \subset P_{n_0}$. Set $\epsilon=n_0^{-1}$, we obtain
+\[
+\mu(P_{n_0}) >0,\quad \nu(P_{n_0}) \geq \epsilon\cdot\mu(P_{n_0})
+\]
+as desired.
+\end{itemize}
+\end{proof}
+Now go back to the Radon Nikodym proof. We introduce another technical lemma:
+\begin{lemma}
+We have that $\lambda\perp\mu$.
+\end{lemma}
+\begin{proof}[Proof of lemma]
+Suppose otherwise, then by the technical lemma there exists $\epsilon>0$ and $A\in\M$ such that $\mu(A)>0$, $\lambda \geq \epsilon\mu$ on $A$. Define 
+\[
+\tilde{f} := f+\epsilon\mathbb{1}_A,
+\]
+then for every $E\in\M$,
+\begin{align*}
+\int_E \tilde{f}d\mu &= \int_E fd\mu + \epsilon \mu(E\cap A) \leq \int_E fd\mu + \lambda(E\cap A)\leq\int_E fd\mu + \lambda(E):=\nu(E).
+\end{align*}
+
+Hence $\tilde{f} \in \F$. However
+\[
+\int_X\tilde{f}d\mu = \int_Xfd\mu +\epsilon\mu(A) = \alpha+\epsilon\mu(A)>\alpha
+\]
+which is a contradiction.
+\end{proof}
+Therefore, $\lambda \perp \mu$, establishing the existence of such measures.\\
+
+As for uniqueness, assume
+\[
+\nu = \lambda_1+\rho_1=\lambda_2+\rho_2
+\]
+where
+$
+\lambda_i \perp \mu ,  \mu >> \rho_i,  i\in\{1,2\}.
+$
+Using singularity, there exist $D_1,D_2\in\M$ such that
+\[
+\mu(D_i) = 0, \quad \lambda_i(D_i^C) = 0.
+\]
+
+Let $D = D_1\cup D_2$, then $\mu(D)=0, \lambda_1(D^C)=\lambda_2(D^C)=0$. Since $\mu >>\rho_i, i\in\{1,2\}$, so we have $\rho_i(D)=0$. Therefore for every $E \in \M$,
+\[
+\lambda_1(E) = \nu(E\cap D)=\lambda_2(E); \quad \rho_1(E) = \nu(E\cap D^C)=\rho_2(E),
+\]
+hence $\lambda_1=\lambda_2; \rho_1=\rho_2$. For the uniqueness of $f$, suppose that $f,g\in L^1(\mu)$, where
+\[
+\rho(E) = \int_E fd\mu = \int_E g d\mu,
+\]
+and let $A=\{f>g\}$. Then
+\[
+\rho(A) =\int_E fd\mu - \int_E gd\mu = \int_E (f-g)d\mu :=0
+\]
+hence $f-g\leq 0$ $\mu$-almost everywhere. Apply the same technique on $B=\{g>f\}$ we have $g\leq f$ $\mu$-almost everywhere. Therefore $f=g$ $\mu$-almost everywhere.
+\end{proof}
+
+
+
+
+
+
+
+
+\newpage
+\begin{center}
+{\Large{\textbf{\textsc{Exercises for Chapter 1}}}}
+\end{center}
+
+\begin{enumerate}
+\item Let $\C,\D$ be two collections of subsets from $E$.
+\begin{itemize}
+\item[\romannumeral 1] Prove that if $\C\subset\D$, then $\sigma(\C)\subset\sigma(D)$.
+\item[\romannumeral 2] Deduce that if $\C\subset\sigma(\D)$ then $\sigma(\C)\subset\sigma(\D)$.
+\item[\romannumeral 3] Deduce that if $\C\subset\sigma(\D), \D\subset\sigma(\C)$, then $\sigma(\C)=\sigma(\D)$.
+\end{itemize}
+\item Let $\C$ be a collection of subsets of $\mathbb{R}$ such that
+\[
+\C := \{ A \subset \mathbb{R}: \text{ either $A$ is countable or $A^C$ is countable} \}.
+\]
+\begin{itemize}
+\item[\romannumeral 1] Prove that $\C \cup \{\varnothing, \mathbb{R}\}$ is a $\sigma$-algebra on $\mathbb{R}$.
+\item[\romannumeral 2] Deduce that $\sigma(\C) \neq \mathcal{B}(\mathbb{R})$, i.e.., the Borel $\sigma$-algebra on $\mathbb{R}$ is \textbf{not} generated by only countable sets.
+\end{itemize}
+\item Recall that the Borel $\sigma$-algebra on $\mathbb{R}$ is the $\sigma$-algebra generated by all the open sets on $\mathbb{R}$, and further
+\[
+\B(\R) = \sigma\{ (a,b) : a,b\in\mathbb{R}, a<b\}.
+\]
+\begin{itemize}
+\item[\romannumeral 1] Prove that $\B(\R) = \sigma\{ (a,b] : a,b\in\mathbb{R}, a<b \}$.
+\item[\romannumeral 2] Prove that $\B(\R) = \sigma\{(-\infty,q) : q \in\mathbb{Q} \}$.
+\end{itemize}
+\item Let $(E,\EE), (\mathbb{R},\mathcal{B}(\mathbb{R}))$ be two measurable spaces. Let $f,g : E \to \mathbb{R}$ be $\EE$ measurable functions, prove that $f\lor g:=\max\{f,g\} ; f\wedge g:=\min\{f,g\}$ are also $\EE$ measurable.
+\item Let $\text{Leb}(\cdot)$ be the Lebesgue measure on $(\mathbb{R},\mathcal{B}(\mathbb{R}))$. Prove that $\forall x\in\mathbb{R}$, $\text{Leb}(\{x\})=0$. Therefore deduce that countable subsets of $\mathbb{R}$ have Lebesgue measure $0$. 
+\item Prove that the Lebesgue measure on $(\mathbb{R},\B(\R))$ is $\sigma$-finite.
+\item (\textbf{Cantor set}) Let $C_0,C_1,\cdots$ be a sequence of subsets of $[0,1]$ such that
+\[
+C_0:=[0,1],\quad C_1=\left[0,\frac{1}{3}\right] \cup \left[\frac{2}{3},1\right], \quad C_2 \left[ 0, \frac{1}{9} \right] \cup \left[ \frac{2}{9} , \frac{1}{3} \right] \cup \left[ \frac{2}{3}, \frac{7}{9} \right] \cup \left[ \frac{8}{9} , 1 \right], \cdots
+\]
+i.e., it is generated by removing the (open) middle thirds of each interval each time. The \textbf{Cantor set} $\C$ is defined by
+\[
+\C := \bigcap_{n=0}^\infty C_n.
+\]
+\begin{itemize}
+\item[\romannumeral 1] Prove that  $\C$ has Lebesgue measure $0$.
+\item[\romannumeral 2] Prove that $\C$ is uncountable. 
+
+Hint: $\forall x\in[0,1]$, $x$ admits the ternary expansion
+\[
+x = \frac{a_1}{3}+\frac{a_2}{3^2}+\frac{a_3}{3^3}+\cdots
+\]
+where $a_n \in \{0,1,2\}, \forall n\in\mathbb{N}$. We claim that $x \in \C$ if and only if $x$ has at least one ternary expansion whose digits satisfy $a_n \in \{0,2\}, \forall n\in\mathbb{N}$.
+\end{itemize}
+\item (\textbf{Another simple function approximation}) Suppose $f: \mathbb{R} \to \mathbb{R}^+$ is $\mathcal{B}(\mathbb{R})$ measurable. For each $n\in\mathbb{N}$, define
+\[
+f_n(x) := (f(x) \wedge n)\cdot\mathbb{1}_{|x|\leq n}.
+\]
+Further, for $k=0,1,2,\cdots,n2^n$, let
+\[
+A_{n,k} :=\left\{x\in\mathbb{R}: |x| \leq n , \frac{k}{2^n} \leq f_n(x) < \frac{k+1}{2^n} \right\}
+\]
+and it is clear that $A_{n,k} \in \mathcal{B}(\mathbb{R})$. Define a sequence of simple functions $\{\phi_n\}$ by
+\[
+\phi_n(x) = \sum_{k=0}^{n2^n} \mathbb{1}_{A_{n,k}}(x)\cdot\frac{k}{2^n}.
+\]
+Prove that $\lim_n \phi_n(x) = f(x)$.
+\item Let $(E,\EE,\mu)$ be a measure space. For a fixed function $f: E \to \mathbb{R}^+$, and a fixed set $A \in\EE$, prove that
+\[
+\nu(A) :=\int_A fd\mu
+\]
+is a measure on $(E,\EE)$.
+\item Study the following limits of integrals: either prove the limit exists and determine the value of the limit, or prove the limit does not exist in the sense that $\lim_n f_n = \infty$.
+\begin{itemize}
+\item[\romannumeral 1] $\displaystyle{\lim_{n\to\infty} \int_0^\infty \frac{n\sin(x/n)}{(1-e^{-n})x(1+x^2)}dx}$.
+\item[\romannumeral 2] $\displaystyle{\lim_{n\to\infty} \int_0^1 \frac{n^{3/2}}{1+n^2x^2}dx}.$
+\end{itemize}
+\item (\textbf{A modified change of variable formula}) Let $(E,\EE),(F,\F)$ be two measurable spaces, $\nu$ is a measure on $(F,\F)$, $h:F\to E$ is $\F$ measurable. Then for every measurable function $f: E\to\mathbb{R}$ such that $f \in L^1(\nu\circ h^{-1})$, we have
+\[
+\int_E f(x)(\nu\circ h^{-1})(dx) = \int_F f(h(y))\nu(dy).
+\]
+\item Let $\mu,\nu$ be two measures on a measurable space $(E,\EE)$.
+\begin{itemize}
+\item[\romannumeral 1] Prove that $\mu$ is $\sigma$-finite if and only if there exists a strictly positive $\EE$ measurable function $f$, such that $\mu(f)<\infty$.
+\item[\romannumeral 2] Assume $\mu$ is $\sigma$-finite and $\frac{d\nu}{d\mu}$ exists. Prove that $\nu$ is $\sigma$-finite if and only if $\frac{d\nu}{d\mu}<\infty$ $\mu$-almost everywhere.
+\end{itemize}
+\item (\textbf{Image measures and kernels}) Let $(E,\EE)$ and $(F,\F)$ be measurable spaces. A function $h: E \to F$ is $\EE$ measurable (relative to $\F$). Define
+\[
+K(x,B) = \mathbb{1}_B\circ h(x),\quad \forall x\in E, B\in\F.
+\]
+Moreover, let $\mu$ be a measure on $(E,\EE)$, $f: F \to E$ be a $\F$ measurable function.
+\begin{itemize}
+\item[\romannumeral 1] Prove that $K$ is a transition probability kernel. i.e.., $K$ is a transition kernel and $K(x,F)=1$.
+\item[\romannumeral 2] Deduce that $Kf = f\circ h$.
+\item[\romannumeral 3] Deduce that $\mu K = \mu \circ h^{-1}$.
+\item[\romannumeral 4]  Deduce that $\mu K f = \mu(f\circ h)$.
+\end{itemize}
+\item (\textbf{Convolution of measures}) Let $\mu,\nu$ be finite measures on $(\mathbb{R},\mathcal{B}(\mathbb{R}))$. Define a mapping $T:\mathbb{R}^2\to\mathbb{R}^2$ such that $T(x,y)=x+y$. The \textbf{convolution} of $\mu$ and $\nu$, denote as $\mu \ast \nu$, is defined as the pushforward measure
+\[
+\mu \ast \nu := (\mu \otimes \nu) \circ T^{-1}
+\]
+\begin{itemize}
+\item[\romannumeral 1] Prove that for every $A \in \mathcal{B}(\mathbb{R})$,
+\[
+(\mu\ast\nu)(A) = \int_{\mathbb{R}} \mu(A-y)\nu(dy) = \int_{\mathbb{R}} \nu(A-x)\mu(dx),
+\]
+where $A-x:=\{a-x:a\in A\}$.
+\item[\romannumeral 2] Hence deduce that for every nonnegative $\mathcal{B}(\mathbb{R})$ measurable function $h:\mathbb{R}\to[0,\infty]$,
+\[
+\int_{\mathbb{R}} h(z) (\mu\ast \nu)(dz) = \iint_{\mathbb{R}^2} h(x+y)\mu(dx)\nu(dy).
+\]
+\end{itemize}
+\item (\textbf{Extension of Fubini-Tonelli theorem})
+In Theorem~\ref{thm:tonelli} and \ref{thm:fubini}, we established the proof of Tonelli and Fubini's theorem for finite measures. The goal of this exercise is to extend this result to $\sigma$-finite measures. Let $(E,\EE,\mu), (F,\F,\nu)$ be measure spaces where $\mu,\nu$ are $\sigma$-finite.
+\begin{itemize}
+\item[\romannumeral 1] Prove that there exists a unique measure $\lambda$ on $(E\times F,\EE\otimes\F)$ such that 
+\[
+\lambda(A\times B) = \mu(A)\nu(B)
+\]
+for all $A \in \EE,B\in\F$.
+\item[\romannumeral 2] Let $f \in m(\EE\otimes\F)_+$. Prove that $x\mapsto \nu(f_x), y\mapsto\mu(f^y)$ are measurable and
+\[
+\int_{E\times F} f(x,y) d(\mu\otimes\nu)(x,y) = \int_E\left(\int_F f(x,y)\nu(dy)\right)\mu(dx) = \int_F\left(\int_E f(x,y)\mu(dx)\right)\nu(dy).
+\]
+\item[\romannumeral 3] Finally, deduce Fubini's theorem under this case.
+\end{itemize}
+\item (\textbf{Extension of Lebesgue-Radon-Nikodym theorem}) In Theorem~\ref{thm:RN}, we established the proof of Lebesgue-Radon-Nikodym theorem for finite and positive measures. The goal of this exercise is to extend this result. First, consider the following theorem: 
+\begin{theorem}[\textbf{LRN 2}]
+\label{thm:RN2}
+Let $\mu,\nu$ be two $\sigma$-finite measures on $(X,\M)$. Then
+\begin{itemize}
+\item There exist unique $\sigma$-finite measures $\lambda,\rho$ such that
+\[
+\lambda\perp\mu,\quad \rho\ll\mu,\quad \nu=\rho+\lambda;
+\]
+\item There exists a unique (up to almost everywhere equivalence) non-negative measurable function $f:X\to[0,\infty)$ such that for all $E\in\M$,
+\[
+\rho(E)=\int_E fd\mu,\quad d\nu=d\lambda+fd\mu.
+\]
+\end{itemize}
+\end{theorem}
+\begin{itemize}
+\item[\romannumeral 1] Prove this result.
+\item[\romannumeral 2] Suppose $\nu\ll\mu$, determine $\lambda,\rho$ in this case, hence deduce the Radon-Nikodym theorem (Theorem~\ref{thm:RNbaby}).
+\item[\romannumeral 3] (For those who are interested) The Lebesgue-Radon-Nikodym theorem can also be generalised into $\sigma$-finite signed measures\footnote{Let $\nu$ be a signed measure, $\nu  = \nu^+ - \nu^-$ be its Jordan decomposition. We say $\nu$ is a $\sigma$-finite signed measure if $|\nu| :=\nu^+ + \nu^-$ is $\sigma$-finite.}. See the theorem below:
+\begin{theorem}[\textbf{LRN 3}]
+\label{thm:RN3}
+Let $\nu: \M\to(-\infty,\infty]$ be a $\sigma$-finite signed measure, and let $\mu:\M\to[0,\infty]$ be a $\sigma$-finite positive measure on $(X,\M)$. Then
+\begin{itemize}
+\item There exist unique $\sigma$-finite signed measures $\lambda,\rho$ such that
+\[
+\lambda\perp\mu,\quad \rho\ll\mu,\quad \nu = \rho+\lambda;
+\]
+\item There exists a unique (up to almost everywhere equivalence) measurable function $f:X\to\mathbb{R}$ with $f^- \in L^1(\mu)$ such that for all $E\in\M$,
+\[
+\rho(E)=\int_E fd\mu,\quad d\nu = d\lambda+fd\mu.
+\]
+
+Moreover, if $\nu$ is finite, then $f\in L^1(\mu)$.
+\end{itemize}
+
+Prove this result.
+
+Hint: Apply Jordan decomposition on $\nu$, and apply Theorem~\ref{thm:RN2} to $\nu^+$ and $\nu^-$.
+\end{theorem}
+\end{itemize}
+\end{enumerate}
+
+

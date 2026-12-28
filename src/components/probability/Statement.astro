@@ -1,0 +1,7 @@
+---
+const {kind,id} = Astro.props;
+---
+<section id={id} class:list={["statement",kind]}>
+  <div class="statement-title"><slot name="title"/></div>
+  <div class="statement-body"><slot/></div>
+</section>

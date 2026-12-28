@@ -1,0 +1,60 @@
+---
+const {index, previous, next} = Astro.props;
+---
+<div class="measure-notes not-prose" id="chapter">
+<a class="series" href="/notes/probability2/#measure-theory">Basics of Measure Theory · {index} / 10</a>
+<slot/>
+<nav aria-label="Chapter sections">
+{previous && <a href={previous.href}>← {previous.title}</a>}
+{next && <a href={next.href}>{next.title} →</a>}
+</nav>
+</div>
+<style is:global>
+.measure-notes {font: 1.12rem/1.65 Georgia,serif;overflow-wrap:anywhere;--plum:#92278f}
+.measure-notes :is(p,ol,ul,figure,aside) {margin:1em 0}
+.measure-notes :is(.series,nav,h2,h3,strong,.statement-title,.proof-title,figcaption) {font-family:system-ui,sans-serif}
+.measure-notes :is(.series,nav,figcaption) {font-size:.88rem}
+.measure-notes nav {display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #8887;padding-top:1em;margin-top:2em}
+.measure-notes a {text-decoration:underline;text-underline-offset:3px;color:var(--plum)}
+.measure-notes :is(strong,.proof-title,h3) {font-weight:650;color:var(--plum);font-size:.94em}
+.measure-notes h2 {font-weight:700;font-size:1.32em;margin:1.6em 0 .6em}
+.measure-notes .statement {border:1px solid var(--ink);margin:1.25em 0;background:color-mix(in srgb,var(--ink) 3%,white);color:#181921;--plum:#92278f}
+.measure-notes .definition {--ink:#08756F}
+.measure-notes .theorem {--ink:#28558D}
+.measure-notes .proposition {--ink:#495D89}
+.measure-notes .lemma {--ink:#705393}
+.measure-notes .corollary {--ink:#396E52}
+.measure-notes .example {--ink:#B25B13}
+.measure-notes .statement-title {background:var(--ink);color:white;font-size:.96rem;font-weight:700;padding:.38em .85em}
+.measure-notes .statement-title :is(strong,a) {color:white}
+.measure-notes .statement-body {padding:.8em}
+.measure-notes :is(.statement-body,aside,li)>:first-child {margin-top:0}
+.measure-notes :is(.statement-body,aside,li)>:last-child {margin-bottom:0}
+.measure-notes aside {padding:.85em;border-left:3px solid #999;background:#8881}
+.measure-notes :is(ul,ol) {padding-left:1.5em;list-style:disc}
+.measure-notes ol {list-style:decimal}
+.measure-notes li {margin:.5em 0}
+.measure-notes .marked {list-style:none}
+.measure-notes .marked::before {content:attr(data-mark);float:left;margin-left:-1.5em;margin-right:.5em}
+.measure-notes .proof {margin:1em 0}
+.measure-notes .proof-title {cursor:pointer;width:fit-content;padding:.4em .7em;border-radius:.4em;background:color-mix(in srgb,var(--plum) 8%,transparent)}
+.measure-notes .proof-title:hover {text-decoration:underline;text-underline-offset:3px}
+.measure-notes .proof-title:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.measure-notes .proof[open] > summary .show-proof,
+.measure-notes .proof:not([open]) > summary .hide-proof {display:none}
+.measure-notes .proof[open]::after {content:"□";display:block;text-align:right}
+@media print {
+  .measure-notes .proof::details-content {content-visibility:visible}
+  .measure-notes .proof-title span {display:none}
+  .measure-notes .proof-title::before {content:"Proof"}
+}
+.measure-notes .display-formula {display:block;overflow-x:auto;overflow-y:hidden;padding-block:.2em}
+.measure-notes .inline-formula {display:inline}
+.measure-notes .inline-formula .katex {white-space:normal}.measure-notes .katex {font-size:1.04em}
+.measure-notes .katex-display {width:max-content;min-width:100%;padding:.1em}
+.measure-notes figure {text-align:center}
+.measure-notes img {width:min(100%,30rem);margin:0 auto .5em}
+[data-theme="dark"] .measure-notes{--plum:#e899e6}
+</style>
+
+
