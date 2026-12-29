@@ -1,4 +1,5 @@
 ---
+academicTypography: true
 title: "Spatial Statistics and Modelling"
 description: ""
 publishDate: "20 April 2026"

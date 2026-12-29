@@ -1,0 +1,37 @@
+/* Shared by lecture notes and articles that opt into academic typography. */
+.academic-text {
+	font: 1.12rem/1.65 Georgia, serif;
+	overflow-wrap: anywhere;
+}
+
+.academic-text :is(h2, h3, h4, strong, figcaption) {
+	font-family: system-ui, sans-serif;
+}
+
+.academic-text .katex {
+	font-size: 1.04em;
+}
+
+.prose.academic-text strong {
+	font-size: 0.94em;
+	font-weight: 650;
+}
+
+.prose.academic-text :is(code, pre, kbd) {
+	font-family: var(--font-mono, monospace);
+}
+
+.prose.academic-text .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-block: 0.2em;
+}
+
+.prose.academic-text .katex-display > .katex {
+	width: max-content;
+	min-width: 100%;
+}
+
+.prose.academic-text :not(.katex-display) > .katex {
+	white-space: normal;
+}

@@ -1,7 +1,7 @@
 ---
 const {index, title, slug, total, previous, next} = Astro.props;
 ---
-<div class="measure-notes not-prose" data-series={slug} id="chapter">
+<div class="measure-notes academic-text not-prose" data-series={slug} id="chapter">
 <a class="series" href={"/notes/probability2/#"+slug}>{title} · {index === "Exercises" ? index : index + " / " + total}</a>
 <slot/>
 <nav id={next?.href.endsWith("-exercises/") ? "sec-" + next.href.split("-").at(-2) + "." + index + ".1" : undefined} aria-label="Chapter sections">
@@ -10,9 +10,9 @@ const {index, title, slug, total, previous, next} = Astro.props;
 </nav>
 </div>
 <style is:global>
-.measure-notes {font: 1.12rem/1.65 Georgia,serif;overflow-wrap:anywhere;--plum:#92278f}
+.measure-notes {--plum:#92278f}
 .measure-notes :is(p,ol,ul,figure,aside) {margin:1em 0}
-.measure-notes :is(.series,nav,h2,h3,strong,.statement-title,.proof-title,figcaption) {font-family:system-ui,sans-serif}
+.measure-notes :is(.series,nav,.statement-title,.proof-title) {font-family:system-ui,sans-serif}
 .measure-notes :is(.series,nav,figcaption) {font-size:.88rem}
 .measure-notes nav {display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #8887;padding-top:1em;margin-top:2em}
 .measure-notes a {text-decoration:underline;text-underline-offset:3px;color:var(--plum)}
@@ -51,7 +51,7 @@ const {index, title, slug, total, previous, next} = Astro.props;
 }
 .measure-notes .display-formula {display:block;overflow-x:auto;overflow-y:hidden;padding-block:.2em}
 .measure-notes .inline-formula {display:inline}
-.measure-notes .inline-formula .katex {white-space:normal}.measure-notes .katex {font-size:1.04em}
+.measure-notes .inline-formula .katex {white-space:normal}
 .measure-notes .katex-display {width:max-content;min-width:100%;padding:.1em}
 .measure-notes figure {text-align:center}
 .measure-notes img {width:min(100%,30rem);margin:0 auto .5em}

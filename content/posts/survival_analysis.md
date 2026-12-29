@@ -1,4 +1,5 @@
 ---
+academicTypography: true
 title: "An Introduction to Survival Analysis"
 description: "An Introduction to Survival Analysis"
 publishDate: "2026-01-10"

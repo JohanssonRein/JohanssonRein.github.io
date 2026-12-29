@@ -1,4 +1,5 @@
 ---
+academicTypography: true
 title: "Introduction to LEAN Programming"
 description: "I found this programming language very interesting and I think it is benefical to learn"
 publishDate: "4 December 2026"
