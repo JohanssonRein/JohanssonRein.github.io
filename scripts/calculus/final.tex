@@ -1,0 +1,337 @@
+\documentclass[12 pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{setspace, lipsum}
+\usepackage[margin=2cm, headheight=15pt]{geometry}
+
+\setlength{\parindent}{0pt}
+\let\oldepsilon\epsilon
+\renewcommand{\epsilon}{\varepsilon}
+\usepackage{esdiff}
+\usepackage{fixdif}
+\usepackage{extarrows}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+%\usepackage{mathptmx}
+\usepackage{polynom}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\renewcommand{\vec}[1]{\boldsymbol{#1}}
+
+
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\kernel}{Ker}
+\DeclareMathOperator{\image}{Im}
+\DeclareMathOperator{\intd}{d}
+\DeclareMathOperator{\trace}{tr}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+
+
+
+\fancyhf{}
+\title{Math 141 Practice Final Exam}
+\author{Johnson}
+\chead{}
+\cfoot\thepage
+\pagestyle{fancy}
+
+
+
+\begin{document}
+\doublespacing
+\begin{center}
+\section*{Calculus 2 Practice Final Exam}
+\end{center}
+
+\begin{center}
+\textbf{Examiner: Johnson}\\
+Solutions will be provided upon request.
+\end{center}
+
+\subsection*{PART (\romannumeral1) :  Multiple Choice Questions} 
+
+Each question has exactly \textbf{one} correct answer and there are $10$ questions in total.
+
+\vspace{0.5cm}
+\textbf{1. } $\displaystyle{\int \frac{x^4 + 1}{x^2 + 1} dx = }$
+
+\vspace{0.3cm}
+(A) $\displaystyle{\frac{x^3}{3}+x+2\arctan(x) + C}$
+
+\vspace{0.3cm}
+(B) $\displaystyle{\frac{x^3}{3}+x-2\arctan(x) + C}$
+
+\vspace{0.3cm}
+(C) $\displaystyle{\frac{x^3}{3}-x-2\arctan(x) + C}$
+
+\vspace{0.3cm}
+(D) $\displaystyle{\frac{x^3}{3}-x+2\arctan(x) + C}$
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{2. } The integral $\displaystyle{\int_{1}^{\infty}  \frac{\ln(x)}{x^4} dx  }$
+
+
+\vspace{0.3cm}
+(A) Diverges
+
+\vspace{0.3cm}
+(B) equals $\displaystyle{\frac{1}{9}}$
+
+\vspace{0.3cm}
+(C) equals $\displaystyle{\frac{2}{9}}$
+
+\vspace{0.3cm}
+(D) equals $1$
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{3. } Consider the following series:
+\[
+a_n = \sum_{n=1}^{\infty} \frac{1}{(n^3 + 10)^{\frac{1}{4}}} 
+\hspace{0.5cm}
+b_n = \sum_{n=1}^{\infty} \frac{\ln n}{n} 
+\hspace{0.5cm}
+c_n = \sum_{n=2}^{\infty} \frac{\cos(\pi n)}{\sqrt{n-1}} 
+\hspace{0.5cm}
+d_n = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^{\frac{3}{2}}} 
+\]
+
+Which of the following statement is \textbf{true}?
+
+\vspace{0.3cm}
+(A) $a_n,b_n,c_n$ are divergent
+
+\vspace{0.3cm}
+(B) $c_n,b_n$ are conditionally convergent
+
+\vspace{0.3cm}
+(C) $b_n,d_n$ are absolutely convergent
+
+\vspace{0.3cm}
+(D) $d_n$ is conditionally convergent
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{4. } Let $D$ be the region bounded by $y=0, y = \displaystyle{\frac{4}{x}}, x = 1 , x=4$. The volume of the region $\mathcal{D}$ obtained by rotating $D$ around the $y$ axis is
+
+\vspace{0.3cm}
+(A) $24 \pi$ 
+
+\vspace{0.3cm}
+(B) $32 \pi $ 
+
+\vspace{0.3cm}
+(C) $36 \pi$ 
+
+\vspace{0.3cm}
+(D) $48 \pi$ 
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{5. } What is the value of $\displaystyle{\frac{d}{dx}\Big[ 
+\int_1^{x^4} e^t dt\Big]}$ ?
+
+\vspace{0.3cm}
+(A) $e^{x^4} - e$ 
+
+\vspace{0.3cm}
+(B) $e^{x^4}$ 
+
+\vspace{0.3cm}
+(C) $4x^3 (e^{x^4} - e)$ 
+
+\vspace{0.3cm}
+(D) $4x^3 e^{x^4} $
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{6. } $\displaystyle{\int \tan^6(x) \sec^4(x) dx = }$
+
+\vspace{0.3cm}
+(A) $\displaystyle{\frac{1}{6} \tan^6(x) + \frac{1}{8} \tan^{9}(x) + C}$
+
+\vspace{0.3cm}
+(B) $\displaystyle{\frac{1}{7} \tan^7(x) + \frac{1}{9} \tan^9(x) + C}$
+
+\vspace{0.3cm}
+(C) $\displaystyle{\frac{1}{7} \sec^7(x) + \frac{1}{9} \sec^9(x) + C}$
+
+\vspace{0.3cm}
+(D) $\displaystyle{\frac{1}{6} \sec^6(x) + \frac{1}{8} \sec^{9}(x) + C}$
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{7. } The equation of an ellipse is given by $\displaystyle{\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1}$, where $a \neq b$ and $a,b \neq 0$. What is the area bounded by this ellipse?
+
+\vspace{0.3cm}
+(A) $\pi (a+b)$ 
+
+\vspace{0.3cm}
+(B) $\displaystyle{\frac{\pi}{4}ab}$ 
+
+\vspace{0.3cm}
+(C) $\pi ab$ 
+
+\vspace{0.3cm}
+(D) $\pi \sqrt{ab}$ 
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{8. } The series $\displaystyle{\sum_{n=1}^{\infty} (-1)^n \frac {(2n)!}{(n!)^2}}$ is
+
+\vspace{0.3cm}
+(A) Divergent 
+
+\vspace{0.3cm}
+(B) Absolutely Convergent
+
+\vspace{0.3cm}
+(C)  Conditionally Convergent
+
+\vspace{0.3cm}
+(D)  Decreasing for all $n \geq 1$
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{9. } The interval of convergence of the series given by $\displaystyle{\sum_{n=1}^{\infty} 
+\frac{(-1)^{n+1} x^n}{\sqrt{n} 2^n}}$ is
+
+\vspace{0.3cm}
+(A) $\displaystyle{\Big( -\frac{1}{2} , \frac{1}{2} \Big]}$ 
+
+\vspace{0.3cm}
+(B) $\displaystyle{\Big[ -\frac{1}{2} , \frac{1}{2} \Big]}$ 
+
+\vspace{0.3cm}
+(C) $(-2,2]$ 
+
+\vspace{0.3cm}
+(D) $[-2,2]$ 
+
+\vspace{0.3cm}
+(E) None of the above 
+
+\vspace{0.5cm}
+\textbf{10. } Figure 1 shows a semicircle with radius 1, a horizontal diameter $PQ$ and two tangent lines at $P,Q$. A horizontal line is placed in between two tangent lines, resulting in shaded area (in blue). At what height above $PQ$ should this horizontal line be such that the shaded area is minimized?
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Screenshot 2026-05-24 at 10.59.48 am.png}
+    \caption{Figure for Question 10.}
+    \label{fig:placeholder}
+\end{figure}
+
+\vspace{0.3cm}
+(A) $\displaystyle{\frac{1}{2}}$ 
+
+\vspace{0.3cm}
+(B) $\displaystyle{\frac{\sqrt{2}}{2}}$ 
+
+\vspace{0.3cm}
+(C) $\displaystyle{\frac{\sqrt{3}}{2}}$ 
+
+\vspace{0.3cm}
+(D) $\displaystyle{\frac{\sqrt{3}}{3}}$ 
+
+\vspace{0.3cm}
+(E) None of the above 
+
+
+\newpage
+\subsection*{PART (\romannumeral2) :  Long Answer Questions} 
+
+There will be $7$ questions in total.
+
+\vspace{1cm}
+\textbf{11. } Using the standard definition of Riemann sums, calculate 
+$\displaystyle{\int_0^1 (2x+1) dx}$.
+
+\vspace{0.5cm}
+\textbf{12. } Find the arc length of the curve $y = \ln (\cos x)$ where $0 \leq x \leq \displaystyle{
+\frac{\pi}{3}
+}$
+
+\vspace{0.5cm}
+\textbf{13. } Evaluate the following integrals:
+\[
+(\textbf{\romannumeral1}) \int x \sin x \cos x dx
+\hspace{2cm}
+(\textbf{\romannumeral2}) \int e^x \cos(x) dx
+\hspace{2cm}
+(\textbf{\romannumeral3}) \int \frac{1-\tan(x)}{1+\tan(x)} dx
+\]
+
+\vspace{0.5cm}
+\textbf{14. } Determine whether the following series are divergent,
+conditionally convergent or absolutely convergent:
+\[
+(\textbf{\romannumeral1}) \sum_{n=1}^{\infty} \frac{\sqrt{n + \sqrt{n + \sqrt{n}}}}{\Big( n + {(n + n^2)}^2 \Big)^2}
+\hspace{2cm}
+(\textbf{\romannumeral2}) \sum_{n=1}^{\infty} (-1)^n \frac{\cos(n \pi)}{n}
+\hspace{2cm}
+(\textbf{\romannumeral3}) \sum_{n=2}^{\infty} \frac{1}{(\ln(n))^{\ln n}}
+\]
+
+\vspace{0.5cm}
+\textbf{15. } Find the surface area of the solid of revolution obtained by rotating the curve $y = \sqrt{1 + e^x}$ where $0 \leq x \leq 1$ about the $x$-axis.
+
+\vspace{0.5cm}
+\textbf{16. } An infinite series is given by $\displaystyle{\sum_{n=0}^{\infty} }\displaystyle{
+\frac{(n!)^k}{(kn)!}
+}$ where $k > 0$. Find all values of $k$ such that the series is absolutely convergent.
+
+\vspace{0.5cm}
+\textbf{17. } Recall the property of geometric series: Let
+$a_n = x^{n}$, then 
+\[
+\sum_{n=0}^\infty a_n = \frac{1}{1-x}, \quad \text{when $x \in (0,1)$}.
+\]
+Use this property to show that, when $x$ is close to 
+$0^+$, we have 
+$\displaystyle{\arctan(x) = \sum_{n=0}^{\infty}
+\frac{(-1)^n x^{2n+1}}{2n + 1}}$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -72,6 +72,14 @@ const {home, index, title, slug, total, previous, next} = Astro.props;
 .measure-notes .exercise-jumps a {padding:.35em .55em;border:1px solid currentColor;border-radius:4px;text-decoration:none}
 .measure-notes .exercise-jumps a:hover {background:color-mix(in srgb,var(--plum) 10%,transparent)}
 .measure-notes section.exercise:target {outline:2px solid var(--ink);outline-offset:3px}
+.measure-notes[data-series="calculus"], .measure-notes[data-series="calculus"] .statement {--plum:#5f497e}
+[data-theme="dark"] .measure-notes[data-series="calculus"] {--plum:#d7bfff}
+.measure-notes[data-series="calculus"] :is(h2,section) {scroll-margin-top:1rem}
+.measure-notes .hint[open]::after {display:none}
+.measure-notes .exam-choice {padding-left:1.8em;text-indent:-1.8em;margin:.55em 0}
+.measure-notes .exam-choice .katex {text-indent:0}
+.measure-notes .proof.hint > summary::before {content:none}
+@media print {.measure-notes .proof.hint > summary::before {content:"Hint"}}
 </style>
 
 

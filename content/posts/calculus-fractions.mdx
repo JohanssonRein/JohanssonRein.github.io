@@ -1,0 +1,334 @@
+---
+title: "Partial Fraction Decomposition"
+description: "First-year calculus · Partial Fraction Decomposition"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Calculus" home="/notes/calculus/" slug="calculus" index="2" total="4" previous={{"title": "Trigonometric Integrals and Substitution", "href": "/posts/calculus-trig/"}} next={{"title": "Series Tests and Power Series", "href": "/posts/calculus-series/"}}>
+<ul class="contents">
+<li><a href="#topic-1">Integration of rational functions by partial fractions</a></li>
+<li><a href="#topic-2">Two techniques for faster integration : (Optional Material)</a></li>
+<li><a href="#topic-3">Exercises on PFD</a></li>
+</ul>
+
+<h2 id="topic-1">Integration of rational functions by partial fractions</h2>
+
+<p>In this section, we will learn how to solve integrals like <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{P(x)}{Q(x)}dx}"} /> where <Formula profile="calculus" tex={"P(x),Q(x)"} /> are polynomials, and <Formula profile="calculus" tex={"Q(x) \\neq 0"} />. The method we use is called <strong>Partial Fraction Decomposition (PFD)</strong>, which is basically decompose a fraction into the sums of several fractions, such that for each single term we can integrate by using basic methods. A simple example is to integrate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{1}{x^2 - 1} dx}"} />, in this case we may use <Formula profile="calculus" tex={"x^2 - 1 = (x+1)(x-1)"} /> and decompose the integral as</p>
+
+<Formula profile="calculus" display tex={"\\int \\frac{1}{(x+1)(x-1)} dx =\\frac{1}{2} \\left( \\int \\frac{1}{x - 1}dx + \\int \\frac{1}{x + 1}dx \\right)"} />
+
+<p>Thus for each part we may integrate quickly, that is</p>
+
+<Formula profile="calculus" display tex={"\\frac{1}{2} \\left( \\int \\frac{1}{x - 1}dx + \\int \\frac{1}{x + 1}dx \\right) =\n    \\frac{1}{2} \\left( \\ln \\vert x - 1 \\vert + \\ln \\vert x + 1 \\vert \\right) + C"} />
+
+<p>We will learn all the methods to do such integral. In the whole section, we will assume that <Formula profile="calculus" tex={"\\displaystyle{f(x) = \n\\frac{P(x)}{Q(x)}}"} /></p>
+
+<p><strong>Step 1 : Check if <Formula profile="calculus" tex={"f(x)"} /> is proper or not</strong></p>
+
+<p>Suppose <Formula profile="calculus" tex={"P(x)"} /> has a maximum degree of <Formula profile="calculus" tex={"n"} /> and <Formula profile="calculus" tex={"Q(x)"} /> has a maximum degree of <Formula profile="calculus" tex={"m"} />, then:</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <Formula profile="calculus" tex={"f(x)"} /> is proper, if <Formula profile="calculus" tex={"m > n"} />, such as <Formula profile="calculus" tex={"f(x) = \\displaystyle{\\frac{x^3 + 1}{x^4 + 2x}}"} /> is proper</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <Formula profile="calculus" tex={"f(x)"} /> is improper, if <Formula profile="calculus" tex={"m \\leq n"} />, such as <Formula profile="calculus" tex={"f(x) = \\displaystyle{\\frac{x^3 + 1}{x^2 - 6}}"} /> is improper</p>
+
+<p>Note that partial fraction decomposition only works for proper fractions. For improper fractions, we need to do <strong>long division</strong> to simplify the polynomial. If <Formula profile="calculus" tex={"f(x)"} /> is improper, we may do:</p>
+
+<Formula profile="calculus" display tex={"\\displaystyle{f(x) = S(x) + \\frac{R(x)}{Q(x)}}"} />
+
+<p>by long division, and the reminder <Formula profile="calculus" tex={"\\displaystyle{\\frac{R(x)}{Q(x)}}"} /> would always be proper. Here is an example for doing long-division: Suppose we have <Formula profile="calculus" tex={"\\displaystyle{f(x) = \\frac{x^3 + x}{x - 1}dx}"} />, then we observe that <Formula profile="calculus" tex={"f(x)"} /> is improper, so the long division is like:</p>
+
+<Formula profile="calculus" display tex={"\\begin{array}{r|rrrr}\n    & & x^2 & +x & +2\\\\\\hline\n    x-1 & x^3 & +0x^2 & +x & +0\\\\\n    & x^3 & -x^2 &&\\\\\\hline\n    && x^2 & +x &\\\\\n    && x^2 & -x &\\\\\\hline\n    &&& 2x & +0\\\\\n    &&& 2x & -2\\\\\\hline\n    &&&&2\\end{array}"} />
+
+<p>The steps are quite similar to integer divisions. We try to vanish the highest degree term in each step. On the first step we want to vanish <Formula profile="calculus" tex={"x^3"} /> term since it is the highest degree term, so we write <Formula profile="calculus" tex={"x^2"} /> to our result, and we have <Formula profile="calculus" tex={"x^2 \\times (x - 1) = x^3 + x^2"} />, and we subtract the original <Formula profile="calculus" tex={"x^3 + x"} /> with what we get, we then have <Formula profile="calculus" tex={"x^2 + x"} /> remaining. Then we will try to vanish <Formula profile="calculus" tex={"x^2"} /> term, so we put <Formula profile="calculus" tex={"+x"} /> to the result, and do the same thing, until we cannot subtract anymore. In the structure above, the final result should be like <Formula profile="calculus" tex={"f(x) = \\displaystyle{S(x) + \\frac{R(x)}{Q(x)}}"} />, and <Formula profile="calculus" tex={"S(x)"} /> is the result we get, which is <Formula profile="calculus" tex={"x^2 + x + 2"} />, and <Formula profile="calculus" tex={"Q(x)"} /> is the original denominator, <Formula profile="calculus" tex={"Q(x) = x - 1"} /> and <Formula profile="calculus" tex={"R(x)"} /> is the reminder <Formula profile="calculus" tex={"2"} />, so the result should look like</p>
+
+<Formula profile="calculus" display tex={"f(x) = x^2 + x + 2 + \\frac{2}{x - 1}"} />
+
+<p>Thus, it is much more easier to integrate this new function.</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <strong>Exercises on long division</strong> <Formula profile="calculus" tex={"\\bullet"} /></p>
+
+<p>(1) <Formula profile="calculus" tex={"f(x) = \\displaystyle{\\frac{x^4 - 2x^3 + 4x + 1}{x^3 - x^2 - x + 1}}"} /></p>
+
+<p>(2) <Formula profile="calculus" tex={"g(x) = \\displaystyle{\\frac{x^4 + 1}{x^2 + 1}}"} /></p>
+
+<p><strong>Step 2 : When <Formula profile="calculus" tex={"f(x)"} /> is proper, apply PFD</strong></p>
+
+<Statement kind="theorem" id="theorem-1">
+<span slot="title">Theorem 1 | PFD</span>
+
+<p>Any polynomial <Formula profile="calculus" tex={"Q(x)"} /> can be factored into a product of factors.</p>
+
+</Statement>
+
+<p>In this course, the denominator will always be easy to factor, so you shouldn't worry much about it. For example, to factor <Formula profile="calculus" tex={"Q(x) = x^4 - 16"} />, <Formula profile="calculus" tex={"M(x) = \n2x^3 + 3x^2 - 2x"} />.</p>
+
+<p><strong>Step 3 : Identify the PFD</strong></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>PFD Type 1 : We have <strong>distinct, linear factors</strong> for the denominator.</em></p>
+
+<p>A simple example is like <Formula profile="calculus" tex={"f(x) = \n\\displaystyle{\\frac{P(x)}{(a_1x_1 + b_1)(a_2x_2 + b_2)\\cdots(a_nx_n+b_n)}}"} /> , where <Formula profile="calculus" tex={"f(x)"} /> is proper and each term is distinct. In this case, we have the following property:</p>
+
+<p><Formula profile="calculus" tex={"f(x) = \n\\displaystyle{\\frac{P(x)}{(a_1x_1 + b_1)(a_2x_2 + b_2)\\cdots(a_nx_n+b_n)}\n= \\frac{C_1}{a_1x_1 + b_1} + \\frac{C_2}{a_2x_2 + b_2} + \\cdots + \n\\frac{C_n}{a_nx_n + b_n}}"} /></p>
+
+<p>Where <Formula profile="calculus" tex={"C_1,C_2,\\cdots,C_n"} /> are all constants. Thus, we can solve <Formula profile="calculus" tex={"C_1"} /> to <Formula profile="calculus" tex={"C_n"} />. Then, we want to make the denominator to be the same for each term, so for each factor, we multiply the remaining terms on both the numerator and denominator, and sum the numerators up, we then have</p>
+
+<Formula profile="calculus" display tex={"\\displaystyle{ \\sum_{i = 1}^{n} C_i \\left(\\prod_{j \\neq i}^{n}(a_jx_j + b_j)\\right) = P(x)}"} />
+
+<p>Now, depending on the degree of <Formula profile="calculus" tex={"P(x)"} />, we may have different numbers of equations. But the point is that if two polynomials are equal, then the coefficients for each degree must be the same, so we only need to compare the coefficients and then we have a systems of linear equations with unknowns <Formula profile="calculus" tex={"C_1,\\cdots,C_n"} />. And in this course, we can always assume that there is a unique solution, otherwise we can't integrate.</p>
+
+<Statement kind="example" id="example-1">
+<span slot="title">Example 1</span>
+
+<p>Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{1}{x^2 - 1}dx}"} /></p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>First, we need to check if it is proper or not, and it is obvious that <Formula profile="calculus" tex={"f(x)"} /> is proper. So we may do the second step, and factor the term <Formula profile="calculus" tex={"x^2-1 = (x+1)(x-1)"} />, then notice that each factor is unique, so it belongs to <em>type 1</em>, thus we write</p>
+
+<Formula profile="calculus" display tex={"\\displaystyle{\\int \\frac{1}{x^2 - 1}dx = \\int\\left(\n        \\frac{C_1}{x + 1} + \\frac{C_2}{x - 1}\n    \\right)dx}"} />
+
+<p>And we try to make the denominator the same for each factor, we do:</p>
+
+<Formula profile="calculus" display tex={"\\int \\left( \\frac{C_1(x-1)}{(x+1)(x-1)} + \\frac{C_2(x+1)}{(x+1)(x-1)}\\right)dx"} />
+
+<p>So, the sum of the numerators are <Formula profile="calculus" tex={"C_1x + C_2x + C_2 - C_1"} />, which is <Formula profile="calculus" tex={"(C_1 + C_2)x + (C_2 - C_1)"} />, this should be the same as <Formula profile="calculus" tex={"P(x)"} />, which is <Formula profile="calculus" tex={"1"} />, so we have <Formula profile="calculus" tex={"(C_1 + C_2)x + (C_2 - C_1) = 1"} />, and as we have mentioned above, the coefficients for each degree must be the same, hence we have <Formula profile="calculus" tex={"C_1 + C_2 = 0; C_2 - C_1 = 1"} />, we get <Formula profile="calculus" tex={"\\displaystyle{C_1 = -\\frac{1}{2}, C_2 = \\frac{1}{2}}"} />, and that's why we get</p>
+
+<Formula profile="calculus" display tex={"\\frac{1}{2} \\left( \\int \\frac{1}{x - 1}dx + \\int \\frac{1}{x + 1}dx \\right) =\n    \\frac{1}{2} \\left( \\ln \\vert x - 1 \\vert + \\ln \\vert x + 1 \\vert \\right) + C"} />
+
+<p>As we desired.</p>
+
+</details>
+
+<p><em>Exercise 1 : Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{x + 5}{x^2 + x -2}dx}"} /></em></p>
+
+<p><em>Exercise 2 : Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{x^2 + 2x - 1}{2x^3 + 3x^2 - 2x}dx}"} /></em></p>
+
+<h2 id="topic-2">Two techniques for faster integration : (Optional Material)</h2>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>Factoring quadratic terms like <Formula profile="calculus" tex={"x^2 - 5x + 6"} /></em></p>
+
+<p>I would like to call this method <em>cross product</em>, though it is different from the real cross product in vector calculus, the process is to decompose the coefficients for <Formula profile="calculus" tex={"x^2"} /> and constant terms to be the product of two integers. Say we have <Formula profile="calculus" tex={"ax^2 + bx + c"} />, if <Formula profile="calculus" tex={"a = p_1p_2"} /> and <Formula profile="calculus" tex={"c = q_1q_2"} />, where each number is an integer. Then we take the sum of the cross of <Formula profile="calculus" tex={"a"} /> and <Formula profile="calculus" tex={"c"} />, that is we calculate <Formula profile="calculus" tex={"p_1q_2 + p_2q_1"} />, if we have <Formula profile="calculus" tex={"p_1q_2 + p_2q_1 = b"} />, then we can factor the quadratic term into the product of two linear terms, namely <Formula profile="calculus" tex={"(p_1x + q_1)(p_2x+q_2)"} />. In the example <Formula profile="calculus" tex={"x^2 - 5x + 6"} />, we have <Formula profile="calculus" tex={"x = 1\\times 1"} />, thus <Formula profile="calculus" tex={"p_1 = p_2 = 1"} />, and we have <Formula profile="calculus" tex={"6 = -2 \\times (-3)"} />, thus <Formula profile="calculus" tex={"q_1 = -2, q_2 = -3"} />, and we have <Formula profile="calculus" tex={"p_1q_2 + p_2q_1 = -3 + (-2) = -5"} />, the coefficient of <Formula profile="calculus" tex={"x"} /> term. Thus we can write <Formula profile="calculus" tex={"x^2 - 5x + 6 = (x-2)(x-3)"} />. But notice that this method only applies for some quadratic polynomials, and we might need to try many ways of factorization to find the solution, or we might not be able to factor at all.</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>Solving systems of linear equations using matrices</em></p>
+
+<p>Notice that in this part, we will only discuss the form where <Formula profile="calculus" tex={"A \\vec x = \\vec y"} /> has <strong>one unique solution</strong>, and we will not discuss the cases when there are no solutions or multiple solutions (infinity many). This method is extremely helpful to solve for <Formula profile="calculus" tex={"C_1,\\cdots,C_n"} /> as we had seen before. After we match the coefficients with <Formula profile="calculus" tex={"P(x)"} /> on each term, suppose we have the following equation:</p>
+
+<Formula profile="calculus" display tex={"\\begin{aligned}a_{11}x_1 + a_{12}x_2 + \\cdots + a_{1n}x_n &= b_1 \\\\\na_{21}x_1 + a_{22}x_2 + \\cdots + a_{2n}x_n &= b_2 \\\\\n\\vdots &\\\\\na_{n1}x_1 + a_{n2}x_2 + \\cdots + a_{nn}x_n &= b_n\\end{aligned}"} />
+
+<p>We call this <strong>Systems of Linear Equations</strong> of <Formula profile="calculus" tex={"n"} /> unknowns (<Formula profile="calculus" tex={"x_1,x_2 \\cdots x_n"} />), where <Formula profile="calculus" tex={"a_{ij}"} /> are coefficients, and <Formula profile="calculus" tex={"b_i"} /> are the results.for example, a system of linear equations of <Formula profile="calculus" tex={"3"} /> unknowns can be:</p>
+
+<Formula profile="calculus" display tex={"\\begin{cases}\n2x + y + 2z = 1\\\\\n3x + 2y - z = 2\\\\\n-2x + 0y + 0z = -1\n\\end{cases}"} />
+
+<p>We may write this equation into the matrix form, which is</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n3 & &2 & &-1 &\\vert &2\\\\\n-2 & &0 & &0 &\\vert &-1\n\\end{bmatrix}"} />
+
+<p>In this form, we do not write the unknowns, as it is easier to perform operations, we only write the coefficients. On each row, it represents one equation, and the coefficients are ordered, column <Formula profile="calculus" tex={"i"} /> represents the coefficients for <Formula profile="calculus" tex={"x_i"} /> and row <Formula profile="calculus" tex={"j"} /> represents the <Formula profile="calculus" tex={"j"} />th equation. On the left of the vertical bar are the coefficients, namely <Formula profile="calculus" tex={"a_{ij}"} /> and on the right of the vertical bar are the results for each equation, <Formula profile="calculus" tex={"b_{i}"} />. Our goal is to perform different operations on each column and rows such that in the end we will get the identity matrices like:</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n1 & &0 & &0 &\\vert &a\\\\\n0 & &1 & &0 &\\vert &b\\\\\n0 & &0 & &1 &\\vert &c\n\\end{bmatrix}"} />
+
+<p>Only the diagonal has elements <Formula profile="calculus" tex={"1"} />, and <Formula profile="calculus" tex={"0"} /> for all other positions. In this case, we shall easily see that <Formula profile="calculus" tex={"x_1 = a, x_2 = b, x_3 = c"} /> and thus we have solved the equations. In order to achieve that, we will perform the following operations:</p>
+
+<Statement kind="theorem" id="theorem-2">
+<span slot="title">Theorem 2 | Gauss - Elimination</span>
+
+<p>In the matrix form of a systems of linear equations, we can perform the following operation, and the result will not be affected.</p>
+
+<p><strong>OPERATION 1 : Interchanging any two rows / columns</strong></p>
+
+<p><strong>OPERATION 2 : Multiplying one row with a constant</strong></p>
+
+<p><strong>OPERATION 3 : Adding the corresponding elements from one row to another row</strong></p>
+
+</Statement>
+
+<p>Now, let's solve the matrix we have seen before by using <strong><em>OPERATION 1,2,3</em></strong>. The common method is to start from column 1, and then move to column 2, and so on. So after the operation on the first column, we should get:</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n3 & &2 & &-1 &\\vert &2\\\\\n-2 & &0 & &0 &\\vert &-1\n\\end{bmatrix} \\xrightarrow{\\text{After Some Operations}}\n\\begin{bmatrix}\n1 & &a_{12} & &a_{13} &\\vert &b_1\\\\\n0 & &a_{22} & &a_{23} &\\vert &b_2\\\\\n0 & &a_{32} & &a_{33} &\\vert &b_3\n\\end{bmatrix}"} />
+
+<p>So, to make <Formula profile="calculus" tex={"a_{21} = a_{31} = 0"} />, we see that on the third column, we have <Formula profile="calculus" tex={"a_{31} = -2 = -a_{11}"} />, so we may add row 1 to row 3 to make <Formula profile="calculus" tex={"a_{31} = 0"} />, thus this is what we do:</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n3 & &2 & &-1 &\\vert &2\\\\\n-2 & &0 & &0 &\\vert &-1\n\\end{bmatrix} \\xrightarrow{\\text{$R_3 + R_1$}}\n\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n3 & &2 & &-1 &\\vert &2\\\\\n0 & &1 & &2 &\\vert &0\n\\end{bmatrix}"} />
+
+<p>Then, for row 2, we can do <Formula profile="calculus" tex={"2 \\times R_2 - 3 \\times R_1"} />, since <Formula profile="calculus" tex={"2 a_{21} = 6 , 3 a_{11} = 6"} />, thus:</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n3 & &2 & &-1 &\\vert &2\\\\\n-2 & &0 & &0 &\\vert &-1\n\\end{bmatrix} \\xrightarrow{\\text{$ 2R_2 - 3R_1$}}\n\\begin{bmatrix}\n6 & &3 & &6 &\\vert &3\\\\\n0 & &1 & &-8 &\\vert &1\\\\\n0 & &1 & &2 &\\vert &0\n\\end{bmatrix}"} />
+
+<p>Thus, we are finished on column 1, now we shall move on to column 2. This times, we want to make <Formula profile="calculus" tex={"a_{22}"} /> non-zero and the rest to be all zero. Since row 1 is a multiple of 3, we may divide by 3. We get</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n6 & &3 & &6 &\\vert &3\\\\\n0 & &1 & &-8 &\\vert &2\\\\\n0 & &1 & &2 &\\vert &0\n\\end{bmatrix} \\xrightarrow{\\text{$ R_1 / 3$}}\n\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n0 & &1 & &-8 &\\vert &1\\\\\n0 & &1 & &2 &\\vert &0\n\\end{bmatrix}"} />
+
+<p>Then, we can do <Formula profile="calculus" tex={"R_1 - R_2"} /> and <Formula profile="calculus" tex={"R_3 - R_2"} /> to cancel out the <Formula profile="calculus" tex={"1"} /> on the position <Formula profile="calculus" tex={"a_{12},a_{32}"} />, and we will get:</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &1 & &2 &\\vert &1\\\\\n0 & &1 & &-8 &\\vert &1\\\\\n0 & &1 & &2 &\\vert &0\n\\end{bmatrix}\n \\xrightarrow{\\text{$ R_1 - R_2 ; R_3 - R_2$}}\n\\begin{bmatrix}\n2 & &0 & &10 &\\vert &0\\\\\n0 & &1 & &-8 &\\vert &1\\\\\n0 & &0 & &10 &\\vert &-1\n\\end{bmatrix}"} />
+
+<p>You see the advantage of starting from column 1? In this case we will not create any extra non-zero values on the terms we had done before, so only in this way we can make our results easier. Now we come to the third column, and we want to keep <Formula profile="calculus" tex={"a_{33}"} /> non zero while cancelling out <Formula profile="calculus" tex={"a_{13},a_{23}"} />. Thus we do :</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &0 & &10 &\\vert &0\\\\\n0 & &1 & &-8 &\\vert &1\\\\\n0 & &0 & &10 &\\vert &-1\n\\end{bmatrix}  \\xrightarrow{\\text{$ R_1 - R_3 ; 10R_2 + 8R_3$}}\n\\begin{bmatrix}\n2 & &0 & &0 &\\vert &1\\\\\n0 & &10 & &0 &\\vert &2\\\\\n0 & &0 & &10 &\\vert &-1\n\\end{bmatrix}"} />
+
+<p>Lastly, we make the elements on the diagonal to be 1, so our last step is:</p>
+
+<Formula profile="calculus" display tex={"\\begin{bmatrix}\n2 & &0 & &0 &\\vert &1\\\\\n0 & &10 & &0 &\\vert &2\\\\\n0 & &0 & &10 &\\vert &-1\n\\end{bmatrix}\n \\xrightarrow{\\text{$ R_1 / 2; R_2 / 10 ; R_3 / 10$}}\n\\begin{bmatrix}\n1 & &0 & &0 &\\vert &\\displaystyle{\\frac{1}{2}}\\\\\n0 & &1 & &0 &\\vert &\\displaystyle{\\frac{1}{5}}\\\\\n0 & &0 & &1 &\\vert &\\displaystyle{-\\frac{1}{10}}\n\\end{bmatrix}"} />
+
+<p>So, the result we get is <Formula profile="calculus" tex={"\\displaystyle{a = \\frac{1}{2}, b = \\frac{1}{5}, c = -\\frac{1}{10}}"} />. Again, I want to state that we cannot always find a solution to such a linear system, but in this course, in this technique, one can always assume that there will be exactly one unique solution. The discussion on cases where there won't be solutions are beyond the slope of this course. If the rows and columns don't match (not the same number), we will discuss later. Please see my notes on Linear Algebra for if the reader would like to know more about it.</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>Practice Exercises</em></p>
+
+<p>1. Try to factor the quadratic terms below into the product of two linear terms.</p>
+
+<p>(1) <Formula profile="calculus" tex={"x^2 + 11x - 10"} /></p>
+
+<p>(2) <Formula profile="calculus" tex={"3x^2 + 4x + 1"} /></p>
+
+<p>(3) <Formula profile="calculus" tex={"-6x^2 - 3x + 3"} /></p>
+
+<p>2. Try to solve the following systems of linear equations, using <em>Gauss - Elimination</em>.</p>
+
+<Formula profile="calculus" display tex={"\\begin{aligned}x + y + z &= 2\\\\\nx + y + 2z & = 1\\\\\n2x + y - z & = 4\\end{aligned}"} />
+
+<p>and</p>
+
+<Formula profile="calculus" display tex={"\\begin{aligned}x + y - 2z &= -3\\\\\n2x + y + 2z & = 0\\\\\n-x - y + 4z & = 4\\end{aligned}"} />
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>PDF Type 2 : Linear Terms with Repetitions</em></p>
+
+<p>Compared to type 1, the only difference is that we have some multiples of a linear term after we factored the denominator. Say we have :</p>
+
+<Formula profile="calculus" display tex={"f(x) = \\frac{P(x)}{(a_1x+b_1)^{r_1}(a_2x + b_2)^{r_2} \\cdots (a_kx + b_k)^{r_k}}"} />
+
+<p>Where we will restrict <Formula profile="calculus" tex={"r_1,\\cdots,r_n"} /> to be positive integers. Then, we can decompose it into <Formula profile="calculus" tex={"r_1 + r_2 + \\cdots + r_n"} /> terms, and for each <Formula profile="calculus" tex={"(a_ix + b_i)^{r_i}"} />, we have:</p>
+
+<Formula profile="calculus" display tex={"\\frac{Q_i(x)}{(a_ix+b_i)^{r_i}} = \\frac{A_{i1}}{(a_ix+b)} + \\frac{A_{i2}}{(a_ix+b)^2} + \\cdots + \\frac{A_{i{r_i-1}}}{(a_ix+b_i)^{r_i-1}} + \\frac{A_{ir}}{(a_ix+b_i)^{r_i}}"} />
+
+<p>A simple example would be :</p>
+
+<Formula profile="calculus" display tex={"\\frac{x^3 - x + 1}{x^2(x-1)^3} = \\frac{A_1}{x} + \\frac{A_2}{x^2} + \\frac{A_3}{(x-1)}\n+ \\frac{A_4}{(x-1)^2} + \\frac{A_5}{(x-1)^3}"} />
+
+<p>Where we may use the same strategy as we did in type 1, We try to make the denominator the same for each term, then we add the numerator together and refactor them into different terms, compare with the coefficients, and solve the systems of linear equations.</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>PFD Type 3 : Factors with Irreducible Terms</em></p>
+
+<p>In this case, we will deal with some terms that will not be factored into linear terms. Like <Formula profile="calculus" tex={"\\displaystyle{\n\\frac{x}{(x^2 + 1)(x^2 + 4)}\n}"} />. A quadratic term <Formula profile="calculus" tex={"ax^2 + bx + c"} /> is irreducible if <Formula profile="calculus" tex={"b^2 - 4ac < 0"} />. In this case, we may decompose the whole term, but somehow we need to add a linear term to the numerator, like</p>
+
+<Formula profile="calculus" display tex={"\\frac{x}{(x^2 + 1)(x^2 + 4)} = \\frac{Ax + B}{(x^2 + 1)} + \\frac{Cx + D}{(x^2 + 4)}"} />
+
+<p>Then, by using the same method we can solve for unknowns <Formula profile="calculus" tex={"A,B,C,D"} /> and thus solve the integral. In cases where there are repetitions like we had seen in type 2, we can also decompose multiple terms from it with different degrees, like</p>
+
+<Formula profile="calculus" display tex={"\\frac{x^3 + x + 1}{(x^2 + x + 1)(x^2 + 1)^3} = \\frac{Ax + B}{x^2 + x + 1} + \n\\frac{Cx + D}{(x^2 + 1)} + \\frac{Dx + E}{(x^2 + 1)^2} + \\frac{Fx + G}{(x^2 + 1)^3}"} />
+
+<p>And we can use the same strategy like we did before.</p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <strong>Rationalizing Substitution</strong></p>
+
+<p>In terms of <Formula profile="calculus" tex={"f(x) = \\sqrt[n]{g(x)}"} />, we will do rationalizing substitution, that is, by making <Formula profile="calculus" tex={"u = \\sqrt[n]{g(x)}"} />, it will be more effective.</p>
+
+<Statement kind="example" id="example-2">
+<span slot="title">Example 2</span>
+
+<p>Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{x^3-4x + 1}{x^2-3x+2}dx}"} /></p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Note that this fraction is improper, thus we will do the long division first.</p>
+
+<Formula profile="calculus" display tex={"\\begin{array}{r|rrrr}\n    &&&x&+3\\\\\\hline\n    x^2-3x+2 & x^3 & +0x^2 & -4x & +1\\\\\n    &x^3&-3x^2&+2x&\\\\\\hline\n    &&3x^2&-6x&+1\\\\\n    &&3x^2&-9x&+6\\\\\\hline\n    &&&3x&-5\\end{array}"} />
+
+<p>Thus, we can rewrite the integral as</p>
+
+<Formula profile="calculus" display tex={"\\displaystyle{\\int \\frac{x^3-4x + 1}{x^2-3x+2}dx} = \\int \\left( x + 3 + \\frac{3x - 5}{x^2 - 3x + 2}\\right)dx"} />
+
+<p>By the properties of the integral, we can do the following:</p>
+
+<Formula profile="calculus" display tex={"\\displaystyle{\\int \\left(x + 3 + \\frac{3x-5}{x^2-3x+2} \\right) dx} = \\int (x + 3)dx + \\int \\frac{3x - 5}{(x-1)(x-2)} dx"} />
+
+<p>For the fraction part, we observe that this is of <em>Type 1</em>, so we decompose the fraction as</p>
+
+<Formula profile="calculus" display tex={"\\frac{3x-5}{(x-1)(x-2)} = \\frac{C_1}{(x-1)} + \\frac{C_2}{(x-2)}"} />
+
+<p>And we have the systems of linear equations <Formula profile="calculus" tex={"C_1(x-2) + C_2(x-1) = 3x - 5"} />, which is <Formula profile="calculus" tex={"(C_1 + C_2)x - (2C_1 + C_2) = 3x - 5"} />, by making the corresponding coefficients the same, we then have <Formula profile="calculus" tex={"C_1 + C_2 = 3, 2C_1 + C_2 = 5"} />, hence <Formula profile="calculus" tex={"C_1 = 2, C_2 = 1"} />, so the integral we are evaluating is actually</p>
+
+<Formula profile="calculus" display tex={"\\int (x + 3) dx + \\int \\left( \\frac{2}{x-1} + \\frac{1}{x-2} \\right) dx"} />
+
+<p>Which is</p>
+
+<Formula profile="calculus" display tex={"\\frac{1}{2}x^2 + 3x + 2\\ln \\vert x - 1 \\vert + \\ln \\vert x - 2 \\vert + C"} />
+
+</details>
+
+<Statement kind="example" id="example-3">
+<span slot="title">Example 3</span>
+
+<p>Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{2x^2 - x + 4}{x^3 + 4x} dx}"} /></p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this fraction, we see that it is proper, so there is no need to do long division. We may factor the denominator like</p>
+
+<Formula profile="calculus" display tex={"\\int \\frac{2x^2 - x + 4}{x^3 + 4x} dx = \\int \\frac{2x^2 - x + 4}{x (x^2 + 4)} dx"} />
+
+<p>Notice that <Formula profile="calculus" tex={"(x^2 + 4)"} /> is irreducible, because <Formula profile="calculus" tex={"b^2 - 4ac = 0 - 16 = -16 < 0"} />, so we see that is it of <em>Type 3</em>, thus we decompose the fraction as</p>
+
+<Formula profile="calculus" display tex={"\\frac{2x^2 - x + 4}{x (x^2 + 4)} = \\frac{A}{x} + \\frac{Bx + C}{x^2 + 4}"} />
+
+<p>Then, by making the denominator the same, we get the equation <Formula profile="calculus" tex={"A(x^2+4) + x(Bx + C)"} /> for the numerator. Then compare it with the original fraction, we have <Formula profile="calculus" tex={"2x^2 - x + 4 = \n(A + B)x^2 + Cx + 4A"} />, i.e e have the following systems of linear equations.</p>
+
+<Formula profile="calculus" display tex={"\\begin{aligned}A + B &= 2\\\\\nC & = -1\\\\\n4A &= 4\\end{aligned}"} />
+
+<p>We can solve it using <em>Gauss-Elimination</em> in the matrix form or by other methods, in the end we will get <Formula profile="calculus" tex={"A = 1, B = 1, C = -1"} />, then we have the integral</p>
+
+<Formula profile="calculus" display tex={"\\int \\left( \\frac{1}{x} + \\frac{x - 1}{x^2 + 4} \\right) dx = \n\\int \\frac{1}{x} dx + \\int \\frac{x}{x^2 + 4} dx + \\int \\frac{-1}{x^2 + 4} dx"} />
+
+<p>We may perform a <em>u-Substitution</em> on the second term, let <Formula profile="calculus" tex={"u = x^2 + 4"} />, thus we have <Formula profile="calculus" tex={"du = 2xdx"} />, then we have</p>
+
+<Formula profile="calculus" display tex={"\\int \\frac{1}{x} dx +  \\frac{1}{2} \\int \\frac{1}{u} du + \\int \\frac{-1}{x^2 + 4} dx"} />
+
+<p>Thus, the final result is given by</p>
+
+<Formula profile="calculus" display tex={"\\int \\frac{1}{x} dx +  \\frac{1}{2} \\int \\frac{1}{u} du + \\int \\frac{-1}{x^2 + 4} dx = \n\\ln \\vert x \\vert + \\frac{1}{2}\\ln \\vert x^2 + 4 \\vert - \\frac{1}{2} \\arctan (\\frac{x}{2}) + C"} />
+
+</details>
+
+<p>Notice that there is a very important formula used in this problem:</p>
+
+<Formula profile="calculus" display tex={"\\boxed{\\int \\frac{1}{x^2 + a^2} dx = \\frac{1}{a}\\arctan \\left( \\frac{x}{a} \\right)+ C}"} />
+
+<p>I also listed some useful tricks: <strong>DO NOT USE THEM DIRECTLY IN EXAMS (LONG ANSWER).</strong> The standard method to prove them is by <Formula profile="calculus" tex={"Trig - Sub"} /> using the equality <Formula profile="calculus" tex={"1 + \\tan^2 x = \\sec^2 x"} />.</p>
+
+<Formula profile="calculus" display tex={"\\boxed{\\int \\frac{1}{x^2 - a^2} dx = \\frac{1}{2a} \\ln \\Bigg| \\frac{x + a}{x - a} \\Bigg| + C}"} />
+
+<Formula profile="calculus" display tex={"\\boxed{\\int \\frac{1}{\\sqrt{x^2 - a^2}} dx =  \\ln \\Big| x + \\sqrt{x^2 - a^2} \\Big| + C}"} />
+
+<Formula profile="calculus" display tex={"\\boxed{\\int \\frac{\\sqrt{x^2 - a^2}}{x} dx = \\sqrt{x^2 - a^2} - a \\arccos \\left( \\frac{a}{x} \\right)+ C}"} />
+
+<Formula profile="calculus" display tex={"\\boxed{\\int \\frac{1}{x^2 \\sqrt{x^2 + a^2}} dx = -\\frac{\\sqrt{x^2 + a^2}}{a^2x} + C}"} />
+
+<h2 id="topic-3">Exercises on PFD</h2>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>1. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{4 + x}{(1+2x)(3-x)} dx }"} /></em></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>2. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{1 - x + 2x^2 - x^3}{x(x^2 + 1)^2} dx }"} /></em></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>3. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{x^3 + 4x^2 + x - 1}{x^3 + x^2} dx }"} /></em></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>4. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{x^3 - 2x^2 + 2x - 5}{x^4 + 4x^2 + 3} dx }"} /></em></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>5. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{\\sin x}{\\cos^2 x - 3\\cos x} dx }"} /></em></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>6. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{e^{2x}}{e^{2x} + 3e^x + 2}} dx"} /></em></p>
+
+<p><Formula profile="calculus" tex={"\\bullet"} /> <em>6. Evaluate <Formula profile="calculus" tex={"\\displaystyle{\\int \\frac{1}{\\sqrt{x} - \\sqrt[3]{x}} }dx"} /> </em></p>
+</Chapter>
