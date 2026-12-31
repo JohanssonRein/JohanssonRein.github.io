@@ -1,0 +1,1545 @@
+---
+title: "MATH 357 · Part 2 · Solved Exercises"
+description: "Honors Statistics at McGill University · Solved Exercises"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="2" total="2" previous={{"title": "Summary of Concepts", "href": "/posts/math357-concepts/"}}>
+<p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
+
+<ul class="contents">
+<li><a href="#practice-6">Point Estimation</a></li>
+<li><a href="#practice-7">Confidence Interval</a></li>
+<li><a href="#practice-8">Hypothesis Testing</a></li>
+<li><a href="#extra-1">Extra exercises in point estimation</a></li>
+<li><a href="#extra-2">Extra exercises in hypothesis testing</a></li>
+</ul>
+
+<p>Each exercise with a worked answer has a toggle below it. Questions without an answer are marked as practice.</p>
+
+<h2 id="practice-6">Point Estimation</h2>
+
+<Statement kind="exercise" id="exercise-1">
+<span slot="title">Exercise 1</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform[0,\\theta]"} />, verify the consistency of the estimators <Formula profile="math357" tex={"T_1(\\vec X) = 2\\overline{X}_n, T_2(\\vec X) = \\frac{n+1}{n} X_{(n)}."} /> Which one is better? If the random sample is changed to <Formula profile="math357" tex={"N(\\mu,\\sigma^2)"} />, verify the consistency for <Formula profile="math357" tex={"\\overline{X}_n"} /> and <Formula profile="math357" tex={"S_n^2"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-2">
+<span slot="title">Exercise 2</span>
+
+<p>Consider our favourite random sample (apart from <Formula profile="math357" tex={"\\mathbf{GL}_3(\\mathbb{Z}/2\\mathbb{Z}"} />), is <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim f(x,\\theta) = e^{-(x-\\theta)}, x\\geq\\theta"} />, propose two different consistent estimator of <Formula profile="math357" tex={"\\theta"} />, one based on <Formula profile="math357" tex={"X_{(1)}"} />, one based on <Formula profile="math357" tex={"\\overline{X}_n"} />. Which one is better?</p>
+
+<p>In fact we have so many questions for this random sample in exercise 2! Like what is the sufficient statistic? Minimal sufficient statistic? UMVUE? MLE? Method of moment estimator?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-3">
+<span slot="title">Exercise 3</span>
+
+<p>Given the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(\\theta)"} />, what is the CRLB for all unbiased estimator of <Formula profile="math357" tex={"\\theta"} />? Can you find an estimator such that the variance is attained at CRLB?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-4">
+<span slot="title">Exercise 4</span>
+
+<p>Try to show that the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Poisson(\\lambda)"} /> is of exponential family, and indeed the sample mean <Formula profile="math357" tex={"\\overline{X}_n"} /> is the UMVUE of <Formula profile="math357" tex={"\\lambda"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-5">
+<span slot="title">Exercise 5</span>
+
+<p>Find a sufficient statistic for the given random samples: <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim Bernoulli(\\theta)"} />, and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim Uniform[0,\\theta]"} />, and <Formula profile="math357" tex={"Z_1,\\cdots,Z_l \\sim e^{-(x-\\theta)}, x \\geq\\theta"} />.</p>
+
+<p>Have you forgot the indicator function?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-6">
+<span slot="title">Exercise 6</span>
+
+<p>Now consider the normal family of random samples. If <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim N(\\mu,\\sigma^2)"} />, then what is a sufficient statistic of <Formula profile="math357" tex={"(\\mu,\\sigma^2)"} />? If I have two mutually independent random samples <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim N(\\mu_1,\\sigma^2)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim N(\\mu_2,\\sigma^2)"} />, then what is a sufficient statistic of <Formula profile="math357" tex={"(\\mu_1,\\mu_2,\\sigma^2)"} />?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-7">
+<span slot="title">Exercise 7</span>
+
+<p>Convince yourself, that for an exponential family, a sufficient statistic of <Formula profile="math357" tex={"\\theta"} /> can be <Formula profile="math357" tex={"\\displaystyle{T(\\vec X) = \\sum X_i}"} />. You will see later, that <Formula profile="math357" tex={"T(\\vec X)"} /> is also complete!</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-8">
+<span slot="title">Exercise 8</span>
+
+<p>Again, consider the random samples <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim Uniform[0,\\theta]"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim N(\\mu,\\sigma^2)"} />. What are the minimal sufficient statistic for those two?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-9">
+<span slot="title">Exercise 9</span>
+
+<p>Use Lehmann-Scheffé, find the UMVUE for each parameter of the following random samples:</p>
+
+<Formula profile="math357" display tex={"X_1,\\cdots,X_n \\sim Bernoulli(\\theta), Poisson(\\lambda),N(\\mu,\\sigma^2)."} />
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-10">
+<span slot="title">Exercise 10</span>
+
+<p>In the previous exercise, we had two random samples <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim Bernoulli(\\theta)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim Poisson(\\lambda)"} />. Now find the UMVUE for <Formula profile="math357" tex={"\\tau(\\theta) = \\theta(1-\\theta)"} />, and <Formula profile="math357" tex={"\\tau(\\lambda) = e^{-\\lambda}"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-11">
+<span slot="title">Exercise 11</span>
+
+<p>(Make sure to look at this! Just in case Khalili really puts this question on the final)</p>
+
+<p>Let <Formula profile="math357" tex={"\\displaystyle{X\\sim Uniform\\left( \\theta-\\frac{1}{2},\\theta+\\frac{1}{2}\\right)}, \\theta\\in\\mathbb{R}"} />. Then show that the UMVUE of <Formula profile="math357" tex={"\\tau(\\theta)"} /> must be a constant function.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Assume <Formula profile="math357" tex={"\\delta(X)"} /> is an unbiased estimator of zero, hence <Formula profile="math357" tex={"\\E[\\delta(X)] = 0"} />. So we have</p>
+
+<Formula profile="math357" display tex={"\\int_{\\theta-1/2}^{\\theta+1/2} \\delta(X) = 0"} />
+
+<p>and by Fundamental Theorem of Calculus we have we have</p>
+
+<Formula profile="math357" display tex={"\\delta\\left(\\theta+\\frac{1}{2}\\right) -\\delta\\left( \\theta-\\frac{1}{2}\\right) = \\frac{d}{d\\theta} \\int_{\\theta-1/2}^{\\theta+1/2} \\delta(X) = 0"} />
+
+<p>Hence we have <Formula profile="math357" tex={"\\delta(x) = \\delta(x+1)"} />. Now let <Formula profile="math357" tex={"U(X)"} /> be the UMVUE of <Formula profile="math357" tex={"\\tau(\\theta)"} />, then it is easy to see that <Formula profile="math357" tex={"U(X)\\delta(X)"} /> is also an unbiased estimator of zero, and by the previous theorem, we have</p>
+
+<Formula profile="math357" display tex={"Cov(U(X),\\delta(X)) = \\E\\{ U(X)\\delta(X)\\} = 0"} />
+
+<p>So now we actually have <Formula profile="math357" tex={"U(x)\\delta(x) = U(x+1)\\delta(x+1)"} />. Hence <Formula profile="math357" tex={"U(x) = U(x+1)"} />, and by definition,</p>
+
+<Formula profile="math357" display tex={"\\E[U(X)] = \\int_{\\theta-1/2}^{\\theta+1/2} U(X) dx = \\tau(\\theta)"} />
+
+<p>and we use Fundamental Theorem of calculus to get</p>
+
+<Formula profile="math357" display tex={"U\\left(\\theta+\\frac{1}{2}\\right) - U\\left( \\theta-\\frac{1}{2} \\right) = \\tau'(\\theta)"} />
+
+<p>and we know that <Formula profile="math357" tex={"\\tau'(\\theta) = 0"} />, meaning <Formula profile="math357" tex={"\\tau(\\theta) = C"} /> where it is a constant! So the UMVUE of <Formula profile="math357" tex={"\\tau(\\theta)"} /> must be a constant.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-12">
+<span slot="title">Exercise 12</span>
+
+<p>You better get it, it is so easy. One remark is that is may not always exist, when <Formula profile="math357" tex={"\\E X =\\infty"} />, like the random sample with pdf <Formula profile="math357" tex={"f(x,\\theta) = x^{-2} \\theta"} />, where you will see why soon. In a special case where we have a random sample of <Formula profile="math357" tex={"Uniform[-\\theta,\\theta]"} />, we see that <Formula profile="math357" tex={"\\E X = 0"} /> and so we match the second moment.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-13">
+<span slot="title">Exercise 13</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(\\theta)"} />, and the prior distribution for <Formula profile="math357" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta) \\sim Beta(\\alpha,\\beta) = \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)}\\theta^{\\alpha-1}(1-\\theta)^{\\beta-1}, \\alpha,\\beta>0"} />
+
+<p>Find the Bayes estimator of <Formula profile="math357" tex={"\\theta"} /> under the squared error loss.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-14">
+<span slot="title">Exercise 14</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform(0,\\theta)"} />, and the prior distribution for <Formula profile="math357" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta) = \\frac{\\alpha \\beta^\\alpha}{\\theta^{\\alpha+1}}, \\alpha,\\beta>0;\\theta>1"} />
+
+<p>Find the Bayes estimator of <Formula profile="math357" tex={"\\theta"} /> under the squared error loss. You can find the answer to this question in Q9 of the next part.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-15">
+<span slot="title">Exercise 15</span>
+
+<p>Write a joke such that it contains at least <Formula profile="math357" tex={"4"} /> out of the following words: ① <Formula profile="math357" tex={"\\mathbf{GL}_3(\\mathbb{F}_2)"} />; ② MIT; ③ Cows; ④ Electric Cars; ⑤ Missile; ⑥ Trivial.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<h2 id="practice-7">Confidence Interval</h2>
+
+<Statement kind="exercise" id="exercise-16">
+<span slot="title">Exercise 16</span>
+
+<p>A manufacturer developed a new gunpowder and tested it in eight shells. The resulting muzzle velocities, in feet per second, were:</p>
+
+<Formula profile="math357" display tex={"3005, 2925, 2935, 2965, 2995, 3005, 2937, 2905."} />
+
+<p>Assume that the velocities are iid sample from a <Formula profile="math357" tex={"N(\\mu, \\sigma^2)"} />. Compute a <Formula profile="math357" tex={"95\\%"} /> confidence interval for <Formula profile="math357" tex={"\\mu"} />. Provide interpretation for your interval.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>So in this example, we see that <Formula profile="math357" tex={"\\sigma^2"} /> is unknown. So we replace it by <Formula profile="math357" tex={"S_n"} />. Note that the <Formula profile="math357" tex={"S_n"} /> of this sample can be calculated by</p>
+
+<Formula profile="math357" display tex={"S_n = \\sqrt{S_n^2} = \\sqrt{\\frac{1}{7} \\sum_{i=1}^8(X_i - \\overline{X_n})^2}\\approx   39.09"} />
+
+<p>From the C.I above, we construct</p>
+
+<Formula profile="math357" display tex={"\\left( 2959 - t(7,0.025)\\cdot\\frac{39.09}{\\sqrt{8}},2959+t(7,0.025) \\cdot \\frac{39.09}{\\sqrt{8}}\\right)."} />
+
+<p>From the <Formula profile="math357" tex={"t"} />-table, <Formula profile="math357" tex={"t(7,0.025) =2.365"} />, so for the <Formula profile="math357" tex={"95\\%"} /> confidence interval, our final answer is <Formula profile="math357" tex={"(2926.38,2991.62)"} />. The interpretation is that, <em>this interval estimator either includes <Formula profile="math357" tex={"\\theta"} /> or not, basically it captures <Formula profile="math357" tex={"\\theta"} /> with probability <Formula profile="math357" tex={"0"} /> or <Formula profile="math357" tex={"1"} />. if we were to repeat the experiment and compute similar confidence intervals for <Formula profile="math357" tex={"\\mu"} />, we expect that <Formula profile="math357" tex={"100(1-\\alpha)\\%"} /> of those post-experimental intervals to capture <Formula profile="math357" tex={"\\mu"} />.</em></p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-17">
+<span slot="title">Exercise 17</span>
+
+<p>Assume that the number of days needed to hatch an egg of a certain type of a rare lizard is distributed Normally. Using incubator, <Formula profile="math357" tex={"13"} /> eggs from different nests separately hatched. The sample mean is <Formula profile="math357" tex={"18.97"} /> weeks and the sample standard deviation is <Formula profile="math357" tex={"\\sqrt{10.7}"} /> weeks. Find a <Formula profile="math357" tex={"90\\%"} /> confidence interval for the population variance. Provide interpretation for the interval.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, it is the case that both <Formula profile="math357" tex={"\\mu,\\sigma^2"} /> are unknown, so we construct the C.I based on</p>
+
+<Formula profile="math357" display tex={"\\left( \\frac{(n-1)S_n^2}{\\chi_{(n-1,\\alpha/2)}^2} , \\frac{(n-1)S_n^2}{\\chi_{(n-1,1-\\alpha/2)}^2}\\right) = \\left( \\frac{12 \\cdot10.7}{\\chi^2_{(12,0.05)}}, \\frac{12\\cdot 10.7}{\\chi^2_{(12,0.95)}}\\right)=(6.107,24.569)."} />
+
+<p><em>Note that in this example sample mean is not population mean <Formula profile="math357" tex={"\\mu"} />! It is there to confuse you :)</em> The interpretation is that, <em>this interval estimator either includes <Formula profile="math357" tex={"\\theta"} /> or not, basically it captures <Formula profile="math357" tex={"\\theta"} /> with probability <Formula profile="math357" tex={"0"} /> or <Formula profile="math357" tex={"1"} />. if we were to repeat the experiment and compute similar confidence intervals for <Formula profile="math357" tex={"\\mu"} />, we expect that <Formula profile="math357" tex={"100(1-\\alpha)\\%"} /> of those post-experimental intervals to capture <Formula profile="math357" tex={"\\mu"} />, which is the same as above.</em></p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-18">
+<span slot="title">Exercise 18</span>
+
+<p>Shopping times of <Formula profile="math357" tex={"64"} /> randomly selected customers in a supermarket averaged <Formula profile="math357" tex={"33"} /> minutes with a standard deviation of <Formula profile="math357" tex={"16"} /> minutes. Construct an approximate <Formula profile="math357" tex={"90\\%"} /> confidence interval for the mean shopping time per customer. Provide interpretation for the interval.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p><em>Standard deviation is <Formula profile="math357" tex={"S_n"} />, not the square!!!</em></p>
+
+<p>Here, if we use large sample theory and the central limit theorem, we will have</p>
+
+<Formula profile="math357" display tex={"\\frac{\\sqrt{64} (33-\\mu)}{16} \\overset{d}{\\to} N(0,1)"} />
+
+<p>Here <Formula profile="math357" tex={"\\alpha = 0.1"} />, so we look at the normal table and see that <Formula profile="math357" tex={"z_{\\alpha/2} = z_{0.05} \\approx 1.64"} />, hence we have the C.I</p>
+
+<Formula profile="math357" display tex={"\\left( 33-1.64\\times\\frac{16}{8} , 33+1.64\\times\\frac{15}{8}\\right) = (29.72,36.28)."} />
+
+<p><strong>Remark:</strong> <em>Since we are interested in <Formula profile="math357" tex={"z_{0.05}"} />. if we can not find the exact value, i.e we know <Formula profile="math357" tex={"z_{0.0495} = 1.65"} /> and <Formula profile="math357" tex={"z_{0.505 = 1.64}"} />, we then may take the average to get a better approximate of <Formula profile="math357" tex={"z_{0.05} \\approx 1.645"} />. </em></p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-19">
+<span slot="title">Exercise 19</span>
+
+<p>In a packing plant, a machine packs cartons with jars. It is supposed that a new machine will pack faster on the average than the machine currently used. To test that hypothesis, the times it takes each machine to pack ten cartons are recorded. The results in seconds are:</p>
+
+<p>old : <Formula profile="math357" tex={"42.7, 43.8, 42.5, 43.1, 44.0, 43.6, 43.3, 43.5, 41.7, 44.1"} />;</p>
+
+<p>new : <Formula profile="math357" tex={"42.1, 41.3, 42.4, 43.2, 41.8, 41.0, 41.8, 42.8, 42.3, 42.7"} />.</p>
+
+<p>Construct a <Formula profile="math357" tex={"95\\%"} /> confidence interval for the difference in the respective means. Provide interpretation for the interval. (Assume that the timings for the old and new machines are independent <Formula profile="math357" tex={"i.i.d"} /> samples from <Formula profile="math357" tex={"N(\\mu_1, \\sigma_1^2)"} /> and <Formula profile="math357" tex={"N(\\mu_2,\\sigma_2^2)"} /> respectively, and <Formula profile="math357" tex={"\\sigma_1 = \\sigma_2"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the partial solution</span><span class="hide-proof">Hide the partial solution</span></summary>
+
+<p>Here, denote <Formula profile="math357" tex={"X_i"} /> to be the old sample, and <Formula profile="math357" tex={"Y_j"} /> to be the new sample. Then from the data provided we can compute that <Formula profile="math357" tex={"\\overline{X} = 43.23"} /> and <Formula profile="math357" tex={"\\overline{Y} = 42.14"} />, so <Formula profile="math357" tex={"\\overline{X} - \\overline{Y} = 1.09"} />, and</p>
+
+<Formula profile="math357" display tex={"S^2 = \\frac{1}{18}\\left\\{ \\sum_{i=1}^{10} (\\overline{X}_i - 43.23)^2 + \\sum_{j=1}^{10} (\\overline{Y}_j -42.14)^2\\right\\}"} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-20">
+<span slot="title">Exercise 20</span>
+
+<p>We wish to compare the daily intake of selenium in two regions. In each region, <Formula profile="math357" tex={"30"} /> adults were tested and the results (in mg/day) were: <Formula profile="math357" tex={"\\overline{x}_n = 167.1 , s_n = 24.3 , \\overline{y}_m = 140.9 , s_m = 17.6"} /> Find a <Formula profile="math357" tex={"95\\%"} /> approximate confidence interval for the difference in mean daily intake of selenium in the two regions. Provide interpretation for the interval.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>This is the case where we will find the C.I for the difference of mean in two non-normal random samples. So we apply the above formula, we know that <Formula profile="math357" tex={"\\overline{X}_m - \\overline{Y}_n = 26.2"} />, <Formula profile="math357" tex={"\\displaystyle{\\sqrt{\\frac{s_m^2}{m}+\\frac{s_n^2}{n}} \\approx 5.477986}"} /> and here <Formula profile="math357" tex={"\\alpha = 0.05"} />, so <Formula profile="math357" tex={"z_{\\alpha/2} = z_{0.025}"} />, and hence we have the <Formula profile="math357" tex={"95\\%"} /> C.I to be <Formula profile="math357" tex={"26.2 \\pm z_{0.025} \\cdot 5.477986"} />. From the normal table, <Formula profile="math357" tex={"z_{0.025} = 1.96"} />, so finally we have <Formula profile="math357" tex={"(15.46315,36.93685)"} />.</p>
+
+<p><strong>Remark: </strong> <em>Please make sure how to read a normal table!! Here you want to find <Formula profile="math357" tex={"z_{\\alpha/2}"} />, where by definition we have <Formula profile="math357" tex={"P(X<z_{\\alpha/2}) = \\alpha/2"} />, so you will go through in the middle of the table to get <Formula profile="math357" tex={"\\alpha/2"} /> first (in our table would be <Formula profile="math357" tex={"1-\\alpha/2"} /> and then see the coordinates correspond to <Formula profile="math357" tex={"z"} />! That will give you the correct <Formula profile="math357" tex={"x"} /> value! Make sure you know it! Make sure you know it! Don't wait until you are in the gym and realized you're an idiot.</em></p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-21">
+<span slot="title">Exercise 21</span>
+
+<p>A sample of <Formula profile="math357" tex={"n = 1000"} /> voters, randomly selected from a city, showed <Formula profile="math357" tex={"560"} /> in favour of candidate Jones. Find an approximate <Formula profile="math357" tex={"99\\%"} /> confidence interval for the population proportion in favour of candidate Jones. Provide interpretation for the interval.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here we can easily see that in this Bernoulli random sample, we have <Formula profile="math357" tex={"\\hat\\theta_n = \\overline{X}_n = 0.56"} />, hence we construct the C.I by</p>
+
+<Formula profile="math357" display tex={"\\left( 0.56 - z_{0.005}\\cdot \\sqrt{\\frac{0.56\\cdot0.44}{1000}},0.56+z_{0.005}\\cdot\\sqrt{\\frac{0.56\\cdot0.44}{1000}}\\right) = 0.56\\pm z_{0.005} \\cdot 0.0157"} />
+
+<p>From the normal table, we see that <Formula profile="math357" tex={"z_{0.005} \\approx 2.575"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-22">
+<span slot="title">Exercise 22</span>
+
+<p>A medical researcher conjectures that smoking can result in wrinkled skin around the eyes. The researcher recruited <Formula profile="math357" tex={"150"} /> smokers and <Formula profile="math357" tex={"250"} /> nonsmokers to take part in an observational study and found that <Formula profile="math357" tex={"95"} /> of the smokers and <Formula profile="math357" tex={"105"} /> of the nonsmokers were seen to have prominent wrinkles around the eyes (based on a standardized wrinkle score administered by a person who did not know if the subject smoked or not). Find an approximate <Formula profile="math357" tex={"95\\%"} /> confidence interval for the difference in the proportions of people who have wrinkled skin around their eyes in the two populations. Provide interpretation for the interval.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have two independent random samples, let <Formula profile="math357" tex={"X_1,\\cdots,X_{150} \\sim Bernoulli(\\theta_1)"} /> to be the smokers sample and <Formula profile="math357" tex={"Y_1,\\cdots,Y_{250} \\sim Bernoulli(\\theta_2)"} /> to be the nonsmokers sample, where <Formula profile="math357" tex={"\\theta_1,\\theta_2"} /> denotes the proportion of populations who have wrinkled skin, thus <Formula profile="math357" tex={"\\hat\\theta_1 = 95/150 = 0.633"} /> and <Formula profile="math357" tex={"\\hat\\theta_2 = 105/250=0.42"} />. Also in this case we have <Formula profile="math357" tex={"\\alpha = 0.05"} /> hence <Formula profile="math357" tex={"\\alpha/2 = 0.025"} /> and from the normal table we have <Formula profile="math357" tex={"z_{\\alpha/2} = z_{0.025} = 1.96"} />, also <Formula profile="math357" tex={"\\hat\\theta_1-\\hat\\theta_2=0.213"} />, <Formula profile="math357" tex={"\\displaystyle{\\sqrt{\\frac{\\hat\\theta_1(1-\\hat\\theta_1)}{m}+\\frac{\\hat\\theta_2(1-\\hat\\theta_2)}{n}} \\approx0.0502}"} />, and thus our <Formula profile="math357" tex={"95\\%"} /> C.I is <Formula profile="math357" tex={"(0.1146,0.3114)"} />. <em>As for interpretation? You know that.</em></p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-23">
+<span slot="title">Exercise 23</span>
+
+<p>Suppose a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Poisson(\\lambda)"} /> and <Formula profile="math357" tex={"\\lambda"} /> is the unknown parameter. Using the MLE theory, construct a <Formula profile="math357" tex={"100(1-\\alpha)\\%"} /> approximate two-sided confidence interval for <Formula profile="math357" tex={"\\lambda"} />. Then find the <Formula profile="math357" tex={"100(1-\\alpha)\\%"} /> C.I for <Formula profile="math357" tex={"\\lambda^2"} />, and <Formula profile="math357" tex={"e^{-\\lambda}"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we can easily see that the MLE of a Poisson random sample is just the sample mean, <Formula profile="math357" tex={"\\hat\\theta_n = \\overline{X}_n"} />. Now we find the Fisher information. The log-pdf of one sample is</p>
+
+<Formula profile="math357" display tex={"\\log f(X=k,\\lambda) = \\log e^{-\\lambda} \\frac{\\lambda^k}{k!} = -\\lambda + k\\log \\lambda - \\log k!."} />
+
+<p>The second partial derivative is</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\log f(X=k,\\lambda)}{\\pl \\lambda^2}=-k \\frac{1}{\\lambda^2}"} />
+
+<p>and hence we have</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}_1(\\lambda) = -\\E\\left\\{ -X \\frac{1}{\\lambda^2} \\right\\} = \\frac{1}{\\lambda}, \\mathcal{I}^{-1}_1(\\lambda) = \\lambda"} />
+
+<p>So the MLE theory says that</p>
+
+<Formula profile="math357" display tex={"\\sqrt{n} \\left( \\overline{X}_n - \\lambda\\right) \\overset{d}{\\to} N\\left( 0, \\mathcal{I}_1^{-1}(\\hat\\theta_n)\\right)"} />
+
+<p>and given that <Formula profile="math357" tex={"\\mathcal{I}_1^{-1}(\\hat\\theta) = \\overline{X}_n"} />, hence the <Formula profile="math357" tex={"100(1-\\alpha)\\%"} /> C.I is</p>
+
+<Formula profile="math357" display tex={"\\left(\\overline{X}_n - z_{\\alpha/2}\\cdot \\sqrt{\\frac{1}{n} \\cdot \\overline{X}_n} \\hspace{0.2cm} , \\hspace{0.2cm}\\overline{X}_n +z_{\\alpha/2} \\cdot \\sqrt{\\frac{1}{n} \\cdot \\overline{X}_n}\\right)."} />
+
+<p>For <Formula profile="math357" tex={"\\lambda^2"} /> and <Formula profile="math357" tex={"e^{-\\lambda}"} />, we will then apply delta-method to find the C.I, we define <Formula profile="math357" tex={"g(\\lambda) = \\lambda^2"} />, and <Formula profile="math357" tex={"h(\\lambda) = e^{-\\lambda}"} />, hence it is easy to see that <Formula profile="math357" tex={"\\hat\\lambda^2_{MLE} = \\overline{X}_n^2"} /> and <Formula profile="math357" tex={"e^{-\\lambda}_{MLE} = e^{-\\overline{X}_n}"} />. Then delta-method says that</p>
+
+<Formula profile="math357" display tex={"\\sqrt{n}(\\overline{X}_n^2 - \\lambda^2) \\overset{d}{\\to} N\\left(0,4\\lambda^2\\cdot\\overline{X}_n \\right)"} />
+
+<p>which is,</p>
+
+<Formula profile="math357" display tex={"\\frac{\\sqrt{n}(\\overline{X}_n^2 - \\lambda^2)}{2\\lambda \\sqrt{\\overline{X}_n}} \\overset{d}{\\to} N(0,1)"} />
+
+<p>use our large sample theory, we have <Formula profile="math357" tex={"\\overline{X}_n \\overset{P}{\\to} \\lambda"} />, so we replace the <Formula profile="math357" tex={"\\lambda"} /> in the denominator by <Formula profile="math357" tex={"\\overline{X}_n"} />, and we get the C.I as</p>
+
+<Formula profile="math357" display tex={"\\left( \\overline{X}_n^2 - z_{\\alpha/2}\\cdot 2\\overline{X}_n \\sqrt{\\frac{\\overline{X}_n}{n}} , \\overline{X}_n^2 + z_{\\alpha/2}\\cdot 2\\overline{X}_n \\sqrt{\\frac{\\overline{X}_n}{n}} \\right)."} />
+
+<p>Similarly, in <Formula profile="math357" tex={"e^{-\\lambda}"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\frac{\\sqrt{n} (e^{-\\overline{X}_n} - e^{-\\lambda} )}{\\lambda e^{-\\lambda} \\cdot\\sqrt{e^{-\\overline{X}_n}}} \\overset{d}{\\to} N(0,1)"} />
+
+<p>and the C.I is</p>
+
+<Formula profile="math357" display tex={"\\left(e^{-\\overline{X}_n} - z_{\\alpha/2} \\cdot 2e^{-\\overline{X}_n} \\cdot e^{-e^{\\overline{X}_n}} \\cdot \\sqrt{\\frac{e^{-\\overline{X}_n}}{n}} \\hspace{0.2cm} , \\hspace{0.2cm}e^{-\\overline{X}_n} + z_{\\alpha/2} \\cdot 2e^{-\\overline{X}_n} \\cdot e^{-e^{\\overline{X}_n}} \\cdot \\sqrt{\\frac{e^{-\\overline{X}_n}}{n}} \\right)."} />
+
+</details>
+
+<h2 id="practice-8">Hypothesis Testing</h2>
+
+<Statement kind="exercise" id="exercise-24">
+<span slot="title">Exercise 24</span>
+
+<p>Suppose we have a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim N(\\mu,1)"} />, and <Formula profile="math357" tex={"\\mu = \\{ 0,1\\}"} />. So we would like to test that <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = 0"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1: \\mu=1"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>To use NP lemma, we first construct the ratio:</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\frac{p(\\vec x, \\mu=1)}{p(\\vec x,\\mu=0)} = \\frac{\\left(\\frac{1}{\\sqrt{2\\pi}}\\right)^n \\exp \\left\\{ -\\frac{1}{2} \\sum(x_i-1)^2\\right\\}}{\\left(\\frac{1}{\\sqrt{2\\pi}}\\right)^n \\exp \\left\\{ -\\frac{1}{2} \\sum(x_i)^2\\right\\}} = e^{-\\frac{1}{2}\\sum(x_i-1)^2+\\frac{1}{2}\\sum x_i^2} = e^{n\\overline{X}_n - n/2}\\end{aligned}"} />
+
+<p>Then the NP lemma says that we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"\\displaystyle{\\frac{p(\\vec x,\\mu=1)}{p(\\vec x,\\mu=0)}} > k"} /> for some <Formula profile="math357" tex={"k"} />, so we solve for <Formula profile="math357" tex={"e^{n\\overline{X}_n - n/2}>k"} />, and we get <Formula profile="math357" tex={"\\overline{x}_n >k^* = \\frac{\\ln k}{n} +\\frac{1}{2}"} />, and this is the rejection region. Now given significance level <Formula profile="math357" tex={"\\alpha"} />, the type one error is given by</p>
+
+<Formula profile="math357" display tex={"P(\\text{Reject $\\mathcal{H}_0$ when it is true}) = P(\\overline{x}_n >k  \\big\\vert \\mu=0) = \\alpha."} />
+
+<p>Then we use the fact that <Formula profile="math357" tex={"\\displaystyle{\\overline{X}_n \\sim N\\left(0,\\frac{1}{n} \\right)}"} /> (the case when <Formula profile="math357" tex={"\\mathcal{H}_0"} /> is true), and we have</p>
+
+<Formula profile="math357" display tex={"P\\left(\\frac{\\sqrt{n} (\\overline{X}_n - 0)}{1} > \\sqrt{n} k^* \\right) = \\alpha"} />
+
+<p>and then we can refer to the normal table to solve for <Formula profile="math357" tex={"k^*"} />. The same idea applies for type two error, where in this case we have</p>
+
+<Formula profile="math357" display tex={"P(\\text{Not rejecting $\\mathcal{H}_0$ when it is false)} = P(\\overline{x}_n < k^* \\big\\vert \\mu=1)."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-25">
+<span slot="title">Exercise 25</span>
+
+<p>Atlantic bluefin tuna is the largest and most endangered of the tuna species; the concern is that this species has been overfished and that the mean weight has decreased. Suppose a random sample of 12 Atlantic blue fin tuna was obtained from commercial fishing boats and weighted. The sample is normally distributed with <Formula profile="math357" tex={"x_n = 535.7"} /> and <Formula profile="math357" tex={"s_n = 37.8"} />. Is there any evidence that the mean weight is less than <Formula profile="math357" tex={"550"} /> pounds? Use the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>A general approach is that, we always make null hypothesis to be simple, i.e it is equal to something. So <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu=550"} />. Also we want to see if its the weight has been reduced, so we make the alternative hypothesis to be <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu<550"} />. Then according to the table, here both <Formula profile="math357" tex={"\\mu,\\sigma"} /> unknown, we compute the value under the null hypothesis <Formula profile="math357" tex={"\\mathcal{H}_0"} /> first:</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x} - \\mu_0}{s/\\sqrt{12}} = \\frac{535.7-550}{37.8/\\sqrt{12}} = -1.310493468"} />
+
+<p>now, in order to reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under level <Formula profile="math357" tex={"\\alpha"} />, we need <Formula profile="math357" tex={"t < -t_{\\alpha, n-1}"} />, which according to the <Formula profile="math357" tex={"t"} />-table we have <Formula profile="math357" tex={"t_{0.05,11} = 1.796"} />, where we have <Formula profile="math357" tex={"-1.31049 > -1.796"} />, hence we do not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, so at significance level <Formula profile="math357" tex={"\\alpha=0.05"} />, we do not see any evidence that the mean weight is less than <Formula profile="math357" tex={"550"} /> pounds.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-26">
+<span slot="title">Exercise 26</span>
+
+<p>Despite a sophisticated recycling system, a water park informs the city water department of their need for 1 million liter of water per day. The city water department selected a random sample of <Formula profile="math357" tex={"n = 21"} /> days; the mean and sample standard deviation of the park?s water usage (in thousands of liter) were <Formula profile="math357" tex={"x_n = 927.43"} />, <Formula profile="math357" tex={"s_n = 154.45"} />. Assuming the usage is normally distributed, is there evidence to suggest the mean water usage is different from <Formula profile="math357" tex={"1"} /> million liter per day? Use the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have a similar case as the previous exercise: We're in a normal random sample with both <Formula profile="math357" tex={"\\mu"} />, <Formula profile="math357" tex={"\\sigma^2"} /> unknown. So let <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = 1000"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 := \\mu \\neq 1000"} />. So again we compute the value under <Formula profile="math357" tex={"\\mathcal{H}_0"} />, we have</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x} - \\mu_0}{s/\\sqrt{21}} = \\frac{927.43-1000}{154.45/\\sqrt{21}} = -2.153"} />
+
+<p>now in order to reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under level <Formula profile="math357" tex={"\\alpha"} />, we need <Formula profile="math357" tex={"|t| > t_{\\alpha/2.n-1}"} /> and from the <Formula profile="math357" tex={"t"} />-table we have <Formula profile="math357" tex={"t_{\\alpha/2 , n-1} = t_{0.025,20} = 2.086"} />, and since we do have <Formula profile="math357" tex={"|t| = 2.153 > 2.086"} />, we will hence reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> and in favor of <Formula profile="math357" tex={"\\mathcal{H}_1"} />, that is, there is evidence that the mean water usage is different from <Formula profile="math357" tex={"1"} /> million liter per day.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-27">
+<span slot="title">Exercise 27</span>
+
+<p>A study conducted by the Florida Game and Fish Commission aims at assessing the amounts of the DDT insecticide in the brain tissue of brown pelicans. Approximately Normal and independent samples of <Formula profile="math357" tex={"n = 10"} /> juveniles and <Formula profile="math357" tex={"m = 13"} /> nestlings gave (in parts per million), and</p>
+
+<Formula profile="math357" display tex={"\\overline{x}_n = 0.041 , s_n = 0.017 , \\overline{y}_m = 0.026 , s_\nm = 0.006."} />
+
+<p>Test whether the mean amounts of DDT in juveniles and nestlings are the same. Use the significance level <Formula profile="math357" tex={"\\sigma= 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this example, we have two mutually independent random samples, and we design <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu_1 -\\mu_2 = 0"} /> while <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu_1-\\mu_2 \\neq 0"} />, and in this two samples we have <Formula profile="math357" tex={"\\sigma_1^2=\\sigma_2^2"} /> unknown, so we first compute the value under the null hypothesis, which is</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x}_n - \\overline{y}_m - 0}{s_p \\cdot \\sqrt{\\frac{1}{n}+\\frac{1}{m}}} , s_p^2 = \\frac{(n-1)s_n^2+(m-1)s_m^2}{n+m-2}"} />
+
+<p>where we compute <Formula profile="math357" tex={"\\displaystyle{s_p = \\sqrt{\\frac{9\\times0.017^2 + 12\\times 0.006^2}{10+13-2}} = 0.012}"} />, and we have</p>
+
+<Formula profile="math357" display tex={"t = \\frac{0.041-0.026}{0.012\\times\\sqrt{\\frac{1}{10}+\\frac{1}{13}}} = 2.97178"} />
+
+<p>while we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"|t| >t_{\\alpha/2, n+m-2} = t_{0.025,21 } = 2.08"} />, which we see that clearly we should reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, meaning that the amount of DDT in juveniles and nestlings are not the same.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-28">
+<span slot="title">Exercise 28</span>
+
+<p>A company produces machine engine parts that are supposed to have a diameter variance no larger than <Formula profile="math357" tex={"0.0002"} />. A random sample of <Formula profile="math357" tex={"n = 10"} /> parts gave a sample variance of <Formula profile="math357" tex={"0.0003"} />. We wish to test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\sigma^2 = 0.0002"} />, <Formula profile="math357" tex={"\\mathcal{H}_1 : \\sigma^2 > 0.0002"} />. at the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />. Assume that the random sample is iid from <Formula profile="math357" tex={"N(\\mu, \\sigma^2)"} /> with both parameters unknown.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this example, we will first compute the value under the null hypothesis <Formula profile="math357" tex={"\\mathcal{H}_0"} />:</p>
+
+<Formula profile="math357" display tex={"\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} = \\frac{9\\times0.0003}{0.0002} = 13.5"} />
+
+<p>In this case we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if we have <Formula profile="math357" tex={"\\chi^2 > \\chi^2_{\\alpha,n-1} = \\chi^2_{0.05,9} = 16.918"} />, where we see that we do not satisfy this condition, and hence we will not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, and we conclude that at significance level <Formula profile="math357" tex={"\\alpha=0.05"} />, we do not have much information that <Formula profile="math357" tex={"\\sigma^2>0.0002"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-29">
+<span slot="title">Exercise 29</span>
+
+<p>An experimenter was convinced that the variability in his/her measuring equipment results in a standard deviation of <Formula profile="math357" tex={"2"} />; <Formula profile="math357" tex={"n = 16"} /> measurements yielded <Formula profile="math357" tex={"s^2\n = 6.1"} />. Do the data disagree with his/her claim? Use the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />. Assume the measurements are normally distributed with both mean and variance unknown.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this example, we will test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\sigma^2 = 4"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1:\\sigma^2\\neq 4"} />. <em>Note that standard deviation is <Formula profile="math357" tex={"\\sigma"} />!!!</em>. In this normal sample with both mean and variance unknown, we first compute the value under the null hypothesis <Formula profile="math357" tex={"\\mathcal{H}_0"} />:</p>
+
+<Formula profile="math357" display tex={"\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} = \\frac{15\\times6.1}{4} = 22.875"} />
+
+<p>Under this condition we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"\\chi^2 > \\chi^2_{\\alpha/2,n-1}"} /> or <Formula profile="math357" tex={"\\chi^2 <\\chi^2_{1-\\alpha/2,n-1}"} />. Here we have <Formula profile="math357" tex={"\\alpha=0.05, n-1=15"} />, and <Formula profile="math357" tex={"\\chi_{0.025,15}^2 = 27.48839"} /> and <Formula profile="math357" tex={"\\chi_{0.975,15}^2=6.26214"} />, and we see that <Formula profile="math357" tex={"\\chi^2"} /> do not satisfy any of these two conditions, so we will not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, at significance level <Formula profile="math357" tex={"0.05"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-30">
+<span slot="title">Exercise 30</span>
+
+<p>A study published in <Formula profile="math357" tex={"2004"} /> in Current Allergy and Clinical Immunology concerns the allergy to the powder on latex gloves. Among other things, the exposure to the powder of <Formula profile="math357" tex={"n = 46"} /> hospital employees with diagnosed latex allergy was investigated. The number of latex gloves used per week by these sampled workers is summarized as <Formula profile="math357" tex={"\\overline{x}_n = 19.3"} /> , <Formula profile="math357" tex={"s_n = 11.9"} />. Is there evidence to conclude that the mean number of latex gloves used per week by hospital employees with latex allergy is more than <Formula profile="math357" tex={"15"} />? Use <Formula profile="math357" tex={"\\alpha = 0.01"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here since we have a large sample so we could use a normal approximation for this sample. We will test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = 15"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu>15"} />. We first compute the value under the null hypothesis:</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x} - \\mu_0}{s/\\sqrt{n}} = \\frac{19.3-15}{11.9/\\sqrt{46}} = 2.4507"} />
+
+<p>We will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"t > t_{\\alpha,n-1} = t_{0.01,45} = 2.326"} />, where we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under this case, at a significance level <Formula profile="math357" tex={"\\alpha=0.01"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-31">
+<span slot="title">Exercise 31</span>
+
+<p>A psychological study was conducted to compare the reaction times of men and women to a stimulus. Independent random samples of 50 men and 50 women were employed in the experiment. The results (in seconds) are summarized as <Formula profile="math357" tex={"\\overline{x}_m = 3.6 , s^2_m\n = 0.18"} /> , <Formula profile="math357" tex={"\\overline{x}_n = 3.8 , s^2_n\n = 0.14"} /> Is there evidence to suggest a difference between true mean reaction times for men and women? Use <Formula profile="math357" tex={"\\alpha= 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the hint</span><span class="hide-proof">Hide the hint</span></summary>
+
+<p>This one is similiar to the one in <a href="#exercise-26">exercise <Formula profile="math357" tex={"26"} /></a>.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-32">
+<span slot="title">Exercise 32</span>
+
+<p>A machine in a factory produces <Formula profile="math357" tex={"10\\%"} /> of defectives among a large lot of items that it produces in a day. A random sample of <Formula profile="math357" tex={"100"} /> items from the day?s production contains <Formula profile="math357" tex={"15"} /> defectives, and the supervisor says that the machine must be repaired. Is there evidence that the machine produces more than <Formula profile="math357" tex={"10\\%"} /> of defectives on average? Use <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have a Bernoulli random sample, and we test <Formula profile="math357" tex={"\\mathcal{H}_0 : p = 0.1"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1:p>0.1"} />. We first compute the value under the null hypothesis:</p>
+
+<Formula profile="math357" display tex={"z = \\frac{\\hat{p} - p_0}{\\sqrt{\\frac{p_0(1-p_0)}{n}}} = \\frac{0.15-0.1}{\\sqrt{0.1\\times 0.9 / 100}} = 1.66667"} />
+
+<p>and we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"z > z_{\\alpha} = z_{0.005} = 1.645"} />, which means we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under significance level <Formula profile="math357" tex={"\\alpha=0.05"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-33">
+<span slot="title">Exercise 33</span>
+
+<p>Lipitor is a drug that is used to control cholesterol. In a randomized clinical trial, <Formula profile="math357" tex={"94"} /> subjects were treated with Lipitor and <Formula profile="math357" tex={"270"} /> independently selected subjects were given a placebo. Among <Formula profile="math357" tex={"94"} /> treated with Lipitor, <Formula profile="math357" tex={"7"} /> developed infections, while among <Formula profile="math357" tex={"270"} /> given a placebo, <Formula profile="math357" tex={"27"} /> developed infections. Is there a difference between the infection rates for the two drugs? Use <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have two Bernoulli random samples, let <Formula profile="math357" tex={"X_i"} /> be the sample treated with Lipitor and <Formula profile="math357" tex={"Y_j"} /> be the sample treated with placebo. We have <Formula profile="math357" tex={"X_1,\\cdots,X_{94} \\sim Bernoulli(\\theta_1)"} />, <Formula profile="math357" tex={"\\theta_1 = 0.074468"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_{270} \\sim Bernoulli(\\theta_2), \\theta_2 = 0.1"} />, we test <Formula profile="math357" tex={"\\mathcal{H}_0:\\mu_1-\\mu_2=0"} />, and <Formula profile="math357" tex={"\\mathcal{H}_1: \\mu_1-\\mu_2\\neq 0"} />. We first compute the value under the null hypothesis:</p>
+
+<Formula profile="math357" display tex={"z = \\frac{\\hat\\theta_1 - \\hat\\theta_2 }{\\sqrt{\\displaystyle{\\frac{\\hat{p}(1-\\hat{p})}{n_1} +\n\\frac{\\hat{p}(1-\\hat{p})}{n_2}}}}, \\hat{p} = \\frac{x_1+x_2}{n_1+n_2} = \\frac{7+27}{94+270}=0.09341"} />
+
+<p>and we get</p>
+
+<Formula profile="math357" display tex={"z = \\frac{0.074468-0.1}{\\displaystyle{\\sqrt{0.09341(1-0.09341)/94+0.09341(1-0.09341)/270}}} = -0.73262"} />
+
+<p>We will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"|z| > z_{\\alpha/2} = z_{0.025} = 1.96"} />, and hence we do not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, under the significance level <Formula profile="math357" tex={"\\alpha=0.05"} />.</p>
+
+</details>
+
+<h2 id="extra-1">Extra exercises in point estimation</h2>
+
+<Statement kind="exercise" id="exercise-34">
+<span slot="title">Exercise 34 | Does negative matter?</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim f"} /> where</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\theta x^{-2}, 0<\\theta\\leq x<\\infty."} />
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Find the MLE for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(iii) Find the Method of Moment estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>The joint pdf of this random sample is given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\prod_{i=1}^n \\theta x_i^{-2} \\chi\\{ x_i \\geq \\theta\\}"} />
+
+<p>where <Formula profile="math357" tex={"\\chi\\{ X_i \\geq \\theta\\}"} /> is the indicator function. Thus it can be simplified to</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\theta^n \\cdot\\left( \\prod_{i=1}^n x_i \\right)^{-2} \\cdot\\chi\\{ X_{(1)} \\geq \\theta \\}"} />
+
+<p>Then by Neyman-Fisher theorem, let</p>
+
+<Formula profile="math357" display tex={"g(T(\\vec X),\\theta) = \\theta^n \\cdot \\chi\\{ X_{(1)} \\geq \\theta\\} , h(\\vec x) = \\prod_{i=1}^n x_i^{-2}"} />
+
+<p>the sufficient statistics is <Formula profile="math357" tex={"T(\\vec X) = X_{(1)}"} />.</p>
+
+<p>(ii)</p>
+
+<p>The likelihood function is defined by</p>
+
+<Formula profile="math357" display tex={"L_n(\\theta) = \\theta^n \\prod_{i=1}^n x_i^{-2} \\cdot\\chi\\{ X_{(1)} \\geq \\theta\\}"} />
+
+<p>so we can see that if <Formula profile="math357" tex={"\\theta \\leq X_{(1)}"} />, the function is defined by <Formula profile="math357" tex={"L_n(\\theta) = K \\theta^n"} /> for some constant <Formula profile="math357" tex={"K"} /> which does not depend on <Formula profile="math357" tex={"\\theta"} />, also we can see at this time the likelihood function is increasing; when <Formula profile="math357" tex={"\\theta \\geq X_{(1)}"} />, because of the indicator function, the likelihood will drop to <Formula profile="math357" tex={"0"} />. So the likelihood is maximized at <Formula profile="math357" tex={"X_{(1)}"} />, and thus the MLE for <Formula profile="math357" tex={"\\theta"} /> is given by <Formula profile="math357" tex={"\\hat{\\theta} = X_{(1)}"} />.</p>
+
+<p>(iii)</p>
+
+<p>We solve for <Formula profile="math357" tex={"\\E X_i"} /> first, which is given by</p>
+
+<Formula profile="math357" display tex={"\\E X = \\int_{\\theta}^\\infty x\\theta x^{-2} dx = \\theta \\ln x \\Bigg|_{x=\\theta}^{x=\\infty}"} />
+
+<p>and we see that <Formula profile="math357" tex={"\\E X"} /> is unbounded, thus does not exist, and hence the method of moments estimator does not exist as well.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-35">
+<span slot="title">Exercise 35 | Break into Three!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> with parameter <Formula profile="math357" tex={"\\vec\\theta = (\\alpha,\\beta), \\alpha,\\beta>1"} /> with distribution</p>
+
+<Formula profile="math357" display tex={"P_{\\vec\\theta}(X_i \\leq x) = \\begin{cases} 0 & x<0 \\\\ (x/\\beta)^{\\alpha} & 0 \\leq x \\leq \\beta \\\\ 1 & x>\\beta \\end{cases}"} />
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"\\vec\\theta"} />.</p>
+
+<p>(ii) Find the MLE of <Formula profile="math357" tex={"\\vec\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We first differentiate <Formula profile="math357" tex={"P_{\\vec \\theta}"} /> to get the probability density function. By doing so we have</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\begin{cases} 0 & x<0 \\\\ \\alpha x^{\\alpha-1} \\beta^{-\\alpha} & 0 \\leq x \\leq \\beta \\\\ 0 & x>\\beta \\end{cases}"} />
+
+<p>Then the joint pdf is given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\prod_{i=1}^n \\alpha \\left( \\frac{x_i}{\\beta} \\right)^{\\alpha-1} \\cdot \\chi\\{ 0 \\leq x_i \\leq \\beta\\}"} />
+
+<p>where <Formula profile="math357" tex={"\\chi\\{ 0 \\leq x_i \\leq \\beta\\}"} /> is the indicator function. Furthermore we can write <Formula profile="math357" tex={"f(\\vec x,\\theta)"} /> as</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\prod_{i=1}^n \\alpha \\left( \\frac{x_i}{\\beta} \\right)^{\\alpha-1} \\cdot\\chi\\{ X_{(1)} \\geq 0\\} \\cdot \\chi\\{ X_{(n)} \\leq \\beta\\}"} />
+
+<p>so we let</p>
+
+<Formula profile="math357" display tex={"g(T(\\vec X),\\theta) = \\alpha^n \\cdot \\left(\\prod \\frac{ x_i}{\\beta}\\right)^{\\alpha-1} \\cdot\\chi\\{ X_{(n)} \\leq \\beta\\}, h(\\vec x) =\\chi\\{ X_{(1)} \\geq 0\\}"} />
+
+<p>then by Neyman-Fisher theorem, we claim that <Formula profile="math357" tex={"T(\\vec X) = (X_{(n)},\\prod X_i)"} /> is a sufficient statistics for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii)</p>
+
+<p>For <Formula profile="math357" tex={"\\beta"} />, we note that the likelihood function takes the form</p>
+
+<Formula profile="math357" display tex={"L_n(\\beta) =  K \\left( \\frac{1}{\\beta}\\right)^{\\alpha-1} \\cdot\\chi\\{ X_{(n)} \\leq \\beta\\}"} />
+
+<p>where <Formula profile="math357" tex={"K"} /> is a constant that does not depend on <Formula profile="math357" tex={"\\beta"} />, so we see that when <Formula profile="math357" tex={"\\beta \\leq X_{(n)}"} />, then <Formula profile="math357" tex={"\\chi\\{ X_{(n)} \\leq \\beta \\} = 0"} />, so the likelihood function is constant <Formula profile="math357" tex={"0"} />. When <Formula profile="math357" tex={"\\beta > X_{(n)}"} />, we see that since <Formula profile="math357" tex={"\\displaystyle{\\left(\\frac{1}{\\beta}\\right)^{\\alpha-1}}"} /> is decreasing, so it will attain its maximum at <Formula profile="math357" tex={"X_{(n)}"} />, and thus the MLE for <Formula profile="math357" tex={"\\beta"} /> is given by <Formula profile="math357" tex={"\\hat{\\beta} = X_{(n)}"} />.</p>
+
+<p>For <Formula profile="math357" tex={"\\alpha"} />, the likelihood function now takes the form</p>
+
+<Formula profile="math357" display tex={"L_n(\\alpha) = K\\prod_{i=1}^n \\alpha \\left( \\frac{x_i}{\\beta}\\right)^{\\alpha-1}"} />
+
+<p>for some constant that does not depend on <Formula profile="math357" tex={"\\alpha"} />. Then the <Formula profile="math357" tex={"\\log"} />-likelihood is given by</p>
+
+<Formula profile="math357" display tex={"\\ell_n(\\alpha) = n\\log \\alpha +(\\alpha-1) \\log \\prod x_i - n(\\alpha-1) \\log\\beta"} />
+
+<p>and we solve for</p>
+
+<Formula profile="math357" display tex={"\\frac{d \\ell_n(\\alpha)}{d\\alpha} = \\frac{n}{\\alpha} + \\log\\prod x_i -n\\log\\beta = 0"} />
+
+<p>we get</p>
+
+<Formula profile="math357" display tex={"\\hat\\alpha = \\frac{n}{-\\log\\prod x_i +n\\log\\beta}"} />
+
+<p>where we already computed that <Formula profile="math357" tex={"\\hat\\beta = X_{(n)}"} />, so we get</p>
+
+<Formula profile="math357" display tex={"\\hat\\alpha = \\frac{n}{-\\log\\prod_{i=1}^n x_i + n\\log x_{(n)}}."} />
+
+<p>By second derivative test, we find that</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2 \\ell_n(\\alpha)}{d\\alpha^2}\\Bigg|_{\\alpha = \\hat\\alpha} <0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat\\alpha"} /> is indeed the MLE of <Formula profile="math357" tex={"\\alpha"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-36">
+<span slot="title">Exercise 36 | I am Derivative!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> with pdf</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\theta x^{\\theta-1}, 0<x<1,\\theta>0"} />
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Find the CRLB of <Formula profile="math357" tex={"\\tau(\\theta) = \\theta"} />.</p>
+
+<p>(iii) Find the MLE of <Formula profile="math357" tex={"\\theta"} />, and show that the variance of MLE goes to <Formula profile="math357" tex={"0"} /> as <Formula profile="math357" tex={"n \\to \\infty"} />.</p>
+
+<p>(iv) Find the method of moment estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>The joint pdf can be written as</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}f(\\vec x,\\theta) &= \\prod_{i=1}^n \\theta x^{\\theta-1} \n= \\theta^n \\left(\\prod_{i=1}^n x_i \\right)^{\\theta - 1}\\end{aligned}"} />
+
+<p>so by Neyman-Fisher theorem, a sufficient statistics is given by</p>
+
+<Formula profile="math357" display tex={"T(\\vec X) = \\prod_{i=1}^n X_i."} />
+
+<p>(ii)</p>
+
+<p>Now we have</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\frac{d}{d\\theta}\\log f(\\vec x,\\theta) = \\frac{d}{d\\theta}\\left[ n\\log\\theta + (\\theta-1) \\log \\prod_{i=1}^n x_i \\right] = \\frac{n}{\\theta} + \\log \\prod_{i=1}^n x_i\\end{aligned}"} />
+
+<p>furthermore we take the second derivative, given by</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2}{d\\theta^2} \\log f(\\vec x,\\theta) = -\\frac{n}{\\theta^2}"} />
+
+<p>so the Fisher information is given by</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}(\\theta) = -\\E\\left[\\frac{d^2}{d\\theta^2} \\log f(\\vec x,\\theta) \\right] = -\\E\\left[-\\frac{n}{\\theta^2}\\right] = \\frac{n}{\\theta^2}."} />
+
+<p>Also we have <Formula profile="math357" tex={"[\\tau'(\\theta)]^2 = 1"} />, so the CRLB is given by</p>
+
+<Formula profile="math357" display tex={"CRLB = \\frac{[\\tau'(\\theta)]^2}{\\mathcal{I}(\\theta)} = \\frac{\\theta^2}{n}."} />
+
+<p>(iii)</p>
+
+<p>From (ii), we already know that</p>
+
+<Formula profile="math357" display tex={"\\frac{d}{d\\theta}\\ell_n(\\theta) = \\frac{n}{\\theta} + \\log\\prod_{I=1}^n x_i"} />
+
+<p>so by setting <Formula profile="math357" tex={"\\displaystyle{\\frac{d}{d\\theta}\\ell_n(\\theta) = 0}"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_n = -\\frac{n}{\\sum_{i=1}^n\\log  x_i},"} />
+
+<p>furthermore by second derivative test,we have</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2}{d\\theta^2}\\ell_n(\\theta) \\Bigg|_{\\theta = \\hat\\theta} <0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat\\theta"} /> is the MLE. Note that since <Formula profile="math357" tex={"X_i \\sim f = \\theta x^{\\theta-1}"} />, if we let <Formula profile="math357" tex={"Y_i = -\\log X_i"} />, then by the theorem of function of random variables, we have</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Y_i = g(X_i) &=  f(g^{-1}(Y_i))\\cdot \\Bigg\\vert \\frac{d}{dy} g^{-1}(Y_i) \\Bigg\\vert\\\\\n&=f(e^{-Y}) \\cdot\\Bigg\\vert \\frac{d}{dy} e^{-Y} \\Bigg\\vert\\\\\n&=\\theta e^{-\\theta Y}.\\end{aligned}"} />
+
+<p>Thus <Formula profile="math357" tex={"Y_i \\sim Exponential(\\theta)"} />, with pdf <Formula profile="math357" tex={"g(y) = \\theta e^{-\\theta y}"} />. Then using the property of an exponential distribution, we know that <Formula profile="math357" tex={"Y_1+\\cdots+Y_n \\sim Gamma(n,\\theta)"} />, so now the MLE is of the form <Formula profile="math357" tex={"\\hat\\theta = \\displaystyle{\\frac{n}{Y}}"} />, where <Formula profile="math357" tex={"Y \\sim Gamma(n,\\theta)"} />. Hence we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[ \\frac{n}{Y} \\right] = \\int_0^\\infty \\frac{n}{y} \\cdot \\frac{\\theta^n}{\\Gamma(n)} y^{n-1} e^{-\\theta y} dy = \\frac{n}{n-1}\\theta"} />
+
+<p>and similarly we can find</p>
+
+<Formula profile="math357" display tex={"Var\\left(\\frac{n}{Y}\\right) = \\int_0^\\infty \\frac{n^2}{y^2} \\cdot \\frac{\\theta^n}{\\Gamma(n)} y^{n-1} e^{-\\theta y} dy - \\left(\\E\\left[ \\frac{n}{Y}\\right] \\right)^2 = \\frac{n^2}{(n-1)^2(n-2)^2}\\theta^2."} />
+
+<p>Hence the variance of the MLE goes to <Formula profile="math357" tex={"0"} /> as <Formula profile="math357" tex={"n \\to \\infty"} />.</p>
+
+<p>(iv)</p>
+
+<p>We can see that</p>
+
+<Formula profile="math357" display tex={"\\E X = \\int_0^1 x \\theta x^{\\theta-1}dx = \\frac{\\theta}{\\theta+1}x^{\\theta+1}  \\Bigg|_{x=0}^{x=1} = \\frac{\\theta}{\\theta+1}."} />
+
+<p>Then we set</p>
+
+<Formula profile="math357" display tex={"\\frac{X_1+\\cdots+X_n}{n} \\equiv \\frac{\\theta}{\\theta+1}"} />
+
+<p>and we get the estimate to be</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta = \\frac{\\sum_{i=1}^n X_i}{n+\\sum_{i=1}^n X_i}."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-37">
+<span slot="title">Exercise 37 | Make it Positive!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> with pdf</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\frac{1}{2}e^{-|x-\\theta|}, x\\in\\mathbb{R},\\theta\\in\\mathbb{R}"} />
+
+<p>(i) Find the method of moments estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Find the MLE of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We first find the expected value for <Formula profile="math357" tex={"X_i"} />, given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\E X &= \\int_{-\\infty}^\\infty x \\frac{1}{2} e^{-|x-\\theta|}dx\\\\\n&= \\frac{1}{2}\\int_{-\\infty}^{\\theta}  xe^{x-\\theta}dx + \\frac{1}{2} \\int_{\\theta}^\\infty xe^{\\theta-x}dx\\\\\n&=\\frac{1}{2}\\left( xe^{x-\\theta} \\Bigg|_{-\\infty}^\\theta - \\int_{-\\infty}^\\theta e^{x-\\theta} dx\\right) + \\frac{1}{2}\\left(-xe^{\\theta-x} \\Bigg|_\\theta^\\infty - \\int_\\theta^\\infty -e^{\\theta-x} dx \\right)\\\\\n&= \\frac{1}{2} \\left( \\theta - e^{x-\\theta} \\Bigg|_{-\\infty}^\\theta + \\theta  - e^{\\theta-x}\\Bigg|_{\\theta}^\\infty\\right) = \\theta.\\end{aligned}"} />
+
+<p>So we set</p>
+
+<Formula profile="math357" display tex={"\\frac{X_1+\\cdots+X_n}{n} \\equiv \\theta"} />
+
+<p>and we get the method of moment estimator to be <Formula profile="math357" tex={"\\hat\\theta_n = \\overline{X}_n"} />.</p>
+
+<p>(ii)</p>
+
+<p>The likelihood function is given by</p>
+
+<Formula profile="math357" display tex={"L_n(\\theta) = \\prod_{i=1}^n \\frac{1}{2} e^{-|x_i - \\theta |} = \\left( \\frac{1}{2} \\right)^n \\prod_{i=1}^n e^{-|x_i - \\theta |}."} />
+
+<p>Now, we define the order statistics <Formula profile="math357" tex={"x_{(1)} \\leq x_{(2)} \\leq \\cdots \\leq x_{(n)}"} />, and then we know there exists integer <Formula profile="math357" tex={"1\\leq j \\leq n"} /> such that <Formula profile="math357" tex={"x_{(j)} \\leq \\theta"} /> and <Formula profile="math357" tex={"x_{(j+1)} \\geq \\theta"} />, so now we can simplify the likelihood function as</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}L_n(\\theta) &= \\left( \\frac{1}{2}\\right)^n \\left(\\prod_{x_{(i)} \\leq x_{(j)}} e^{-(\\theta-x_i)} \\right)\\cdot \\left(\\prod_{x_{(i)} \\geq x_{(j+1)}} e^{-(x_i-\\theta)} \\right)\\\\\n&=\\left( \\frac{1}{2}\\right)^n \\exp \\left\\{ \\sum_{x_{(i)} \\leq x_{(j)}} (x_i -\\theta)  + \\sum_{x_{(i)} \\geq x_{(j+1)}}( -x_i +\\theta)\\right\\}\\\\\n&=\\left( \\frac{1}{2}\\right)^n \\exp \\left\\{ (n-2j)\\theta + \\sum_{x_{(i)} \\leq x_{(j)}} x_i - \\sum_{x_(i) \\geq x_{(j+1)}} x_i\\right\\}\\end{aligned}"} />
+
+<p>Now we solve</p>
+
+<Formula profile="math357" display tex={"\\frac{d}{d\\theta}L_n(\\theta) = K\\exp \\left\\{ (n-2j)\\theta + \\sum_{x_{(i)} \\leq x_{(j)}} x_i - \\sum_{x_{(i)} \\geq x_{(j+1)}} x_i\\right\\} (n-2j) = 0"} />
+
+<p>where <Formula profile="math357" tex={"K"} /> is a positive constant that does not depend on <Formula profile="math357" tex={"\\theta"} />, and since the exponential is always positive, we have <Formula profile="math357" tex={"n = 2j"} />. When <Formula profile="math357" tex={"n"} /> is even, we have <Formula profile="math357" tex={"j = \\frac{n}{2}"} />, meaning <Formula profile="math357" tex={"X_{(\\frac{n}{2})}"} /> is the MLE, when <Formula profile="math357" tex={"n"} /> is odd, then we take the ``mid-point'', given by <Formula profile="math357" tex={"X_{(\\frac{n+1}{2})}"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-38">
+<span slot="title">Exercise 38 | I Look Scary!</span>
+
+<p>Suppose <Formula profile="math357" tex={"X"} /> has a pdf</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\left(\\frac{\\theta}{2}\\right)^{|x|} \\cdot (1-\\theta)^{1-|x|}, x=-1,0,1,0\\leq \\theta\\leq 1,"} />
+
+<p>Show that the estimator</p>
+
+<Formula profile="math357" display tex={"T(X) =\\begin{cases} 2 & x=1 \\\\ 0 &\\text{otherwise}\\end{cases},"} />
+
+<p>is an unbiased estimator of <Formula profile="math357" tex={"\\theta"} />, and find a better estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In <Formula profile="math357" tex={"T(X)"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\E[T(X)] = 2\\times P(X=1) +0\\times P(X=0,-1) = 2\\times\\left(\\frac{\\theta}{2}\\right) =\\theta."} />
+
+<p>Hence <Formula profile="math357" tex={"T(X)"} /> is unbiased. Next we consider the MLE of <Formula profile="math357" tex={"\\theta"} />, when <Formula profile="math357" tex={"x=1,-1"} />, we have <Formula profile="math357" tex={"L(\\theta) = \\displaystyle{\\frac{\\theta}{2}}"} />, and we see that the likelihood function is increasing on <Formula profile="math357" tex={"[0,1]"} />, and hence the maximum likelihood is when <Formula profile="math357" tex={"\\theta = 1"} />, given by <Formula profile="math357" tex={"\\hat\\theta = 1"} />. When <Formula profile="math357" tex={"x=0"} />, we have the likelihood function is <Formula profile="math357" tex={"L(\\theta) = 1-\\theta"} />, and we see when <Formula profile="math357" tex={"\\theta = 0"} />, the likelihood function is maximized and hence <Formula profile="math357" tex={"\\hat\\theta = 0"} />, so the MLE is given by</p>
+
+<Formula profile="math357" display tex={"MLE(\\theta) = \\begin{cases} 1 & x=1 \\\\ 1 & x=-1 \\\\ 0 & x=0 \\end{cases}"} />
+
+<p>We can easily varify that the MLE is unbiased, since</p>
+
+<Formula profile="math357" display tex={"\\E[MLE(\\theta)] = 1\\times P(X=1) +1\\times P(X=-1) + 0\\times P(X=0) = \\frac{\\theta}{2}+\\frac{\\theta}{2}=\\theta."} />
+
+<p>The variance of the MLE is</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var[MLE(\\theta)] &=\\E[MLE^2(\\theta)] - \\theta^2\\\\\n&= 1^2\\times P(X=1)+1^2\\times P(X=-1) +0^2 \\times P(X=0) - \\theta^2\\\\\n&= \\theta-\\theta^2.\\end{aligned}"} />
+
+<p>Also</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var(T(X)) &= \\E[T^2(X)] - \\theta^2\\\\\n&= 4\\times P(X=1) +0\\times P(X=0) - \\theta^2\\\\\n&= 2\\theta - \\theta^2.\\end{aligned}"} />
+
+<p>When <Formula profile="math357" tex={"0\\leq \\theta \\leq 1"} />, we see that <Formula profile="math357" tex={"Var(MLE(\\theta)) \\leq Var(T(X))"} />, so the MLE is indeed a better estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-39">
+<span slot="title">Exercise 39 | Am I Normal?</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"Y_1,\\cdots,Y_n"} /> where</p>
+
+<Formula profile="math357" display tex={"Y_i = \\beta x_i +\\epsilon_i"} />
+
+<p>where <Formula profile="math357" tex={"\\epsilon_i \\sim N(0,\\sigma^2)"} />. The parameters are <Formula profile="math357" tex={"\\beta"} /> and <Formula profile="math357" tex={"\\sigma^2"} />, and <Formula profile="math357" tex={"x_1,\\cdots,x_n"} /> are fixed constants.</p>
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"(\\beta,\\sigma^2)"} />.</p>
+
+<p>(ii) Find the MLE of <Formula profile="math357" tex={"\\beta"} />, and show the MLE is unbiased.</p>
+
+<p>(iii) Furthermore, let</p>
+
+<Formula profile="math357" display tex={"W_n = \\frac{\\sum Y_i}{\\sum x_i}, Z_n = \\frac{\\sum Y_i/x_i}{n}"} />
+
+<p>then show that both <Formula profile="math357" tex={"W_n,Z_n"} /> are unbiased, and compute both variances.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>First note that <Formula profile="math357" tex={"Y_i \\sim N(\\beta x_i , \\sigma^2)"} />, then the joint pdf of <Formula profile="math357" tex={"Y_i"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}f(\\vec Y,\\vec\\theta) &= \\prod_{i=1}^n \\left( \\frac{1}{\\sqrt{2\\pi}\\sigma} \\right)^n \\cdot e^{-\\frac{(y_i - \\beta x_i)^2}{2\\sigma^2}} = \\left(\\frac{1}{\\sqrt{2\\pi}\\sigma} \\right)^n \\cdot \\exp\\left\\{ -\\frac{1}{2\\sigma^2} \\sum_{i=1}^n (y_i - \\beta x_i)^2\\right\\}\\\\\n&=\\left(\\frac{1}{\\sqrt{2\\pi}\\sigma}\\right)^n \\cdot \\exp\\left\\{-\\frac{1}{2\\sigma^2} \\sum_{i=1}^n y_i^2 +\\frac{1}{\\sigma^2}\\sum \\beta x_i y_i - \\frac{1}{2\\sigma^2} \\sum_{i=1}^n \\beta^2 x_i^2\\right\\}\\end{aligned}"} />
+
+<p>where if we let <Formula profile="math357" tex={"T(\\vec Y) = \\displaystyle{\\left(  \\sum_{i=1}^n x_i Y_i,\\sum_{i=1}^n Y_i^2 \\right)}"} /> , then by Neyman-Fisher theorem, we know that <Formula profile="math357" tex={"T(\\vec Y)"} /> is a sufficient statistics for <Formula profile="math357" tex={"(\\beta,\\sigma^2)"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-40">
+<span slot="title">Exercise 40 | Multiplier!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(p)"} />, <Formula profile="math357" tex={"0<p<1"} />.</p>
+
+<p>(i) Show that the MLE of <Formula profile="math357" tex={"p"} /> attains the Cramér-Rao lower bound.</p>
+
+<p>(ii) For <Formula profile="math357" tex={"n \\geq 4"} />, find the UMVUE of <Formula profile="math357" tex={"\\tau(p) = p^4"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>First of all we find the MLE of <Formula profile="math357" tex={"p"} />: The likelihood function is defined as</p>
+
+<Formula profile="math357" display tex={"L_n(p)= \\prod_{i=1}^n p^{x_i}(1-p)^{1-x_i}"} />
+
+<p>so the <Formula profile="math357" tex={"\\log"} />-likelihood is</p>
+
+<Formula profile="math357" display tex={"\\ell_n(p) = n\\overline{x}_n \\log p + (n-n\\overline{x}_n)\\log(1-p)"} />
+
+<p>we take the derivative w.r.t <Formula profile="math357" tex={"p"} />:</p>
+
+<Formula profile="math357" display tex={"\\frac{d \\ell_n(p)}{dp} = \\frac{n\\overline{x}_n}{p} - \\frac{n-n\\overline{x}_n}{1-p}"} />
+
+<p>by solving <Formula profile="math357" tex={"\\displaystyle{\\frac{d \\ell_n(p)}{dp} = 0}"} />, we get <Formula profile="math357" tex={"\\hat p = \\overline{x}_n"} />, since furthermore</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2\\ell_n(p)}{dp^2} \\Bigg|_{p=\\hat p} <0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat p = \\overline{x}_n"} /> is indeed the MLE. Note that</p>
+
+<Formula profile="math357" display tex={"\\frac{d\\ell_n(p)}{dp} = \\frac{n}{p(1-p)}(\\overline{x}_n - p)"} />
+
+<p>where we let <Formula profile="math357" tex={"\\displaystyle{a(p) = \\frac{n}{p(1-p)}, T(\\vec X) = \\overline{X}_n}"} />, with <Formula profile="math357" tex={"\\E[T(\\vec X)] = p"} /> unbiased, so by the theorem about CRLB, we claim that <Formula profile="math357" tex={"T(\\vec X)=\\overline{x}_n"} /> attains the CRLB.</p>
+
+<p>(ii)</p>
+
+<p>By independence, we can easily see that <Formula profile="math357" tex={"X_1X_2X_3X_4"} /> is an unbiased estimator for <Formula profile="math357" tex={"p^4"} />. Now since the joint pdf of the random sample is given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,p) = p^{n\\overline{x}_n}(1-p)^{n-n\\overline{x}_n} = \\left( \\frac{p}{1-p} \\right)^{n\\overline{x}_n} \\cdot(1-p)^n"} />
+
+<p>so by Neyman-Fisher theorem, <Formula profile="math357" tex={"T(\\vec X)"} /> is a sufficient statistics, and furthermore it is complete. So by Rao-Blackwell theorem, the UMVUE for <Formula profile="math357" tex={"p^4"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\delta(\\vec X) &= \\E\\left[ X_1X_2X_3X_4 \\Bigg| \\sum_{i=1}^n X_i = t \\right]\\\\\n&=1\\times P\\left( X_1X_2X_3X_4 = 1 \\Bigg| \\sum_{i=1}^n X_i = t \\right) + 0 \\times P\\left( X_1X_2X_3X_4 = 0 \\Bigg| \\sum_{i=1}^n X_i = t \\right)\\\\\n&=\\frac{\\displaystyle{P\\left( X_1X_2X_3X_4 = 1 , \\sum_{i=1}^n X_i = t \\right)}}{\\displaystyle{P\\left(\\sum_{i=1}^n X_i = t \\right)}}\\\\\n&=\\frac{\\displaystyle{p^4 \\cdot \\binom{n-4}{t-4}p^{t-4}(1-p)^{n-t}}}{\\displaystyle{\\binom{n}{t}p^t(1-p)^{n-t}}}\\\\\n&=\\frac{\\displaystyle{\\binom{n-4}{t-4}}}{\\displaystyle{\\binom{n}{t}}}\\end{aligned}"} />
+
+<p>where <Formula profile="math357" tex={"\\displaystyle{t = \\sum_{i=1}^n X_i}"} />. This is the UMVUE of <Formula profile="math357" tex={"\\tau(\\theta) = p^4"} />.</p>
+
+<p><strong>Remark: </strong> <em>It is completely doable if I make <Formula profile="math357" tex={"\\tau(\\theta) = p^{2025}"} />!</em></p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-41">
+<span slot="title">Exercise 41 | Sum or no?</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(p)"} />, then define</p>
+
+<Formula profile="math357" display tex={"h(p) = P\\left( \\sum_{i=1}^{n-1} X_i > X_n \\right),"} />
+
+<p>find the UMVUE of <Formula profile="math357" tex={"h(p)"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>First we define the estimator as the indicator function</p>
+
+<Formula profile="math357" display tex={"T(\\vec X) = \\chi\\left\\{ \\sum_{I=1}^{n} X_i > X_{n+1} \\right\\} = \\begin{cases} 1 & X_1+\\cdots+X_{n} > X_{n+1} \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>It is easy to show <Formula profile="math357" tex={"T(\\vec X)"} /> is unbiased, since</p>
+
+<Formula profile="math357" display tex={"\\E[T(\\vec X) = 1\\times P(T(\\vec X) = 1) +0\\times T(\\vec X) = 0) = h(p)."} />
+
+<p>Then from <strong>Q7</strong> we already showed that <Formula profile="math357" tex={"\\displaystyle{\\sum_{i=1}^{n} X_i}"} /> is a complete sufficient statistics of <Formula profile="math357" tex={"p"} />, then by Rao-Blackwell theorem, the UMVUE s given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\delta(\\vec X) &= \\E\\left[ h(p) \\Bigg| \\sum_{i=1}^n X_i = t \\right]\\\\\n&= P\\left( \\sum_{i=1}^n X_i > X_{n+1} \\bigg| \\sum_{i=1}^n X_i = t \\right)\\\\\n&= \\frac{P\\left(\\displaystyle{\\sum_{i=1}^n X_i > X_{n+1},\\sum_{i=1}^n X_i = t}\\right)}{P\\left(\\displaystyle{\\sum_{i=1}^n X_i = t}\\right)}\\\\\n&=\\frac{\\displaystyle{P\\left(\\displaystyle{\\sum_{i=1}^n X_i > X_{n+1},\\sum_{i=1}^n X_i = t}\\right)}}{\\displaystyle{\\binom{n}{t}p^t(1-p)^{n-t}}}\\end{aligned}"} />
+
+<p>We will now investigate the numerator, denote the numerator to be <Formula profile="math357" tex={"N"} /></p>
+
+<p>If <Formula profile="math357" tex={"t=0"} />, then <Formula profile="math357" tex={"N=0"} />;</p>
+
+<p>If <Formula profile="math357" tex={"t=1"} />, then</p>
+
+<Formula profile="math357" display tex={"N = \\binom{n}{1}p(1-p)^{n-1} \\times(1-p)"} />
+
+<p>If <Formula profile="math357" tex={"t \\geq 2"} />, then</p>
+
+<Formula profile="math357" display tex={"N = \\binom{n}{t} p^t(1-p)^{n-t} \\times (1-p) + \\binom{n}{t}p^t(1-p)^{n-t}\\times p"} />
+
+<p>So in all, we have</p>
+
+<Formula profile="math357" display tex={"\\delta(\\vec X) = \n\\begin{cases}\n0 & t=0\\\\\n\\\\\n\\displaystyle{\\frac{\\binom{n}{1}p(1-p)^{n-1} \\times(1-p)}{\\binom{n}{t}p^t(1-p)^{n-t}} = \\frac{\\binom{n}{1}}{\\binom{n}{t}}} & t=1\\\\\n\\\\\n\\displaystyle{\\frac{\\binom{n}{t} p^t(1-p)^{n-t} \\times (1-p) + \\binom{n}{t}p^t(1-p)^{n-t}\\times p}{\\binom{n}{t}p^t(1-p)^{n-t}}} = 1 & t\\geq 2\n\\end{cases}"} />
+
+<p>where <Formula profile="math357" tex={"\\displaystyle{t= \\sum_{i=1}^n X_i}"} />, and this is the UMVUE.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-42">
+<span slot="title">Exercise 42 | I am not weak!</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform(0,\\theta)"} />, and the prior distribution for <Formula profile="math357" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta) = \\frac{\\alpha \\beta^\\alpha}{\\theta^{\\alpha+1}}, \\alpha,\\beta>0;\\theta>1"} />
+
+<p>Find the Bayes estimator of <Formula profile="math357" tex={"\\theta"} /> under the squared error loss.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Recall that the posterior distribution takes the form</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta|x) = \\frac{p(x|\\theta)\\pi(\\theta)}{\\displaystyle{\\int_\\Theta p(x|\\theta)\\pi(\\theta)d\\theta}}"} />
+
+<p>where</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}p(x|\\theta)\\pi(\\theta) &= \\left(\\frac{1}{\\theta}\\right)^n \\cdot \\chi\\{ X_{(1)} >0\\} \\chi\\{ X_{(n)} <\\theta\\} \\cdot \\frac{\\alpha\\beta^\\alpha}{\\theta^{\\alpha+1}} \\cdot \\chi\\{ \\theta>1\\}\\\\\n&=\\theta^{-(n+\\alpha+1)} \\cdot \\alpha \\beta^\\alpha \\cdot \\chi\\{ \\theta > \\max\\{1, X_{(n)}\\}\\} \\cdot \\chi\\{ X_{(1)}>0\\}.\\end{aligned}"} />
+
+<p>So it follows that</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\int_{\\Theta} p(x|\\theta) \\pi(\\theta)d\\theta &= \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha+1)} \\alpha \\beta^\\alpha \\chi\\{ X_{(1)} >0\\}d\\theta \\hspace{0.2cm} \\text{where $T(\\vec X) = \\max\\{ 1, X_{(n)}\\}$}\\\\\n&= \\chi\\{ X_{(1)}>0\\} \\alpha\\beta^\\alpha \\left[ -\\frac{1}{n+\\alpha} \\theta^{-(n+\\alpha)} \\right]\\Bigg\\vert_{\\theta = T(\\vec X)}^{\\infty}\\\\\n&= \\chi\\{ X_{(1)} >0\\} \\alpha\\beta^\\alpha \\left[ \\frac{1}{n+\\alpha} (T(\\vec X))^{-(n+\\alpha)} \\right]\\end{aligned}"} />
+
+<p>so now the posterior distribution is the ratio of what we get, and we can simplify to</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta|x) = (n+\\alpha) \\cdot\\left( \\frac{1}{\\theta}\\right)^{n+\\alpha+1} \\cdot [T(\\vec X)]^{-(n+\\alpha)}; \\theta>T(\\vec X)."} />
+
+<p>Now, under the squared error loss, the Bayes estimator of <Formula profile="math357" tex={"\\theta"} /> is given by the expected value of the posterior distribution, hence</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\hat\\theta_{\\text{Bayes}} = \\E[\\pi(\\theta|x)] &= \\int_{T(\\vec X)}^\\infty \\theta \\cdot (n+\\alpha)\\cdot \\theta^{-(n+\\alpha+1)} \\cdot [T(\\vec X)]^{-(n+\\alpha)} d\\theta\\\\\n&= (n+\\alpha) \\cdot [T(\\vec X)]^{-(n+\\alpha)} \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha)} d\\theta\\\\\n&= \\frac{n+\\alpha}{-(n+\\alpha)+1} [T(\\vec X)]^{-(n+\\alpha)} [ \\theta^{-(n+\\alpha)+1}]\\Bigg\\vert_{\\theta = T(\\vec X)}^\\infty\\\\\n&= \\frac{n+\\alpha}{n+\\alpha-1}T(\\vec X).\\end{aligned}"} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-43">
+<span slot="title">Exercise 43 | Interchanging Normal!</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim N(\\mu,\\sigma^2)"} />. In each of the following cases, find the CRLB as well as the UMVUE for the parameter of interest. Compute the variance of the UMVUE.</p>
+
+<p>(i) Suppose now we have <Formula profile="math357" tex={"\\sigma^2=1"} />, our parameter of interest is <Formula profile="math357" tex={"\\tau(\\mu) = \\mu^2"} />.</p>
+
+<p>(ii) Suppose now we have <Formula profile="math357" tex={"\\mu=0"} />, our parameter of interest is <Formula profile="math357" tex={"\\tau(\\sigma) = \\sigma,\\sigma>1"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>First, we find the Fisher imformation <Formula profile="math357" tex={"\\mathcal{I}_1(\\mu)"} />. Note that the log-based pdf is</p>
+
+<Formula profile="math357" display tex={"\\log f(x,\\mu) = \\log \\frac{1}{\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2}} = \\log \\frac{1}{\\sqrt{2\\pi}} - \\frac{(x-\\mu)^2}{2}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\log f(x,\\mu)}{\\pl \\mu^2} = -1"} />
+
+<p>so using the property of Fisher information as well as Bartlett's identity, we claim that</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}_n(\\mu) = n \\mathcal{I}_1(\\mu) = -n \\E\\left\\{\\frac{\\pl^2 \\log f(x,\\mu)}{\\pl \\mu^2} \\right\\} = n."} />
+
+<p>Now, we have <Formula profile="math357" tex={"[\\tau'(\\mu)]^2 = 4\\mu^2"} />, so the CRLB is given by</p>
+
+<Formula profile="math357" display tex={"CRLB = \\frac{4\\mu^2}{n}."} />
+
+<p>We know that the sufficient statistic of <Formula profile="math357" tex={"\\mu"} /> is given by the sample mean, <Formula profile="math357" tex={"\\displaystyle{\\frac{1}{n}\\sum_{i=1}^n X_i = \\overline{X}_n}"} />, and thus under transformations, the sufficient statistic of <Formula profile="math357" tex={"\\mu^2"} /> is just <Formula profile="math357" tex={"T(\\vec X) = \\displaystyle{\\left(\\frac{1}{n}\\sum_{i=1}^n X_i\\right)^2} = \\overline{X}_n^2"} />. Also we know that <Formula profile="math357" tex={"T(\\vec X)"} /> is complete under the exponential family, so we would like to apply Lehmann-Scheffé theorem and aim to find an unbiased estimator which is a function of <Formula profile="math357" tex={"T(\\vec X)"} />. Note that it is easy to verify that <Formula profile="math357" tex={"\\overline{X}_n \\sim \\displaystyle{N\\left(\\mu,\\frac{1}{n} \\right)}"} />, and hence</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\E T(\\vec X) = \\E\\overline{X}_n^2 = Var(\\overline{X}_n) + (\\E\\overline{X}_n)^2 = \\frac{1}{n}+\\mu^2.\\end{aligned}"} />
+
+<p>So an obvious choice of the unbiased estimator of <Formula profile="math357" tex={"\\theta"} /> would be <Formula profile="math357" tex={"U(\\vec X) = \\overline{X}_n^2 - 1/n"} />. Then by Lehmann-Scheffé theorem, <Formula profile="math357" tex={"U(\\vec X)"} /> is the UMVUE of <Formula profile="math357" tex={"\\tau(\\mu) = \\mu^2"} />, since <Formula profile="math357" tex={"\\overline{X}_n^2"} /> is a complete sufficient statistic of <Formula profile="math357" tex={"\\mu^2"} />. To compute <Formula profile="math357" tex={"Var(\\overline{X}_n^2)"} />, we will use the relation between normal and chi-squared distribution. Observe that</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var\\left( \\overline{X}_n^2 \\right) &= Var\\left( \\frac{1}{n} \\left( \\frac{\\overline{X}_n - \\mu}{\\sqrt{\\frac{1}{n}}} \\right)^2 - 2\\mu \\overline{X}_n - \\mu^2 \\right)\\\\\n&= \\frac{1}{n^2}Var(\\chi_1^2) +4\\mu^2 Var(\\overline{X}_n) \\\\\n&= \\frac{2}{n^2} + \\frac{4\\mu^2}{n}.\\end{aligned}"} />
+
+<p>(ii)</p>
+
+<p>Here, the log-pdf takes the form</p>
+
+<Formula profile="math357" display tex={"\\log f(x,\\sigma) = \\log \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{x^2}{2\\sigma}} = \\log\\frac{1}{\\sqrt{2\\pi}} - \\log\\sigma - \\frac{x^2}{2\\sigma}."} />
+
+<p>So the second partial derivative is given by</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\log f(x,\\sigma)}{\\pl \\sigma^2} = \\frac{1}{\\sigma^2}-\\frac{x^2}{\\sigma^3}"} />
+
+<p>Hence the Fisher information is given by</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}_1(\\sigma) = -\\E\\left[ \\frac{1}{\\sigma^2} - \\frac{X^2}{\\sigma^3} \\right] =- \\frac{1}{\\sigma^2} +\\frac{1}{\\sigma^3} (Var(X) + [\\E X]^2 ) = \\frac{1}{\\sigma} - \\frac{1}{\\sigma^2}, \\sigma>1."} />
+
+<p>Given that <Formula profile="math357" tex={"[\\tau(\\sigma)]' = 1"} />, we have the CRLB given by</p>
+
+<Formula profile="math357" display tex={"CRLB = \\frac{1}{n\\left( \\frac{1}{\\sigma^2} - \\frac{1}{\\sigma^2}\\right)}."} />
+
+<p>Also in this family the sufficient statistic of <Formula profile="math357" tex={"\\sigma^2"} /> is given by <Formula profile="math357" tex={"S_n^2"} />, then the sufficient statistic of <Formula profile="math357" tex={"\\sigma"} /> is just <Formula profile="math357" tex={"T(\\vec X) = \\sqrt{S_n^2}"} />. Since it is also complete under the exponential family, so we would like to use Lehmann-Scheffé and design an unbiased estimator based on <Formula profile="math357" tex={"T(\\vec X)"} />. We use the fact that</p>
+
+<Formula profile="math357" display tex={"\\frac{(n-1)S_n^2}{\\sigma^2} \\sim \\chi_{n-1}^2, \\sqrt{\\chi_n^2} \\sim \\chi_{n}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[ \\sqrt{\\frac{(n-1)S_n^2}{\\sigma^2}}  \\right] = \\E\\chi_{n-1} = \\sqrt{2}\\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})}"} />
+
+<p>Which means we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[\\sqrt{S_n^2}\\right] = \\frac{\\sqrt{2}}{\\sqrt{n-1}} \\cdot \\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})} \\cdot\\sigma,"} />
+
+<p>so an obvious unbiased estimator would be</p>
+
+<Formula profile="math357" display tex={"U(\\vec X) = \\frac{\\sqrt{n-1}}{\\sqrt{2}}\\cdot\\frac{\\Gamma(\\frac{n-1}{2})}{\\Gamma(\\frac{n}{2})}\\cdot \\sqrt{S_n^2}"} />
+
+<p>Then by Lehmann-Scheffé, <Formula profile="math357" tex={"U(\\vec X)"} /> is indeed the UMVUE of <Formula profile="math357" tex={"\\sigma"} />. Now to find the variance, note that we have</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var\\left(\\sqrt{S_n^2} \\right) &= \\E[S_n^2] - \\left[\\E\\left( \\sqrt{S_n^2} \\right)\\right]^2\\\\\n&=\\sigma^2 - \\left[\\frac{\\sqrt{2}}{\\sqrt{n-1}} \\cdot \\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})} \\cdot\\sigma \\right]^2\\end{aligned}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="math357" display tex={"Var(U(\\vec X)) = \\left[  \\frac{\\sqrt{n-1}}{\\sqrt{2}}\\cdot\\frac{\\Gamma(\\frac{n-1}{2})}{\\Gamma(\\frac{n}{2})}\\right]^2 \\cdot \\left\\{ \\sigma^2 - \\left[\\frac{\\sqrt{2}}{\\sqrt{n-1}} \\cdot \\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})} \\cdot\\sigma \\right]^2 \\right\\}."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-44">
+<span slot="title">Exercise 44 | Transforming an Exponential!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Exponential(\\theta)"} /> with <Formula profile="math357" tex={"\\E X_i = \\theta"} />. That is, the pdf is <Formula profile="math357" tex={"\\displaystyle{f_X(x) = \\frac{1}{\\theta}e^{-x/\\theta}}"} />.</p>
+
+<p>(i) Find the distribution of the MLE of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Assume <Formula profile="math357" tex={"n=8"} />, denote <Formula profile="math357" tex={"\\hat\\theta"} /> as the MLE of <Formula profile="math357" tex={"\\theta"} />, find <Formula profile="math357" tex={"P(\\hat\\theta>2\\theta)"} />.</p>
+
+<p>(iii) Let <Formula profile="math357" tex={"\\hat{F}(x,\\theta)"} /> be the MLE of <Formula profile="math357" tex={"P(X_1 \\leq x)"} /> for given <Formula profile="math357" tex={"x"} />, find an approximate expression for <Formula profile="math357" tex={"Var[\\hat{F}(x,\\theta)]"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-45">
+<span slot="title">Exercise 45 | Uniform but not Ordinary!</span>
+
+<p>Suppose we have a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform(0,\\theta)"} /> where <Formula profile="math357" tex={"\\theta>0"} />.</p>
+
+<p>(i) If we are interested in testing <Formula profile="math357" tex={"\\tau(\\theta) =\\theta"} />, what is a sufficient statistic?</p>
+
+<p>(ii) Suggest an unbiased estimator of <Formula profile="math357" tex={"\\theta"} />, and hence find the UMVUE of <Formula profile="math357" tex={"\\theta"} />. Furthermore, find the UMVUE of <Formula profile="math357" tex={"\\theta^r"} /> for any positive integer <Formula profile="math357" tex={"r<n"} />.</p>
+
+<p>(iii) Find the variance of the UMVUE of <Formula profile="math357" tex={"\\theta"} />. It turns out that the CRLB in this case is <Formula profile="math357" tex={"\\displaystyle{\\frac{\\theta^2}{n}}"} />. What do you see, and why?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>It is not hard to derive the joint pdf as <Formula profile="math357" tex={"f(\\vec x,\\theta) = \\left(\\frac{1}{\\theta}\\right)^n \\cdot \\chi\\{ X_{(1)} >0 \\} \\cdot \\chi\\{ X_{(n)} < \\theta\\}"} />. So by the factorization theorem, a sufficient statistic is given by <Formula profile="math357" tex={"T(\\vec X) = X_{(n)}"} />.</p>
+
+<p>(ii)</p>
+
+<p>We suggest the unbiased estimator based on the sufficient statistics: We can find the cdf of <Formula profile="math357" tex={"X_{(n)}"} />:</p>
+
+<Formula profile="math357" display tex={"F_{X_{(n)}}(x) = P(X_{(n)} \\leq x) = \\Big[ P(X_i \\leq x) \\Big]^n = \\left[ \\int_0^x \\frac{1}{\\theta} dx \\right]^n = \\frac{x^n}{\\theta^n}."} />
+
+<p>Differentiating will yield <Formula profile="math357" tex={"f_{X_{(n)}}(x)"} />:</p>
+
+<Formula profile="math357" display tex={"f_{X_{(n)}}(x) = \\frac{d}{dx} \\frac{x^n}{\\theta^n} = \\frac{nx^{n-1}}{\\theta^n}."} />
+
+<p>Now we have</p>
+
+<Formula profile="math357" display tex={"\\E[X_{(n)}] = \\int_0^\\theta x \\frac{n x^{n-1}}{\\theta^n} dx = \\frac{n}{\\theta^n}\\int_0^\\theta x^ndx = \\frac{n}{\\theta^n} \\cdot\\frac{1}{n+1}x^{n+1}\\Bigg|_0^\\theta = \\frac{n}{n+1}\\theta."} />
+
+<p>Hence an obvious choice of unbiased estimator would be <Formula profile="math357" tex={"U(\\vec X) = \\frac{n+1}{n} X_{(n)}"} />. Also since <Formula profile="math357" tex={"X_{(n)}"} /> is a complete sufficient statistic, by Lehmann-Scheffé we know that <Formula profile="math357" tex={"U(\\vec X)"} /> is indeed the UMVUE.</p>
+
+<p>Now, we investigate the second moment:</p>
+
+<Formula profile="math357" display tex={"\\E[X_{(n)}^2] = \\int_0^\\theta x^2 \\frac{n x^{n-1}}{\\theta^n} dx = \\frac{n}{\\theta^n}\\int_0^\\theta x^{n+1}dx = \\frac{n}{\\theta^n}\\cdot \\frac{1}{n+2}x^{n+2}\\Bigg|_0^\\theta = \\frac{n}{n+2}\\theta^2."} />
+
+<p>Hence an obvious choice of unbiased estimator would be <Formula profile="math357" tex={"U_2(\\vec X) = \\frac{n+2}{n}X_{(n)}^2"} />, and again by Lehmann-Scheffé theorem, it is the UMVUE. We could generalize this idea, and we investigate the <Formula profile="math357" tex={"r"} />th moment:</p>
+
+<Formula profile="math357" display tex={"\\E[X_{(n)}^r] = \\int_0^\\theta x^r \\frac{nx^{n-1}}{\\theta^n}dx = \\frac{n}{\\theta} \\int_0^\\theta x^{n+r-1}dx = \\frac{n}{n+r}\\theta^r."} />
+
+<p>So again, we conclude the UMVUE of <Formula profile="math357" tex={"\\theta^r"} /> is <Formula profile="math357" tex={"\\frac{n+r}{n}X_{(n)}^r"} />.</p>
+
+<p>(iii)</p>
+
+<p>The variance of <Formula profile="math357" tex={"U(\\vec X)"} /> is given by</p>
+
+<Formula profile="math357" display tex={"Var(U(\\vec X)) = \\E U^2(\\vec X) - [\\E U(\\vec X)]^2 = \\frac{n}{n+2}\\theta^2 - \\left(\\frac{n}{n+1} \\right)^2\\theta^2."} />
+
+<p>The variance is smaller than CRLB, this is because the uniform family does not satisfy the regularity conditions! (The support does depend on <Formula profile="math357" tex={"\\theta"} />).</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-46">
+<span slot="title">Exercise 46 | Adding them makes perfect!</span>
+
+<p>Consider a random sample of geometric distribution, that is, <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim p(1-p)^{x-1}"} />, <Formula profile="math357" tex={"0<p<1"} />, <Formula profile="math357" tex={"x = 1,2,\\cdots"} />.</p>
+
+<p>(i) Find the method of moment estimator of <Formula profile="math357" tex={"p"} />.</p>
+
+<p>(ii) What is <Formula profile="math357" tex={"\\displaystyle{\\E\\left[\\frac{1}{\\overline{X}_n} \\right]}"} />?</p>
+
+<p>(iii) What is the UMVUE of <Formula profile="math357" tex={"p"} />?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p><em>In fact we know that <Formula profile="math357" tex={"\\E X= \\frac{1}{p}"} /> from the table, but what if Khalili asks you to prove it? I will do the derivations.</em></p>
+
+<p>By definition, we have</p>
+
+<Formula profile="math357" display tex={"\\E X = \\sum_{X=1}^\\infty X p(1-p)^{X-1} = p \\Big( 1+2(1-p)+3(1-p)^2+\\cdots\\Big)"} />
+
+<Formula profile="math357" display tex={"(1-p)\\E X = p\\Big( (1-p) +2(1-p)^2+3(1-p)^3+\\cdots\\Big)"} />
+
+<p>Hence</p>
+
+<Formula profile="math357" display tex={"p\\E X = p \\Big( 1+(1-p)+(1-p)^2+\\cdots \\Big) = p \\frac{1}{1-(1-p)} = 1."} />
+
+<p>which means <Formula profile="math357" tex={"\\E X = \\frac{1}{p}"} />, and so we match <Formula profile="math357" tex={"\\displaystyle{\\overline{X}_n = \\frac{1}{p}}"} />, and we see that <Formula profile="math357" tex={"\\hat{p} = 1/\\overline{X}_n."} /></p>
+
+<p>(ii) <strong>Skip this, Khalili is so wrong on this</strong></p>
+
+<p>It is not hard to see that I am wrong, the sum should be negative binomial! By definition we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[ \\frac{1}{\\overline{X}_n} \\right] = \\sum_{x=1}^\\infty \\frac{1}{x} \\cdot p(1-p)^{x-1} = p \\sum_{x=0}^\\infty \\frac{(1-p)^x}{x+1}."} />
+
+<p>In fact, it is a well known Taylor series, and it is easy to see that</p>
+
+<Formula profile="math357" display tex={"p \\sum_{x=0}^\\infty \\frac{(1-p)^x}{x+1} = \\frac{p\\ln p}{p-1}."} />
+
+<p><strong>What are you doing Khalili? You are the one who designed this problem.</strong></p>
+
+<p>(iii)</p>
+
+<p>First, define the estimator <Formula profile="math357" tex={"T(\\vec X) = \\begin{cases} 1 & X=1 \\\\ 0 & \\text{otherwise} \\end{cases}"} />, and it is easy to see that <Formula profile="math357" tex={"T(\\vec X)"} /> is unbiased, since</p>
+
+<Formula profile="math357" display tex={"\\E[T(\\vec X)] = 1\\times P(X=1)+0 = p(1-p)^0 = p."} />
+
+<p>Also it is easy to see that a complete sufficient statistic takes the form <Formula profile="math357" tex={"\\sum_{i=1}^n X_i"} />, so we apply Rao-Blackwell theorem, the UMVUE <Formula profile="math357" tex={"U(\\vec X)"} /> of <Formula profile="math357" tex={"p"} /> takes the form</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}U(\\vec X) = \\E\\Big\\{ T(X) \\Big| \\sum_{i=1}^n X_i = t \\Big\\} &= P\\Big\\{ X_1 = 1 \\Big| \\sum_{i=1}^n X_i = t \\Big\\}\\\\\n&=\\frac{\\displaystyle{P\\Bigg\\{ X_1=1,\\sum_{i=1}^n X_i = t \\Bigg\\}}}{\\displaystyle{P\\Bigg\\{ \\sum_{i=1}^n X_i = t \\Bigg\\}}}\\\\\n&= \\frac{\\displaystyle{\\binom{t-2}{n-2}}}{\\displaystyle{\\binom{t-1}{n-1}}} = \\frac{n-1}{t-1},\\end{aligned}"} />
+
+<p>where <Formula profile="math357" tex={"t = \\sum_{i=1}^n X_i"} /> is the sufficient statistic. We can do that, because <Formula profile="math357" tex={"X_1 | \\sum X_i \\sim Uniform(1,2,\\cdots,n)"} />.</p>
+
+<aside>
+
+<p><strong>Remark: (A part specifically designed for Suelynn and Henry since they do not find the deviation to be trivial).</strong></p>
+
+<p>How do we get the quantity <Formula profile="math357" tex={"\\binom{t-1}{n-1}"} /> and the other one? Well if we look at the denominator first, it means, if we randomly assign numbers to each <Formula profile="math357" tex={"X_i"} />, what is the probability that their sum is <Formula profile="math357" tex={"t"} />? The same idea applies for the numerator, so we see that we can cancel out the denominator of the probability, hence we only work with the number of cases such that <Formula profile="math357" tex={"\\sum_{i=1}^n X_i = t"} />. Also each <Formula profile="math357" tex={"X_i"} /> is at least one, so we look the following diagram, suppose we have <Formula profile="math357" tex={"t"} /> balls, and we use bars to separate them into <Formula profile="math357" tex={"n"} /> pieces, like the description <Formula profile="math357" tex={"\\sum_{i=1}^n X_i = t"} />. (The diagram below shows a case when <Formula profile="math357" tex={"t=12,n=4"} />.</p>
+
+<Formula profile="math357" display tex={"\\bigcirc  \\bigcirc \\bigcirc \\Bigg| \\bigcirc \\bigcirc\\Bigg| \\bigcirc \\bigcirc \\bigcirc \\bigcirc\\bigcirc\\Bigg|\\bigcirc\\bigcirc"} />
+
+<p>Since each separation must be at least <Formula profile="math357" tex={"1"} />, so our bar can only be placed on the <Formula profile="math357" tex={"11"} /> gaps in the middle. Also in order to create <Formula profile="math357" tex={"4"} /> parts, we only need <Formula profile="math357" tex={"3"} /> bars. So in general it simplified to the case where we place <Formula profile="math357" tex={"n-1"} /> bars on <Formula profile="math357" tex={"t-1"} /> positions, that's why we have <Formula profile="math357" tex={"\\binom{t-1}{n-1}"} />. Then you can do the same for the numerator, where specify one piece must be <Formula profile="math357" tex={"1"} /> (<Formula profile="math357" tex={"\\sum_{i=1}^n X_i = t, X_1=1"} />), so it means we have one fixed choice, and we reduce it to <Formula profile="math357" tex={"t-1"} /> balls and <Formula profile="math357" tex={"n-1"} /> bars, and the same idea applies.</p>
+
+<p>Also here, we are saying <Formula profile="math357" tex={"X_i\\geq 1"} /> for all <Formula profile="math357" tex={"i"} />, what if I remove this restriction? What if exactly <Formula profile="math357" tex={"k"} /> of those pieces must be non-zero? In fact, this is your Q1 on MATH <Formula profile="math357" tex={"356"} /> final exam.</p>
+
+</aside>
+
+</details>
+
+<Statement kind="exercise" id="exercise-47">
+<span slot="title">Exercise 47 | I am mean, but in a different way...</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim f(x,\\theta)"} /> where</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\left( \\frac{1}{\\theta} \\right) r y^{r-1} e^{-y^r/\\theta}, \\theta>0, y>0"} />
+
+<p>for some <strong>known</strong> positive constant <Formula profile="math357" tex={"r"} />.</p>
+
+<p>(i) Derive a sufficient statistic of <Formula profile="math357" tex={"\\theta"} />;</p>
+
+<p>(ii) Is the MLE of <Formula profile="math357" tex={"\\theta"} /> indeed the UMVUE?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<h2 id="extra-2">Extra exercises in hypothesis testing</h2>
+
+<Statement kind="exercise" id="exercise-48">
+<span slot="title">Exercise 48 | Pareto!</span>
+
+<p>A random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> has the following distribution:</p>
+
+<Formula profile="math357" display tex={"f(x) = \\begin{cases} \\displaystyle{\\frac{\\theta \\nu^\\theta}{x^{\\theta+1}}} & x\\geq \\nu \\\\ \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>where <Formula profile="math357" tex={"\\theta>0,\\nu>0"} /> are parameters.</p>
+
+<p>(i) Find the MLE for <Formula profile="math357" tex={"\\theta"} /> and <Formula profile="math357" tex={"\\nu"} />;</p>
+
+<p>(ii) Given the test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=1, \\mathcal{H}_1:\\theta \\neq 1"} /> for unknown <Formula profile="math357" tex={"\\nu"} />, find its critical region.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We first derive the joint pdf, given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x) = (\\theta \\nu^\\theta)^n \\prod_{i=1}^n \\frac{1}{x^{\\theta+1}} \\cdot \\chi\\{ x_i \\geq \\nu\\} = (\\theta \\nu^\\theta)^n \\prod_{i=1}^n \\frac{1}{x^{\\theta+1}} \\cdot \\chi\\{ x_{(1)} \\geq \\nu\\}"} />
+
+<p>Now we investigate the likelihood function. For <Formula profile="math357" tex={"\\nu"} />, we see that <Formula profile="math357" tex={"L_n(\\nu) = 0"} /> when <Formula profile="math357" tex={"\\nu \\geq X_{(1)}"} />, and when <Formula profile="math357" tex={"0<\\nu<X_{(1)}"} />, the function <Formula profile="math357" tex={"L_n(\\nu) = K \\nu^{\\theta n}"} /> is increasing. So the MLE for <Formula profile="math357" tex={"\\nu"} /> is given by <Formula profile="math357" tex={"\\hat\\nu_{MLE} = x_{(1)}"} />. For <Formula profile="math357" tex={"\\theta"} />, we investigate the log-likelihood:</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = n\\log\\theta+n\\theta\\log\\nu -\\theta\\sum_{i=1}^n \\log x_i +K"} />
+
+<p>where <Formula profile="math357" tex={"K"} /> is a constant that does not depend on <Formula profile="math357" tex={"\\theta"} />, and hence we solve</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl \\l_n(\\theta)}{\\pl \\theta} = \\frac{n}{\\theta} +n\\log\\nu - \\log \\prod_{i=1}^n x_i = 0"} />
+
+<p>we get <Formula profile="math357" tex={"\\displaystyle{\\hat\\theta = \\frac{n}{\\log \\prod x_i - n\\log x_{(1)}}}"} />, where we replaced <Formula profile="math357" tex={"\\nu"} /> by its MLE. Furthermore, we have</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\l_n(\\theta)}{\\pl \\theta^2}\\Bigg\\vert_{\\theta = \\hat\\theta} = -\\frac{n}{\\hat\\theta^2}<0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat\\theta"} /> is indeed the maximum, and hence the MLE for <Formula profile="math357" tex={"\\theta"} /> is <Formula profile="math357" tex={"\\displaystyle{\\hat\\theta_{MLE} = \\frac{n}{T}}"} /> where</p>
+
+<Formula profile="math357" display tex={"T = \\log\\left[ \\frac{\\prod x_i}{x_{(1)}^n} \\right]."} />
+
+<p>(ii)</p>
+
+<p>Given <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=1"} />, so the maximum likelihood over <Formula profile="math357" tex={"\\mathcal{H}_0"} /> is <Formula profile="math357" tex={"\\hat\\theta_{MLE,\\mathcal{H}_0} = 1"} /> and <Formula profile="math357" tex={"\\hat\\nu_{MLE,\\mathcal{H_0}} = x_{(1)}"} />. Similarly for the entire sample space <Formula profile="math357" tex={"\\Theta"} />, the MLEs are the ones we obtained in (i). So by LRT, it's easy to see that</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{L_n(\\hat{\\vec\\theta}_{MLE,\\mathcal{H}_0})}{L_n(\\hat{\\vec\\theta}_{MLE,\\Theta})} = \\frac{x_{(1)}^n \\prod \\frac{1}{x_i^2} }{(\\frac{n}{T} x_{(1)}^{n/T})^n \\prod \\frac{1}{x^{n/T +1}}} = \\left( \\frac{T}{n} \\right)^n \\frac{e^{-T}}{(e^{-T})^{n/T}} = \\left( \\frac{T}{n} \\right)^n e^{-T+n}."} />
+
+<p>when <Formula profile="math357" tex={"\\hat\\lambda_n < C"} /> for some constant <Formula profile="math357" tex={"0\\leq C\\leq 1"} />, we would reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> and in favour of <Formula profile="math357" tex={"\\mathcal{H}_1"} />, and hence the critical region is given by</p>
+
+<Formula profile="math357" display tex={"\\mathcal{R}:= \\left\\{ \\left( \\frac{T}{n} \\right)^n e^{-T+n} < C, C\\in [0,1] \\right\\}"} />
+
+<p>which is equivalent to say that <Formula profile="math357" tex={"\\displaystyle{\\mathcal{R} := \\{ T < c_1 \\} \\bigcup \\{ T> c_2\\}}"} /> for some <Formula profile="math357" tex={"c_1<c_2"} />, according to the graph of the function <Formula profile="math357" tex={"f(x) = (x/n)^n e^{-x+n}"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-49">
+<span slot="title">Exercise 49 | Two Exponentials!</span>
+
+<p>Consider two mutually independent random samples, where <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Exponential(\\theta)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_m \\sim Exponential(\\mu)"} />. Consider the test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\mu"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 : \\theta \\neq \\mu"} />, by using LRT, find its critical region.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>We first derive the joint pdf, given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\vec y) = \\theta^n e^{-\\theta \\sum_{i=1}^n x_i} \\cdot \\mu^m e^{-\\mu \\sum_{j=1}^m y_j} = \\theta^n \\mu^m \\cdot \\exp\\left\\{ -\\theta\\sum_{i=1}^n x_i - \\mu \\sum_{j=1}^m y_j\\right\\}"} />
+
+<p>By the property of exponential distribution, it is easy to show that the MLE for <Formula profile="math357" tex={"\\theta"} /> and <Formula profile="math357" tex={"\\mu"} /> are</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_{MLE} = \\frac{n}{\\sum_{i=1}^n X_i} \\hspace{1cm} \\hat\\mu_{MLE} = \\frac{m}{\\sum_{j=1}^m Y_j}"} />
+
+<p>when <Formula profile="math357" tex={"\\theta=\\mu"} />, the likelihood function now becomes</p>
+
+<Formula profile="math357" display tex={"L_n(\\theta) = \\theta^{n+m} \\cdot\\exp\\left\\{ -\\theta \\left( \\sum_{i=1}^n X_i +\\sum_{j=1}^m Y_j \\right) \\right\\}"} />
+
+<p>and hence</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = (n+m)\\log\\theta - \\theta\\left(\\sum_{i=1}^n X_i +\\sum_{j=1}^m Y_j\\right) \\hspace{0.2cm} \\text{and} \\hspace{0.2cm} \\frac{\\pl \\l_n(\\theta)}{\\pl \\theta} = \\frac{n+m}{\\theta} - \\left(\\sum_{i=1}^n X_i +\\sum_{j=1}^n Y_j \\right)"} />
+
+<p>where we can also easily see that the MLE is given by</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_{MLE,\\theta=\\mu} = \\frac{n+m}{\\sum_{i=1}^n X_i +\\sum_{j=1}^m Y_j}"} />
+
+<p>Now, using LRT, the likelihood ratio is given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\hat\\lambda_n &= \\frac{L_n(\\hat\\theta_{MLE,\\mathcal{H}_0},\\hat\\mu_{MLE,\\mathcal{H}_0})}{L_n(\\hat\\theta_{MLE,\\Theta},\\hat\\mu_{MLE,\\Theta})}\n= \\frac{\\left( \\frac{m+n}{\\sum X_i +\\sum Y_j} \\right)^{n+m}}{\\left( \\frac{n}{\\sum X_i}\\right)^n \\left( \\frac{m}{\\sum Y_j}\\right)^m}\\end{aligned}"} />
+
+<p>Let <Formula profile="math357" tex={"\\displaystyle{T = \\frac{\\sum X_i}{\\sum X_i + \\sum Y_j}}"} />, then it is easy to see that</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{(m+n)^{m+n}}{n^n \\cdot m^m} T^n (1-T)^m."} />
+
+<p>Hence the critical region takes the form</p>
+
+<Formula profile="math357" display tex={"\\mathcal{R} = \\{ T<a\\} \\bigcup \\{ T> b\\}."} />
+
+<p>Also, we know that the rejection region takes the form (under regularity conditions)</p>
+
+<Formula profile="math357" display tex={"\\mathcal{R} := \\left\\{ -2\\log\\hat\\lambda_n \\geq \\chi_{\\alpha,d}^2 \\right\\}"} />
+
+<p>where <Formula profile="math357" tex={"\\alpha"} /> is the significance level, and here <Formula profile="math357" tex={"d =2"} /> since the parameter is now <Formula profile="math357" tex={"2"} /> dimensional.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-50">
+<span slot="title">Exercise 50 | Two Betas!</span>
+
+<p>Now, consider two mutually independent random samples, where <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Beta(\\mu,1)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_m \\sim Beta(\\theta,1)"} />, where <Formula profile="math357" tex={"\\mu,\\theta \\in \\mathbb{N}"} />. Again we are interested in the test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = \\theta"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu \\neq \\theta"} />, and find its critical region.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Firstly, we derive the joint pdf, given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}f(\\vec x,\\vec y) &= \\left( \\frac{\\Gamma(\\mu+1)}{\\Gamma(\\mu)}\\right)^n \\left( \\prod_{i=1}^n x_i \\right)^{\\mu-1} \\cdot \\left( \\frac{\\Gamma(\\theta+1)}{\\Gamma(\\theta)} \\right)^m \\left( \\prod_{j=1}^m y_j \\right)^{\\theta-1}\\\\\n&= \\mu^n \\left( \\prod_{i=1}^n x_i \\right)^{\\mu-1}\\cdot \\theta^m \\left( \\prod_{j=1}^m y_j \\right)^{\\theta-1}\\end{aligned}"} />
+
+<p>where the log-likelihood function is given by</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\mu,\\theta) = n\\log\\mu +(\\mu-1) \\log\\left( \\prod_{i=1}^n x_i \\right) +m\\log\\theta +(\\theta-1)\\log\\left(\\prod_{j=1}^m y_j \\right)"} />
+
+<p>Hence, it is easy to see that the MLE for <Formula profile="math357" tex={"\\mu,\\theta"} /> are given by</p>
+
+<Formula profile="math357" display tex={"\\hat\\mu_{MLE} = -\\frac{n}{\\log \\prod x_i} \\hspace{1cm} \\hat\\theta_{MLE} = -\\frac{m}{\\log \\prod y_j}"} />
+
+<p>Now under the condition <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\mu"} />, the log-likelihood is now</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = (n+m)\\log\\theta + (\\mu-1)\\left( \\log\\prod x_i + \\log\\prod y_j \\right)"} />
+
+<p>Hence it is also easy to see that the MLE is</p>
+
+<Formula profile="math357" display tex={"\\hat\\mu_{MLE,\\mathcal{H}_0} = \\hat\\theta_{MLE,\\mathcal{H}_0} = -\\frac{n+m}{\\log\\prod x_i + \\log\\prod y_j}"} />
+
+<p>Now the LRT is defined as</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{L_n(\\hat\\mu_{MLE,\\mathcal{H}_0}, \\hat\\theta_{MLE,\\mathcal{H}_0})}{L_n(\\hat\\mu_{MLE,\\Theta},\\hat\\theta_{MLE,\\Theta})}"} />
+
+<p>Now, let <Formula profile="math357" tex={"\\hat\\mu, \\hat\\theta"} /> to denote the MLE over the entire sample space <Formula profile="math357" tex={"\\Theta"} /> and <Formula profile="math357" tex={"\\hat\\mu_0,\\hat\\theta_0"} /> denote the MLE over <Formula profile="math357" tex={"\\mathcal{H}_0"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{\\hat\\theta_0^{m+n} (\\prod x_i )^{\\hat\\theta_0-1} (\\prod y_j)^{\\hat\\theta_0-1}}{\\hat\\mu^n \\hat\\theta^m (\\prod x_i)^{\\hat\\mu-1} (\\prod y_j)^{\\hat\\theta-1}} = \\left( \\frac{\\hat\\theta_0}{\\hat\\theta}\\right)^m\\cdot\\left(\\frac{\\hat\\theta_0}{\\hat\\mu}\\right)^n \\cdot \\left( \\prod_{i=1}^n x_i \\right)^{\\hat\\theta_0 - \\hat\\mu} \\cdot \\left( \\prod_{j=1}^m y_j \\right)^{\\hat\\theta_0 - \\hat\\theta}"} />
+
+<p>by plugging in the corresponding values, we can easily conclude that (the last two terms simplify to <Formula profile="math357" tex={"1"} />):</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\left( \\frac{n+m}{m} \\right)^m \\cdot\\left( \\frac{n+m}{n}\\right)^n \\cdot( 1 - T)^m \\cdot T^n"} />
+
+<p>where <Formula profile="math357" tex={"\\displaystyle{T = \\frac{\\sum \\log x_i}{\\sum \\log x_i + \\sum \\log y_j}}"} />. The critical region can be obtained by solving <Formula profile="math357" tex={"\\hat\\lambda_n < C"} /> for some <Formula profile="math357" tex={"C \\in [0,1]"} />.</p>
+
+<p><strong>Remark: </strong> Now note that <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Beta(\\mu,1)"} />, hence it is easy to see that <Formula profile="math357" tex={"-\\log X_i \\sim Exponential(\\mu)"} /> which has a pdf <Formula profile="math357" tex={"\\mu e^{-\\mu x}"} />, similarly <Formula profile="math357" tex={"-\\log Y_j \\sim Exponential(\\theta)"} />. Using moment generating technique, we can also see that <Formula profile="math357" tex={"-\\sum \\log X_i \\sim Gamma(n,\\mu)"} /> and <Formula profile="math357" tex={"-\\sum \\log Y_j \\sim Gamma(m,\\theta)"} />, and <strong>Basu's Theorem</strong> tells us</p>
+
+<Formula profile="math357" display tex={"T = \\frac{\\sum \\log X_i}{\\sum \\log X_i + \\log Y_j} \\sim Beta(n,m)."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-51">
+<span slot="title">Exercise 51 | Derivative Comes Again!</span>
+
+<p>Let <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> be a random sample from a distribution with pdf <Formula profile="math357" tex={"f(x,\\theta) = \\theta x^{\\theta-1}"} /> for <Formula profile="math357" tex={"0 \\leq x \\leq 1"} />, and <Formula profile="math357" tex={"\\theta>0"} /> is the unknown parameter.</p>
+
+<p>(i) Assume we wish to test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\theta_0"} /> v.s <Formula profile="math357" tex={"\\mathcal{H}_1:\\theta=\\theta_1"} /> where <Formula profile="math357" tex={"0<\\theta_0<\\theta_1"} />, use the NP lemma, show that the rejection region of the UMP test of level <Formula profile="math357" tex={"\\alpha"} /> takes the form</p>
+
+<Formula profile="math357" display tex={"\\sum_{i=1}^n \\log X_i >k"} />
+
+<p>for some <Formula profile="math357" tex={"k"} />.</p>
+
+<p>(ii) Get an expression of the value <Formula profile="math357" tex={"k"} /> in (i), under significance level <Formula profile="math357" tex={"\\alpha"} />.</p>
+
+<p>(iii) Now, we wish to test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\theta_0"} /> v.s <Formula profile="math357" tex={"\\mathcal{H}_1:\\theta\\neq\\theta_0"} />. Obtain a test statistic and get an approximate rejection region at <Formula profile="math357" tex={"\\alpha=0.05"} />. Assume <Formula profile="math357" tex={"n"} /> is large.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We use NP lemma to construct the ratio of the joint pdf:</p>
+
+<Formula profile="math357" display tex={"\\frac{p(\\vec x,\\theta_1)}{p(\\vec x,\\theta_0)}=\\frac{\\displaystyle{\\theta_1^n \\cdot\\prod_{i=1}^n} x_i^{\\theta_1-1}}{\\displaystyle{\\theta_0^n \\cdot \\prod_{i=1}^n x_i^{\\theta_0-1}}} =\\left( \\frac{\\theta_1}{\\theta_0}\\right)^n \\cdot \\prod_{i=1}^n x_i^{\\theta_1-\\theta_0}"} />
+
+<p>We know that the rejection region takes the form <Formula profile="math357" tex={"\\displaystyle{\\frac{p(\\vec x,\\theta_1)}{p(\\vec x,\\theta_0)}>k}"} /> for some <Formula profile="math357" tex={"k"} />. We take the logarithm of the expression above, and move the constant term to the other side of the equation, we will get</p>
+
+<Formula profile="math357" display tex={"\\sum_{i=1}^n \\log X_i > k^*"} />
+
+<p>for some constant <Formula profile="math357" tex={"k^*"} />.</p>
+
+<p>(ii)</p>
+
+<p>Note that <Formula profile="math357" tex={"\\log X_i<0"} />, so we aim to investigate the distribution of <Formula profile="math357" tex={"Y_i = -\\log X_i"} />. Note that</p>
+
+<Formula profile="math357" display tex={"P(-\\log X_i \\leq y) =  P(X_i \\geq e^{-y}) = \\int_{e^{-y}}^1 \\theta x^{\\theta-1} dx"} />
+
+<p>then the pdf of <Formula profile="math357" tex={"Y_i"} /> takes the form</p>
+
+<Formula profile="math357" display tex={"f_{Y_i}(y) = \\frac{d}{dy} \\int_{e^{-y}}^1 \\theta x^{\\theta-1}dx=-\\frac{d}{dy} \\int_1^{e^{-y}}\\theta x^{\\theta-1} dx = - \\theta (e^{-y})^{\\theta-1} \\cdot (-e^{-y}) = \\theta e^{-\\theta y}."} />
+
+<p>Hence we claim that <Formula profile="math357" tex={"Y_i = -\\log X_i \\sim Exponential(\\theta)"} />, and then we can easily see that <Formula profile="math357" tex={"-\\sum_{i=1}^n\\log X_i = \\sum_{i=1}^n Y_i \\sim Gamma(n,\\theta)"} />. So back to the rejection region in (i), we have</p>
+
+<Formula profile="math357" display tex={"P\\left( \\sum_{i=1}^n \\log X_i > k^* \\right) = P\\left( -k^* < -\\sum_{i=1}^n \\log X_i \\right) = 1-\\alpha"} />
+
+<p>Let <Formula profile="math357" tex={"Y \\sim Gamma(n,\\theta)"} />, then we know <Formula profile="math357" tex={"P(Y>-k^*) = 1-\\alpha"} />, and recall the pdf of a Gamma distribution, we solve</p>
+
+<Formula profile="math357" display tex={"\\int_{-k^*}^\\infty \\frac{\\theta^n}{\\Gamma(n)}x^{n-1}e^{-\\theta x} dx = 1-\\alpha"} />
+
+<p>where only <Formula profile="math357" tex={"-k^*"} /> is unknown, so using a Gamma table we may compute the exact numerical value based on different <Formula profile="math357" tex={"\\alpha"} />.</p>
+
+<p>(iii)</p>
+
+<p>To use the LR statistic, we first find the MLE of <Formula profile="math357" tex={"\\theta"} />: Note that</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = n \\log\\theta + (\\theta-1) \\log \\prod x_i\\hspace{0.2cm},\\text{and} \\hspace{0.2cm} \\frac{\\pl \\l_n(\\theta)}{\\pl \\theta} = \\frac{n}{\\theta}+\\log \\prod x_i"} />
+
+<p>and it can easily shown that the MLE of <Formula profile="math357" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_{MLE} = -\\frac{n}{\\log \\prod x_i}."} />
+
+<p>Then, we use the <Formula profile="math357" tex={"\\chi^2"} /> approximation to find the rejection region. We have the approximate</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\mathcal{R} &= \\Big\\{ \\vec x\\in \\mathcal{X} : -2\\log[\\lambda_n(\\vec X)] \\geq \\chi_{d,\\alpha}^2 \\Big\\}\\\\\n&=\\left\\{ -2\\log\\left[ \\frac{L_n(\\theta_0,\\vec x)}{L_n(\\hat\\theta_{MLE},\\vec x)} \\right] \\geq \\chi_{d,\\alpha}^2 \\right\\}\\\\\n&=\\left\\{ -2\\log\\left[ \\frac{\\theta_0^n \\prod x_i^{\\theta_0-1}}{\\hat\\theta^n \\prod x_i^{\\hat\\theta-1}}\\right] \\geq \\chi_{d,\\alpha}^2\\right\\}\\\\\n&=\\left\\{ -2\\log \\theta_0^n \\prod x_i^{\\theta_0-1} + 2\\log \\hat\\theta_n^n \\prod x_i^{\\hat\\theta-1} \\geq \\chi_{d,\\alpha}^2\\right\\}\\end{aligned}"} />
+
+<p>In this example, <Formula profile="math357" tex={"\\alpha=0.05,d=1"} />, so we find <Formula profile="math357" tex={"\\chi^2_{1,0.05} = 3.841"} />. That is, we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if</p>
+
+<Formula profile="math357" display tex={"-2n \\log\\theta_0 -2(\\theta_0-1)\\log \\prod x_i+2n\\log\\hat\\theta +2(\\hat\\theta-1)\\log\\prod x_i \\geq 3.841"} />
+
+<p>where <Formula profile="math357" tex={"\\hat\\theta"} /> is the MLE of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</details>
+
+</Chapter>

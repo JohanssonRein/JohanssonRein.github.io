@@ -1,0 +1,2375 @@
+\section{Basic Results}
+
+\subsection{Basic Properties of Random Samples}
+
+Below, denote $X_1,\cdots,X_n \sim N(\mu,\sigma^2)$ as a random sample. Then we know that
+
+\textbf{1. } $\displaystyle{\overline{X}_n \sim N\left(\mu,\frac{\sigma^2}{n}\right)}$;\\
+
+\textbf{2. }
+$\overline{X}_n \ind S_n^2$, and indeed $\displaystyle{\frac{(n-1)S_n^2}{\sigma^2} \sim \chi_{n-1}^2}$;\\
+
+The $t$ distribution can be obtained by a standard normal distribution $Z\sim N(0,1)$ and a $V \sim\chi_\nu^2$ distribution, where
+\[
+T = \frac{Z}{\sqrt{V/\nu}} \overset{\text{pdf}}{=} \frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac{\nu}{2}) \sqrt{\pi \nu}}\left(1+\frac{x^2}{\nu} \right).
+\]
+
+Recall from CLT, where in a random sample $X_1,\cdots,X_n$ with $\E X = \mu, Var(X)  = \sigma^2$, we have
+\[
+\frac{\sqrt{n}(\overline{X}_n - \mu)}{\sigma} \overset{d}{\to} N(0,1).
+\]
+We are also able to obtain $T$ by a variation of central limit theorem, in a random sample $X_1,\cdots,X_n \sim N(\mu,\sigma^2)$, we have
+\[
+T = \frac{\overline{X}_n - \mu}{\sqrt{S_n^2/n}} = \frac{\sqrt{n} (\overline{X}_n - \mu)}{S_n} \sim t(n-1)
+\]
+
+The $F$ distribution can be viewed as the ratio of two $\chi$-squared distribution, where
+\[
+F(m,n) \sim \frac{\chi_m^2/m}{\chi_n^2/n}
+\]
+
+where if we consider two mutually independent random samples $X_1,\cdots,X_m \sim N(\mu_1,\sigma_1^2)$ and $Y_1,\cdots,Y_n \sim N(\mu_2,\sigma_2^2)$, then
+\[
+F = \frac{S_m^2/\sigma_1^2}{S_n^2/\sigma_n^2} \sim F(m-1,n-1).
+\]
+
+
+
+\subsection{Transformations Between Distributions}
+
+
+Below, the independence of random variables is assumed.\\
+
+\textbf{1. } If $X \sim Exp(\theta)$ where $f(x) = \theta e^{-\theta x}$, then $2\theta X \sim \chi_2^2$, where the square of a standard normal is $\chi_1^2$, and $\chi_a^2+\chi_b^2 = \chi_{a+b}^2$.\\
+
+\textbf{2. } If $X \sim Exp(\theta)$ where $f(x) = \theta e^{-\theta x}$, then $X_1+\cdots+X_n \sim Gamma(n,\theta)$.\\
+
+\textbf{3. (Cochran's Theorem)} Suppose we have $Z_1,\cdots,Z_n \overset{i.i.d}{\sim} N(0,1)$, then
+\[
+\sum_{i=1}^n (Z_i - \overline{Z}_n)^2 \sim \chi_{n-1}^2
+\]
+
+where $\displaystyle{\overline{Z}_n = \frac{1}{n} \sum_{i=1}^n Z_i \sim N\left(0,\frac{1}{n} \right)}$.\\
+
+\textbf{4. } The sample mean of a $\chi^2$ distribution family is distributed according to a Gamma distribution. That is, if $X_1,\cdots,X_n \overset{i.i.d}{\sim} \chi_k^2$, then
+\[
+\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i \sim Gamma\left( \frac{nk}{2},\frac{2}{n}\right)
+\]
+
+where $\displaystyle{Gamma(\alpha,\beta)\sim \frac{1}{\Gamma(\alpha) \beta^{\alpha}} x^{\alpha-1} e^{-x/\beta}}$. That is, we have the following relations between Gamma distribution and Chi-squared distribution: If $Q \sim \chi_\nu^2$ and $c>0$, then $cQ \sim \displaystyle{Gamma\left(\frac{\nu}{2},2c\right)}$.\\
+
+\textbf{5. } If $X \sim \chi_a^2$ and $Y \sim \chi_b^2$, then $\displaystyle{\frac{X}{X+Y} \sim Beta\left( \frac{a}{2},\frac{b}{2}\right)}$, a similar result is also used for the ratio of Gamma distributions: If $X \sim Gamma(\alpha,\theta)$ and $Y \sim Gamma(\beta,\theta)$, then $\displaystyle{\frac{X}{X+Y} \sim Beta(\alpha,\beta)}$. Furthermore, using \textbf{Basu's Theorem}, $\displaystyle{\frac{X}{X+Y} \ind X+Y}$, and $X+Y \sim Gamma(\alpha+\beta,\theta)$.\\
+
+\textbf{6. } Let $X \sim Uniform(0,1)$, then $-2\log X \sim \chi_2^2$.\\
+
+\textbf{7. (Poisson Process with Gamma Distribution)} If $X \sim Gamma(\alpha,\beta)$ and $\displaystyle{Y \sim Poisson\left(\frac{x}{\beta}\right)}$ for any $x$, then $P(X \leq x) = P(Y \geq \alpha)$.\\
+
+
+\subsection{Order Statistic}
+
+Make sure you know the distribution for $X_{(1)}, X_{(n)}$ and $X_{(j)}$ for $1<j<n$. \textit{If you want to do something fancy, try to find the joint pdf of any two order statistics. Even more, the joint pdf of given any $k$ order statistics! I am listing only one case here, you can try to prove it if you wish.}
+
+\begin{lemma}
+Let $X_i,\cdots,X_n \overset{i.i.d}{\sim} f$ with also a distribution function $F$ and assume $X_i$ is continuous. Then given $r<n$,  the joint distribution of the order statistics of $X_{(1)},\cdots,X_{(r)}$ is given by
+\[
+\mathfrak{f}_r (x_{(1)},\cdots,x_{(r)})=  \frac{n!}{(n-r)!} \left(\prod_{i=1}^r f(x_{(i)}) \cdot\left( 1-F(x_{(r)}) \right)^{n-r} \right)
+\]
+\end{lemma}
+
+\subsection{Large Sample Theory}
+
+Definitions include: Convergence in Probability, convergence in distribution, CLT, WLLN, Slutsky's Theorem, Continuous Mapping Theorem, (First/Second) order Delta-Method. I am listing some of them:\\
+
+\begin{theorem}
+(Delta Methods)\\
+
+Let $\{X_n \}_1^\infty$ be a sequence of random variables such that $\E X_n = \mu$, $\sqrt{n}(\overline{X}_n - \mu) \overset{d}{\to} v$ as $n \to \infty$ and $g$ be a real valued function such that $g'(\mu)$ exists and non-zero. Then
+\[
+\sqrt{n}(g(X_n0 - g(\mu)) \overset{d}{\to} g'(\mu)\cdot V.
+\]
+
+If $\sqrt{n} (\overline{X}_n - \mu) \overset{d}{\to} N(0,\sigma^2)$, and $g'(\mu) = 0, g''(\mu) \neq 0$, then we have
+\[
+n(g(X_n) - g(\mu)) \overset{d}{\to} \frac{1}{2} \sigma^2g''(\mu) \chi_1^2.
+\]
+\end{theorem}
+
+
+\subsection{ECDF}
+
+\textit{Whether you decide to review it or not depends on how you did your midterm Q1.}\\
+
+\subsection{Point Estimation}
+
+Below, I listed all the important definitions, theorems and some nice results from point estimation. All the exercises in this section are short, and were taken directly from the examples Prof. A. Khalili did in class or from the assignments. Hence no solutions will be provided. Please contact the author if you need the solution to a specific question.\\
+
+\begin{definition}
+(Point Estimator and Statistic)\\
+
+Given a random sample $X_1,\cdots,X_n \sim f(x,\theta)$, a function $T(\vec X) = T(X_1,\cdots,X_n)$ is an estimator of $\theta$, if it does not depend on the unknown parameter $\theta$, such a $T(\vec X)$ is also known as a statistic. The estimator is called an unbiased estimator, if $\E[T(\vec X)] =\theta$.
+\end{definition}
+
+\begin{definition}
+(Consistency of an Estimator)\\
+
+An estimator $T(\vec X)$ of $\theta$ is consistent, if $T(\vec X) \overset{P}{\to} \theta$.
+\end{definition}
+
+\begin{tcolorbox}
+\begin{exercise}
+Consider the random sample $X_1,\cdots,X_n \sim Uniform[0,\theta]$, verify the consistency of the estimators $T_1(\vec X) = 2\overline{X}_n, T_2(\vec X) = \frac{n+1}{n} X_{(n)}.$ Which one is better? If the random sample is changed to $N(\mu,\sigma^2)$, verify the consistency for $\overline{X}_n$ and $S_n^2$.
+\end{exercise}
+
+\begin{exercise}
+Consider our favourite random sample (apart from $\mathbf{GL}_3(\mathbb{Z}/2\mathbb{Z}$), is $X_1,\cdots,X_n \sim f(x,\theta) = e^{-(x-\theta)}, x\geq\theta$, propose two different consistent estimator of $\theta$, one based on $X_{(1)}$, one based on $\overline{X}_n$. Which one is better?\\
+
+In fact we have so many questions for this random sample in exercise 2! Like what is the sufficient statistic? Minimal sufficient statistic? UMVUE? MLE? Method of moment estimator?
+\end{exercise}
+\end{tcolorbox}
+
+\newpage
+\begin{definition}
+(Regularity Conditions)\\
+
+In a random sample $X_1,\cdots,X_n \sim f(x,\theta)$ where $\theta$ is one-dimensional, we give the following regularity conditions:\\
+
+(\romannumeral 1) The family $\Big\{f(x,\theta) : \theta \in \Theta \subset \mathbb{R} \Big\}$ has a common support that does not depend on $\theta$.\\
+
+(\romannumeral 2) $\displaystyle{\frac{d}{d\theta} \log f(x,\theta)}$ always exists.\\
+
+(\romannumeral 3) For any statistic $h(\vec X) \in L^1$, 
+\[
+\frac{d}{d\theta} \int_{\mathcal{S}} h(\vec x) f(\vec x,\theta) dx = \int_{\mathcal{S}} h(\vec x) \frac{d}{d\theta} f(\vec x,\theta) dx
+\]
+\end{definition}
+
+\begin{theorem}
+(Crémer-Rao Lower Bound)\\
+
+Under regularly conditions, given a random sample $X_1,\cdots,X_n \sim f(x,\theta)$ with joint pdf denotes as $p_\theta(\vec x)$, suppose $T(\vec X)$ is an unbiased estimator for $\tau(\theta)$, then
+\[
+Var(T(\vec X)) \geq \frac{[\tau'(\theta)]^2}{\displaystyle{\E\left\{ \left( \frac{d}{d\theta} \log p_\theta(\vec x) \right)^2 \right\}}}
+\]
+The quantity ${\mathcal{I}_n = \displaystyle{\E\left\{ \left( \frac{d}{d\theta} \log p_\theta(\vec x) \right)^2 \right\}}}$ is known as the Fisher information, and $\mathcal{I}_n = n \mathcal{I}_1$.
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Given the random sample $X_1,\cdots,X_n \sim Bernoulli(\theta)$, what is the CRLB for all unbiased estimator of $\theta$? Can you find an estimator such that the variance is attained at CRLB?
+\end{exercise}
+\end{tcolorbox}
+
+
+
+\begin{theorem}
+(Bartlett Identities)\\
+
+Under regularity conditions:\\
+
+First Bartlett Identity is given by 
+\[
+\E\left\{ \frac{d}{d\theta} \log p_\theta(\vec x) \right\} = 0, \forall \theta \in \Theta;
+\]
+
+Second Bartlett Identity is given by
+\[
+\E\left\{ \left( \frac{d}{d\theta} \log p_\theta(\vec x) \right)^2\right\}=-\E\left\{ \frac{d^2}{d\theta^2} \log p_\theta(\vec x) \right\}.
+\]
+
+\end{theorem}
+
+
+\begin{theorem}
+(Conditions to attain CRLB)\\
+
+Suppose that a random sample $X_1,\cdots,X_n \sim p_\theta(\vec x)$, and $T(\vec X)$ be an unbiased estimator for $\tau(\theta)$. Then the variance of $T(\vec X)$ attains the CRLB iff
+\[
+a(\theta) \cdot \{ T(\vec X) - \tau(\theta) \} = \frac{d}{d\theta} \log p_\theta(\vec x)
+\]
+for some function $a(\theta)$ for all $\theta \in \Theta$.
+\end{theorem}
+
+\begin{definition}
+(Exponential Family)\\
+
+A random sample $X_1,\cdots,X_n \sim f(x,\theta)$ is said to be of the exponential family, if the joint pdf $p_\theta(\vec x)$ takes the form
+\[
+p_\theta(\vec x) = h(\vec x) \cdot c(\theta) \cdot\exp\{ \omega(\theta) T(\vec X)\}
+\]
+where $h(\vec x)$ is a non-negative function of $\vec x$ and $c(\theta)$ a non-negative function of $\theta$, and $T(\vec X)$ is a function of $X_1,\cdots,X_n$, $\omega(\theta)$ could be any function of $\theta$. Most importantly, the support $\vec x \in \mathcal{S}$ does not depend on $\theta$. Most most importantly, in this family $\frac{1}{n} \sum T(\vec X_i)$ is the UMVUE of $\tau(\theta) = -\frac{c'(\theta)}{c(\theta)\omega'(\theta)}.$
+\end{definition}
+
+\begin{tcolorbox}
+\begin{exercise}
+Try to show that the random sample $X_1,\cdots,X_n \sim Poisson(\lambda)$ is of exponential family, and indeed the sample mean $\overline{X}_n$ is the UMVUE of $\lambda$.
+\end{exercise}
+\end{tcolorbox}
+
+\begin{theorem}
+(Neyman-Fisher Factorization Theorem)\\
+
+Let a random sample $X_1,\cdots,X_n \sim p_\theta(\vec x)$, a statistics $T(\vec X)$ is sufficient iff there exists functions $g,h$ such that
+\[
+p_\theta(\vec x) = g(T(\vec x), \theta)\cdot h(\vec x)
+\]
+for all $\theta \in \Theta$ and $\vec x \in \mathcal{X}$. Note that $h$ must be a function that purely depends on $\vec x$, and $g$ depends on $\vec x$ only through $T(\vec x)$.
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Find a sufficient statistic for the given  random samples: $X_1,\cdots,X_m \sim Bernoulli(\theta)$, and $Y_1,\cdots,Y_n \sim Uniform[0,\theta]$, and $Z_1,\cdots,Z_l \sim e^{-(x-\theta)}, x \geq\theta$.\\
+
+Have you forgot the indicator function?
+\end{exercise}
+
+\begin{exercise}
+Now consider the normal family of random samples. If $X_1,\cdots,X_n \sim N(\mu,\sigma^2)$, then what is a sufficient statistic of $(\mu,\sigma^2)$? If I have two mutually independent random samples $X_1,\cdots,X_m \sim N(\mu_1,\sigma^2)$ and $Y_1,\cdots,Y_n \sim N(\mu_2,\sigma^2)$, then what is a sufficient statistic of $(\mu_1,\mu_2,\sigma^2)$?
+\end{exercise}
+\end{tcolorbox}
+
+\begin{theorem}
+(Sufficiency under Transformation)\\
+
+If $T(\vec X)$ is a sufficient statistics of $\theta$, and we have $T(\vec X) = \phi(T^*(\vec X))$ where $\phi$ is a measurable function and $T^*(\vec X)$ is a statistic, then $T^*(\vec X)$ is also sufficient. Or, under any one-to-one transformation $g$, $g(T(\vec X)$ is also sufficient of $g(\theta)$.
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Convince yourself, that for an exponential family, a sufficient statistic of $\theta$ can be $\displaystyle{T(\vec X) = \sum X_i}$. You will see later, that $T(\vec X)$ is also complete!
+\end{exercise}
+\end{tcolorbox}
+
+\begin{theorem}
+(Lehmann-Scheffé for Minimum Sufficient Statistic)\\
+
+For a parametric family $p_\theta(\cdot)$, suppose a statistic $T(\vec X)$ is such that $\forall x,y \in \mathcal{X}$, $T(\vec x) = T(\vec y)$ iff $\displaystyle{\frac{p_\theta(\vec x)}{p_\theta(\vec y)}}$ does not depend on $\theta$, then $T(\vec X)$ is a minimum sufficient statistic. In fact any one-to-one function of a minimum sufficient statistics is also minimum sufficient.
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Again, consider the random samples $X_1,\cdots,X_m \sim Uniform[0,\theta]$ and $Y_1,\cdots,Y_n \sim N(\mu,\sigma^2)$. What are the minimal sufficient statistic for those two?
+\end{exercise}
+\end{tcolorbox}
+
+\begin{definition}
+(Completeness of Sufficient Statistic)\\
+
+Let $X$ be a random variable with a pdf belonging to a parametric family $\mathcal{F}:\{ f_\theta : \theta \in \Theta \}$. This family is said to be complete, if for any measurable function $g$ with $\E[g(x)]$ exists, we have
+\[
+\E[g(x)] = 0,\forall \theta\in\Theta \implies P( g(x) = 0)=1 \text{ almost surely}.
+\]
+A statistic $T(\vec X)$ is complete, if its family of distributions is complete.
+\end{definition}
+
+
+\begin{theorem}
+(Rao-Blackwell)\\
+
+Let $U(\vec X)$ be an unbiased estimator for $\tau(\theta)$, let $T(\vec X)$ be a complete sufficient statistic for the parametric family, then
+\[
+\E\{ U(\vec X) | T(\vec X) = t\} , \forall t \in \mathcal{S}_T
+\]
+is the UMVUE for $\tau(\theta)$. If the sufficient statistic is not complete, then conditioning on it will only get a better estimator, and it is not necessarily the UMVUE.
+\end{theorem}
+
+
+\begin{theorem}
+(Lehmann-Scheffé Uniqueness Theorem)\\
+
+Let $T(\vec X)$ be a complete sufficient statistic, also let $U(\vec X) = h(T(\vec X))$ for a measurable function $h$, be an unbiased estimator of $\tau(\theta)$ such that $\E\{ U^2(\vec X) \} <\infty$. Then $U(\vec X)$ is the unique UMVUE.
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Use Lehmann-Scheffé, find the UMVUE for each parameter of the following random samples: 
+\[
+X_1,\cdots,X_n \sim Bernoulli(\theta), Poisson(\lambda),N(\mu,\sigma^2).
+\]
+\end{exercise}
+
+\begin{exercise}
+In the previous exercise, we had two random samples $X_1,\cdots,X_m \sim Bernoulli(\theta)$ and $Y_1,\cdots,Y_n \sim Poisson(\lambda)$. Now find the UMVUE for $\tau(\theta) = \theta(1-\theta)$, and $\tau(\lambda) = e^{-\lambda}$.
+\end{exercise}
+\end{tcolorbox}
+
+\begin{theorem}
+(Relation Between UMVUE and Other Estimators)\\
+
+An estimator $U(\vec X)$ of $\tau(\theta)$ is the UMVUE iff it is un-correlated with all unbiased estimators of zero, that is,
+\[
+Cov(U(\vec X),\delta(\vec X)) = 0
+\]
+for all $\delta(\vec X)$ such that $\E\{\delta(\vec X)\} = 0$, $\delta(\vec X)$ is called the unbiased estimator of zero.
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+(Make sure to look at this! Just in case Khalili really puts this question on the final)\\
+
+Let $\displaystyle{X\sim Uniform\left( \theta-\frac{1}{2},\theta+\frac{1}{2}\right)}, \theta\in\mathbb{R}$. Then show that the UMVUE of $\tau(\theta)$ must be a constant function.
+\end{exercise}
+\end{tcolorbox}
+
+Assume $\delta(X)$ is an unbiased estimator of zero, hence $\E[\delta(X)] = 0$. So we have
+\[
+\int_{\theta-1/2}^{\theta+1/2} \delta(X) = 0
+\]
+
+and by Fundamental Theorem of Calculus we have we have
+\[
+\delta\left(\theta+\frac{1}{2}\right) -\delta\left( \theta-\frac{1}{2}\right) = \frac{d}{d\theta} \int_{\theta-1/2}^{\theta+1/2} \delta(X) = 0
+\]
+
+Hence we have $\delta(x) = \delta(x+1)$. Now let $U(X)$ be the UMVUE of $\tau(\theta)$, then it is easy to see that $U(X)\delta(X)$ is also an unbiased estimator of zero, and by the previous theorem, we have
+\[
+Cov(U(X),\delta(X)) = \E\{ U(X)\delta(X)\} = 0
+\]
+
+So now we actually have $U(x)\delta(x) = U(x+1)\delta(x+1)$. Hence $U(x) = U(x+1)$, and by definition,
+\[
+\E[U(X)] = \int_{\theta-1/2}^{\theta+1/2} U(X) dx = \tau(\theta)
+\]
+
+and we use Fundamental Theorem of calculus to get
+\[
+U\left(\theta+\frac{1}{2}\right) - U\left( \theta-\frac{1}{2} \right) = \tau'(\theta)
+\]
+
+and we know that $\tau'(\theta) = 0$, meaning $\tau(\theta) = C$ where it is a constant! So the UMVUE of $\tau(\theta)$ must be a constant.\\
+
+\begin{theorem}
+(Method of Moment Estimator)\\
+
+The set up is that, we match the first $k$ moments of $f(x,\vec\theta)$ where $\dim(\vec\theta) = k$ with the first $k$ population mean, if exists. We set them to be equal to set our estimate. i.e we solve the linear system
+\begin{align*}
+\frac{X_1+\cdots+X_n}{n} &\overset{set}{=} \E X \\
+ \frac{X_1^2+\cdots+X_n^2}{n} &\overset{set}{=} \E X^2\\
+ &\vdots\\
+\frac{X_1^k+\cdots+X_n^k}{n} &\overset{set}{=} \E X^k
+\end{align*}
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+You better get it, it is so easy. One remark is that is may not always exist, when $\E X =\infty$, like the random sample with pdf $f(x,\theta) = x^{-2} \theta$, where you will see why soon. In a special case where we have a random sample of $Uniform[-\theta,\theta]$, we see that $\E X = 0$ and so we match the second moment.
+\end{exercise}
+\end{tcolorbox}
+
+\begin{theorem}
+(Bayesian Estimation)\\
+
+Let $\pi(\theta)$ reflect the prior distribution of the unknown parameter $\theta$ and $p(\vec x| \theta)$ is the joint pdf of the random sample, then an estimate of $\theta$ can be done by
+\[
+\pi(\theta | \vec x) = \frac{p_\theta(\vec x) \cdot \pi(\theta)}{\displaystyle{\int_{\Theta} p_\theta(\vec x) \cdot \pi(\theta) d\theta}}
+\]
+where $\pi(\theta|\vec x)$ is the posterior distribution. Also under the squared error loss function condition, the Bayes estimate of $\theta$ is given by $\E[\pi(\theta|\vec x)]$. To find $\pi(\theta|x)$, we may just ignore all the constants as well as the denominator, they are all known as the ``normalizing constants'', then we may refer to the table to find the distribution.
+\end{theorem}
+
+
+\begin{tcolorbox}
+\begin{exercise}
+Consider the random sample $X_1,\cdots,X_n \sim Bernoulli(\theta)$, and the prior distribution for $\theta$ is given by
+\[
+\pi(\theta) \sim Beta(\alpha,\beta) = \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\theta^{\alpha-1}(1-\theta)^{\beta-1}, \alpha,\beta>0
+\]
+Find the Bayes estimator of $\theta$ under the squared error loss.
+\end{exercise}
+
+\begin{exercise}
+Consider the random sample $X_1,\cdots,X_n \sim Uniform(0,\theta)$, and the prior distribution for $\theta$ is given by
+\[
+\pi(\theta) = \frac{\alpha \beta^\alpha}{\theta^{\alpha+1}}, \alpha,\beta>0;\theta>1
+\]
+Find the Bayes estimator of $\theta$ under the squared error loss. You can find the answer to this question in Q9 of the next part.
+\end{exercise}
+\end{tcolorbox}
+
+\begin{theorem}
+(Invariance of MLE)\\
+
+If $\hat\theta_n$ is the MLE of $\theta$, then for any function $\tau(\theta)$, $\tau(\hat\theta_n)$ is the MLE for $\tau(\theta)$.
+\end{theorem}
+
+\begin{theorem}
+(Asymptotic Normality of MLE)\\
+
+Under all the regularity conditions, if $\hat\theta_n$ is the MLE for $\theta$, then
+\[
+\sqrt{n}(\hat\theta_n - \theta) \overset{d}{\to} N(0,\mathcal{I}^{-1}_1(\theta)).
+\]
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Write a joke such that it contains at least $4$ out of the following words:
+\textcircled{1} $\mathbf{GL}_3(\mathbb{F}_2)$; \textcircled{2} MIT; \textcircled{3} Cows; \textcircled{4} Electric Cars; \textcircled{5} Missile; \textcircled{6} Trivial.
+\end{exercise}
+\end{tcolorbox}
+
+Finally, here are some distributions, that you might encounter, make sure you know everything about them!!!\\
+
+
+$\bullet$ \textbf{$Bernoulli(\theta)$ Distribution:}\\
+
+The pmf is $f(x,\theta) = \theta^x(1-\theta)^{1-x}, 0<\theta<1,x \ \{0,1\}$, where $\theta$ usually represents the probability of success. The sufficient statistic of $\theta$ is $T(\vec X) = \sum_{i=1}^n X_i$, the MLE of $\theta$ is $\overline{X}_n$, the Fisher information (for one distribution) is $\mathcal{I}_1(\theta) = \displaystyle{\frac{1}{\theta(1-\theta)}}$, the UMVUE of $\theta^k$ is $\binom{n-k}{t-k} / \binom{n}{t}$, where $t = \sum X_i$ is the sufficient statistic!\\
+
+$\bullet $ \textbf{$Poisson(\lambda)$ Distribution:}
+
+The pmf is $\displaystyle{f(x,\lambda) = e^{-\lambda} \frac{\lambda^x}{x!}, x = 0,1,2,\cdots};\lambda>0$. The sufficient statistic of $\theta$ is $T(\vec X) = \sum X_i$, the MLE of $\theta$ is $\overline{X}_n$, the Fisher information (for one distribution) is $\mathcal{I}_1(\lambda) = \displaystyle{\frac{1}{\lambda}}$, the UMVUE of $\lambda^k$ is $\displaystyle{\frac{T(T-1)\cdots(T-k+1)}{n^k}}$ where $T = \sum X_i$ is the sufficient statistic.\\
+
+$\bullet$ \textbf{$Geometric(\theta)$ Distribution:}\\
+
+The pmf is $f(x,\theta) = \theta(1-\theta)^{x-1}, x = 1,2,\cdots;0<\theta<1$. The sufficient statistic is $T(\vec X) = \sum X_i$, the MLE is $n/\sum X_i$, the fisher information (for one distribution) is $\mathcal{I}_1(\theta) = \displaystyle{\frac{1}{\theta^2(1-\theta)}}$, and the UMVUE of $\theta$ is $\binom{t-2}{n-2} / \binom{t-1}{n-1}$ where $t = \sum X_i$ is the sufficient statistic.\\
+
+$\bullet$ \textbf{$Uniform(0,\theta)$ Distribution:}\\
+
+The pdf is $f(x,\theta) = \displaystyle{\frac{1}{\theta} \cdot\chi\{ 0<X<\theta\}}$, a sufficient statistic is $X_{(n)}$, the MLE is $X_{(n)}$, the UMVUE of $\theta^k$ is $\displaystyle{\frac{n+k}{n}X_{(n)}^k}.$\\
+
+$\bullet$ \textbf{Shifted Exponential Distribution:}\\
+
+The pdf is $f(x,\theta) = e^{-(x-\theta)} \cdot \chi\{ x>\theta\}$, in this family we have $\E X = \theta+1$ and $Var(X) = 1$, and a sufficient statistic is $X_{(1)}$, the cdf of $X_{(1)}$ is $F(x) = 1-e^{n(\theta-x)}$ and the pdf of $X_{(1)}$ is $f(x) = ne^{n(\theta-x)}$, the UMVUE of $\theta$ is $X_{(1)} - \frac{1}{n}$.\\
+
+$\bullet$ \textbf{Exponential Distribution:}\\
+
+The pdf is $f(x,\theta) = \theta e^{-\theta x}, x>0$, in this family we have $\E X = \frac{1}{\theta}$, and $Var(X) = \frac{1}{\theta^2}$, a sufficient statistic is $T(\vec X) = \sum X_i$, the MLE is $\frac{n}{\sum X_i}$, the Fisher information (for one distribution) is $\mathcal{I}_1(\theta) = \frac{1}{\theta^2}$, the UMVUE of $\theta$ is $\frac{n-1}{\sum X_i}$. In this family, a well known integral is important:
+\[
+\int_0^\infty x^{\alpha-1} e^{-\frac{x}{\beta}} dx = \Gamma(\alpha) \beta^\alpha
+\]
+
+Furthermore, you can see the UMVUE of $\theta^k, k<n$ is
+\[
+\frac{\Gamma(n)}{\Gamma(n-k)} \cdot\frac{1}{n^k} \cdot \frac{n}{\sum X_i}.
+\]
+
+
+
+\subsection{Confidence Interval}
+
+
+
+
+
+
+\begin{definition}
+(Interval Estimator)\\
+
+Let $L(\vec X), U(\vec X)$ be two statistics such that $L(\vec x) \leq U(\vec x), \forall x\in\mathcal{X}$. A random interval $(L(\vec X),U(\vec X))$ is called an interval estimator or confidence interval with confidence level $1-\alpha, \alpha \in (0,1)$ if $P(L(\vec X) \leq \theta \leq U(\vec X)) = 1-\alpha$.
+\end{definition}
+
+Note that it is \textbf{wrong} to say that $(L(\vec x), U(\vec x))$ (post-experimental data) captures $\theta$ with probability $1-\alpha$. The interpretation is that \textit{this interval estimator either includes $\theta$ or not, basically it captures $\theta$ with probability $0$ or $1$. if we were to repeat the experiment and compute similar confidence intervals for $\theta$, we expect that $100(1-\alpha)\%$ of those post-experimental intervals to capture $\theta$.}\\
+
+\begin{definition}
+(Pivot Quantity)\\
+
+A random function $Q(\vec x,\theta)$ is called a pivot quantity (PQ) iff its distribution does not depend on the parameter $\theta$, and $Q$ is a function of $\vec X$ and $\theta$ only.
+\end{definition}
+
+Note that the function $Q$ might include $\theta$, but its overall distribution $Q(\vec x,\theta)$ is free of any parameters! For example if $X \sim N(0,\theta^2)$, then $\displaystyle{Q(x,\theta) = \frac{1}{\theta} X \sim N(0,1)}$, which is free of any parameter and it is a known distribution!\\
+
+Once we have a PQ, and the confidence level $1-\alpha$ is given, we may find constants $c_1,c_2$ such that
+\[
+P(c_1 \leq Q(\vec x,\theta) \leq c_2) = 1-\alpha,
+\]
+
+then having $c_1,c_2$ we can solve in terms of $\theta$ to get
+\[
+P(L(\vec X) \leq \theta \leq U(\vec X)) = 1-\alpha.
+\]
+
+\textit{Mostly, the PQ is chosen based on a sufficient statistic.}
+
+Below are common random samples and their corresponding PQ and  confidence intervals:\\
+
+(\romannumeral 1) \textbf{Confidence Interval for $\mu$ in a normal family}:\\
+
+$\bullet$ If $\sigma^2$ is known, then
+\[
+Q(\vec X, \mu) = \frac{\sqrt{n} (\overline{X}_n - \mu)}{\sigma} \sim N(0,1)
+\]
+
+and the $100(1-\alpha)\%$ C.I is given by
+\[
+\left( \overline{X}_n - z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} , \overline{X}_n+z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \right)
+\]
+
+$\bullet$ If $\sigma^2$ is unknown, then
+\[
+Q(\vec X,\mu) = \frac{\sqrt{n}(\overline{X}_n-\mu)}{S_n} \sim t(n-1)
+\]
+
+and the $100(1-\alpha)\%$ C.I is given by
+\[
+\left( \overline{X}_n - t(n-1,\alpha/2) \cdot \frac{S_n}{\sqrt{n}} , \overline{X}_n + t(n-1,\alpha/2) \cdot \frac{S_n}{\sqrt{n}}\right)
+\]
+
+\textit{Note:  $z_p$ is called the $p$-th quantile in a standard normal distribution, and $P(Z<z_p) = p$, where $Z \sim N(0,1)$. The same idea applies in $t(n-1,\alpha/2)$, where $n-1$ indicates the degrees of freedom, and $\alpha/2$ is the quantle.}\\
+
+\begin{tcolorbox}
+\begin{exercise}
+A manufacturer developed a new gunpowder and tested it in eight
+shells. The resulting muzzle velocities, in feet per second, were:
+\[
+3005, 2925, 2935, 2965, 2995, 3005, 2937, 2905.
+\]
+Assume that the velocities are iid sample from a $N(\mu, \sigma^2)$.
+Compute a $95\%$ confidence interval for $\mu$. Provide interpretation
+for your interval.
+\end{exercise}
+\end{tcolorbox}
+
+So in this example, we see that $\sigma^2$ is unknown. So we replace it by $S_n$. Note that the $S_n$ of this sample can be calculated by
+\[
+S_n = \sqrt{S_n^2} = \sqrt{\frac{1}{7} \sum_{i=1}^8(X_i - \overline{X_n})^2}\approx   39.09 
+\]
+
+From the C.I above, we construct
+\[
+\left( 2959 - t(7,0.025)\cdot\frac{39.09}{\sqrt{8}},2959+t(7,0.025) \cdot \frac{39.09}{\sqrt{8}}\right).
+\]
+
+From the $t$-table, $t(7,0.025) =2.365$, so for the $95\%$ confidence interval, our final answer is $(2926.38,2991.62)$. The interpretation is that, \textit{this interval estimator either includes $\theta$ or not, basically it captures $\theta$ with probability $0$ or $1$. if we were to repeat the experiment and compute similar confidence intervals for $\mu$, we expect that $100(1-\alpha)\%$ of those post-experimental intervals to capture $\mu$.}\\
+
+
+(\romannumeral 2) \textbf{Confidence interval for $\sigma^2$ in a normal family:}\\
+
+$\bullet$ If $\mu$ is unknown, then
+\[
+Q(\vec X,\sigma^2) = \frac{(n-1)S_n^2}{\sigma^2} \sim \chi_{n-1}^2
+\]
+
+and the $100(1-\alpha)\%$ C.I is given by
+\[
+\left( \frac{(n-1)S_n^2}{\chi_{(n-1,\alpha/2)}^2} , \frac{(n-1)S_n^2}{\chi_{(n-1,1-\alpha/2)}^2}\right).
+\]
+
+$\bullet$ if $\mu$ is known, then
+\[
+Q(\vec X,\sigma^2) = \frac{\sum_{i=1}^n (X_i - \mu)^2}{\sigma^2} \sim \chi_n^2
+\]
+
+and the $100(1-\alpha)\%$ C.I is given by
+\[
+\left( \frac{(n-1)\sum(X_i-\mu)^2}{\chi^2_{(n,\alpha/2)}}, \frac{(n-1)\sum (X_i - \mu)^2}{\chi^2_{(n,1-\alpha/2)}}\right)
+\]
+
+
+\begin{tcolorbox}
+\begin{exercise}
+Assume that the number of days needed to hatch an egg of a certain type of a rare lizard is distributed Normally. Using incubator, $13$ eggs from different nests separately hatched. The
+sample mean is $18.97$ weeks and the sample standard deviation
+is $\sqrt{10.7}$ weeks. Find a $90\%$ confidence interval for the population
+variance. Provide interpretation for the interval.
+\end{exercise}
+\end{tcolorbox}
+
+
+Here, it is the case that both $\mu,\sigma^2$ are unknown, so we construct the C.I based on
+\[
+\left( \frac{(n-1)S_n^2}{\chi_{(n-1,\alpha/2)}^2} , \frac{(n-1)S_n^2}{\chi_{(n-1,1-\alpha/2)}^2}\right) = \left( \frac{12 \cdot10.7}{\chi^2_{(12,0.05)}}, \frac{12\cdot 10.7}{\chi^2_{(12,0.95)}}\right)=(6.107,24.569).
+\]
+
+
+\textit{Note that in this example sample mean is not population mean $\mu$! It is there to confuse you :)} The interpretation is that, \textit{this interval estimator either includes $\theta$ or not, basically it captures $\theta$ with probability $0$ or $1$. if we were to repeat the experiment and compute similar confidence intervals for $\mu$, we expect that $100(1-\alpha)\%$ of those post-experimental intervals to capture $\mu$, which is the same as above.}\\
+
+(\romannumeral 3) \textbf{Confidence Interval Approximation for $\mu$ of non-normal large sample:}\\
+
+We will assume that in a large random sample (\textit{usually $n>25$ is good enough}) we have $X_1,\cdots,X_n \sim f$, $\E X = \mu$, and $Var X =\sigma^2$, $E X^4 <\infty$, and we consider the asymptotic approximate C.I for $\mu$, as $n \to \infty$.\\
+
+$\bullet$ If $\sigma$ is known, then we have
+\[
+\frac{\sqrt{n}(\overline{X}_n - \mu)}{\sigma} \overset{d}{\to} N(0,1)
+\]
+
+so the $100(1-\alpha)\%$ C.I approximate is
+\[
+\left( \overline{X}_n - z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} , \overline{X}_n + z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \right).
+\]
+
+$\bullet$ If $\sigma$ is unknown, then we have
+\[
+\frac{\sqrt{n}(\overline{X}_n - \mu)}{S_n} \overset{d}{\to} N(0,1)
+\]
+
+so the $100(1-\alpha)\%$ C.I approximate is
+\[
+\left( \overline{X}_n - z_{\alpha/2} \cdot \frac{S_n}{\sqrt{n}} , \overline{X}_n + z_{\alpha/2} \cdot \frac{S_n}{\sqrt{n}} \right).
+\]
+
+\begin{tcolorbox}
+\begin{exercise}
+Shopping times of $64$ randomly selected customers in a
+supermarket averaged $33$ minutes with a standard deviation of $16$
+minutes. Construct an approximate $90\%$ confidence interval for
+the mean shopping time per customer. Provide interpretation for
+the interval.
+\end{exercise}
+\end{tcolorbox}
+
+\textit{Standard deviation is $S_n$, not the square!!!}\\
+
+Here, if we use large sample theory and the central limit theorem, we will have
+\[
+\frac{\sqrt{64} (33-\mu)}{16} \overset{d}{\to} N(0,1)
+\]
+
+Here $\alpha = 0.1$, so we look at the normal table and see that $z_{\alpha/2} = z_{0.05} \approx 1.64$, hence we have the C.I
+\[
+\left( 33-1.64\times\frac{16}{8} , 33+1.64\times\frac{15}{8}\right) = (29.72,36.28).
+\]
+
+\textbf{Remark:} \textit{Since we are interested in $z_{0.05}$. if we can not find the exact value, i.e we know $z_{0.0495} = 1.65$ and $z_{0.505 = 1.64}$, we then may take the average to get a better approximate of $z_{0.05} \approx 1.645$. }\\
+
+
+(\romannumeral 4) \textbf{Mean Difference in Two Mutually Independent Normal Random Samples:}\\
+
+Given two mutually independent random samples $X_1,\cdots,X_m \sim N(\mu_1,\sigma^2)$ and $Y_1,\cdots,Y_n \sim N(\mu_2,\sigma^2)$, we are interested in constructing the confidence interval for $\mu_1-\mu_2$. The PQ is
+\[
+Q(\vec X,\vec Y,\vec\mu) = \frac{(\overline{X}_m - \overline{Y}_n) - (\mu_1-\mu_2)}{S\sqrt{\frac{1}{m}+\frac{1}{n}}} \sim t(m+n-2)
+\]
+
+where 
+\[
+S^2 = \frac{1}{m+n-2} \left\{ \sum_{i=1}^m (X_i -\overline{X}_m)^2 +\sum_{j=1}^n (Y_i - \overline{Y}_n)^2 \right\}
+\]
+
+so the $100(1-\alpha)\%$ C.I is given by
+\[
+\left( (\overline{X}_m - \overline{Y}_n) - t(m+n-2,\alpha/2) \cdot S\sqrt{\frac{1}{m} +\frac{1}{n}},(\overline{X}_m -\overline{Y}_n) + t(n+m-2,\alpha/2) \cdot S\sqrt{\frac{1}{m}+\frac{1}{n}}\right)
+\]
+
+\begin{tcolorbox}
+\begin{exercise}
+In a packing plant, a machine packs cartons with jars. It is supposed that a new machine will pack faster on the average than
+the machine currently used. To test that hypothesis, the times it
+takes each machine to pack ten cartons are recorded. The results
+in seconds are:
+\begin{center}
+old : $42.7, 43.8, 42.5, 43.1, 44.0, 43.6, 43.3, 43.5, 41.7, 44.1$;\\
+
+new : $42.1, 41.3, 42.4, 43.2, 41.8, 41.0, 41.8, 42.8, 42.3, 42.7$.
+\end{center}
+Construct a $95\%$ confidence interval for the difference in the
+respective means. Provide interpretation for the interval. (Assume
+that the timings for the old and new machines are independent $i.i.d$
+samples from $N(\mu_1, \sigma_1^2)$
+and $N(\mu_2,\sigma_2^2)$ respectively, and $\sigma_1 = \sigma_2$.
+\end{exercise}
+\end{tcolorbox}
+
+Here, denote $X_i$ to be the old sample, and $Y_j$ to be the new sample. Then from the data provided we can compute that $\overline{X} = 43.23$ and $\overline{Y} = 42.14$, so $\overline{X} - \overline{Y} = 1.09$, and 
+\[
+S^2 = \frac{1}{18}\left\{ \sum_{i=1}^{10} (\overline{X}_i - 43.23)^2 + \sum_{j=1}^{10} (\overline{Y}_j -42.14)^2\right\}
+\]
+
+
+
+
+(\romannumeral 5) \textbf{Mean Difference in Two Mutually Independent Non-normal Random Samples:}\\
+
+This set up is roughly the same as the previous one, but here we removed the normal restriction, and we use central limit theorem to get the approximate of C.I for large $n,m$. We know that the PQ is
+\[
+Q(\vec X,\vec Y,\vec\theta) = \frac{(\overline{X}_m - \overline{Y}_n) - (\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}}} \overset{d}{\to} N(0,1).
+\]
+
+and the $100(1-\alpha)\%$ C.I is given by
+\[
+\left( \overline{X}_m - \overline{Y}_n - z_{\alpha/2}\cdot \sqrt{\frac{S_m^2}{m} + \frac{S_n^2}{n}} , \overline{X}_m - \overline{Y}_n +z_{\alpha/2}\cdot\sqrt{\frac{S_m^2}{m} +\frac{S_n^2}{n}}\right)
+\]
+
+Note that as $n\to\infty$, $S_m^2 \overset{P}{\to} \sigma_1^2$ and $S_n^2 \overset{P}{\to} \sigma_2^2$, so we can swap to whichever is easier for us to compute.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+We wish to compare the daily intake of selenium in two regions. In
+each region, $30$ adults were tested and the results (in mg/day)
+were:
+$\overline{x}_n = 167.1 , s_n = 24.3 , \overline{y}_m = 140.9 , s_m = 17.6$
+Find a $95\%$ approximate confidence interval for the difference in
+mean daily intake of selenium in the two regions. Provide
+interpretation for the interval.
+\end{exercise}
+\end{tcolorbox}
+
+
+
+This is the case where we will find the C.I for the difference of mean in two non-normal random samples. So we apply the above formula, we know that $\overline{X}_m - \overline{Y}_n = 26.2$, $\displaystyle{\sqrt{\frac{s_m^2}{m}+\frac{s_n^2}{n}} \approx 5.477986}$ and here $\alpha = 0.05$, so $z_{\alpha/2} = z_{0.025}$, and hence we have the $95\%$ C.I to be $26.2 \pm z_{0.025} \cdot 5.477986$. From the normal table, $z_{0.025} = 1.96$, so finally we have $(15.46315,36.93685)$.\\
+
+\textbf{Remark: } \textit{Please make sure how to read a normal table!! Here you want to find $z_{\alpha/2}$, where by definition we have $P(X<z_{\alpha/2}) = \alpha/2$, so you will go through in the middle of the table to get $\alpha/2$ first (in our table would be $1-\alpha/2$ and then see the coordinates correspond to $z$! That will give you the correct $x$ value! Make sure you know it! Make sure you know it! Don't wait until you are in the gym and realized you're an idiot.}\\
+
+
+
+
+
+
+(\romannumeral 6) \textbf{Population Proportion:}\\
+
+Now consider we have a random sample $X_1,\cdots,X_n \sim Bernoulli(\theta)$, then we know that by central limit theorem, a PQ is
+\[
+Q(\vec X,\theta) = \frac{\overline{X}_n - \theta}{\sqrt{\theta(1-\theta)/n}} \overset{d}{\to} N(0,1)
+\]
+
+also for large sample, we have $\overline{X}_n \overset{P}{\to} \theta$, denote $\hat\theta_n = \overline{X}_n$, we also have an alternative PQ
+\[
+Q(\vec X,\theta) = \frac{\hat\theta_n - \theta}{\sqrt{\hat\theta_n(1-\hat\theta_n)}} \overset{d}{\to} N(0,1).
+\]
+
+The advantage for this PQ is that we can easily separate $\theta$ and get the $100(1-\alpha)\%$ C.I:
+\[
+\left( \hat\theta_n - z_{\alpha/2} \cdot \sqrt{\frac{\hat\theta_n(1-\hat\theta_n)}{n}}, \hat\theta_n +z_{\alpha/2} \cdot \sqrt{\frac{\hat\theta_n(1-\hat\theta_n)}{n}}\right)
+\]
+
+\begin{tcolorbox}
+\begin{exercise}
+A sample of $n = 1000$ voters, randomly selected from a city,
+showed $560$ in favour of candidate Jones. Find an approximate
+$99\%$ confidence interval for the population proportion in favour of
+candidate Jones. Provide interpretation for the interval.
+\end{exercise}
+\end{tcolorbox}
+
+Here we can easily see that in this Bernoulli random sample, we have $\hat\theta_n = \overline{X}_n = 0.56$, hence we construct the C.I by
+\[
+\left( 0.56 - z_{0.005}\cdot \sqrt{\frac{0.56\cdot0.44}{1000}},0.56+z_{0.005}\cdot\sqrt{\frac{0.56\cdot0.44}{1000}}\right) = 0.56\pm z_{0.005} \cdot 0.0157
+\]
+
+From the normal table, we see that $z_{0.005} \approx 2.575$.\\
+
+(\romannumeral 7) \textbf{Difference in Two Population Proportion:}\\
+
+Here, we have two mutually independent random samples $X_1,\cdots,X_m \sim Bernoulli(\theta_1)$ and $Y_1,\cdots,Y_n \sim Bernoulli(\theta_2)$. We are interested in the C.I of $\theta_1-\theta_2$. Similarly, denote $\hat\theta_1 = \overline{X}_m, \hat\theta_2 =\overline{Y}_n$, and the improved PQ is
+\[
+Q(\vec X,\vec Y,\vec\theta) = \frac{(\hat\theta_1-\theta_1)-(\hat\theta_2-\theta_2)}{\sqrt{\hat\theta_1(1-\hat\theta_1)/m +\hat\theta_2(1-\hat\theta_2)/n}} \overset{d}{\to} N(0,1).
+\]
+
+and the $100(1-\alpha)\%$ C.I is now
+\[
+\left((\hat\theta_1 - \hat\theta_2) - z_{\alpha/2} \cdot \sqrt{\frac{\hat\theta_1(1-\hat\theta_1)}{m}+\frac{\hat\theta_2(1-\hat\theta_2)}{n}},(\hat\theta_1 - \hat\theta_2) + z_{\alpha/2} \cdot \sqrt{\frac{\hat\theta_1(1-\hat\theta_1)}{m}+\frac{\hat\theta_2(1-\hat\theta_2)}{n}}\right)
+\]
+
+\begin{tcolorbox}
+\begin{exercise}
+A medical researcher conjectures that smoking can result in wrinkled skin around the eyes. The researcher recruited $150$ smokers and $250$ nonsmokers to take part in an observational
+study and found that $95$ of the smokers and $105$ of the
+nonsmokers were seen to have prominent wrinkles around the
+eyes (based on a standardized wrinkle score administered by a
+person who did not know if the subject smoked or not). Find an
+approximate $95\%$ confidence interval for the difference in the
+proportions of people who have wrinkled skin around their eyes in
+the two populations. Provide interpretation for the interval.
+\end{exercise}
+\end{tcolorbox}
+
+Here, we have two independent random samples, let $X_1,\cdots,X_{150} \sim Bernoulli(\theta_1)$ to be the smokers sample and $Y_1,\cdots,Y_{250} \sim Bernoulli(\theta_2)$ to be the nonsmokers sample, where $\theta_1,\theta_2$ denotes the proportion of populations who have wrinkled skin, thus $\hat\theta_1 = 95/150 = 0.633$ and $\hat\theta_2 = 105/250=0.42$. Also in this case we have $\alpha = 0.05$ hence $\alpha/2 = 0.025$ and from the normal table we have $z_{\alpha/2} = z_{0.025} = 1.96$, also $\hat\theta_1-\hat\theta_2=0.213$, $\displaystyle{\sqrt{\frac{\hat\theta_1(1-\hat\theta_1)}{m}+\frac{\hat\theta_2(1-\hat\theta_2)}{n}} \approx0.0502}$, and thus our $95\%$ C.I is $(0.1146,0.3114)$. \textit{As for interpretation? You know that.}\\
+
+
+
+
+(\romannumeral 8) \textbf{Approximate Using MLE Theory:}\\
+
+Recall that, let a random sample $X_1,\cdots,X_n \sim f(x,\theta)$ where $\theta$ is a one-dimensional parameter, and $\hat\theta_n$ to be the MLE of $\theta$, then we know that
+\[
+\sqrt{n} (\hat\theta_n - \theta) \overset{d}{\to} N\left( 0, \mathcal{I}^{-1}_1(\hat\theta_n) \right)
+\]
+
+\textit{One remark is that since we have convergence in probability $\hat\theta_n \overset{P}{\to} \theta$, so we can replaced by $\hat\theta_n$ in Fisher information, which would be easier to separate $\theta$ in the calculation.}\\
+
+So we have the $100(1-\alpha)\%$ given by
+\[
+\left(\hat\theta_n - z_{\alpha/2} \cdot \sqrt{\frac{1}{n} [ \mathcal{I}_1(\hat\theta_n)]^{-1}}, \hat\theta_n + z_{\alpha/2} \cdot\sqrt{\frac{1}{n} [ \mathcal{I}(\hat\theta_n)]^{-1}} \right).
+\]
+
+Also we may use the ``empirical Fisher'' to get our estimate of $\mathcal{I}_1(\hat\theta)$:
+\[
+\mathcal{I}_1(\theta) = \frac{1}{n} \sum_{i=1}^n \left( \frac{\pl}{\pl \theta} \log f(x_i,\theta) \Bigg|_{\theta = \hat\theta_{MLE}}  \right)^2 \overset{\text{under regularity conditions}}{=} -\frac{1}{n}\sum_{i=1}^n \left( \frac{\pl^2}{\pl \theta^2} \log f(x_i,\theta) \Bigg|_{\theta = \hat\theta_{MLE}}\right)
+\]
+
+
+
+Recall the delta-method and the invariance of MLE. If $\hat\theta_n$ is the MLE of $\theta$, and then for any function $g$, $g(\hat\theta_n)$ is the MLE of $g(\theta)$, and the first order delta-method shows us that if $\sqrt{n}(\hat\theta_n - \theta) \overset{d}{\to} N(0,\mathcal{I}_1^{-1}(\hat\theta_n))$, then
+\[
+\sqrt{n}(g(\hat\theta_n) - g(\theta)) \overset{d}{\to} N(0, [g'(\theta)]^2 \cdot \mathcal{I}_1^{-1}(\hat\theta_n)).
+\]
+
+and the $100(1-\alpha)\%$ C.I approximate is
+\[
+\left(g(\hat\theta_n) - z_{\alpha/2} \cdot \sqrt{\frac{1}{n} \mathcal{I}_1^{-1}(\hat\theta_n) \cdot|g'(\hat\theta_n)|^2}\hspace{0.2cm}, \hspace{0.2cm}g(\hat\theta_n)+z_{\alpha/2} \cdot \sqrt{\frac{1}{n} \mathcal{I}_1^{-1}(\hat\theta_n) \cdot|g'(\hat\theta_n)|^2}\right)
+\]
+
+\begin{tcolorbox}
+\begin{exercise}
+Suppose a random sample $X_1,\cdots,X_n \sim Poisson(\lambda)$ and $\lambda$ is the unknown parameter. Using the MLE theory, construct
+a $100(1-\alpha)\%$ approximate two-sided confidence interval for $\lambda$. Then find the $100(1-\alpha)\%$ C.I for $\lambda^2$, and $e^{-\lambda}$.
+\end{exercise}
+\end{tcolorbox}
+
+Here, we can easily see that the MLE of a Poisson random sample is just the sample mean, $\hat\theta_n = \overline{X}_n$. Now we find the Fisher information. The log-pdf of one sample is
+\[
+\log f(X=k,\lambda) = \log e^{-\lambda} \frac{\lambda^k}{k!} = -\lambda + k\log \lambda - \log k!.
+\]
+
+The second partial derivative is
+\[
+\frac{\pl^2 \log f(X=k,\lambda)}{\pl \lambda^2}=-k \frac{1}{\lambda^2}
+\]
+
+and hence we have
+\[
+\mathcal{I}_1(\lambda) = -\E\left\{ -X \frac{1}{\lambda^2} \right\} = \frac{1}{\lambda}, \mathcal{I}^{-1}_1(\lambda) = \lambda
+\]
+
+So the MLE theory says that
+\[
+\sqrt{n} \left( \overline{X}_n - \lambda\right) \overset{d}{\to} N\left( 0, \mathcal{I}_1^{-1}(\hat\theta_n)\right)
+\]
+
+and given that $\mathcal{I}_1^{-1}(\hat\theta) = \overline{X}_n$, hence the $100(1-\alpha)\%$ C.I is
+\[
+\left(\overline{X}_n - z_{\alpha/2}\cdot \sqrt{\frac{1}{n} \cdot \overline{X}_n} \hspace{0.2cm} , \hspace{0.2cm}\overline{X}_n +z_{\alpha/2} \cdot \sqrt{\frac{1}{n} \cdot \overline{X}_n}\right).
+\]
+
+For $\lambda^2$ and $e^{-\lambda}$, we will then apply delta-method to find the C.I, we define $g(\lambda) = \lambda^2$, and $h(\lambda) = e^{-\lambda}$, hence it is easy to see that $\hat\lambda^2_{MLE} = \overline{X}_n^2$ and $e^{-\lambda}_{MLE} = e^{-\overline{X}_n}$. Then delta-method says that
+\[
+\sqrt{n}(\overline{X}_n^2 - \lambda^2) \overset{d}{\to} N\left(0,4\lambda^2\cdot\overline{X}_n \right)
+\]
+
+which is,
+\[
+\frac{\sqrt{n}(\overline{X}_n^2 - \lambda^2)}{2\lambda \sqrt{\overline{X}_n}} \overset{d}{\to} N(0,1)
+\]
+
+use our large sample theory, we have $\overline{X}_n \overset{P}{\to} \lambda$, so we replace the $\lambda$ in the denominator by $\overline{X}_n$, and we get the C.I as
+\[
+\left( \overline{X}_n^2 - z_{\alpha/2}\cdot 2\overline{X}_n \sqrt{\frac{\overline{X}_n}{n}} , \overline{X}_n^2 + z_{\alpha/2}\cdot 2\overline{X}_n \sqrt{\frac{\overline{X}_n}{n}} \right).
+\]
+
+Similarly, in $e^{-\lambda}$, we have
+\[
+\frac{\sqrt{n} (e^{-\overline{X}_n} - e^{-\lambda} )}{\lambda e^{-\lambda} \cdot\sqrt{e^{-\overline{X}_n}}} \overset{d}{\to} N(0,1)
+\]
+
+and the C.I is
+\[
+\left(e^{-\overline{X}_n} - z_{\alpha/2} \cdot 2e^{-\overline{X}_n} \cdot e^{-e^{\overline{X}_n}} \cdot \sqrt{\frac{e^{-\overline{X}_n}}{n}} \hspace{0.2cm} , \hspace{0.2cm}e^{-\overline{X}_n} + z_{\alpha/2} \cdot 2e^{-\overline{X}_n} \cdot e^{-e^{\overline{X}_n}} \cdot \sqrt{\frac{e^{-\overline{X}_n}}{n}} \right).
+\]
+
+(\romannumeral 9) \textbf{One-Sided Confidence Interval:}\\
+
+Here we use an example to indicate how to deal with one sided confidence interval. The idea is easy, in this case we don't do $\alpha/2$, but use $\alpha$ directly, but need to verify which side we need to use.\\
+
+
+
+
+\subsection{Hypothesis Testing}
+
+\begin{definition}
+(Hypothesis Test)\\
+
+A statistical hypothesis test is a decision rule that uses the data to infer which two mutually exclusive hypothesis, that reflect two completing hypothetical states of the nature is correct. The decision rule partitions the sample space $\mathcal{X}$ into $2$ disjoint regions that respectively reflect support for the null hypothesis $\mathcal{H}_0$ and the alternative hypothesis $\mathcal{H}_1$, where $\mathcal{X} = \mathcal{H}_0 \bigcup \mathcal{H}_1$ and $\mathcal{H}_0 \bigcap \mathcal{H}_1 = \varnothing$. Our goal would be to use the data to decide whether the parameter of interest $\theta$ is whether $\theta \in \mathcal{H}_0$ or $\theta \in \mathcal{H}_1$. Unlike point estimation and confidence interval, we do not perform any estimate on $\theta$.
+\end{definition}
+
+
+\begin{definition}
+(Test Function)\\
+
+Suppose a test $\mathcal{H}_0$ and $\mathcal{H}_1$ partitioning the sample space $\mathcal{X}$ into two disjoint regions $\mathcal{R}$ and $\mathcal{R}^C$, and we will reject $\mathcal{H}_0$ if $\vec x \in \mathcal{R}$, such $\mathcal{R}$ is called the critical region. We may formulate the test as a function:
+\[
+\phi(\vec x) = \begin{cases} 1 & \text{if $\vec x \in \mathcal{R},$ and we reject $\mathcal{H}_0$} \\ 0 & \text{if $\vec x \in \mathcal{R}^C,$ and we do not reject $\mathcal{H}_0$} \end{cases}
+\]
+\end{definition}
+
+\begin{definition}
+(Test Errors)\\
+
+There are two types of errors: Type one error is when $\mathcal{H}_0$ is rejected when $\mathcal{H}_0$ is indeed true; Type two error is $\mathcal{H}_0$ is not rejected when $\mathcal{H}_1$ is indeed true.
+\end{definition}
+
+
+
+
+
+
+
+\begin{theorem}
+(Neyman-Pearson)\\
+
+Let $\phi(\vec X) = \begin{cases} 1 &  \text{if $p(\vec x,\theta_1) > k p(x,\theta_0)$} \\ \\ 0 & \text{if $p(\vec x,\theta_1) < kp(\vec x,\theta_0)$} \end{cases}$, and $k$ is such that $P(\text{rejecting $\mathcal{H}_0$}) = \alpha$, (we reject $\mathcal{H}_0$ if $\phi(\vec X) = 1$)then $\phi$ is the UMP test in the class of all tests $\phi^*$ with the same level $\alpha$, $\alpha$ is called the significance level. Hence the UMP test has a rejection region
+\[
+\mathcal{R} := \left\{ \vec x \in \mathcal{X},\frac{p(\vec x, \mathcal{H}_1)}{p(\vec x, \mathcal{H}_0)} > k\right\}, \text{ $k$ is chosen such that} \hspace{0.2cm} P( \vec x \in \mathcal{R}) \leq \alpha.
+\]
+\end{theorem}
+
+\begin{tcolorbox}
+\begin{exercise}
+Suppose we have a random sample $X_1,\cdots,X_n \sim N(\mu,1)$, and $\mu = \{ 0,1\}$. So we would like to test that $\mathcal{H}_0 : \mu = 0$ and $\mathcal{H}_1: \mu=1$.
+\end{exercise}
+\end{tcolorbox}
+
+To use NP lemma, we first construct the ratio:
+\begin{align*}
+\frac{p(\vec x, \mu=1)}{p(\vec x,\mu=0)} = \frac{\left(\frac{1}{\sqrt{2\pi}}\right)^n \exp \left\{ -\frac{1}{2} \sum(x_i-1)^2\right\}}{\left(\frac{1}{\sqrt{2\pi}}\right)^n \exp \left\{ -\frac{1}{2} \sum(x_i)^2\right\}} = e^{-\frac{1}{2}\sum(x_i-1)^2+\frac{1}{2}\sum x_i^2} = e^{n\overline{X}_n - n/2}
+\end{align*}
+
+Then the NP lemma says that we will reject $\mathcal{H}_0$ if $\displaystyle{\frac{p(\vec x,\mu=1)}{p(\vec x,\mu=0)}} > k$ for some $k$, so we solve for $e^{n\overline{X}_n - n/2}>k$, and we get $\overline{x}_n >k^* = \frac{\ln k}{n} +\frac{1}{2}$, and this is the rejection region. Now given significance level $\alpha$, the type one error is given by
+\[
+P(\text{Reject $\mathcal{H}_0$ when it is true}) = P(\overline{x}_n >k  \big\vert \mu=0) = \alpha.
+\]
+
+Then we use the fact that $\displaystyle{\overline{X}_n \sim N\left(0,\frac{1}{n} \right)}$ (the case when $\mathcal{H}_0$ is true), and we have
+\[
+P\left(\frac{\sqrt{n} (\overline{X}_n - 0)}{1} > \sqrt{n} k^* \right) = \alpha
+\]
+
+and then we can refer to the normal table to solve for $k^*$. The same idea applies for type two error, where in this case we have
+\[
+P(\text{Not rejecting $\mathcal{H}_0$ when it is false)} = P(\overline{x}_n < k^* \big\vert \mu=1).
+\]
+
+
+\begin{theorem}
+(Likelihood Ratio Test)\\
+
+Consider the random sample $X_1,\cdots,X_n \sim f(x,\theta)$, and we have $\mathcal{H}_0$ and $\mathcal{H}_1$ as two tests, and we define the likelihood ratio (LR) statistic to be
+\[
+\lambda_n(\vec X) = \frac{L_n(\hat\theta_{MLE,\mathcal{H}_0})}{L_n(\hat\theta_{MLE,\Theta})}
+\]
+
+A test based on LR statistic has the following form
+\[
+\phi(\vec X) = \begin{cases} 1 &  \lambda_n(\vec X) < C \text{ (reject $\mathcal{H}_0$)}\\ 0 & \lambda_n(\vec X) > C \end{cases}
+\]
+
+for $C\in [0,1]$ and the rejection region takes the form $\mathcal{R}:= \{ \vec x \in \mathcal{X}: \lambda_n(\vec X) < C\}$.
+\end{theorem}
+
+\begin{theorem}
+(Asymptotic Approximation of LR)\\
+
+At significance level $\alpha$, the rejection region ($\lambda_n(\vec X) < C$) of the LR-based test under regularity conditions for large $n$ is approximately
+\[
+\mathcal{R} := \Big\{ \vec x \in \mathcal{X} : -2\log[\lambda_n(\vec X)] \geq \chi_{d,\alpha}^2 \Big\}, d=\dim\Theta - \dim\Theta_0
+\]
+where
+\[
+-2\log[\lambda_n(\vec X)] = 2\Big\{ \sup_{\theta \in \Theta} \l_n(\theta) - \sup_{\theta \in \Theta_0} \l_n(\theta) \Big\}
+\]
+\end{theorem}
+
+Also, we have a general formula to solve for hypothesis testing. We list some cases here:\\
+
+(\romannumeral 1) \textbf{Testing the Mean in a (Asymptotically) Normal Sample with Known Variance}\\
+
+Suppose we know the random sample takes the form $N(\mu,\sigma^2)$ where $\sigma^2$ is known, and we wish to test:
+\[
+\mathcal{H}_0 : \mu = \mu_0 , \mathcal{H}_1: \mu \neq \mu_0 (\mu >\mu_0) (\mu <\mu_0)
+\]
+
+and we first compute the value under the null hypothesis:
+\[
+z=\frac{\sqrt{n}(\overline{x}_n - \mu_0)}{\sigma} \hspace{0.2cm} \text{In a large sample we may replace $(\sigma$ by $s_n$)}
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if:
+\[
+|z| > z_{\alpha/2} (z>z_{\alpha})(z<-z_{\alpha}).
+\]
+
+(\romannumeral 2) \textbf{Testing the Mean in a Normal Sample with Unknown Variance}\\
+
+Suppose we know the random sample takes the form $N(\mu,\sigma^2)$ where $\sigma^2$ is unknown, and we wish to test:
+\[
+\mathcal{H}_0 : \mu = \mu_0 , \mathcal{H}_1: \mu \neq \mu_0 (\mu >\mu_0) (\mu <\mu_0)
+\]
+
+and we first compute the value under the null hypothesis:
+\[
+t=\frac{\sqrt{n}(\overline{x}_n - \mu_0)}{s_n} \hspace{0.2cm} 
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if:
+\[
+|t| > t_{\alpha/2,n-1} (t>t_{\alpha,n-1})(t<-t_{\alpha,n-1}).
+\]
+
+
+(\romannumeral 3) \textbf{Testing the Variance in a Normal Sample with Unknown Mean and Variance}\\
+
+Suppose we know the random sample takes the form $N(\mu,\sigma^2)$ where $\mu,\sigma^2$ is unknown, and we wish to test:
+\[
+\mathcal{H}_0 : \sigma^2 = \sigma_0^2 , \mathcal{H}_1: \sigma^2 \neq \sigma_0^2 (\sigma^2 >\sigma_0^2) (\sigma^2 <\sigma^2_0)
+\]
+
+and we first compute the value under the null hypothesis:
+\[
+\chi=\frac{(n-1)s^2}{\sigma_0^2} \hspace{0.2cm} 
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if:
+\[
+\chi^2 > \chi^2_{\alpha/2,n-1} \text{or} <\chi^2_{1-\alpha/2,n-1} (\chi^2 > \chi^2_{\alpha,n-1})(\chi^2<\chi^2_{1-\alpha,n-1})
+\]
+
+(\romannumeral 4) \textbf{Testing the Ratio in a Bernoulli Sample}\\
+
+Suppose we know the random sample takes the form $Bernoulli(\theta)$ where $\theta$ is unknown, and we wish to test:
+\[
+\mathcal{H}_0 : \theta=\theta_0 , \mathcal{H}_1:\theta \neq \theta_0 (\theta>\theta_0)(\theta<\theta_0)
+\]
+
+and we first compute the value under the null hypothesis:
+\[
+z = \frac{\hat\theta -\theta_0}{\displaystyle{\sqrt{\frac{\theta_0(1-\theta_0)}{n}}}}
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if:
+\[
+|z| > z_{\alpha/2} (z>z_{\alpha})(z<-z_{\alpha}).
+\]
+
+(\romannumeral 5) \textbf{Testing the Difference in Mean of Two Bernoulli Samples}\\
+
+Suppose we have two mutually independent large random samples $(\geq25)$ $X_1,\cdots,X_m \sim Bernoulli(\theta_1)$ and $Y_1,\cdots,Y_n \sim Bernoulli(\theta_2)$, and we wish to test
+\[
+\mathcal{H}_0: \theta_1-\theta_2=D_0 ; \mathcal{H}_1: \theta_1-\theta_2 \neq D_0(\theta_1-\theta_2 > D_0)(\theta_1-\theta_2<D_0)
+\]
+
+and we first compute the value under the null hypothesis:\\
+
+\textbf{If $D_0 = 0$, then}\\
+\[
+z = \frac{\hat\theta_1-\hat\theta_2}{\displaystyle{\sqrt{\frac{\hat\theta(1-\hat\theta)}{m}+\frac{\hat\theta(1-\hat\theta)}{n}}}}, \hat\theta=\frac{x+y}{m+n}, \text{where $x/m = \hat\theta_1, y/n = \hat\theta_2$}
+\]
+
+\textbf{If $D_0 \neq 0$, then}\\
+\[
+z = \frac{\hat\theta_1-\hat\theta_2-D_0}{\displaystyle{\sqrt{\frac{\hat\theta_1(1-\hat\theta_1)}{m}+\frac{\hat\theta_2(1-\hat\theta_2)}{n}}}}
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if
+\[
+|z| > z_{\alpha/2} (z>z_{\alpha})(z<z_{\alpha}).
+\]
+
+(\romannumeral 6) \textbf{Testing the Difference in Mean of Two Normal Samples with Known Variance}\\
+
+Suppose we have two mutually independent large samples $(>25)$ $X_1,\cdots,X_m \sim N(\mu_1,\sigma_1^2)$ and $Y_1,\cdots,Y_n \sim N(\mu,\sigma_2^2)$ where $\sigma_1,\sigma_2$ are known. We wish to test
+\[
+\mathcal{H}_0: \mu_1-\mu_2 = D_0 ; \mathcal{H}_1 : \mu_1-\mu_2 \neq D_0 (\mu_1-\mu_2 > D_0)(\mu_1-\mu_2 < D_0)
+\]
+
+We first compute the value under the null hypothesis:
+\[
+z = \frac{\overline{x}_m - \overline{y}_n - D_0}{\displaystyle{\sqrt{\frac{\sigma_1^2}{m}+\frac{\sigma_2^2}{n}}}}
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if
+\[
+|z| > z_{\alpha/2} (z>z_{\alpha})(z<-z_{\alpha})
+\]
+
+(\romannumeral 7) \textbf{Testing the Difference in Mean of Two Normal Samples with Unknown Variance}\\
+
+Suppose we have two mutually independent large samples $(>25)$ $X_1,\cdots,X_m \sim N(\mu_1,\sigma_1^2)$ and $Y_1,\cdots,Y_n \sim N(\mu,\sigma_2^2)$ where $\sigma_1,\sigma_2$ are unknown, but we have $\sigma_1^2 = \sigma_2^2$. We wish to test
+\[
+\mathcal{H}_0: \mu_1-\mu_2 = D_0 ; \mathcal{H}_1 : \mu_1-\mu_2 \neq D_0 (\mu_1-\mu_2 > D_0)(\mu_1-\mu_2 < D_0)
+\]
+
+We first compute the value under the null hypothesis:
+\[
+t = \frac{\overline{x}_m - \overline{y}_n - D_0}{s_p\displaystyle{\sqrt{\frac{1}{m}+\frac{1}{n}}}}, s_p^2 = \frac{(m-1)s_m^2+(n-1)s_n^2}{m+n-2}
+\]
+
+and we will reject $\mathcal{H}_0$ at significance level $\alpha$ if
+\[
+|t| > t_{\alpha/2,m+n-2} (t>t_{\alpha,m+n-2})(t<-t_{\alpha,m+n-2})
+\]
+
+
+
+\hrulefill\\
+
+Now I have listed a bunch of exercises, do it carefully, and identify which of the above $7$ cases! The values of $z,t,\chi$ can all be found in the standard table.\\
+
+
+\begin{tcolorbox}
+\begin{exercise}
+Atlantic bluefin tuna is the largest and most endangered of the
+tuna species; the concern is that this species has been overfished
+and that the mean weight has decreased. Suppose a random
+sample of 12 Atlantic blue fin tuna was obtained from commercial
+fishing boats and weighted. The sample is normally distributed
+with $x_n = 535.7$ and $s_n = 37.8$. Is there any evidence that the
+mean weight is less than $550$ pounds? Use the significance level
+$\alpha = 0.05$.
+\end{exercise}
+\end{tcolorbox}
+
+A general approach is that, we always make null hypothesis to be simple, i.e it is equal to something. So $\mathcal{H}_0 : \mu=550$. Also we want to see if its the weight has been reduced, so we make the alternative hypothesis to be $\mathcal{H}_1 : \mu<550$. Then according to the table, here both $\mu,\sigma$ unknown, we compute the value under the null hypothesis $\mathcal{H}_0$ first: 
+\[
+t = \frac{\overline{x} - \mu_0}{s/\sqrt{12}} = \frac{535.7-550}{37.8/\sqrt{12}} = -1.310493468
+\]
+
+now, in order to reject $\mathcal{H}_0$ under level $\alpha$, we need $t < -t_{\alpha, n-1}$, which according to the $t$-table we have $t_{0.05,11} = 1.796$, where we have $-1.31049 > -1.796$, hence we do not reject $\mathcal{H}_0$, so at significance level $\alpha=0.05$, we do not see any evidence that the mean weight is less than $550$ pounds.\\
+
+
+\begin{tcolorbox}
+\begin{exercise}
+Despite a sophisticated recycling system, a water park informs the
+city water department of their need for 1 million liter of water per
+day. The city water department selected a random sample of
+$n = 21$ days; the mean and sample standard deviation of the
+park?s water usage (in thousands of liter) were $x_n = 927.43$,
+$s_n = 154.45$. Assuming the usage is normally distributed, is there
+evidence to suggest the mean water usage is different from $1$
+million liter per day? Use the significance level $\alpha = 0.05$.
+\end{exercise}
+\end{tcolorbox}
+
+Here, we have a similar case as the previous exercise: We're in a normal random sample with both $\mu$, $\sigma^2$ unknown. So let $\mathcal{H}_0 : \mu = 1000$ and $\mathcal{H}_1 := \mu \neq 1000$. So again we compute the value under $\mathcal{H}_0$, we have
+\[
+t = \frac{\overline{x} - \mu_0}{s/\sqrt{21}} = \frac{927.43-1000}{154.45/\sqrt{21}} = -2.153
+\]
+
+now in order to reject $\mathcal{H}_0$ under level $\alpha$, we need $|t| > t_{\alpha/2.n-1} $ and from the $t$-table we have $t_{\alpha/2 , n-1} = t_{0.025,20} = 2.086$, and since we do have $|t| = 2.153 > 2.086$, we will hence reject $\mathcal{H}_0$ and in favor of $\mathcal{H}_1$, that is, there is evidence that the mean water usage is different from $1$ million liter per day.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+A study conducted by the Florida Game and Fish Commission
+aims at assessing the amounts of the DDT insecticide in the brain
+tissue of brown pelicans. Approximately Normal and independent
+samples of $n = 10$ juveniles and $m = 13$ nestlings gave (in parts
+per million), and
+\[
+\overline{x}_n = 0.041 , s_n = 0.017 , \overline{y}_m = 0.026 , s_
+m = 0.006.
+\]
+Test whether the mean amounts of DDT in juveniles and nestlings
+are the same. Use the significance level $\sigma= 0.05$.
+\end{exercise}
+\end{tcolorbox}
+
+In this example, we have two mutually independent random samples, and we design $\mathcal{H}_0 : \mu_1 -\mu_2 = 0$ while $\mathcal{H}_1 : \mu_1-\mu_2 \neq 0$, and in this two samples we have $\sigma_1^2=\sigma_2^2$ unknown, so we first compute the value under the null hypothesis, which is
+\[
+t = \frac{\overline{x}_n - \overline{y}_m - 0}{s_p \cdot \sqrt{\frac{1}{n}+\frac{1}{m}}} , s_p^2 = \frac{(n-1)s_n^2+(m-1)s_m^2}{n+m-2}
+\]
+
+where we compute $\displaystyle{s_p = \sqrt{\frac{9\times0.017^2 + 12\times 0.006^2}{10+13-2}} = 0.012}$, and we have
+\[
+t = \frac{0.041-0.026}{0.012\times\sqrt{\frac{1}{10}+\frac{1}{13}}} = 2.97178
+\]
+
+while we will reject $\mathcal{H}_0$ if
+$|t| >t_{\alpha/2, n+m-2} = t_{0.025,21 } = 2.08$, which we see that clearly we should reject $\mathcal{H}_0$, meaning that the amount of DDT in juveniles and nestlings are not the same.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+A company produces machine engine parts that are supposed to
+have a diameter variance no larger than $0.0002$.
+A random sample of $n = 10$ parts gave a sample variance of
+$0.0003$. We wish to test
+$\mathcal{H}_0 : \sigma^2 = 0.0002$, 
+$\mathcal{H}_1 : \sigma^2 > 0.0002$.
+at the significance level $\alpha = 0.05$. Assume that the random
+sample is iid from $N(\mu, \sigma^2)$ with both parameters unknown.
+\end{exercise}
+\end{tcolorbox}
+
+In this example, we will first compute the value under the null hypothesis $\mathcal{H}_0$:
+\[
+\chi^2 = \frac{(n-1)s^2}{\sigma_0^2} = \frac{9\times0.0003}{0.0002} = 13.5
+\]
+
+In this case we will reject $\mathcal{H}_0$ if we have $\chi^2 > \chi^2_{\alpha,n-1} = \chi^2_{0.05,9} = 16.918$, where we see that we do not satisfy this condition, and hence we will not reject $\mathcal{H}_0$, and we conclude that at significance level $\alpha=0.05$, we do not have much information that $\sigma^2>0.0002$.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+An experimenter was convinced that the variability in his/her
+measuring equipment results in a standard deviation of $2$; $n = 16$
+measurements yielded $s^2
+ = 6.1$. Do the data disagree with his/her claim? Use the significance level $\alpha = 0.05$. Assume the
+measurements are normally distributed with both mean and
+variance unknown.
+\end{exercise}
+\end{tcolorbox}
+
+In this example, we will test $\mathcal{H}_0 : \sigma^2 = 4$ and $\mathcal{H}_1:\sigma^2\neq 4$. \textit{Note that standard deviation is $\sigma$!!!}. In this normal sample with both mean and variance unknown, we first compute the value under the null hypothesis $\mathcal{H}_0$:
+\[
+\chi^2 = \frac{(n-1)s^2}{\sigma_0^2} = \frac{15\times6.1}{4} = 22.875
+\]
+
+Under this condition we will reject $\mathcal{H}_0$ if $\chi^2 > \chi^2_{\alpha/2,n-1}$ or $\chi^2 <\chi^2_{1-\alpha/2,n-1}$. Here we have $\alpha=0.05, n-1=15$, and $\chi_{0.025,15}^2 = 27.48839$ and $\chi_{0.975,15}^2=6.26214$, and we see that $\chi^2$ do not satisfy any of these two conditions, so we will not reject $\mathcal{H}_0$, at significance level $0.05$.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+A study published in $2004$ in Current Allergy and Clinical
+Immunology concerns the allergy to the powder on latex gloves.
+Among other things, the exposure to the powder of $n = 46$
+hospital employees with diagnosed latex allergy was investigated.
+The number of latex gloves used per week by these sampled
+workers is summarized as
+$\overline{x}_n = 19.3$ , $s_n = 11.9$.
+Is there evidence to conclude that the mean number of latex
+gloves used per week by hospital employees with latex allergy is
+more than $15$? Use $\alpha = 0.01$.
+\end{exercise}
+\end{tcolorbox}
+
+Here since we have a large sample so we could use a normal approximation for this sample. We will test $\mathcal{H}_0 : \mu = 15$ and $\mathcal{H}_1 : \mu>15$. We first compute the value under the null hypothesis:
+\[
+t = \frac{\overline{x} - \mu_0}{s/\sqrt{n}} = \frac{19.3-15}{11.9/\sqrt{46}} = 2.4507
+\]
+
+We will reject $\mathcal{H}_0$ if $t > t_{\alpha,n-1} = t_{0.01,45} = 2.326$, where we will reject $\mathcal{H}_0$ under this case, at a significance level $\alpha=0.01$.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+A psychological study was conducted to compare the reaction
+times of men and women to a stimulus. Independent random
+samples of 50 men and 50 women were employed in the
+experiment. The results (in seconds) are summarized as
+$\overline{x}_m = 3.6 , s^2_m
+ = 0.18$ , $\overline{x}_n = 3.8 , s^2_n
+ = 0.14$
+Is there evidence to suggest a difference between true mean
+reaction times for men and women? Use  $\alpha= 0.05$.
+\end{exercise}
+\end{tcolorbox}
+
+This one is similiar to the one in exercise $26$.\\
+
+\begin{tcolorbox}
+\begin{exercise}
+A machine in a factory produces $10\% $ of defectives among a large
+lot of items that it produces in a day. A random sample of $100$
+items from the day?s production contains $15$ defectives, and the
+supervisor says that the machine must be repaired. Is there
+evidence that the machine produces more than $10\%$ of defectives
+on average? Use $\alpha = 0.05$.
+\end{exercise}
+\end{tcolorbox}
+
+Here, we have a Bernoulli random sample, and we test $\mathcal{H}_0 : p = 0.1$ and $\mathcal{H}_1:p>0.1$. We first compute the value under the null hypothesis:
+\[
+z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}} = \frac{0.15-0.1}{\sqrt{0.1\times 0.9 / 100}} = 1.66667
+\]
+
+and we will reject $\mathcal{H}_0$ if $z > z_{\alpha} = z_{0.005} = 1.645$, which means we will reject $\mathcal{H}_0$ under significance level $\alpha=0.05$.\\
+
+
+\begin{tcolorbox}
+\begin{exercise}
+Lipitor is a drug that is used to control cholesterol. In a randomized
+clinical trial, $94$ subjects were treated with Lipitor and $270$
+independently selected subjects were given a placebo. Among $94$
+treated with Lipitor, $7$ developed infections, while among $270$ given
+a placebo, $27$ developed infections. Is there a difference between
+the infection rates for the two drugs? Use $\alpha = 0.05$.
+\end{exercise}
+\end{tcolorbox}
+
+Here, we have two Bernoulli random samples, let $X_i$ be the sample treated with Lipitor and $Y_j$ be the sample treated with placebo. We have $X_1,\cdots,X_{94} \sim Bernoulli(\theta_1)$, $\theta_1 = 0.074468$ and $Y_1,\cdots,Y_{270} \sim Bernoulli(\theta_2), \theta_2 = 0.1$, we test $\mathcal{H}_0:\mu_1-\mu_2=0$, and $\mathcal{H}_1: \mu_1-\mu_2\neq 0$. We first compute the value under the null hypothesis:
+\[
+z = \frac{\hat\theta_1 - \hat\theta_2 }{\sqrt{\displaystyle{\frac{\hat{p}(1-\hat{p})}{n_1} +
+\frac{\hat{p}(1-\hat{p})}{n_2}}}}, \hat{p} = \frac{x_1+x_2}{n_1+n_2} = \frac{7+27}{94+270}=0.09341
+\]
+
+and we get
+\[
+z = \frac{0.074468-0.1}{\displaystyle{\sqrt{0.09341(1-0.09341)/94+0.09341(1-0.09341)/270}}} = -0.73262
+\]
+
+We will reject $\mathcal{H}_0$ if $|z| > z_{\alpha/2} = z_{0.025} = 1.96$, and hence we do not reject $\mathcal{H}_0$, under the significance level $\alpha=0.05$.\\
+
+
+
+
+
+\newpage
+\section{Solved Extra Exercises in Point Estimation}
+
+\subsection{Does negative matter?}
+Consider a random sample $X_1,\cdots,X_n \sim f$ where
+\[
+f(x,\theta) = \theta x^{-2}, 0<\theta\leq x<\infty.
+\]
+
+(\romannumeral 1) Find a sufficient statistics for $\theta$.\\
+
+(\romannumeral 2) Find the MLE for $\theta$.\\
+
+(\romannumeral 3) Find the Method of Moment estimator of $\theta$.\\
+
+
+\textbf{Solution :}\\
+
+(\romannumeral 1)\\
+
+The joint pdf of this random sample is given by
+\[
+f(\vec x,\theta) = \prod_{i=1}^n \theta x_i^{-2} \chi\{ x_i \geq \theta\}
+\]
+
+where $\chi\{ X_i \geq \theta\}$ is the indicator function. Thus it can be simplified to
+\[
+f(\vec x,\theta) = \theta^n \cdot\left( \prod_{i=1}^n x_i \right)^{-2} \cdot\chi\{ X_{(1)} \geq \theta \}
+\]
+
+Then by Neyman-Fisher theorem, let
+\[
+g(T(\vec X),\theta) = \theta^n \cdot \chi\{ X_{(1)} \geq \theta\} , h(\vec x) = \prod_{i=1}^n x_i^{-2}
+\]
+the sufficient statistics is $T(\vec X) = X_{(1)}$.\\
+
+(\romannumeral 2)\\
+
+The likelihood function is defined by
+\[
+L_n(\theta) = \theta^n \prod_{i=1}^n x_i^{-2} \cdot\chi\{ X_{(1)} \geq \theta\}
+\]
+
+so we can see that if $\theta \leq X_{(1)}$, the function is defined by $L_n(\theta) = K \theta^n $ for some constant $K$ which does not depend on $\theta$, also we can see at this time the likelihood function is increasing; when $\theta \geq X_{(1)}$, because of the indicator function, the likelihood will drop to $0$. So the likelihood is maximized at $X_{(1)}$, and thus the MLE for $\theta$ is given by $\hat{\theta} = X_{(1)}$.\\
+
+(\romannumeral 3)\\
+
+We solve for $\E X_i$ first, which is given by
+\[
+\E X = \int_{\theta}^\infty x\theta x^{-2} dx = \theta \ln x \Bigg|_{x=\theta}^{x=\infty}
+\]
+
+and we see that $\E X$ is unbounded, thus does not exist, and hence the method of moments estimator does not exist as well.\\
+
+
+
+\newpage
+\subsection{Break into Three!}
+
+Consider a random sample $X_1,\cdots,X_n$ with parameter $\vec\theta = (\alpha,\beta), \alpha,\beta>1$ with distribution
+\[
+P_{\vec\theta}(X_i \leq x) = \begin{cases} 0 & x<0 \\ (x/\beta)^{\alpha} & 0 \leq x \leq \beta \\ 1 & x>\beta \end{cases}
+\]
+
+(\romannumeral 1) Find a sufficient statistics for $\vec\theta$.\\
+
+(\romannumeral 2) Find the MLE of $\vec\theta$.\\
+
+
+\textbf{Solution :}\\
+
+(\romannumeral 1)\\
+
+We first differentiate $P_{\vec \theta}$ to get the probability density function. By doing so we have
+\[
+f(x,\theta) = \begin{cases} 0 & x<0 \\ \alpha x^{\alpha-1} \beta^{-\alpha} & 0 \leq x \leq \beta \\ 0 & x>\beta \end{cases}
+\]
+
+Then the joint pdf is given by
+\[
+f(\vec x,\theta) = \prod_{i=1}^n \alpha \left( \frac{x_i}{\beta} \right)^{\alpha-1} \cdot \chi\{ 0 \leq x_i \leq \beta\}
+\]
+
+where $\chi\{ 0 \leq x_i \leq \beta\}$ is the indicator function. Furthermore we can write $f(\vec x,\theta)$ as
+\[
+f(\vec x,\theta) = \prod_{i=1}^n \alpha \left( \frac{x_i}{\beta} \right)^{\alpha-1} \cdot\chi\{ X_{(1)} \geq 0\} \cdot \chi\{ X_{(n)} \leq \beta\}
+\]
+
+so we let
+\[
+g(T(\vec X),\theta) = \alpha^n \cdot \left(\prod \frac{ x_i}{\beta}\right)^{\alpha-1} \cdot\chi\{ X_{(n)} \leq \beta\}, h(\vec x) =\chi\{ X_{(1)} \geq 0\} 
+\]
+
+then by Neyman-Fisher theorem, we claim that $T(\vec X) = (X_{(n)},\prod X_i)$ is a sufficient statistics for $\theta$.\\
+
+(\romannumeral 2)\\
+
+For $\beta$, we note that the likelihood function takes the form
+\[
+L_n(\beta) =  K \left( \frac{1}{\beta}\right)^{\alpha-1} \cdot\chi\{ X_{(n)} \leq \beta\}
+\]
+
+where $K$ is a constant that does not depend on $\beta$, so we see that when $\beta \leq X_{(n)}$, then $\chi\{ X_{(n)} \leq \beta \} = 0$, so the likelihood function is constant $0$. When $\beta > X_{(n)}$, we see that since $\displaystyle{\left(\frac{1}{\beta}\right)^{\alpha-1}}$ is decreasing, so it will attain its maximum at $X_{(n)}$, and thus the MLE for $\beta$ is given by $\hat{\beta} = X_{(n)}$.\\
+
+For $\alpha$, the likelihood function now takes the form
+\[
+L_n(\alpha) = K\prod_{i=1}^n \alpha \left( \frac{x_i}{\beta}\right)^{\alpha-1}
+\]
+
+for some constant that does not depend on $\alpha$. Then the $\log$-likelihood is given by
+\[
+\ell_n(\alpha) = n\log \alpha +(\alpha-1) \log \prod x_i - n(\alpha-1) \log\beta
+\]
+
+and we solve for
+\[
+\frac{d \ell_n(\alpha)}{d\alpha} = \frac{n}{\alpha} + \log\prod x_i -n\log\beta = 0
+\]
+
+we get
+\[
+\hat\alpha = \frac{n}{-\log\prod x_i +n\log\beta}
+\]
+
+where we already computed that $\hat\beta = X_{(n)}$, so we get
+\[
+\hat\alpha = \frac{n}{-\log\prod_{i=1}^n x_i + n\log x_{(n)}}.
+\]
+
+By second derivative test, we find that
+\[
+\frac{d^2 \ell_n(\alpha)}{d\alpha^2}\Bigg|_{\alpha = \hat\alpha} <0
+\]
+
+so $\hat\alpha$ is indeed the MLE of $\alpha$.\\
+
+
+
+\newpage
+\subsection{I am Derivative!}
+
+Consider a random sample $X_1,\cdots,X_n$ with pdf
+\[
+f(x,\theta) = \theta x^{\theta-1}, 0<x<1,\theta>0
+\]
+
+(\romannumeral 1) Find a sufficient statistics for $\theta$.\\
+
+(\romannumeral 2) Find the CRLB of $\tau(\theta) = \theta$.\\
+
+(\romannumeral 3) Find the MLE of $\theta$, and show that the variance of MLE goes to $0$ as $n \to \infty$.\\
+
+(\romannumeral 4) Find the method of moment estimator of $\theta$.\\
+
+\textbf{Solution: }\\
+
+(\romannumeral 1)\\
+
+The joint pdf can be written as
+\begin{align*}
+f(\vec x,\theta) &= \prod_{i=1}^n \theta x^{\theta-1} 
+= \theta^n \left(\prod_{i=1}^n x_i \right)^{\theta - 1}
+\end{align*}
+
+so by Neyman-Fisher theorem, a sufficient statistics is given by
+\[
+T(\vec X) = \prod_{i=1}^n X_i.
+\]
+
+(\romannumeral 2)\\
+
+Now we have
+\begin{align*}
+\frac{d}{d\theta}\log f(\vec x,\theta) = \frac{d}{d\theta}\left[ n\log\theta + (\theta-1) \log \prod_{i=1}^n x_i \right] = \frac{n}{\theta} + \log \prod_{i=1}^n x_i
+\end{align*}
+
+furthermore we take the second derivative, given by
+\[
+\frac{d^2}{d\theta^2} \log f(\vec x,\theta) = -\frac{n}{\theta^2}
+\]
+
+so the Fisher information is given by
+\[
+\mathcal{I}(\theta) = -\E\left[\frac{d^2}{d\theta^2} \log f(\vec x,\theta) \right] = -\E\left[-\frac{n}{\theta^2}\right] = \frac{n}{\theta^2}.
+\]
+
+Also we have $[\tau'(\theta)]^2 = 1$, so the CRLB is given by
+\[
+CRLB = \frac{[\tau'(\theta)]^2}{\mathcal{I}(\theta)} = \frac{\theta^2}{n}.
+\]
+
+(\romannumeral 3)\\
+
+From (\romannumeral 2), we already know that
+\[
+\frac{d}{d\theta}\ell_n(\theta) = \frac{n}{\theta} + \log\prod_{I=1}^n x_i
+\]
+
+so by setting $\displaystyle{\frac{d}{d\theta}\ell_n(\theta) = 0}$, we have
+\[
+\hat\theta_n = -\frac{n}{\sum_{i=1}^n\log  x_i},
+\]
+
+furthermore by second derivative test,we have
+\[
+\frac{d^2}{d\theta^2}\ell_n(\theta) \Bigg|_{\theta = \hat\theta} <0
+\]
+
+so $\hat\theta$ is the MLE. Note that since $X_i \sim f = \theta x^{\theta-1}$, if we let $Y_i = -\log X_i$, then by the theorem of function of random variables, we have
+\begin{align*}
+Y_i = g(X_i) &=  f(g^{-1}(Y_i))\cdot \Bigg\vert \frac{d}{dy} g^{-1}(Y_i) \Bigg\vert\\
+&=f(e^{-Y}) \cdot\Bigg\vert \frac{d}{dy} e^{-Y} \Bigg\vert\\
+&=\theta e^{-\theta Y}.
+\end{align*}
+
+Thus $Y_i \sim Exponential(\theta)$, with pdf $g(y) = \theta e^{-\theta y}$. Then using the property of an exponential distribution, we know that $Y_1+\cdots+Y_n \sim Gamma(n,\theta)$, so now the MLE is of the form $\hat\theta = \displaystyle{\frac{n}{Y}}$, where $Y \sim Gamma(n,\theta)$. Hence we have
+\[
+\E\left[ \frac{n}{Y} \right] = \int_0^\infty \frac{n}{y} \cdot \frac{\theta^n}{\Gamma(n)} y^{n-1} e^{-\theta y} dy = \frac{n}{n-1}\theta
+\]
+
+and similarly we can find
+\[
+Var\left(\frac{n}{Y}\right) = \int_0^\infty \frac{n^2}{y^2} \cdot \frac{\theta^n}{\Gamma(n)} y^{n-1} e^{-\theta y} dy - \left(\E\left[ \frac{n}{Y}\right] \right)^2 = \frac{n^2}{(n-1)^2(n-2)^2}\theta^2.
+\]
+
+Hence the variance of the MLE goes to $0$ as $n \to \infty$.\\
+
+(\romannumeral 4)\\
+
+We can see that
+\[
+\E X = \int_0^1 x \theta x^{\theta-1}dx = \frac{\theta}{\theta+1}x^{\theta+1}  \Bigg|_{x=0}^{x=1} = \frac{\theta}{\theta+1}.
+\]
+
+Then we set
+\[
+\frac{X_1+\cdots+X_n}{n} \equiv \frac{\theta}{\theta+1}
+\]
+
+and we get the estimate to be
+\[
+\hat\theta = \frac{\sum_{i=1}^n X_i}{n+\sum_{i=1}^n X_i}.
+\]
+
+\newpage
+\subsection{Make it Positive!} Consider a random sample $X_1,\cdots,X_n$ with pdf
+\[
+f(x,\theta) = \frac{1}{2}e^{-|x-\theta|}, x\in\mathbb{R},\theta\in\mathbb{R}
+\]
+
+(\romannumeral 1) Find the method of moments estimator of $\theta$.\\
+
+(\romannumeral 2) Find the MLE of $\theta$.\\
+
+\textbf{Solution: }\\
+
+(\romannumeral 1)\\
+
+We first find the expected value for $X_i$, given by
+\begin{align*}
+\E X &= \int_{-\infty}^\infty x \frac{1}{2} e^{-|x-\theta|}dx\\
+&= \frac{1}{2}\int_{-\infty}^{\theta}  xe^{x-\theta}dx + \frac{1}{2} \int_{\theta}^\infty xe^{\theta-x}dx\\
+&=\frac{1}{2}\left( xe^{x-\theta} \Bigg|_{-\infty}^\theta - \int_{-\infty}^\theta e^{x-\theta} dx\right) + \frac{1}{2}\left(-xe^{\theta-x} \Bigg|_\theta^\infty - \int_\theta^\infty -e^{\theta-x} dx \right)\\
+&= \frac{1}{2} \left( \theta - e^{x-\theta} \Bigg|_{-\infty}^\theta + \theta  - e^{\theta-x}\Bigg|_{\theta}^\infty\right) = \theta.
+\end{align*}
+
+So we set
+\[
+\frac{X_1+\cdots+X_n}{n} \equiv \theta
+\]
+
+and we get the method of moment estimator to be $\hat\theta_n = \overline{X}_n$.\\
+
+(\romannumeral 2)\\
+
+The likelihood function is given by
+\[
+L_n(\theta) = \prod_{i=1}^n \frac{1}{2} e^{-|x_i - \theta |} = \left( \frac{1}{2} \right)^n \prod_{i=1}^n e^{-|x_i - \theta |}.
+\]
+
+Now, we define the order statistics $x_{(1)} \leq x_{(2)} \leq \cdots \leq x_{(n)}$, and then we know there exists integer $1\leq j \leq n$  such that $x_{(j)} \leq \theta$ and $x_{(j+1)} \geq \theta$, so now we can simplify the likelihood function as
+\begin{align*}
+L_n(\theta) &= \left( \frac{1}{2}\right)^n \left(\prod_{x_{(i)} \leq x_{(j)}} e^{-(\theta-x_i)} \right)\cdot \left(\prod_{x_{(i)} \geq x_{(j+1)}} e^{-(x_i-\theta)} \right)\\
+&=\left( \frac{1}{2}\right)^n \exp \left\{ \sum_{x_{(i)} \leq x_{(j)}} (x_i -\theta)  + \sum_{x_{(i)} \geq x_{(j+1)}}( -x_i +\theta)\right\}\\
+&=\left( \frac{1}{2}\right)^n \exp \left\{ (n-2j)\theta + \sum_{x_{(i)} \leq x_{(j)}} x_i - \sum_{x_(i) \geq x_{(j+1)}} x_i\right\}
+\end{align*}
+
+
+Now we solve
+\[
+\frac{d}{d\theta}L_n(\theta) = K\exp \left\{ (n-2j)\theta + \sum_{x_{(i)} \leq x_{(j)}} x_i - \sum_{x_{(i)} \geq x_{(j+1)}} x_i\right\} (n-2j) = 0
+\]
+
+where $K$ is a positive constant that does not depend on $\theta$, and since the exponential is always positive, we have $n = 2j$. When $n$ is even, we have $j = \frac{n}{2}$, meaning $X_{(\frac{n}{2})}$ is the MLE, when $n$ is odd, then we take the ``mid-point'', given by $X_{(\frac{n+1}{2})}$.
+
+
+
+\newpage
+\subsection{I Look Scary!} 
+
+Suppose $X$ has a pdf
+\[
+f(x,\theta) = \left(\frac{\theta}{2}\right)^{|x|} \cdot (1-\theta)^{1-|x|}, x=-1,0,1,0\leq \theta\leq 1,
+\]
+
+Show that the estimator
+\[
+T(X) =\begin{cases} 2 & x=1 \\ 0 &\text{otherwise}\end{cases},
+\]
+
+is an unbiased estimator of $\theta$, and find a better estimator of $\theta$.\\
+
+\textbf{Solution: }
+In $T(X)$, we have
+\[
+\E[T(X)] = 2\times P(X=1) +0\times P(X=0,-1) = 2\times\left(\frac{\theta}{2}\right) =\theta.
+\]
+
+Hence $T(X)$ is unbiased. Next we consider the MLE of $\theta$, when $x=1,-1$, we have $L(\theta) = \displaystyle{\frac{\theta}{2}}$, and we see that the likelihood function is increasing on $[0,1]$, and hence the maximum likelihood is when $\theta = 1$, given by $\hat\theta = 1$. When $x=0$, we have the likelihood function is $L(\theta) = 1-\theta$, and we see when $\theta = 0$, the likelihood function is maximized and hence $\hat\theta = 0$, so the MLE is given by
+\[
+MLE(\theta) = \begin{cases} 1 & x=1 \\ 1 & x=-1 \\ 0 & x=0 \end{cases}
+\]
+
+We can easily varify that the MLE is unbiased, since
+\[
+\E[MLE(\theta)] = 1\times P(X=1) +1\times P(X=-1) + 0\times P(X=0) = \frac{\theta}{2}+\frac{\theta}{2}=\theta.
+\]
+
+The variance of the MLE is
+\begin{align*}
+Var[MLE(\theta)] &=\E[MLE^2(\theta)] - \theta^2\\
+&= 1^2\times P(X=1)+1^2\times P(X=-1) +0^2 \times P(X=0) - \theta^2\\
+&= \theta-\theta^2.
+\end{align*}
+
+Also
+\begin{align*}
+Var(T(X)) &= \E[T^2(X)] - \theta^2\\
+&= 4\times P(X=1) +0\times P(X=0) - \theta^2\\
+&= 2\theta - \theta^2.
+\end{align*}
+
+When $0\leq \theta \leq 1$, we see that $Var(MLE(\theta)) \leq Var(T(X))$, so the MLE is indeed a better estimator of $\theta$.\\
+
+
+
+\newpage
+\subsection{Am I Normal?}
+
+Consider a random sample $Y_1,\cdots,Y_n$ where
+\[
+Y_i = \beta x_i +\epsilon_i
+\]
+
+where $\epsilon_i \sim N(0,\sigma^2)$. The parameters are $\beta$ and $\sigma^2$, and $x_1,\cdots,x_n$ are fixed constants.\\
+
+(\romannumeral 1) Find a sufficient statistics for $(\beta,\sigma^2)$.\\
+
+(\romannumeral 2) Find the MLE of $\beta$, and show the MLE is unbiased.\\
+
+(\romannumeral 3) Furthermore, let
+\[
+W_n = \frac{\sum Y_i}{\sum x_i}, Z_n = \frac{\sum Y_i/x_i}{n}
+\]
+
+then show that both $W_n,Z_n$ are unbiased, and compute both variances.\\
+
+
+\textbf{Solution:}\\
+
+(\romannumeral 1)\\
+
+First note that $Y_i \sim N(\beta x_i , \sigma^2)$, then the joint pdf of $Y_i$ is given by
+\begin{align*}
+f(\vec Y,\vec\theta) &= \prod_{i=1}^n \left( \frac{1}{\sqrt{2\pi}\sigma} \right)^n \cdot e^{-\frac{(y_i - \beta x_i)^2}{2\sigma^2}} = \left(\frac{1}{\sqrt{2\pi}\sigma} \right)^n \cdot \exp\left\{ -\frac{1}{2\sigma^2} \sum_{i=1}^n (y_i - \beta x_i)^2\right\}\\
+&=\left(\frac{1}{\sqrt{2\pi}\sigma}\right)^n \cdot \exp\left\{-\frac{1}{2\sigma^2} \sum_{i=1}^n y_i^2 +\frac{1}{\sigma^2}\sum \beta x_i y_i - \frac{1}{2\sigma^2} \sum_{i=1}^n \beta^2 x_i^2\right\}
+\end{align*}
+
+where if we let $T(\vec Y) = \displaystyle{\left(  \sum_{i=1}^n x_i Y_i,\sum_{i=1}^n Y_i^2 \right)}$
+, then by Neyman-Fisher theorem, we know that $T(\vec Y)$ is a sufficient statistics for $(\beta,\sigma^2)$.
+
+
+\newpage
+\subsection{Multiplier!}
+
+Consider a random sample $X_1,\cdots,X_n \sim Bernoulli(p)$, $0<p<1$.\\
+
+(\romannumeral 1) Show that the MLE of $p$ attains the Cramér-Rao lower bound.\\
+
+(\romannumeral 2) For $n \geq 4$, find the UMVUE of $\tau(p) = p^4$.\\
+
+
+\textbf{Solution :}\\
+
+(\romannumeral 1)\\
+
+First of all we find the MLE of $p$: The likelihood function is defined as
+\[
+L_n(p)= \prod_{i=1}^n p^{x_i}(1-p)^{1-x_i}
+\]
+
+so the $\log$-likelihood is
+\[
+\ell_n(p) = n\overline{x}_n \log p + (n-n\overline{x}_n)\log(1-p)
+\]
+
+we take the derivative w.r.t $p$:
+\[
+\frac{d \ell_n(p)}{dp} = \frac{n\overline{x}_n}{p} - \frac{n-n\overline{x}_n}{1-p}
+\]
+
+by solving $\displaystyle{\frac{d \ell_n(p)}{dp} = 0}$, we get $\hat p = \overline{x}_n$, since furthermore
+\[
+\frac{d^2\ell_n(p)}{dp^2} \Bigg|_{p=\hat p} <0
+\]
+
+so $\hat p = \overline{x}_n$ is indeed the MLE. Note that
+\[
+\frac{d\ell_n(p)}{dp} = \frac{n}{p(1-p)}(\overline{x}_n - p)
+\]
+
+where we let $\displaystyle{a(p) = \frac{n}{p(1-p)}, T(\vec X) = \overline{X}_n}$, with $\E[T(\vec X)] = p$ unbiased, so by the theorem about CRLB, we claim that $T(\vec X)=\overline{x}_n$ attains the CRLB.\\
+
+
+
+(\romannumeral 2)\\
+
+By independence, we can easily see that $X_1X_2X_3X_4$ is an unbiased estimator for $p^4$. Now since the joint pdf of the random sample is given by
+\[
+f(\vec x,p) = p^{n\overline{x}_n}(1-p)^{n-n\overline{x}_n} = \left( \frac{p}{1-p} \right)^{n\overline{x}_n} \cdot(1-p)^n
+\]
+
+so by Neyman-Fisher theorem, $T(\vec X)$ is a sufficient statistics, and furthermore it is complete. So by Rao-Blackwell theorem, the UMVUE for $p^4$ is given by
+\begin{align*}
+\delta(\vec X) &= \E\left[ X_1X_2X_3X_4 \Bigg| \sum_{i=1}^n X_i = t \right]\\
+&=1\times P\left( X_1X_2X_3X_4 = 1 \Bigg| \sum_{i=1}^n X_i = t \right) + 0 \times P\left( X_1X_2X_3X_4 = 0 \Bigg| \sum_{i=1}^n X_i = t \right)\\
+&=\frac{\displaystyle{P\left( X_1X_2X_3X_4 = 1 , \sum_{i=1}^n X_i = t \right)}}{\displaystyle{P\left(\sum_{i=1}^n X_i = t \right)}}\\
+&=\frac{\displaystyle{p^4 \cdot \binom{n-4}{t-4}p^{t-4}(1-p)^{n-t}}}{\displaystyle{\binom{n}{t}p^t(1-p)^{n-t}}}\\
+&=\frac{\displaystyle{\binom{n-4}{t-4}}}{\displaystyle{\binom{n}{t}}}
+\end{align*}
+
+where $\displaystyle{t = \sum_{i=1}^n X_i}$. This is the UMVUE of $\tau(\theta) = p^4$.\\
+
+
+\textbf{Remark: } \textit{It is completely doable if I make $\tau(\theta) = p^{2025}$!}
+
+\newpage
+\subsection{Sum or no?}
+
+Consider a random sample $X_1,\cdots,X_n \sim Bernoulli(p)$, then define
+\[
+h(p) = P\left( \sum_{i=1}^{n-1} X_i > X_n \right),
+\]
+
+find the UMVUE of $h(p)$.\\
+
+\textbf{Solution :}\\
+
+First we define the estimator as the indicator function
+\[
+T(\vec X) = \chi\left\{ \sum_{I=1}^{n} X_i > X_{n+1} \right\} = \begin{cases} 1 & X_1+\cdots+X_{n} > X_{n+1} \\ 0 & \text{otherwise} \end{cases}
+\]
+
+It is easy to show $T(\vec X)$ is unbiased, since 
+\[
+\E[T(\vec X) = 1\times P(T(\vec X) = 1) +0\times T(\vec X) = 0) = h(p).
+\]
+
+Then from \textbf{Q7} we already showed that $\displaystyle{\sum_{i=1}^{n} X_i}$ is a complete sufficient statistics of $p$, then by Rao-Blackwell theorem, the UMVUE s given by
+\begin{align*}
+\delta(\vec X) &= \E\left[ h(p) \Bigg| \sum_{i=1}^n X_i = t \right]\\
+&= P\left( \sum_{i=1}^n X_i > X_{n+1} \bigg| \sum_{i=1}^n X_i = t \right)\\
+&= \frac{P\left(\displaystyle{\sum_{i=1}^n X_i > X_{n+1},\sum_{i=1}^n X_i = t}\right)}{P\left(\displaystyle{\sum_{i=1}^n X_i = t}\right)}\\
+&=\frac{\displaystyle{P\left(\displaystyle{\sum_{i=1}^n X_i > X_{n+1},\sum_{i=1}^n X_i = t}\right)}}{\displaystyle{\binom{n}{t}p^t(1-p)^{n-t}}}
+\end{align*}
+
+
+We will now investigate the numerator, denote the numerator to be $N$\\
+
+If $t=0$, then $N=0$;\\
+
+If $t=1$, then
+\[
+N = \binom{n}{1}p(1-p)^{n-1} \times(1-p)
+\]
+
+If $t \geq 2$, then
+\[
+N = \binom{n}{t} p^t(1-p)^{n-t} \times (1-p) + \binom{n}{t}p^t(1-p)^{n-t}\times p
+\]
+
+So in all, we have
+\[
+\delta(\vec X) = 
+\begin{cases}
+0 & t=0\\
+\\
+\displaystyle{\frac{\binom{n}{1}p(1-p)^{n-1} \times(1-p)}{\binom{n}{t}p^t(1-p)^{n-t}} = \frac{\binom{n}{1}}{\binom{n}{t}}} & t=1\\
+\\
+\displaystyle{\frac{\binom{n}{t} p^t(1-p)^{n-t} \times (1-p) + \binom{n}{t}p^t(1-p)^{n-t}\times p}{\binom{n}{t}p^t(1-p)^{n-t}}} = 1 & t\geq 2
+\end{cases}
+\]
+
+where $\displaystyle{t= \sum_{i=1}^n X_i}$, and this is the UMVUE.\\
+
+\newpage
+
+\subsection{I am not weak!}
+
+Consider the random sample $X_1,\cdots,X_n \sim Uniform(0,\theta)$, and the prior distribution for $\theta$ is given by
+\[
+\pi(\theta) = \frac{\alpha \beta^\alpha}{\theta^{\alpha+1}}, \alpha,\beta>0;\theta>1
+\]
+Find the Bayes estimator of $\theta$ under the squared error loss.\\
+
+\textbf{Solution: } Recall that the posterior distribution takes the form
+\[
+\pi(\theta|x) = \frac{p(x|\theta)\pi(\theta)}{\displaystyle{\int_\Theta p(x|\theta)\pi(\theta)d\theta}}
+\]
+
+where
+\begin{align*}
+p(x|\theta)\pi(\theta) &= \left(\frac{1}{\theta}\right)^n \cdot \chi\{ X_{(1)} >0\} \chi\{ X_{(n)} <\theta\} \cdot \frac{\alpha\beta^\alpha}{\theta^{\alpha+1}} \cdot \chi\{ \theta>1\}\\
+&=\theta^{-(n+\alpha+1)} \cdot \alpha \beta^\alpha \cdot \chi\{ \theta > \max\{1, X_{(n)}\}\} \cdot \chi\{ X_{(1)}>0\}.
+\end{align*}
+
+So it follows that 
+\begin{align*}
+\int_{\Theta} p(x|\theta) \pi(\theta)d\theta &= \int_{T(\vec X)}^\infty \theta^{-(n+\alpha+1)} \alpha \beta^\alpha \chi\{ X_{(1)} >0\}d\theta \hspace{0.2cm} \text{where $T(\vec X) = \max\{ 1, X_{(n)}\}$}\\
+&= \chi\{ X_{(1)}>0\} \alpha\beta^\alpha \left[ -\frac{1}{n+\alpha} \theta^{-(n+\alpha)} \right]\Bigg\vert_{\theta = T(\vec X)}^{\infty}\\
+&= \chi\{ X_{(1)} >0\} \alpha\beta^\alpha \left[ \frac{1}{n+\alpha} (T(\vec X))^{-(n+\alpha)} \right]
+\end{align*}
+
+so now the posterior distribution is the ratio of what we get, and we can simplify to
+\[
+\pi(\theta|x) = (n+\alpha) \cdot\left( \frac{1}{\theta}\right)^{n+\alpha+1} \cdot [T(\vec X)]^{-(n+\alpha)}; \theta>T(\vec X).
+\]
+
+Now, under the squared error loss, the Bayes estimator of $\theta$ is given by the expected value of the posterior distribution, hence
+
+\begin{align*}
+\hat\theta_{\text{Bayes}} = \E[\pi(\theta|x)] &= \int_{T(\vec X)}^\infty \theta \cdot (n+\alpha)\cdot \theta^{-(n+\alpha+1)} \cdot [T(\vec X)]^{-(n+\alpha)} d\theta\\
+&= (n+\alpha) \cdot [T(\vec X)]^{-(n+\alpha)} \int_{T(\vec X)}^\infty \theta^{-(n+\alpha)} d\theta\\
+&= \frac{n+\alpha}{-(n+\alpha)+1} [T(\vec X)]^{-(n+\alpha)} [ \theta^{-(n+\alpha)+1}]\Bigg\vert_{\theta = T(\vec X)}^\infty\\
+&= \frac{n+\alpha}{n+\alpha-1}T(\vec X).
+\end{align*}
+
+\newpage
+\subsection{Interchanging Normal!}
+
+Consider the random sample $X_1,\cdots,X_n \sim N(\mu,\sigma^2)$. In each of the following cases, find the CRLB as well as the UMVUE for the parameter of interest. Compute the variance of the UMVUE.\\
+
+(\romannumeral 1) Suppose now we have $\sigma^2=1$, our parameter of interest is $\tau(\mu) = \mu^2$.\\
+
+(\romannumeral 2) Suppose now we have $\mu=0$, our parameter of interest is $\tau(\sigma) = \sigma,\sigma>1$.\\
+
+
+\textbf{Solution: }\\
+
+(\romannumeral 1)\\
+
+First, we find the Fisher imformation $\mathcal{I}_1(\mu)$. Note that the log-based pdf is
+\[
+\log f(x,\mu) = \log \frac{1}{\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2}} = \log \frac{1}{\sqrt{2\pi}} - \frac{(x-\mu)^2}{2}
+\]
+
+Hence we have
+\[
+\frac{\pl^2 \log f(x,\mu)}{\pl \mu^2} = -1
+\]
+
+so using the property of Fisher information as well as Bartlett's identity, we claim that
+\[
+\mathcal{I}_n(\mu) = n \mathcal{I}_1(\mu) = -n \E\left\{\frac{\pl^2 \log f(x,\mu)}{\pl \mu^2} \right\} = n.
+\]
+
+Now, we have $[\tau'(\mu)]^2 = 4\mu^2$, so the CRLB is given by
+\[
+CRLB = \frac{4\mu^2}{n}.
+\]
+
+We know that the sufficient statistic of $\mu$ is given by the sample mean, $\displaystyle{\frac{1}{n}\sum_{i=1}^n X_i = \overline{X}_n}$, and thus under transformations, the sufficient statistic of $\mu^2$ is just $T(\vec X) = \displaystyle{\left(\frac{1}{n}\sum_{i=1}^n X_i\right)^2} = \overline{X}_n^2$. Also we know that $T(\vec X)$ is complete under the exponential family, so we would like to apply Lehmann-Scheffé theorem and aim to find an unbiased estimator which is a function of $T(\vec X)$. Note that it is easy to verify that $\overline{X}_n \sim \displaystyle{N\left(\mu,\frac{1}{n} \right)}$, and hence
+\begin{align*}
+\E T(\vec X) = \E\overline{X}_n^2 = Var(\overline{X}_n) + (\E\overline{X}_n)^2 = \frac{1}{n}+\mu^2.
+\end{align*}
+
+So an obvious choice of the unbiased estimator of $\theta$ would be $U(\vec X) = \overline{X}_n^2 - 1/n$. Then by Lehmann-Scheffé theorem, $U(\vec X)$ is the UMVUE of $\tau(\mu) = \mu^2$, since $\overline{X}_n^2$ is a complete sufficient statistic of $\mu^2$. To compute $Var(\overline{X}_n^2)$, we will use the relation between normal and chi-squared distribution. Observe that
+\begin{align*}
+Var\left( \overline{X}_n^2 \right) &= Var\left( \frac{1}{n} \left( \frac{\overline{X}_n - \mu}{\sqrt{\frac{1}{n}}} \right)^2 - 2\mu \overline{X}_n - \mu^2 \right)\\
+&= \frac{1}{n^2}Var(\chi_1^2) +4\mu^2 Var(\overline{X}_n) \\
+&= \frac{2}{n^2} + \frac{4\mu^2}{n}.
+\end{align*}
+
+(\romannumeral 2)\\
+
+Here, the log-pdf takes the form
+\[
+\log f(x,\sigma) = \log \frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{x^2}{2\sigma}} = \log\frac{1}{\sqrt{2\pi}} - \log\sigma - \frac{x^2}{2\sigma}.
+\]
+
+So the second partial derivative is given by
+\[
+\frac{\pl^2 \log f(x,\sigma)}{\pl \sigma^2} = \frac{1}{\sigma^2}-\frac{x^2}{\sigma^3}
+\]
+
+Hence the Fisher information is given by
+\[
+\mathcal{I}_1(\sigma) = -\E\left[ \frac{1}{\sigma^2} - \frac{X^2}{\sigma^3} \right] =- \frac{1}{\sigma^2} +\frac{1}{\sigma^3} (Var(X) + [\E X]^2 ) = \frac{1}{\sigma} - \frac{1}{\sigma^2}, \sigma>1.
+\]
+
+Given that $[\tau(\sigma)]' = 1$, we have the CRLB given by
+\[
+CRLB = \frac{1}{n\left( \frac{1}{\sigma^2} - \frac{1}{\sigma^2}\right)}.
+\]
+
+Also in this family the sufficient statistic of $\sigma^2$ is given by $S_n^2$, then the sufficient statistic of $\sigma$ is just $T(\vec X) = \sqrt{S_n^2}$. Since it is also complete under the exponential family, so we would like to use Lehmann-Scheffé and design an unbiased estimator based on $T(\vec X)$. We use the fact that
+\[
+\frac{(n-1)S_n^2}{\sigma^2} \sim \chi_{n-1}^2, \sqrt{\chi_n^2} \sim \chi_{n}
+\]
+
+Hence we have
+\[
+\E\left[ \sqrt{\frac{(n-1)S_n^2}{\sigma^2}}  \right] = \E\chi_{n-1} = \sqrt{2}\frac{\Gamma(\frac{n}{2})}{\Gamma(\frac{n-1}{2})}
+\]
+
+Which means we have
+\[
+\E\left[\sqrt{S_n^2}\right] = \frac{\sqrt{2}}{\sqrt{n-1}} \cdot \frac{\Gamma(\frac{n}{2})}{\Gamma(\frac{n-1}{2})} \cdot\sigma,
+\]
+
+so an obvious unbiased estimator would be
+\[
+U(\vec X) = \frac{\sqrt{n-1}}{\sqrt{2}}\cdot\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\cdot \sqrt{S_n^2}
+\]
+
+Then by Lehmann-Scheffé, $U(\vec X)$ is indeed the UMVUE of $\sigma$. Now to find the variance, note that we have
+\begin{align*}
+Var\left(\sqrt{S_n^2} \right) &= \E[S_n^2] - \left[\E\left( \sqrt{S_n^2} \right)\right]^2\\
+&=\sigma^2 - \left[\frac{\sqrt{2}}{\sqrt{n-1}} \cdot \frac{\Gamma(\frac{n}{2})}{\Gamma(\frac{n-1}{2})} \cdot\sigma \right]^2
+\end{align*}
+
+Hence we have
+\[
+Var(U(\vec X)) = \left[  \frac{\sqrt{n-1}}{\sqrt{2}}\cdot\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac{n}{2})}\right]^2 \cdot \left\{ \sigma^2 - \left[\frac{\sqrt{2}}{\sqrt{n-1}} \cdot \frac{\Gamma(\frac{n}{2})}{\Gamma(\frac{n-1}{2})} \cdot\sigma \right]^2 \right\}.
+\]
+
+
+\newpage
+\subsection{Transforming an Exponential!}
+
+Consider a random sample $X_1,\cdots,X_n \sim Exponential(\theta)$ with $\E X_i = \theta$. That is, the pdf is $\displaystyle{f_X(x) = \frac{1}{\theta}e^{-x/\theta}}$.\\
+
+(\romannumeral 1) Find the distribution of the MLE of $\theta$.\\
+
+(\romannumeral 2) Assume $n=8$, denote $\hat\theta$ as the MLE of $\theta$, find $P(\hat\theta>2\theta)$.\\
+
+(\romannumeral 3) Let $\hat{F}(x,\theta)$ be the MLE of $P(X_1 \leq x)$ for given $x$, find an approximate expression for $Var[\hat{F}(x,\theta)]$.
+
+\newpage
+\subsection{Uniform but not Ordinary!}
+
+Suppose we have a random sample $X_1,\cdots,X_n \sim Uniform(0,\theta)$ where $\theta>0$.\\
+
+(\romannumeral 1) If we are interested in testing $\tau(\theta) =\theta$, what is a sufficient statistic?\\
+
+(\romannumeral 2) Suggest an unbiased estimator of $\theta$, and hence find the UMVUE of $\theta$. Furthermore, find the UMVUE of $\theta^r$ for any positive integer $r<n$.\\
+
+(\romannumeral 3) Find the variance of the UMVUE of $\theta$. It turns out that the CRLB in this case is $\displaystyle{\frac{\theta^2}{n}}$. What do you see, and why?\\
+
+
+\textbf{Solution:}\\
+
+(\romannumeral 1)\\
+
+It is not hard to derive the joint pdf as $f(\vec x,\theta) = \left(\frac{1}{\theta}\right)^n \cdot \chi\{ X_{(1)} >0 \} \cdot \chi\{ X_{(n)} < \theta\}$. So by the factorization theorem, a sufficient statistic is given by $T(\vec X) = X_{(n)}$.\\
+
+(\romannumeral 2)\\
+
+We suggest the unbiased estimator based on the sufficient statistics: We can find the cdf of $X_{(n)}$:
+\[
+F_{X_{(n)}}(x) = P(X_{(n)} \leq x) = \Big[ P(X_i \leq x) \Big]^n = \left[ \int_0^x \frac{1}{\theta} dx \right]^n = \frac{x^n}{\theta^n}.
+\]
+
+Differentiating will yield $f_{X_{(n)}}(x)$:
+\[
+f_{X_{(n)}}(x) = \frac{d}{dx} \frac{x^n}{\theta^n} = \frac{nx^{n-1}}{\theta^n}.
+\]
+
+Now we have
+\[
+\E[X_{(n)}] = \int_0^\theta x \frac{n x^{n-1}}{\theta^n} dx = \frac{n}{\theta^n}\int_0^\theta x^ndx = \frac{n}{\theta^n} \cdot\frac{1}{n+1}x^{n+1}\Bigg|_0^\theta = \frac{n}{n+1}\theta.
+\]
+
+Hence an obvious choice of unbiased estimator would be $U(\vec X) = \frac{n+1}{n} X_{(n)}$. Also since $X_{(n)}$ is a complete sufficient statistic, by Lehmann-Scheffé we know that $U(\vec X)$ is indeed the UMVUE.\\
+
+Now, we investigate the second moment:
+\[
+\E[X_{(n)}^2] = \int_0^\theta x^2 \frac{n x^{n-1}}{\theta^n} dx = \frac{n}{\theta^n}\int_0^\theta x^{n+1}dx = \frac{n}{\theta^n}\cdot \frac{1}{n+2}x^{n+2}\Bigg|_0^\theta = \frac{n}{n+2}\theta^2.
+\]
+
+Hence an obvious choice of unbiased estimator would be $U_2(\vec X) = \frac{n+2}{n}X_{(n)}^2$, and again by Lehmann-Scheffé theorem, it is the UMVUE. We could generalize this idea, and we investigate the $r$th moment:
+\[
+\E[X_{(n)}^r] = \int_0^\theta x^r \frac{nx^{n-1}}{\theta^n}dx = \frac{n}{\theta} \int_0^\theta x^{n+r-1}dx = \frac{n}{n+r}\theta^r.
+\]
+
+So again, we conclude the UMVUE of $\theta^r$ is $\frac{n+r}{n}X_{(n)}^r$.\\
+
+(\romannumeral 3)\\
+
+The variance of $U(\vec X)$ is given by
+\[
+Var(U(\vec X)) = \E U^2(\vec X) - [\E U(\vec X)]^2 = \frac{n}{n+2}\theta^2 - \left(\frac{n}{n+1} \right)^2\theta^2.
+\]
+
+The variance is smaller than CRLB, this is because the uniform family does not satisfy the regularity conditions! (The support does depend on $\theta$).\\
+
+\newpage
+\subsection{Adding them makes perfect!}
+
+Consider a random sample of geometric distribution, that is, $X_1,\cdots,X_n \sim p(1-p)^{x-1}$, $0<p<1$, $x = 1,2,\cdots$.\\
+
+(\romannumeral 1) Find the method of moment estimator of $p$.\\
+
+(\romannumeral 2) What is $\displaystyle{\E\left[\frac{1}{\overline{X}_n} \right]}$?\\
+
+(\romannumeral 3) What is the UMVUE of $p$?\\
+
+\textbf{Solution: }\\
+
+(\romannumeral 1)\\
+
+\textit{In fact we know that $\E X= \frac{1}{p}$ from the table, but what if Khalili asks you to prove it? I will do the derivations.}\\
+
+By definition, we have
+\[
+\E X = \sum_{X=1}^\infty X p(1-p)^{X-1} = p \Big( 1+2(1-p)+3(1-p)^2+\cdots\Big)
+\]
+\[
+(1-p)\E X = p\Big( (1-p) +2(1-p)^2+3(1-p)^3+\cdots\Big)
+\]
+
+Hence
+\[
+p\E X = p \Big( 1+(1-p)+(1-p)^2+\cdots \Big) = p \frac{1}{1-(1-p)} = 1.
+\]
+
+which means $\E X = \frac{1}{p}$, and so we match $\displaystyle{\overline{X}_n = \frac{1}{p}}$, and we see that $\hat{p} = 1/\overline{X}_n.$\\
+
+(\romannumeral 2) \textbf{Skip this, Khalili is so wrong on this}\\
+
+It is not hard to see that I am wrong, the sum should be negative binomial! By definition we have
+\[
+\E\left[ \frac{1}{\overline{X}_n} \right] = \sum_{x=1}^\infty \frac{1}{x} \cdot p(1-p)^{x-1} = p \sum_{x=0}^\infty \frac{(1-p)^x}{x+1}.
+\]
+
+In fact, it is a well known Taylor series, and it is easy to see that
+\[
+p \sum_{x=0}^\infty \frac{(1-p)^x}{x+1} = \frac{p\ln p}{p-1}.
+\]
+
+\textbf{What are you doing Khalili? You are the one who designed this problem.}\\
+
+(\romannumeral 3)\\
+
+First, define the estimator $T(\vec X) = \begin{cases} 1 & X=1 \\ 0 & \text{otherwise} \end{cases}$, and it is easy to see that $T(\vec X)$ is unbiased, since
+\[
+\E[T(\vec X)] = 1\times P(X=1)+0 = p(1-p)^0 = p.
+\]
+
+Also it is easy to see that a complete sufficient statistic takes the form $\sum_{i=1}^n X_i$, so we apply Rao-Blackwell theorem, the UMVUE $U(\vec X)$ of $p$ takes the form
+\begin{align*}
+U(\vec X) = \E\Big\{ T(X) \Big| \sum_{i=1}^n X_i = t \Big\} &= P\Big\{ X_1 = 1 \Big| \sum_{i=1}^n X_i = t \Big\}\\
+&=\frac{\displaystyle{P\Bigg\{ X_1=1,\sum_{i=1}^n X_i = t \Bigg\}}}{\displaystyle{P\Bigg\{ \sum_{i=1}^n X_i = t \Bigg\}}}\\
+&= \frac{\displaystyle{\binom{t-2}{n-2}}}{\displaystyle{\binom{t-1}{n-1}}} = \frac{n-1}{t-1},
+\end{align*}
+
+where $t = \sum_{i=1}^n X_i$ is the sufficient statistic. We can do that, because $X_1 | \sum X_i \sim Uniform(1,2,\cdots,n)$.\\
+
+
+\begin{tcolorbox}
+\textbf{Remark: (A part specifically designed for Suelynn and Henry since they do not find the deviation to be trivial).}\\
+
+How do we get the quantity $\binom{t-1}{n-1}$ and the other one? Well if we look at the denominator first, it means, if we randomly assign numbers to each $X_i$, what is the probability that their sum is $t$? The same idea applies for the numerator, so we see that we can cancel out the denominator of the probability, hence we only work with the number of cases such that $\sum_{i=1}^n X_i = t$. Also each $X_i$ is at least one, so we look the following diagram, suppose we have $t$ balls, and we use bars to separate them into $n$ pieces, like the description $\sum_{i=1}^n X_i = t$. (The diagram below shows a case when $t=12,n=4$.
+\[
+\bigcirc  \bigcirc \bigcirc \Bigg| \bigcirc \bigcirc\Bigg| \bigcirc \bigcirc \bigcirc \bigcirc\bigcirc\Bigg|\bigcirc\bigcirc 
+\]
+Since each separation must be at least $1$, so our bar can only be placed on the $11$ gaps in the middle. Also in order to create $4$ parts, we only need $3$ bars. So in general it simplified to the case where we place $n-1$ bars on $t-1$ positions, that's why we have $\binom{t-1}{n-1}$. Then you can do the same for the numerator, where specify one piece must be $1$ ($\sum_{i=1}^n X_i = t, X_1=1$), so it means we have one fixed choice, and we reduce it to $t-1$ balls and $n-1$ bars, and the same idea applies.\\
+
+Also here, we are saying $X_i\geq 1$ for all $i$, what if I remove this restriction? What if exactly $k$ of those pieces must be non-zero? In fact, this is your Q1 on MATH $356$ final exam.
+
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\subsection{I am mean, but in a different way...}
+
+Consider a random sample $X_1,\cdots,X_n \sim f(x,\theta)$ where
+\[
+f(x,\theta) = \left( \frac{1}{\theta} \right) r y^{r-1} e^{-y^r/\theta}, \theta>0, y>0
+\]
+
+
+for some \textbf{known} positive constant $r$.\\
+
+(\romannumeral 1) Derive a sufficient statistic of $\theta$;\\
+
+(\romannumeral 2) Is the MLE of $\theta$ indeed the UMVUE?
+
+\newpage
+\section{Solved Extra Exercises in Hypothesis Testing}
+
+
+
+\subsection{Pareto!} 
+
+A random sample $X_1,\cdots,X_n$ has the following distribution:
+\[
+f(x) = \begin{cases} \displaystyle{\frac{\theta \nu^\theta}{x^{\theta+1}}} & x\geq \nu \\ \\ 0 & \text{otherwise} \end{cases}
+\]
+
+where $\theta>0,\nu>0$ are parameters.\\
+
+(\romannumeral 1) Find the MLE for $\theta$ and $\nu$;\\
+
+(\romannumeral 2) Given the test $\mathcal{H}_0 : \theta=1, \mathcal{H}_1:\theta \neq 1$ for unknown $\nu$, find its critical region.\\
+
+
+\textbf{Solution: }\\
+
+(\romannumeral 1)\\
+
+We first derive the joint pdf, given by
+\[
+f(\vec x) = (\theta \nu^\theta)^n \prod_{i=1}^n \frac{1}{x^{\theta+1}} \cdot \chi\{ x_i \geq \nu\} = (\theta \nu^\theta)^n \prod_{i=1}^n \frac{1}{x^{\theta+1}} \cdot \chi\{ x_{(1)} \geq \nu\}
+\]
+
+Now we investigate the likelihood function. For $\nu$, we see that $L_n(\nu) = 0$ when $\nu \geq X_{(1)}$, and when $0<\nu<X_{(1)}$, the function $L_n(\nu) = K \nu^{\theta n}$ is increasing. So the MLE for $\nu$ is given by $\hat\nu_{MLE} = x_{(1)}$. For $\theta$, we investigate the log-likelihood:
+\[
+\l_n(\theta) = n\log\theta+n\theta\log\nu -\theta\sum_{i=1}^n \log x_i +K
+\]
+
+where $K$ is a constant that does not depend on $\theta$, and hence we solve
+\[
+\frac{\pl \l_n(\theta)}{\pl \theta} = \frac{n}{\theta} +n\log\nu - \log \prod_{i=1}^n x_i = 0
+\]
+
+we get $\displaystyle{\hat\theta = \frac{n}{\log \prod x_i - n\log x_{(1)}}}$, where we replaced $\nu$ by its MLE. Furthermore, we have
+\[
+\frac{\pl^2 \l_n(\theta)}{\pl \theta^2}\Bigg\vert_{\theta = \hat\theta} = -\frac{n}{\hat\theta^2}<0
+\]
+
+so $\hat\theta$ is indeed the maximum, and hence the MLE for $\theta$ is $\displaystyle{\hat\theta_{MLE} = \frac{n}{T}}$ where
+\[
+T = \log\left[ \frac{\prod x_i}{x_{(1)}^n} \right].
+\]
+
+(\romannumeral 2)\\
+
+Given $\mathcal{H}_0 : \theta=1$, so the maximum likelihood over $\mathcal{H}_0$ is $\hat\theta_{MLE,\mathcal{H}_0} = 1$ and $\hat\nu_{MLE,\mathcal{H_0}} = x_{(1)}$. Similarly for the entire sample space $\Theta$, the MLEs are the ones we obtained in (\romannumeral 1). So by LRT, it's easy to see that
+\[
+\hat\lambda_n = \frac{L_n(\hat{\vec\theta}_{MLE,\mathcal{H}_0})}{L_n(\hat{\vec\theta}_{MLE,\Theta})} = \frac{x_{(1)}^n \prod \frac{1}{x_i^2} }{(\frac{n}{T} x_{(1)}^{n/T})^n \prod \frac{1}{x^{n/T +1}}} = \left( \frac{T}{n} \right)^n \frac{e^{-T}}{(e^{-T})^{n/T}} = \left( \frac{T}{n} \right)^n e^{-T+n}.
+\]
+
+when $\hat\lambda_n < C$ for some constant $0\leq C\leq 1$, we would reject $\mathcal{H}_0$ and in favour of $\mathcal{H}_1$, and hence the critical region is given by
+\[
+\mathcal{R}:= \left\{ \left( \frac{T}{n} \right)^n e^{-T+n} < C, C\in [0,1] \right\}
+\]
+
+
+which is equivalent to say that $\displaystyle{\mathcal{R} := \{ T < c_1 \} \bigcup \{ T> c_2\}}$ for some $c_1<c_2$, according to the graph of the function $f(x) = (x/n)^n e^{-x+n}$.\\
+
+
+
+\newpage
+
+\subsection{Two Exponentials!}
+
+Consider two mutually independent random samples, where $X_1,\cdots,X_n \sim Exponential(\theta)$ and $Y_1,\cdots,Y_m \sim Exponential(\mu)$. Consider the test $\mathcal{H}_0 : \theta=\mu$ and $\mathcal{H}_1 : \theta \neq \mu$, by using LRT, find its critical region.\\
+
+
+\textbf{Solution:}\\
+
+
+We first derive the joint pdf, given by
+\[
+f(\vec x,\vec y) = \theta^n e^{-\theta \sum_{i=1}^n x_i} \cdot \mu^m e^{-\mu \sum_{j=1}^m y_j} = \theta^n \mu^m \cdot \exp\left\{ -\theta\sum_{i=1}^n x_i - \mu \sum_{j=1}^m y_j\right\}
+\]
+
+By the property of exponential distribution, it is easy to show that the MLE for $\theta$ and $\mu$ are
+\[
+\hat\theta_{MLE} = \frac{n}{\sum_{i=1}^n X_i} \hspace{1cm} \hat\mu_{MLE} = \frac{m}{\sum_{j=1}^m Y_j}
+\]
+
+when $\theta=\mu$, the likelihood function now becomes
+\[
+L_n(\theta) = \theta^{n+m} \cdot\exp\left\{ -\theta \left( \sum_{i=1}^n X_i +\sum_{j=1}^m Y_j \right) \right\}
+\]
+
+and hence
+\[
+\l_n(\theta) = (n+m)\log\theta - \theta\left(\sum_{i=1}^n X_i +\sum_{j=1}^m Y_j\right) \hspace{0.2cm} \text{and} \hspace{0.2cm} \frac{\pl \l_n(\theta)}{\pl \theta} = \frac{n+m}{\theta} - \left(\sum_{i=1}^n X_i +\sum_{j=1}^n Y_j \right)
+\]
+
+where we can also easily see that the MLE is given by 
+\[
+\hat\theta_{MLE,\theta=\mu} = \frac{n+m}{\sum_{i=1}^n X_i +\sum_{j=1}^m Y_j}
+\]
+
+Now, using LRT, the likelihood ratio is given by
+\begin{align*}
+\hat\lambda_n &= \frac{L_n(\hat\theta_{MLE,\mathcal{H}_0},\hat\mu_{MLE,\mathcal{H}_0})}{L_n(\hat\theta_{MLE,\Theta},\hat\mu_{MLE,\Theta})}
+= \frac{\left( \frac{m+n}{\sum X_i +\sum Y_j} \right)^{n+m}}{\left( \frac{n}{\sum X_i}\right)^n \left( \frac{m}{\sum Y_j}\right)^m}
+\end{align*}
+
+Let $\displaystyle{T = \frac{\sum X_i}{\sum X_i + \sum Y_j}}$, then it is easy to see that 
+\[
+\hat\lambda_n = \frac{(m+n)^{m+n}}{n^n \cdot m^m} T^n (1-T)^m.
+\]
+
+Hence the critical region takes the form
+\[
+\mathcal{R} = \{ T<a\} \bigcup \{ T> b\}.
+\]
+
+Also, we know that the rejection region takes the form (under regularity conditions)
+\[
+\mathcal{R} := \left\{ -2\log\hat\lambda_n \geq \chi_{\alpha,d}^2 \right\}
+\]
+
+where $\alpha$ is the significance level, and here $d =2$ since the parameter is now $2$ dimensional.\\
+
+
+
+
+\newpage
+
+\subsection{Two Betas!}
+Now, consider two mutually independent random samples, where $X_1,\cdots,X_n \sim Beta(\mu,1)$ and $Y_1,\cdots,Y_m \sim Beta(\theta,1)$, where $\mu,\theta \in \mathbb{N}$. Again we are interested in the test $\mathcal{H}_0 : \mu = \theta$ and $\mathcal{H}_1 : \mu \neq \theta$, and find its critical region.\\
+
+
+\textbf{Solution: }\\
+
+Firstly, we derive the joint pdf, given by
+\begin{align*}
+f(\vec x,\vec y) &= \left( \frac{\Gamma(\mu+1)}{\Gamma(\mu)}\right)^n \left( \prod_{i=1}^n x_i \right)^{\mu-1} \cdot \left( \frac{\Gamma(\theta+1)}{\Gamma(\theta)} \right)^m \left( \prod_{j=1}^m y_j \right)^{\theta-1}\\
+&= \mu^n \left( \prod_{i=1}^n x_i \right)^{\mu-1}\cdot \theta^m \left( \prod_{j=1}^m y_j \right)^{\theta-1}
+\end{align*}
+
+where the log-likelihood function is given by
+\[
+\l_n(\mu,\theta) = n\log\mu +(\mu-1) \log\left( \prod_{i=1}^n x_i \right) +m\log\theta +(\theta-1)\log\left(\prod_{j=1}^m y_j \right)
+\]
+
+Hence, it is easy to see that the MLE for $\mu,\theta$ are given by
+\[
+\hat\mu_{MLE} = -\frac{n}{\log \prod x_i} \hspace{1cm} \hat\theta_{MLE} = -\frac{m}{\log \prod y_j}
+\]
+
+
+Now under the condition $\mathcal{H}_0 : \theta=\mu$, the log-likelihood is now
+\[
+\l_n(\theta) = (n+m)\log\theta + (\mu-1)\left( \log\prod x_i + \log\prod y_j \right)
+\]
+
+Hence it is also easy to see that the MLE is
+\[
+\hat\mu_{MLE,\mathcal{H}_0} = \hat\theta_{MLE,\mathcal{H}_0} = -\frac{n+m}{\log\prod x_i + \log\prod y_j}
+\]
+
+Now the LRT is defined as
+\[
+\hat\lambda_n = \frac{L_n(\hat\mu_{MLE,\mathcal{H}_0}, \hat\theta_{MLE,\mathcal{H}_0})}{L_n(\hat\mu_{MLE,\Theta},\hat\theta_{MLE,\Theta})} 
+\]
+
+Now, let $\hat\mu, \hat\theta$ to denote the MLE over the entire sample space $\Theta$ and $\hat\mu_0,\hat\theta_0$ denote the MLE over $\mathcal{H}_0$, we have
+\[
+\hat\lambda_n = \frac{\hat\theta_0^{m+n} (\prod x_i )^{\hat\theta_0-1} (\prod y_j)^{\hat\theta_0-1}}{\hat\mu^n \hat\theta^m (\prod x_i)^{\hat\mu-1} (\prod y_j)^{\hat\theta-1}} = \left( \frac{\hat\theta_0}{\hat\theta}\right)^m\cdot\left(\frac{\hat\theta_0}{\hat\mu}\right)^n \cdot \left( \prod_{i=1}^n x_i \right)^{\hat\theta_0 - \hat\mu} \cdot \left( \prod_{j=1}^m y_j \right)^{\hat\theta_0 - \hat\theta}
+\]
+
+by plugging in the corresponding values, we can easily conclude that (the last two terms simplify to $1$):
+\[
+\hat\lambda_n = \left( \frac{n+m}{m} \right)^m \cdot\left( \frac{n+m}{n}\right)^n \cdot( 1 - T)^m \cdot T^n
+\]
+
+where $\displaystyle{T = \frac{\sum \log x_i}{\sum \log x_i + \sum \log y_j}}$. The critical region can be obtained by solving $\hat\lambda_n < C$ for some $C \in [0,1]$.\\
+
+
+\textbf{Remark: }
+Now note that $X_1,\cdots,X_n \sim Beta(\mu,1)$, hence it is easy to see that $-\log X_i \sim Exponential(\mu)$ which has a pdf $\mu e^{-\mu x}$, similarly $-\log Y_j \sim Exponential(\theta)$. Using moment generating technique, we can also see that $-\sum \log X_i \sim Gamma(n,\mu) $ and $-\sum \log Y_j \sim Gamma(m,\theta)$, and \textbf{Basu's Theorem} tells us
+\[
+T = \frac{\sum \log X_i}{\sum \log X_i + \log Y_j} \sim Beta(n,m).
+\]
+
+
+\newpage
+\subsection{Derivative Comes Again!}
+
+Let $X_1,\cdots,X_n$ be a random sample from a distribution with pdf $f(x,\theta) = \theta x^{\theta-1}$ for $0 \leq x \leq 1$, and $\theta>0$ is the unknown parameter.\\
+
+(\romannumeral 1) Assume we wish to test $\mathcal{H}_0 : \theta=\theta_0$ v.s $\mathcal{H}_1:\theta=\theta_1$ where $0<\theta_0<\theta_1$, use the NP lemma, show that the rejection region of the UMP test of level $\alpha$ takes the form
+\[
+ \sum_{i=1}^n \log X_i >k
+\]
+
+for some $k$.\\
+
+(\romannumeral 2) Get an expression of the value $k$ in (\romannumeral 1), under significance level $\alpha$.\\
+
+(\romannumeral 3) Now, we wish to test $\mathcal{H}_0 : \theta=\theta_0$ v.s $\mathcal{H}_1:\theta\neq\theta_0$. Obtain a test statistic and get an approximate rejection region at $\alpha=0.05$. Assume $n$ is large.\\
+
+\textbf{Solution: }\\
+
+(\romannumeral 1)\\
+
+We use NP lemma to construct the ratio of the joint pdf:
+\[
+\frac{p(\vec x,\theta_1)}{p(\vec x,\theta_0)}=\frac{\displaystyle{\theta_1^n \cdot\prod_{i=1}^n} x_i^{\theta_1-1}}{\displaystyle{\theta_0^n \cdot \prod_{i=1}^n x_i^{\theta_0-1}}} =\left( \frac{\theta_1}{\theta_0}\right)^n \cdot \prod_{i=1}^n x_i^{\theta_1-\theta_0}
+\]
+
+We know that the rejection region takes the form $\displaystyle{\frac{p(\vec x,\theta_1)}{p(\vec x,\theta_0)}>k}$ for some $k$. We take the logarithm of the expression above, and move the constant term to the other side of the equation, we will get
+\[
+\sum_{i=1}^n \log X_i > k^*
+\]
+for some constant $k^*$.\\
+
+(\romannumeral 2)\\
+
+Note that $\log X_i<0$, so we aim to investigate the distribution of $Y_i = -\log X_i$. Note that
+\[
+P(-\log X_i \leq y) =  P(X_i \geq e^{-y}) = \int_{e^{-y}}^1 \theta x^{\theta-1} dx
+\]
+
+then the pdf of $Y_i$ takes the form
+\[
+f_{Y_i}(y) = \frac{d}{dy} \int_{e^{-y}}^1 \theta x^{\theta-1}dx=-\frac{d}{dy} \int_1^{e^{-y}}\theta x^{\theta-1} dx = - \theta (e^{-y})^{\theta-1} \cdot (-e^{-y}) = \theta e^{-\theta y}.
+\]
+
+Hence we claim that $Y_i = -\log X_i \sim Exponential(\theta)$, and then we can easily see that $-\sum_{i=1}^n\log X_i = \sum_{i=1}^n Y_i \sim Gamma(n,\theta)$. So back to the rejection region in (\romannumeral 1), we have
+\[
+P\left( \sum_{i=1}^n \log X_i > k^* \right) = P\left( -k^* < -\sum_{i=1}^n \log X_i \right) = 1-\alpha
+\]
+
+Let $Y \sim Gamma(n,\theta)$, then we know $P(Y>-k^*) = 1-\alpha$, and recall the pdf of a Gamma distribution, we solve
+\[
+\int_{-k^*}^\infty \frac{\theta^n}{\Gamma(n)}x^{n-1}e^{-\theta x} dx = 1-\alpha
+\]
+
+where only $-k^*$ is unknown, so using a Gamma table we may compute the exact numerical value based on different $\alpha$.\\
+
+(\romannumeral 3)\\
+
+To use the LR statistic, we first find the MLE of $\theta$: Note that
+\[
+\l_n(\theta) = n \log\theta + (\theta-1) \log \prod x_i\hspace{0.2cm},\text{and} \hspace{0.2cm} \frac{\pl \l_n(\theta)}{\pl \theta} = \frac{n}{\theta}+\log \prod x_i
+\]
+
+and it can easily shown that the MLE of $\theta$ is given by
+\[
+\hat\theta_{MLE} = -\frac{n}{\log \prod x_i}.
+\]
+
+Then, we use the $\chi^2$ approximation to find the rejection region. We have the approximate
+\begin{align*}
+\mathcal{R} &= \Big\{ \vec x\in \mathcal{X} : -2\log[\lambda_n(\vec X)] \geq \chi_{d,\alpha}^2 \Big\}\\
+&=\left\{ -2\log\left[ \frac{L_n(\theta_0,\vec x)}{L_n(\hat\theta_{MLE},\vec x)} \right] \geq \chi_{d,\alpha}^2 \right\}\\
+&=\left\{ -2\log\left[ \frac{\theta_0^n \prod x_i^{\theta_0-1}}{\hat\theta^n \prod x_i^{\hat\theta-1}}\right] \geq \chi_{d,\alpha}^2\right\}\\
+&=\left\{ -2\log \theta_0^n \prod x_i^{\theta_0-1} + 2\log \hat\theta_n^n \prod x_i^{\hat\theta-1} \geq \chi_{d,\alpha}^2\right\}
+\end{align*}
+
+In this example, $\alpha=0.05,d=1$, so we find $\chi^2_{1,0.05} = 3.841$. That is, we will reject $\mathcal{H}_0$ if
+\[
+-2n \log\theta_0 -2(\theta_0-1)\log \prod x_i+2n\log\hat\theta +2(\hat\theta-1)\log\prod x_i \geq 3.841
+\]
+
+where $\hat\theta$ is the MLE of $\theta$.\\
+
+
+\newpage
+\section{Solved Extra Exercises in Confidence Interval}

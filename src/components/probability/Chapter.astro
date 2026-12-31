@@ -1,8 +1,8 @@
 ---
-const {index, title, slug, total, previous, next} = Astro.props;
+const {home, index, title, slug, total, previous, next} = Astro.props;
 ---
 <div class="measure-notes academic-text not-prose" data-series={slug} id="chapter">
-<a class="series" href={"/notes/probability2/#"+slug}>{title} · {index === "Exercises" ? index : index + " / " + total}</a>
+<a class="series" href={home ?? ("/notes/probability2/#"+slug)}>{title} · {index === "Exercises" ? index : index + " / " + total}</a>
 <slot/>
 <nav id={next?.href.endsWith("-exercises/") ? "sec-" + next.href.split("-").at(-2) + "." + index + ".1" : undefined} aria-label="Chapter sections">
 {previous && <a href={previous.href}>← {previous.title}</a>}
@@ -61,6 +61,13 @@ const {index, title, slug, total, previous, next} = Astro.props;
 [data-series="law-of-large-numbers"] .statement, .measure-notes[data-series="law-of-large-numbers"] {--plum:#547616}
 [data-theme="dark"] .measure-notes[data-series="law-of-large-numbers"] {--plum:#b7dc71}
 .measure-notes .proof:has(>summary .unfinished)::after {display:none}
+.measure-notes .exercise {--ink:#28558D}
+.measure-notes[data-series="math357"] .statement, .measure-notes[data-series="math357"] {--plum:#18645e}
+[data-theme="dark"] .measure-notes[data-series="math357"] {--plum:#8dd9cd}
+.measure-notes[data-series="math357"] :is(h2,section) {scroll-margin-top:1rem}
+.measure-notes .contents {columns:2;column-gap:2rem;font-size:.95em}
+.measure-notes .contents li {break-inside:avoid;margin:0 0 .4em}
+@media(max-width:640px){.measure-notes .contents {columns:1}}
 </style>
 
 

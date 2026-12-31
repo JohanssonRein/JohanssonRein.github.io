@@ -44,9 +44,11 @@ const note = defineCollection({
 	schema: baseSchema.extend({
 		description: z.string().optional(),
     category: z.string().optional(),
-		publishDate: z.iso
-			.datetime({ offset: true }) // Ensures ISO 8601 format with offsets allowed (e.g. "2024-01-01T00:00:00Z" and "2024-01-01T00:00:00+02:00")
-			.transform((val) => new Date(val)),
+		publishDate: z.union([
+			z.iso.datetime({ offset: true }),
+			// Noon UTC keeps a date-only entry on the same day in Vancouver.
+			z.iso.date().transform((day) => day + "T12:00:00Z"),
+		]).transform((val) => new Date(val)),
 	}),
 });
 

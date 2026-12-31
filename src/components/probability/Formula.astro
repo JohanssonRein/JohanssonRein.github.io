@@ -1,7 +1,7 @@
 ---
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
-const {tex, display=false} = Astro.props;
+const {profile, tex, display=false} = Astro.props;
 const macros = Object.fromEntries([..."BCDFGHLMST"].map(c=>["\\"+c,"\\mathcal{"+c+"}"]));
 Object.assign(macros, {
   "\\E":"\\mathbb{E}", "\\Cov":"\\mathbb{C}\\mathbf{ov}", "\\Var":"\\mathbb{V}\\mathbf{ar}", "\\V":"\\Vert",
@@ -9,6 +9,10 @@ Object.assign(macros, {
   "\\Leb":"\\text{Leb}", "\\pl":"\\partial", "\\subset":"\\subseteq", "\\supset":"\\supseteq",
   "\\phi":"\\varphi", "\\epsilon":"\\varepsilon", "\\hat":"\\widehat", "\\tilde":"\\widetilde"
 });
-const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#eq-\d+\.\d+$/.test(ctx.url),macros,throwOnError:true});
+const statistics = {
+  "\\vec":"\\boldsymbol{#1}", "\\deriv":"\\mathrm{d}", "\\ind":"\\perp\\!\\!\\!\\!\\perp",
+  "\\pl":"\\partial", "\\l":"\\ell", "\\E":"\\mathbb{E}", "\\L":"\\mathcal{L}", "\\H":"\\mathcal{H}"
+};
+const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#eq-\d+\.\d+$/.test(ctx.url),macros:profile==="math357" ? statistics : macros,throwOnError:true});
 ---
 <span class={display ? 'display-formula' : 'inline-formula'} set:html={html} />
