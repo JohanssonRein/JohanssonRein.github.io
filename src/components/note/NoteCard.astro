@@ -1,48 +1,58 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { Icon } from "astro-icon/components";
 
 interface Props { note: CollectionEntry<"note"> }
 const { note } = Astro.props;
-const pdf = note.body?.match(/\]\((\/notes\/[^)]+\.pdf)\)/i)?.[1];
-// Use the author's opening sentence, skipping cover images and update notices.
-const opening = note.body?.split(/\r?\n/)
-	.map(line => line.trim())
-	.find(line => line && !/^(?:!\[|\*?Latest update:|#|<!--|A PDF copy)/i.test(line));
-const intro = opening?.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-	.split(/(?<=[.!?])\s+/)[0] || note.data.description;
-const date = note.data.publishDate;
-const formatted = new Intl.DateTimeFormat("en-GB", {
-	day: "numeric", month: "short", year: "numeric", timeZone:"America/Vancouver",
-}).format(date);
+const body = note.body ?? "";
+const pdf = body.match(/\]\((\/notes\/[^)]+\.pdf)\)/i)?.[1];
+const href = "/notes/" + note.id + "/";
+const code = body.match(/\b(?:MATH|STAT) \d{3}(?:-[A-Z])?\b/)?.[0];
+const institution = body.includes("University of British Columbia") ? "UBC"
+	: body.includes("McGill University") ? "McGill" : "";
+const types: Record<string, string> = {
+	classification: "Research",
+	survivalanalysis: "Research",
+	surveysamplling: "Reading course",
+	linearalg: "Textbook · Chinese",
+};
+const label = code || types[note.id] || "Notes";
+const affiliation = note.id === "linearalg" ? "" : institution;
 ---
 <article>
-	<h3><a href={"/notes/" + note.id + "/"}>{note.data.title}</a></h3>
-	<p>{intro}</p>
-	<div class="meta">
-		<time datetime={date.toISOString()}>{formatted}</time>
-		{pdf && <a href={pdf} aria-label={note.data.title + " PDF"}>
-			<Icon name="mdi:file-pdf-box" aria-hidden="true" width="20" height="20" />PDF
-		</a>}
+	<div class="label">{[label, affiliation].filter(Boolean).join(" · ")}</div>
+	<h3><a href={href}>{note.data.title}</a></h3>
+	<p>{note.data.description}</p>
+	<div class="links">
+		<a href={href} aria-label={"View notes for " + note.data.title}>View notes <span aria-hidden="true">↗</span></a>
+		{pdf && <a href={pdf} aria-label={note.data.title + " PDF"}>PDF <span aria-hidden="true">↗</span></a>}
 	</div>
 </article>
 <style>
 	article {
-		--line:var(--ink); --fill:var(--tint); --header-white:40%;
-		position:relative; display:flex; flex-direction:column; height:100%;
-		border:1px solid color-mix(in srgb,var(--line) 20%,var(--fill)); border-radius:8px;
-		background:color-mix(in srgb,var(--fill) 23%,var(--color-global-bg));
-		color:var(--line);
+		--accent:var(--ink);
+		--surface:color-mix(in srgb, var(--tint) 15%, #fffefa);
+		position:relative;
+		display:flex;
+		flex-direction:column;
+		height:100%;
+		padding:21px 23px 18px;
+		background:var(--surface);
+		border:1px solid color-mix(in srgb, var(--accent) 20%, var(--surface));
+		border-radius:10px;
+		font:17px/1.42 Georgia,serif;
 	}
-	:global([data-theme="dark"]) article { --line:var(--tint); --fill:color-mix(in srgb,var(--ink) 48%,var(--color-global-bg)); --header-white:5%; }
-	h3 { background:color-mix(in srgb,var(--fill),white var(--header-white)); color:var(--line); border-radius:7px 7px 0 0;
-		padding:10px 14px; font-size:18px; line-height:1.25; font-weight:650; }
-	h3 a::after { content:""; position:absolute; inset:0; border-radius:5px; }
-	h3 a:focus-visible::after { outline:3px solid var(--color-global-text); outline-offset:3px; }
-	article:hover h3 a, .meta a:hover { text-decoration:underline; text-underline-offset:3px; }
-	p { flex:1; margin:0; padding:12px 14px 6px; font-size:17px; line-height:1.45; color:var(--color-global-text); }
-	.meta { display:flex; justify-content:space-between; align-items:center; padding:0 14px 4px;
-		font: 500 14px system-ui,sans-serif; }
-	time { color:var(--color-muted); }
-	.meta a { position:relative; display:flex; gap:4px; align-items:center; min-height:36px; font-weight:650; }
+	:global([data-theme="dark"]) article {
+		--accent:var(--tint);
+		--surface:color-mix(in srgb,var(--ink) 16%,var(--color-global-bg));
+	}
+	.label { color:var(--accent); font:700 16px/1.4 var(--font-mono,monospace); }
+	article h3 { font:600 20px/1.24 Georgia,serif; margin:6px 0; text-wrap:balance; }
+	h3 a::after { content:""; position:absolute; inset:0; border-radius:10px; }
+	h3 a:focus-visible::after { outline:2px solid var(--accent); outline-offset:3px; }
+	p { flex:1; margin:0 0 13px; }
+	.links { display:flex; gap:22px; color:var(--accent); }
+	.links a { position:relative; padding:4px 0; }
+	.links span { font:15px system-ui,sans-serif; }
+	.links a:hover, .links a:focus-visible { text-decoration:underline; text-underline-offset:4px; }
+	article:hover { border-color:var(--accent); }
 </style>
