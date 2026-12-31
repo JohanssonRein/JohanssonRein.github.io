@@ -1,92 +1,53 @@
 ---
-import TOC from "@/components/blog/TOC.astro";
-import { type CollectionEntry, getCollection } from "astro:content";
-import type { GetStaticPaths, Page } from "astro";
+import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import Note from "@/components/note/Note.astro";
-import Pagination from "@/components/Paginator.astro";
+import NoteCard from "@/components/note/NoteCard.astro";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
-export const getStaticPaths = (async ({ paginate }) => {
-	const MAX_NOTES_PER_PAGE = 10;
-	const allNotes = await getCollection("note");
-	return paginate(allNotes.sort(collectionDateSort), { pageSize: MAX_NOTES_PER_PAGE });
-}) satisfies GetStaticPaths;
-
-interface Props {
-	page: Page<CollectionEntry<"note">>;
-	uniqueTags: string[];
+export function getStaticPaths() {
+	return [{ params: { page: undefined } }, { params: { page: "2" } }];
 }
 
-const { page } = Astro.props;
+// Preserve the old paginated URL now that the entire catalogue fits here.
+if (Astro.params.page === "2") return Astro.redirect("/notes/#group-2");
 
-const notesByCategory = new Map<string, CollectionEntry<"note">[]>();
-
-for (const note of page.data) {
-  const category = note.data.category?.trim() || "Other";
-  const notes = notesByCategory.get(category) ?? [];
-  notes.push(note);
-  notesByCategory.set(category, notes);
-}
-
-const groups = Array.from(notesByCategory, ([name, notes], index) => ({
-  name,
-  notes,
-  id: `group-${index + 1}`,
-}));
-
-const headings = groups.map(({ name, id }) => ({
-  depth: 2,
-  slug: id,
-  text: name,
-}));
-
-const meta = {
-	description: "Read my collection of notes",
-	title: "Notes",
-};
-
-const paginationProps = {
-	...(page.url.prev && {
-		prevUrl: {
-			text: "← Previous Page",
-			url: page.url.prev,
-		},
-	}),
-	...(page.url.next && {
-		nextUrl: {
-			text: "Next Page →",
-			url: page.url.next,
-		},
-	}),
-};
+const notes = (await getCollection("note")).sort(collectionDateSort);
+const groups = Object.entries(Object.groupBy(notes, note => note.data.category?.trim() || "Other"))
+	.map(([name, entries], i) => ({ name, entries: entries ?? [], id: "group-" + (i + 1) }));
 ---
-
-<PageLayout meta={meta}>
-	<section>
-		<h1 class="title mb-12 flex items-center gap-3">
-			Notes <a class="text-accent" href="/notes/rss.xml" target="_blank">
-				<span class="sr-only">RSS feed</span>
-				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
-			</a>
-		</h1>
-		<div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-  {headings.length > 0 && <TOC headings={headings} />}
-
-  <div class="min-w-0 flex-1 space-y-12">
-    {groups.map(({ name, notes, id }) => (
-      <section aria-labelledby={id}>
-        <h2 id={id} class="title mb-6">{name}</h2>
-        <ul class="space-y-8 text-start">
-          {notes.map((note) => (
-            <li><Note note={note} as="h3" isPreview /></li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
-</div>
-		<Pagination {...paginationProps} />
-	</section>
+<PageLayout meta={{ title: "Notes", description: "Read my collection of notes" }}>
+	<div class="catalogue">
+		<div class="intro">
+			<h1 class="title flex items-center gap-3">
+				Notes
+				<a class="text-accent" href="/notes/rss.xml" aria-label="Notes RSS feed">
+					<Icon aria-hidden="true" class="h-6 w-6" name="mdi:rss" />
+				</a>
+			</h1>
+			<nav aria-label="Note categories">
+				{groups.map(({ name, id }) => <a href={"#" + id}>{name}</a>)}
+			</nav>
+		</div>
+		{groups.map(({ name, entries, id }) => (
+			<section aria-labelledby={id}>
+				<h2 id={id}>{name}</h2>
+				<ul role="list">
+					{entries.map(note => <li><NoteCard note={note} /></li>)}
+				</ul>
+			</section>
+		))}
+	</div>
 </PageLayout>
+<style>
+	.intro, nav, h2 { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
+	.intro { justify-content:space-between; }
+	nav { font: 500 15px system-ui,sans-serif; gap:20px; }
+	nav a { text-decoration:underline; text-underline-offset:4px; }
+	nav a:hover { color:var(--color-accent); }
+	h2 { margin:34px 0 16px; font-size:1.18rem; font-weight:650; scroll-margin-top:16px; }
+	h2::after { content:""; flex:1; height:1px; background:currentColor; opacity:.18; }
+	ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+	@media(max-width:900px){ ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
+	@media(max-width:560px){ ul {grid-template-columns:1fr} }
+</style>

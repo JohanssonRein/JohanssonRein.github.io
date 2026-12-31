@@ -1,0 +1,106 @@
+---
+interface Props { topic: string }
+const {topic} = Astro.props;
+const range = (n:number) => Array.from({length:n},(_,i)=>i);
+type Point = [number,number];
+const paths: {d:string; opacity:number; width:number}[]=[];
+const dots: {x:number; y:number; r:number; opacity:number}[]=[];
+function line(points:Point[], opacity=1, width=2) {
+	paths.push({d:"M"+points.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" "),opacity,width});
+}
+function plot(fn:(t:number)=>Point, opacity=1, width=2, steps=72) {
+	line(range(steps+1).map(i=>fn(i/steps)),opacity,width);
+}
+function dot(x:number,y:number,r=3,opacity=1){dots.push({x,y,r,opacity})}
+const {sin,cos,exp,PI}=Math;
+const tau=2*PI;
+let seed=3241;
+function random(){ seed=seed*16807%2147483647; return seed/2147483647; }
+switch(topic){
+	case "glm":
+		for(const i of range(40)) {
+			const t=random();
+			dot(20+240*t,(random()<1/(1+exp(10-20*t))?14:80)+random()*7-3,2.6,.45);
+		}
+		plot(t=>[20+240*t,80-66/(1+exp(8-16*t))],1,3);
+		break;
+	case "prob1":
+		for(const i of range(23)){
+			const x=19+11*i;
+			line([[x,84],[x,84-68*exp(-(((x-140)/49)**2))]],.34,8);
+		}
+		plot(t=>[12+256*t,80-71*exp(-(((t-.5)*5)**2))],1,2.6);
+		break;
+	case "probability2":
+		for(const i of range(14)){
+			let y=47;
+			plot(t=>[14+248*t, y+=t?(random()-.5)*8+.05*(47-y)+(i-7)*.15:0],i===13?1:.42,i===13?2.5:1.3,84);
+		}
+		break;
+	case "regression":
+		for(const i of range(40)){
+			const x=24+random()*231;
+			dot(x,79-x*.23+(random()-.5)*31,2.7,.55);
+		}
+		line([[16,75],[264,18]],1,2.8);
+		break;
+	case "classification":
+		plot(t=>[140+23*cos(PI*t),6+84*t],1,2.5);
+		for(const i of range(68)){
+			const t=random(),x=140+23*cos(PI*t)+(i%2?1:-1)*(9+random()*90);
+			dot(x,9+78*t,3,i%2?1:.33);
+		}
+		break;
+	case "statstheory":
+		for(const i of range(7)){
+			const x=86+18*i+(random()-.5)*60,y=12+i*12,w=28+random()*41;
+			line([[x-w,y],[x+w,y]],.65,2); dot(x,y,3.8);
+		}
+		line([[140,4],[140,92]],.5,1.5);
+		break;
+	case "surveysamplling":
+		for(const i of range(84)) dot(23+(i%14)*18,13+14*Math.floor(i/14),random()<.24?5:2.6,random()<.35?1:.35);
+		break;
+	case "survivalanalysis":
+		for(const i of range(3)){
+			let y=10;
+			const points:Point[]=[[18,y]];
+			for(const j of range(16)){
+				const x=24+14*j+random()*10;
+				points.push([x,y],[x,y+=(1+random()*4)*(.7+.32*i)]);
+			}
+			points.push([262,y]); line(points,.4+i*.3,2.4);
+		}
+		break;
+	case "complex":
+		for(const i of range(20)) plot(t=>[140+(11+105*t)*cos(t*2.9+i*tau/20),48+(4+39*t)*sin(t*2.9+i*tau/20)],.75,1.6);
+		break;
+	case "ode":
+		for(const i of range(9)) plot(t=>[140+113*t*cos(7*t+i*tau/9),48+41*t*sin(7*t+i*tau/9)],.86,1.8);
+		break;
+	case "pde":
+		for(const i of range(15)) plot(t=>[16+222*t+2*i,33+2.25*i+24*sin(t*tau*1.5+i*.21)*sin(PI*t)],.32+i*.045,1.5);
+		break;
+	case "linearalg":
+		for(const i of range(7)){
+			line([[22+28*i,83],[87+28*i,13]],.55,1.4);
+			line([[22+i*65/6,83-i*70/6],[190+i*65/6,83-i*70/6]],.55,1.4);
+		}
+		line([[106,83],[171,13],[170,24],[171,13],[159,14]],1,3);
+		break;
+	case "realanalysis":
+		for(const i of range(5)) plot(t=>[16+248*t,48+39*sin(t*tau*(i+1))/(i+1)],1-i*.15,2);
+		break;
+	default:
+		for(const i of range(6)) plot(t=>[18+244*t,48+37*sin((1+i)*PI*t)],.35+i*.11,1.7);
+}
+---
+<svg viewBox="0 0 280 96" aria-hidden="true" focusable="false">
+	<g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+		{paths.map(({d,opacity,width})=><path d={d} opacity={opacity} stroke-width={width}/>)}
+	</g>
+	{dots.map(({x,y,r,opacity})=><circle cx={x} cy={y} r={r} opacity={opacity} fill="currentColor"/>)}
+</svg>
+<style>
+	svg { display:block; width:100%; height:94px; margin:auto; padding:5px 8px 0; pointer-events:none; }
+</style>

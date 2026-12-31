@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Illustration from "./NoteIllustration.astro";
+
+interface Props { note: CollectionEntry<"note"> }
+const { note } = Astro.props;
+const colors: Record<string,string> = {
+	glm:"#08756f", prob1:"#28558d", probability2:"#705393", regression:"#9d482a",
+	statstheory:"#386b49", classification:"#924469", surveysamplling:"#416182",
+	survivalanalysis:"#86601b", complex:"#554998", functional:"#246779",
+	linearalg:"#94403e", ode:"#45692e", pde:"#285e9c", realanalysis:"#80547b",
+};
+const pdf = note.body?.match(/\]\((\/notes\/[^)]+\.pdf)\)/i)?.[1];
+const date = note.data.publishDate;
+const formatted = new Intl.DateTimeFormat("en-GB", {
+	day: "numeric", month: "short", year: "numeric", timeZone:"America/Vancouver",
+}).format(date);
+---
+<article style={{ "--ink": colors[note.id] ?? "#495d89" }}>
+	<h3><a href={"/notes/" + note.id + "/"}>{note.data.title}</a></h3>
+	<Illustration topic={note.id} />
+	<div class="meta">
+		<time datetime={date.toISOString()}>{formatted}</time>
+		{pdf && <a href={pdf} aria-label={note.data.title + " PDF"}>
+			<Icon name="mdi:file-pdf-box" aria-hidden="true" width="20" height="20" />PDF
+		</a>}
+	</div>
+</article>
+<style>
+	article {
+		--line:var(--ink);
+		position:relative; display:flex; flex-direction:column; height:100%;
+		border:1px solid var(--ink); border-radius:6px;
+		background:color-mix(in srgb,var(--ink) 6%,var(--color-global-bg));
+		color:var(--line);
+	}
+	:global([data-theme="dark"]) article { --line:color-mix(in srgb,var(--ink) 42%,white); }
+	h3 { background:var(--ink); color:white; border-radius:4px 4px 0 0;
+		padding:10px 14px; font-size:18px; line-height:1.25; font-weight:650; }
+	h3 a::after { content:""; position:absolute; inset:0; border-radius:5px; }
+	h3 a:focus-visible::after { outline:3px solid var(--color-global-text); outline-offset:3px; }
+	article:hover h3 a, .meta a:hover { text-decoration:underline; text-underline-offset:3px; }
+	.meta { display:flex; justify-content:space-between; align-items:center; padding:0 14px 4px;
+		font: 500 14px system-ui,sans-serif; }
+	time { color:var(--color-muted); }
+	.meta a { position:relative; display:flex; gap:4px; align-items:center; min-height:36px; font-weight:650; }
+</style>
