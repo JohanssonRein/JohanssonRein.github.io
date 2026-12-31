@@ -13,8 +13,28 @@ export function getStaticPaths() {
 if (Astro.params.page === "2") return Astro.redirect("/notes/#group-2");
 
 const notes = (await getCollection("note")).sort(collectionDateSort);
-const groups = Object.entries(Object.groupBy(notes, note => note.data.category?.trim() || "Other"))
-	.map(([name, entries], i) => ({ name, entries: entries ?? [], id: "group-" + (i + 1) }));
+// Keep the original Statistics and Applied Mathematics anchor links.
+const topics = [
+	{ id: "probability", name: "Probability", tint: "#f9dfe8", ink: "#853953", courses: ["prob1", "probability2"] },
+	{ id: "group-1", name: "Statistics", tint: "#dcefe7", ink: "#275e50", courses: [] },
+	{ id: "analysis", name: "Analysis", tint: "#dcecfb", ink: "#2d557d", courses: ["realanalysis", "complex", "functional"] },
+	{ id: "group-2", name: "Applied Mathematics", tint: "#ebe5f7", ink: "#5f497e", courses: [] },
+];
+const byTopic = Object.groupBy(notes, note =>
+	topics.find(topic => topic.courses.includes(note.id))?.name || note.data.category?.trim() || "Other"
+);
+for (const name of Object.keys(byTopic)) {
+	if (!topics.some(topic => topic.name === name)) {
+		topics.push({ name, id: "group-" + (topics.length + 1), tint: "#eee9e0", ink: "#654f36", courses: [] });
+	}
+}
+const groups = topics.map(topic => {
+	const entries = byTopic[topic.name] ?? [];
+	if (topic.courses.length) {
+		entries.sort((a,b) => topic.courses.indexOf(a.id) - topic.courses.indexOf(b.id));
+	}
+	return { ...topic, entries };
+}).filter(topic => topic.entries.length);
 ---
 <PageLayout meta={{ title: "Notes", description: "Read my collection of notes" }}>
 	<div class="catalogue">
@@ -29,8 +49,8 @@ const groups = Object.entries(Object.groupBy(notes, note => note.data.category?.
 				{groups.map(({ name, id }) => <a href={"#" + id}>{name}</a>)}
 			</nav>
 		</div>
-		{groups.map(({ name, entries, id }) => (
-			<section aria-labelledby={id}>
+		{groups.map(({ name, entries, id, tint, ink }) => (
+			<section aria-labelledby={id} style={{ "--tint": tint, "--ink": ink }}>
 				<h2 id={id}>{name}</h2>
 				<ul role="list">
 					{entries.map(note => <li><NoteCard note={note} /></li>)}
@@ -42,12 +62,13 @@ const groups = Object.entries(Object.groupBy(notes, note => note.data.category?.
 <style>
 	.intro, nav, h2 { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
 	.intro { justify-content:space-between; }
-	nav { font: 500 15px system-ui,sans-serif; gap:20px; }
+	nav { font: 500 15px system-ui,sans-serif; gap:10px 20px; }
 	nav a { text-decoration:underline; text-underline-offset:4px; }
 	nav a:hover { color:var(--color-accent); }
-	h2 { margin:34px 0 16px; font-size:1.18rem; font-weight:650; scroll-margin-top:16px; }
+	h2 { margin:28px 0 12px; font-size:1.18rem; font-weight:650; scroll-margin-top:16px; }
 	h2::after { content:""; flex:1; height:1px; background:currentColor; opacity:.18; }
-	ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+	ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+	ul:has(> li:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 	@media(max-width:900px){ ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
-	@media(max-width:560px){ ul {grid-template-columns:1fr} }
+	@media(max-width:560px){ ul, ul:has(> li:nth-child(2):last-child) {grid-template-columns:1fr} }
 </style>
