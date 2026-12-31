@@ -83,8 +83,6 @@ for i,(name,body) in enumerate(sections(parts[0]),1):
     concepts.append(f'<h2 id="concept-{i}">{name}</h2>')
     chunks=re.split(r'\\begin\{tcolorbox\}(.*?)\\end\{tcolorbox\}',body,flags=re.S)
     concepts.append(render(chunks[0]))
-    if len(chunks)>1:
-        exercises.append(f'<h2 id="practice-{i}">{name}</h2>')
     for box,following in zip(chunks[1::2],chunks[2::2]):
         questions=re.findall(r'\\begin\{exercise\}(.*?)\\end\{exercise\}',box,re.S)
         assert questions and not re.sub(r'\\begin\{exercise\}.*?\\end\{exercise\}','',box,flags=re.S).strip()
@@ -104,25 +102,57 @@ for i,(name,body) in enumerate(sections(parts[0]),1):
         concepts.append(render(following))
 for k,(topic,body) in enumerate(zip(parts[1::2],parts[2::2]),1):
     if not body.strip(): continue
-    exercises.append(f'<h2 id="extra-{k}">Extra exercises in {topic.lower()}</h2>')
     for name,text in sections(body):
         q,_,answer=text.partition(r'\textbf{Solution')
         answer=re.sub(r'^\s*:\s*\}(?:\\\\)?','',answer)
         exercise(q,answer,name)
 
-pages=[('concepts','Summary of Concepts',concepts),('exercises','Solved Exercises',exercises)]
+# Keep each range contiguous so exercise references survive the split.
+topics = [
+    (8, 'sufficiency', 'Consistency, Efficiency and Sufficiency'),
+    (15, 'estimators', 'Unbiased and Bayesian Estimation'),
+    (23, 'intervals', 'Confidence Intervals'),
+    (33, 'testing', 'Hypothesis Testing'),
+    (40, 'estimation-methods', 'Point Estimation · Likelihood and Moments'),
+    (47, 'estimation-applications', 'Point Estimation · Further Applications'),
+    (51, 'likelihood-tests', 'Likelihood Ratio Tests'),
+]
+pages=[('concepts','Summary of Concepts',concepts)]
+routes={}
+first=1
+for last,slug,title in topics:
+    assert first<=last<=len(exercises)
+    pages.append((slug,title,exercises[first-1:last]))
+    for n in range(first,last+1):
+        routes[n]=f'/posts/math357-{slug}/#exercise-{n}'
+    first=last+1
+assert len(routes)==len(exercises), 'Update topic ranges for new exercises'
+
+def destination(m):
+    return routes[int(m[1])]
+
 for i,(slug,title,blocks) in enumerate(pages,1):
     links=[]
     for block in blocks:
         m=re.fullmatch('<h2 id="([^"]+)">(.+)</h2>',block)
         if m: links.append(f'<li><a href="#{m[1]}">{m[2]}</a></li>')
-    other,caption,_=pages[2-i]
-    nav='next' if i==1 else 'previous'
-    props=json.dumps(dict(title=caption,href='/posts/math357-'+other+'/'))
-    if i==2:
-        blocks.insert(0,'<p>Each exercise with a worked answer has a toggle below it. Questions without an answer are marked as practice.</p>')
+    if i==1:
+        contents='<ul class="contents">\n'+'\n'.join(links)+'\n</ul>'
+    else:
+        nums=[int(re.search('id="exercise-([0-9]+)"',block)[1]) for block in blocks]
+        jumps=' '.join(f'<a href="#exercise-{n}">{n}</a>' for n in nums)
+        contents=f'<div class="exercise-jumps" role="navigation" aria-label="Jump to exercise">Exercises {jumps}</div>'
+    nav=''
+    for attr,j in [('previous',i-2),('next',i)]:
+        if 0<=j<len(pages):
+            other,caption,_=pages[j]
+            props=json.dumps(dict(title=caption,href='/posts/math357-'+other+'/'))
+            nav+=f' {attr}={{{props}}}'
+    page_title='Part 1 · '+title if i==1 else f'{title} ({nums[0]}–{nums[-1]})'
+    page_title='MATH 357 · '+page_title
+    assert len(page_title)<=60, page_title
     page=f'''---
-title: "MATH 357 · Part {i} · {title}"
+title: "{page_title}"
 description: "Honors Statistics at McGill University · {title}"
 publishDate: "2026-12-31T12:00:00Z"
 lectureNote: true
@@ -132,14 +162,26 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="{i}" total="2" {nav}={{{props}}}>
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="{i}" total="{len(pages)}"{nav}>
 <p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
 
-<ul class="contents">
-{chr(10).join(links)}
-</ul>
+{contents}
 
 '''+'\n\n'.join(filter(None,blocks))+'\n\n</Chapter>\n'
+    page=re.sub(r'/posts/math357-exercises/#exercise-(\d+)',destination,page)
     page=page.replace('exercise <Formula profile="math357" tex={"26"} />','<a href="#exercise-26">exercise <Formula profile="math357" tex={"26"} /></a>')
     (out/f'math357-{slug}.mdx').write_text(page,encoding='utf8',newline='\n')
 print(counts,len(formulas))
+
+# Keep the old address usable, including saved links to individual questions.
+index=out.parent/'notes/stats.md'
+text=index.read_text(encoding='utf8')
+start=text.index('## Final review')
+end=text.index('A PDF copy',start)
+menu=['## Final review','','[Part 1 · Summary of Concepts](/posts/math357-concepts/)','','### Part 2 · Exercises by topic','']
+first=1
+for last,slug,title in topics:
+    menu.append(f'- [{title}](/posts/math357-{slug}/) · Exercises {first}–{last}')
+    first=last+1
+index.write_text(text[:start]+'\n'.join(menu)+'\n\n'+text[end:],encoding='utf8',newline='\n')
+(base/'routes.json').write_text(json.dumps(routes,indent=2)+'\n',encoding='utf8')

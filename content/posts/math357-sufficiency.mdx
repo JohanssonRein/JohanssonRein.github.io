@@ -1,0 +1,93 @@
+---
+title: "MATH 357 · Consistency, Efficiency and Sufficiency (1–8)"
+description: "Honors Statistics at McGill University · Consistency, Efficiency and Sufficiency"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="2" total="8" previous={{"title": "Summary of Concepts", "href": "/posts/math357-concepts/"}} next={{"title": "Unbiased and Bayesian Estimation", "href": "/posts/math357-estimators/"}}>
+<p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
+
+<div class="exercise-jumps" role="navigation" aria-label="Jump to exercise">Exercises <a href="#exercise-1">1</a> <a href="#exercise-2">2</a> <a href="#exercise-3">3</a> <a href="#exercise-4">4</a> <a href="#exercise-5">5</a> <a href="#exercise-6">6</a> <a href="#exercise-7">7</a> <a href="#exercise-8">8</a></div>
+
+<Statement kind="exercise" id="exercise-1">
+<span slot="title">Exercise 1</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform[0,\\theta]"} />, verify the consistency of the estimators <Formula profile="math357" tex={"T_1(\\vec X) = 2\\overline{X}_n, T_2(\\vec X) = \\frac{n+1}{n} X_{(n)}."} /> Which one is better? If the random sample is changed to <Formula profile="math357" tex={"N(\\mu,\\sigma^2)"} />, verify the consistency for <Formula profile="math357" tex={"\\overline{X}_n"} /> and <Formula profile="math357" tex={"S_n^2"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-2">
+<span slot="title">Exercise 2</span>
+
+<p>Consider our favourite random sample (apart from <Formula profile="math357" tex={"\\mathbf{GL}_3(\\mathbb{Z}/2\\mathbb{Z}"} />), is <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim f(x,\\theta) = e^{-(x-\\theta)}, x\\geq\\theta"} />, propose two different consistent estimator of <Formula profile="math357" tex={"\\theta"} />, one based on <Formula profile="math357" tex={"X_{(1)}"} />, one based on <Formula profile="math357" tex={"\\overline{X}_n"} />. Which one is better?</p>
+
+<p>In fact we have so many questions for this random sample in exercise 2! Like what is the sufficient statistic? Minimal sufficient statistic? UMVUE? MLE? Method of moment estimator?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-3">
+<span slot="title">Exercise 3</span>
+
+<p>Given the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(\\theta)"} />, what is the CRLB for all unbiased estimator of <Formula profile="math357" tex={"\\theta"} />? Can you find an estimator such that the variance is attained at CRLB?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-4">
+<span slot="title">Exercise 4</span>
+
+<p>Try to show that the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Poisson(\\lambda)"} /> is of exponential family, and indeed the sample mean <Formula profile="math357" tex={"\\overline{X}_n"} /> is the UMVUE of <Formula profile="math357" tex={"\\lambda"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-5">
+<span slot="title">Exercise 5</span>
+
+<p>Find a sufficient statistic for the given random samples: <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim Bernoulli(\\theta)"} />, and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim Uniform[0,\\theta]"} />, and <Formula profile="math357" tex={"Z_1,\\cdots,Z_l \\sim e^{-(x-\\theta)}, x \\geq\\theta"} />.</p>
+
+<p>Have you forgot the indicator function?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-6">
+<span slot="title">Exercise 6</span>
+
+<p>Now consider the normal family of random samples. If <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim N(\\mu,\\sigma^2)"} />, then what is a sufficient statistic of <Formula profile="math357" tex={"(\\mu,\\sigma^2)"} />? If I have two mutually independent random samples <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim N(\\mu_1,\\sigma^2)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim N(\\mu_2,\\sigma^2)"} />, then what is a sufficient statistic of <Formula profile="math357" tex={"(\\mu_1,\\mu_2,\\sigma^2)"} />?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-7">
+<span slot="title">Exercise 7</span>
+
+<p>Convince yourself, that for an exponential family, a sufficient statistic of <Formula profile="math357" tex={"\\theta"} /> can be <Formula profile="math357" tex={"\\displaystyle{T(\\vec X) = \\sum X_i}"} />. You will see later, that <Formula profile="math357" tex={"T(\\vec X)"} /> is also complete!</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-8">
+<span slot="title">Exercise 8</span>
+
+<p>Again, consider the random samples <Formula profile="math357" tex={"X_1,\\cdots,X_m \\sim Uniform[0,\\theta]"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_n \\sim N(\\mu,\\sigma^2)"} />. What are the minimal sufficient statistic for those two?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+</Chapter>

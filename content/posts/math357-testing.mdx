@@ -1,0 +1,215 @@
+---
+title: "MATH 357 · Hypothesis Testing (24–33)"
+description: "Honors Statistics at McGill University · Hypothesis Testing"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="5" total="8" previous={{"title": "Confidence Intervals", "href": "/posts/math357-intervals/"}} next={{"title": "Point Estimation \u00b7 Likelihood and Moments", "href": "/posts/math357-estimation-methods/"}}>
+<p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
+
+<div class="exercise-jumps" role="navigation" aria-label="Jump to exercise">Exercises <a href="#exercise-24">24</a> <a href="#exercise-25">25</a> <a href="#exercise-26">26</a> <a href="#exercise-27">27</a> <a href="#exercise-28">28</a> <a href="#exercise-29">29</a> <a href="#exercise-30">30</a> <a href="#exercise-31">31</a> <a href="#exercise-32">32</a> <a href="#exercise-33">33</a></div>
+
+<Statement kind="exercise" id="exercise-24">
+<span slot="title">Exercise 24</span>
+
+<p>Suppose we have a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim N(\\mu,1)"} />, and <Formula profile="math357" tex={"\\mu = \\{ 0,1\\}"} />. So we would like to test that <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = 0"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1: \\mu=1"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>To use NP lemma, we first construct the ratio:</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\frac{p(\\vec x, \\mu=1)}{p(\\vec x,\\mu=0)} = \\frac{\\left(\\frac{1}{\\sqrt{2\\pi}}\\right)^n \\exp \\left\\{ -\\frac{1}{2} \\sum(x_i-1)^2\\right\\}}{\\left(\\frac{1}{\\sqrt{2\\pi}}\\right)^n \\exp \\left\\{ -\\frac{1}{2} \\sum(x_i)^2\\right\\}} = e^{-\\frac{1}{2}\\sum(x_i-1)^2+\\frac{1}{2}\\sum x_i^2} = e^{n\\overline{X}_n - n/2}\\end{aligned}"} />
+
+<p>Then the NP lemma says that we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"\\displaystyle{\\frac{p(\\vec x,\\mu=1)}{p(\\vec x,\\mu=0)}} > k"} /> for some <Formula profile="math357" tex={"k"} />, so we solve for <Formula profile="math357" tex={"e^{n\\overline{X}_n - n/2}>k"} />, and we get <Formula profile="math357" tex={"\\overline{x}_n >k^* = \\frac{\\ln k}{n} +\\frac{1}{2}"} />, and this is the rejection region. Now given significance level <Formula profile="math357" tex={"\\alpha"} />, the type one error is given by</p>
+
+<Formula profile="math357" display tex={"P(\\text{Reject $\\mathcal{H}_0$ when it is true}) = P(\\overline{x}_n >k  \\big\\vert \\mu=0) = \\alpha."} />
+
+<p>Then we use the fact that <Formula profile="math357" tex={"\\displaystyle{\\overline{X}_n \\sim N\\left(0,\\frac{1}{n} \\right)}"} /> (the case when <Formula profile="math357" tex={"\\mathcal{H}_0"} /> is true), and we have</p>
+
+<Formula profile="math357" display tex={"P\\left(\\frac{\\sqrt{n} (\\overline{X}_n - 0)}{1} > \\sqrt{n} k^* \\right) = \\alpha"} />
+
+<p>and then we can refer to the normal table to solve for <Formula profile="math357" tex={"k^*"} />. The same idea applies for type two error, where in this case we have</p>
+
+<Formula profile="math357" display tex={"P(\\text{Not rejecting $\\mathcal{H}_0$ when it is false)} = P(\\overline{x}_n < k^* \\big\\vert \\mu=1)."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-25">
+<span slot="title">Exercise 25</span>
+
+<p>Atlantic bluefin tuna is the largest and most endangered of the tuna species; the concern is that this species has been overfished and that the mean weight has decreased. Suppose a random sample of 12 Atlantic blue fin tuna was obtained from commercial fishing boats and weighted. The sample is normally distributed with <Formula profile="math357" tex={"x_n = 535.7"} /> and <Formula profile="math357" tex={"s_n = 37.8"} />. Is there any evidence that the mean weight is less than <Formula profile="math357" tex={"550"} /> pounds? Use the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>A general approach is that, we always make null hypothesis to be simple, i.e it is equal to something. So <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu=550"} />. Also we want to see if its the weight has been reduced, so we make the alternative hypothesis to be <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu<550"} />. Then according to the table, here both <Formula profile="math357" tex={"\\mu,\\sigma"} /> unknown, we compute the value under the null hypothesis <Formula profile="math357" tex={"\\mathcal{H}_0"} /> first:</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x} - \\mu_0}{s/\\sqrt{12}} = \\frac{535.7-550}{37.8/\\sqrt{12}} = -1.310493468"} />
+
+<p>now, in order to reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under level <Formula profile="math357" tex={"\\alpha"} />, we need <Formula profile="math357" tex={"t < -t_{\\alpha, n-1}"} />, which according to the <Formula profile="math357" tex={"t"} />-table we have <Formula profile="math357" tex={"t_{0.05,11} = 1.796"} />, where we have <Formula profile="math357" tex={"-1.31049 > -1.796"} />, hence we do not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, so at significance level <Formula profile="math357" tex={"\\alpha=0.05"} />, we do not see any evidence that the mean weight is less than <Formula profile="math357" tex={"550"} /> pounds.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-26">
+<span slot="title">Exercise 26</span>
+
+<p>Despite a sophisticated recycling system, a water park informs the city water department of their need for 1 million liter of water per day. The city water department selected a random sample of <Formula profile="math357" tex={"n = 21"} /> days; the mean and sample standard deviation of the park?s water usage (in thousands of liter) were <Formula profile="math357" tex={"x_n = 927.43"} />, <Formula profile="math357" tex={"s_n = 154.45"} />. Assuming the usage is normally distributed, is there evidence to suggest the mean water usage is different from <Formula profile="math357" tex={"1"} /> million liter per day? Use the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have a similar case as the previous exercise: We're in a normal random sample with both <Formula profile="math357" tex={"\\mu"} />, <Formula profile="math357" tex={"\\sigma^2"} /> unknown. So let <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = 1000"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 := \\mu \\neq 1000"} />. So again we compute the value under <Formula profile="math357" tex={"\\mathcal{H}_0"} />, we have</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x} - \\mu_0}{s/\\sqrt{21}} = \\frac{927.43-1000}{154.45/\\sqrt{21}} = -2.153"} />
+
+<p>now in order to reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under level <Formula profile="math357" tex={"\\alpha"} />, we need <Formula profile="math357" tex={"|t| > t_{\\alpha/2.n-1}"} /> and from the <Formula profile="math357" tex={"t"} />-table we have <Formula profile="math357" tex={"t_{\\alpha/2 , n-1} = t_{0.025,20} = 2.086"} />, and since we do have <Formula profile="math357" tex={"|t| = 2.153 > 2.086"} />, we will hence reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> and in favor of <Formula profile="math357" tex={"\\mathcal{H}_1"} />, that is, there is evidence that the mean water usage is different from <Formula profile="math357" tex={"1"} /> million liter per day.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-27">
+<span slot="title">Exercise 27</span>
+
+<p>A study conducted by the Florida Game and Fish Commission aims at assessing the amounts of the DDT insecticide in the brain tissue of brown pelicans. Approximately Normal and independent samples of <Formula profile="math357" tex={"n = 10"} /> juveniles and <Formula profile="math357" tex={"m = 13"} /> nestlings gave (in parts per million), and</p>
+
+<Formula profile="math357" display tex={"\\overline{x}_n = 0.041 , s_n = 0.017 , \\overline{y}_m = 0.026 , s_\nm = 0.006."} />
+
+<p>Test whether the mean amounts of DDT in juveniles and nestlings are the same. Use the significance level <Formula profile="math357" tex={"\\sigma= 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this example, we have two mutually independent random samples, and we design <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu_1 -\\mu_2 = 0"} /> while <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu_1-\\mu_2 \\neq 0"} />, and in this two samples we have <Formula profile="math357" tex={"\\sigma_1^2=\\sigma_2^2"} /> unknown, so we first compute the value under the null hypothesis, which is</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x}_n - \\overline{y}_m - 0}{s_p \\cdot \\sqrt{\\frac{1}{n}+\\frac{1}{m}}} , s_p^2 = \\frac{(n-1)s_n^2+(m-1)s_m^2}{n+m-2}"} />
+
+<p>where we compute <Formula profile="math357" tex={"\\displaystyle{s_p = \\sqrt{\\frac{9\\times0.017^2 + 12\\times 0.006^2}{10+13-2}} = 0.012}"} />, and we have</p>
+
+<Formula profile="math357" display tex={"t = \\frac{0.041-0.026}{0.012\\times\\sqrt{\\frac{1}{10}+\\frac{1}{13}}} = 2.97178"} />
+
+<p>while we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"|t| >t_{\\alpha/2, n+m-2} = t_{0.025,21 } = 2.08"} />, which we see that clearly we should reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, meaning that the amount of DDT in juveniles and nestlings are not the same.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-28">
+<span slot="title">Exercise 28</span>
+
+<p>A company produces machine engine parts that are supposed to have a diameter variance no larger than <Formula profile="math357" tex={"0.0002"} />. A random sample of <Formula profile="math357" tex={"n = 10"} /> parts gave a sample variance of <Formula profile="math357" tex={"0.0003"} />. We wish to test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\sigma^2 = 0.0002"} />, <Formula profile="math357" tex={"\\mathcal{H}_1 : \\sigma^2 > 0.0002"} />. at the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />. Assume that the random sample is iid from <Formula profile="math357" tex={"N(\\mu, \\sigma^2)"} /> with both parameters unknown.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this example, we will first compute the value under the null hypothesis <Formula profile="math357" tex={"\\mathcal{H}_0"} />:</p>
+
+<Formula profile="math357" display tex={"\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} = \\frac{9\\times0.0003}{0.0002} = 13.5"} />
+
+<p>In this case we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if we have <Formula profile="math357" tex={"\\chi^2 > \\chi^2_{\\alpha,n-1} = \\chi^2_{0.05,9} = 16.918"} />, where we see that we do not satisfy this condition, and hence we will not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, and we conclude that at significance level <Formula profile="math357" tex={"\\alpha=0.05"} />, we do not have much information that <Formula profile="math357" tex={"\\sigma^2>0.0002"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-29">
+<span slot="title">Exercise 29</span>
+
+<p>An experimenter was convinced that the variability in his/her measuring equipment results in a standard deviation of <Formula profile="math357" tex={"2"} />; <Formula profile="math357" tex={"n = 16"} /> measurements yielded <Formula profile="math357" tex={"s^2\n = 6.1"} />. Do the data disagree with his/her claim? Use the significance level <Formula profile="math357" tex={"\\alpha = 0.05"} />. Assume the measurements are normally distributed with both mean and variance unknown.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In this example, we will test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\sigma^2 = 4"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1:\\sigma^2\\neq 4"} />. <em>Note that standard deviation is <Formula profile="math357" tex={"\\sigma"} />!!!</em>. In this normal sample with both mean and variance unknown, we first compute the value under the null hypothesis <Formula profile="math357" tex={"\\mathcal{H}_0"} />:</p>
+
+<Formula profile="math357" display tex={"\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} = \\frac{15\\times6.1}{4} = 22.875"} />
+
+<p>Under this condition we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"\\chi^2 > \\chi^2_{\\alpha/2,n-1}"} /> or <Formula profile="math357" tex={"\\chi^2 <\\chi^2_{1-\\alpha/2,n-1}"} />. Here we have <Formula profile="math357" tex={"\\alpha=0.05, n-1=15"} />, and <Formula profile="math357" tex={"\\chi_{0.025,15}^2 = 27.48839"} /> and <Formula profile="math357" tex={"\\chi_{0.975,15}^2=6.26214"} />, and we see that <Formula profile="math357" tex={"\\chi^2"} /> do not satisfy any of these two conditions, so we will not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, at significance level <Formula profile="math357" tex={"0.05"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-30">
+<span slot="title">Exercise 30</span>
+
+<p>A study published in <Formula profile="math357" tex={"2004"} /> in Current Allergy and Clinical Immunology concerns the allergy to the powder on latex gloves. Among other things, the exposure to the powder of <Formula profile="math357" tex={"n = 46"} /> hospital employees with diagnosed latex allergy was investigated. The number of latex gloves used per week by these sampled workers is summarized as <Formula profile="math357" tex={"\\overline{x}_n = 19.3"} /> , <Formula profile="math357" tex={"s_n = 11.9"} />. Is there evidence to conclude that the mean number of latex gloves used per week by hospital employees with latex allergy is more than <Formula profile="math357" tex={"15"} />? Use <Formula profile="math357" tex={"\\alpha = 0.01"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here since we have a large sample so we could use a normal approximation for this sample. We will test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = 15"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu>15"} />. We first compute the value under the null hypothesis:</p>
+
+<Formula profile="math357" display tex={"t = \\frac{\\overline{x} - \\mu_0}{s/\\sqrt{n}} = \\frac{19.3-15}{11.9/\\sqrt{46}} = 2.4507"} />
+
+<p>We will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"t > t_{\\alpha,n-1} = t_{0.01,45} = 2.326"} />, where we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under this case, at a significance level <Formula profile="math357" tex={"\\alpha=0.01"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-31">
+<span slot="title">Exercise 31</span>
+
+<p>A psychological study was conducted to compare the reaction times of men and women to a stimulus. Independent random samples of 50 men and 50 women were employed in the experiment. The results (in seconds) are summarized as <Formula profile="math357" tex={"\\overline{x}_m = 3.6 , s^2_m\n = 0.18"} /> , <Formula profile="math357" tex={"\\overline{x}_n = 3.8 , s^2_n\n = 0.14"} /> Is there evidence to suggest a difference between true mean reaction times for men and women? Use <Formula profile="math357" tex={"\\alpha= 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the hint</span><span class="hide-proof">Hide the hint</span></summary>
+
+<p>This one is similiar to the one in <a href="#exercise-26">exercise <Formula profile="math357" tex={"26"} /></a>.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-32">
+<span slot="title">Exercise 32</span>
+
+<p>A machine in a factory produces <Formula profile="math357" tex={"10\\%"} /> of defectives among a large lot of items that it produces in a day. A random sample of <Formula profile="math357" tex={"100"} /> items from the day?s production contains <Formula profile="math357" tex={"15"} /> defectives, and the supervisor says that the machine must be repaired. Is there evidence that the machine produces more than <Formula profile="math357" tex={"10\\%"} /> of defectives on average? Use <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have a Bernoulli random sample, and we test <Formula profile="math357" tex={"\\mathcal{H}_0 : p = 0.1"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1:p>0.1"} />. We first compute the value under the null hypothesis:</p>
+
+<Formula profile="math357" display tex={"z = \\frac{\\hat{p} - p_0}{\\sqrt{\\frac{p_0(1-p_0)}{n}}} = \\frac{0.15-0.1}{\\sqrt{0.1\\times 0.9 / 100}} = 1.66667"} />
+
+<p>and we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"z > z_{\\alpha} = z_{0.005} = 1.645"} />, which means we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> under significance level <Formula profile="math357" tex={"\\alpha=0.05"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-33">
+<span slot="title">Exercise 33</span>
+
+<p>Lipitor is a drug that is used to control cholesterol. In a randomized clinical trial, <Formula profile="math357" tex={"94"} /> subjects were treated with Lipitor and <Formula profile="math357" tex={"270"} /> independently selected subjects were given a placebo. Among <Formula profile="math357" tex={"94"} /> treated with Lipitor, <Formula profile="math357" tex={"7"} /> developed infections, while among <Formula profile="math357" tex={"270"} /> given a placebo, <Formula profile="math357" tex={"27"} /> developed infections. Is there a difference between the infection rates for the two drugs? Use <Formula profile="math357" tex={"\\alpha = 0.05"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Here, we have two Bernoulli random samples, let <Formula profile="math357" tex={"X_i"} /> be the sample treated with Lipitor and <Formula profile="math357" tex={"Y_j"} /> be the sample treated with placebo. We have <Formula profile="math357" tex={"X_1,\\cdots,X_{94} \\sim Bernoulli(\\theta_1)"} />, <Formula profile="math357" tex={"\\theta_1 = 0.074468"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_{270} \\sim Bernoulli(\\theta_2), \\theta_2 = 0.1"} />, we test <Formula profile="math357" tex={"\\mathcal{H}_0:\\mu_1-\\mu_2=0"} />, and <Formula profile="math357" tex={"\\mathcal{H}_1: \\mu_1-\\mu_2\\neq 0"} />. We first compute the value under the null hypothesis:</p>
+
+<Formula profile="math357" display tex={"z = \\frac{\\hat\\theta_1 - \\hat\\theta_2 }{\\sqrt{\\displaystyle{\\frac{\\hat{p}(1-\\hat{p})}{n_1} +\n\\frac{\\hat{p}(1-\\hat{p})}{n_2}}}}, \\hat{p} = \\frac{x_1+x_2}{n_1+n_2} = \\frac{7+27}{94+270}=0.09341"} />
+
+<p>and we get</p>
+
+<Formula profile="math357" display tex={"z = \\frac{0.074468-0.1}{\\displaystyle{\\sqrt{0.09341(1-0.09341)/94+0.09341(1-0.09341)/270}}} = -0.73262"} />
+
+<p>We will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if <Formula profile="math357" tex={"|z| > z_{\\alpha/2} = z_{0.025} = 1.96"} />, and hence we do not reject <Formula profile="math357" tex={"\\mathcal{H}_0"} />, under the significance level <Formula profile="math357" tex={"\\alpha=0.05"} />.</p>
+
+</details>
+
+</Chapter>

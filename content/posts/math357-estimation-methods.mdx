@@ -1,0 +1,409 @@
+---
+title: "MATH 357 · Point Estimation · Likelihood and Moments (34–40)"
+description: "Honors Statistics at McGill University · Point Estimation · Likelihood and Moments"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="6" total="8" previous={{"title": "Hypothesis Testing", "href": "/posts/math357-testing/"}} next={{"title": "Point Estimation \u00b7 Further Applications", "href": "/posts/math357-estimation-applications/"}}>
+<p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
+
+<div class="exercise-jumps" role="navigation" aria-label="Jump to exercise">Exercises <a href="#exercise-34">34</a> <a href="#exercise-35">35</a> <a href="#exercise-36">36</a> <a href="#exercise-37">37</a> <a href="#exercise-38">38</a> <a href="#exercise-39">39</a> <a href="#exercise-40">40</a></div>
+
+<Statement kind="exercise" id="exercise-34">
+<span slot="title">Exercise 34 | Does negative matter?</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim f"} /> where</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\theta x^{-2}, 0<\\theta\\leq x<\\infty."} />
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Find the MLE for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(iii) Find the Method of Moment estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>The joint pdf of this random sample is given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\prod_{i=1}^n \\theta x_i^{-2} \\chi\\{ x_i \\geq \\theta\\}"} />
+
+<p>where <Formula profile="math357" tex={"\\chi\\{ X_i \\geq \\theta\\}"} /> is the indicator function. Thus it can be simplified to</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\theta^n \\cdot\\left( \\prod_{i=1}^n x_i \\right)^{-2} \\cdot\\chi\\{ X_{(1)} \\geq \\theta \\}"} />
+
+<p>Then by Neyman-Fisher theorem, let</p>
+
+<Formula profile="math357" display tex={"g(T(\\vec X),\\theta) = \\theta^n \\cdot \\chi\\{ X_{(1)} \\geq \\theta\\} , h(\\vec x) = \\prod_{i=1}^n x_i^{-2}"} />
+
+<p>the sufficient statistics is <Formula profile="math357" tex={"T(\\vec X) = X_{(1)}"} />.</p>
+
+<p>(ii)</p>
+
+<p>The likelihood function is defined by</p>
+
+<Formula profile="math357" display tex={"L_n(\\theta) = \\theta^n \\prod_{i=1}^n x_i^{-2} \\cdot\\chi\\{ X_{(1)} \\geq \\theta\\}"} />
+
+<p>so we can see that if <Formula profile="math357" tex={"\\theta \\leq X_{(1)}"} />, the function is defined by <Formula profile="math357" tex={"L_n(\\theta) = K \\theta^n"} /> for some constant <Formula profile="math357" tex={"K"} /> which does not depend on <Formula profile="math357" tex={"\\theta"} />, also we can see at this time the likelihood function is increasing; when <Formula profile="math357" tex={"\\theta \\geq X_{(1)}"} />, because of the indicator function, the likelihood will drop to <Formula profile="math357" tex={"0"} />. So the likelihood is maximized at <Formula profile="math357" tex={"X_{(1)}"} />, and thus the MLE for <Formula profile="math357" tex={"\\theta"} /> is given by <Formula profile="math357" tex={"\\hat{\\theta} = X_{(1)}"} />.</p>
+
+<p>(iii)</p>
+
+<p>We solve for <Formula profile="math357" tex={"\\E X_i"} /> first, which is given by</p>
+
+<Formula profile="math357" display tex={"\\E X = \\int_{\\theta}^\\infty x\\theta x^{-2} dx = \\theta \\ln x \\Bigg|_{x=\\theta}^{x=\\infty}"} />
+
+<p>and we see that <Formula profile="math357" tex={"\\E X"} /> is unbounded, thus does not exist, and hence the method of moments estimator does not exist as well.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-35">
+<span slot="title">Exercise 35 | Break into Three!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> with parameter <Formula profile="math357" tex={"\\vec\\theta = (\\alpha,\\beta), \\alpha,\\beta>1"} /> with distribution</p>
+
+<Formula profile="math357" display tex={"P_{\\vec\\theta}(X_i \\leq x) = \\begin{cases} 0 & x<0 \\\\ (x/\\beta)^{\\alpha} & 0 \\leq x \\leq \\beta \\\\ 1 & x>\\beta \\end{cases}"} />
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"\\vec\\theta"} />.</p>
+
+<p>(ii) Find the MLE of <Formula profile="math357" tex={"\\vec\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We first differentiate <Formula profile="math357" tex={"P_{\\vec \\theta}"} /> to get the probability density function. By doing so we have</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\begin{cases} 0 & x<0 \\\\ \\alpha x^{\\alpha-1} \\beta^{-\\alpha} & 0 \\leq x \\leq \\beta \\\\ 0 & x>\\beta \\end{cases}"} />
+
+<p>Then the joint pdf is given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\prod_{i=1}^n \\alpha \\left( \\frac{x_i}{\\beta} \\right)^{\\alpha-1} \\cdot \\chi\\{ 0 \\leq x_i \\leq \\beta\\}"} />
+
+<p>where <Formula profile="math357" tex={"\\chi\\{ 0 \\leq x_i \\leq \\beta\\}"} /> is the indicator function. Furthermore we can write <Formula profile="math357" tex={"f(\\vec x,\\theta)"} /> as</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\theta) = \\prod_{i=1}^n \\alpha \\left( \\frac{x_i}{\\beta} \\right)^{\\alpha-1} \\cdot\\chi\\{ X_{(1)} \\geq 0\\} \\cdot \\chi\\{ X_{(n)} \\leq \\beta\\}"} />
+
+<p>so we let</p>
+
+<Formula profile="math357" display tex={"g(T(\\vec X),\\theta) = \\alpha^n \\cdot \\left(\\prod \\frac{ x_i}{\\beta}\\right)^{\\alpha-1} \\cdot\\chi\\{ X_{(n)} \\leq \\beta\\}, h(\\vec x) =\\chi\\{ X_{(1)} \\geq 0\\}"} />
+
+<p>then by Neyman-Fisher theorem, we claim that <Formula profile="math357" tex={"T(\\vec X) = (X_{(n)},\\prod X_i)"} /> is a sufficient statistics for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii)</p>
+
+<p>For <Formula profile="math357" tex={"\\beta"} />, we note that the likelihood function takes the form</p>
+
+<Formula profile="math357" display tex={"L_n(\\beta) =  K \\left( \\frac{1}{\\beta}\\right)^{\\alpha-1} \\cdot\\chi\\{ X_{(n)} \\leq \\beta\\}"} />
+
+<p>where <Formula profile="math357" tex={"K"} /> is a constant that does not depend on <Formula profile="math357" tex={"\\beta"} />, so we see that when <Formula profile="math357" tex={"\\beta \\leq X_{(n)}"} />, then <Formula profile="math357" tex={"\\chi\\{ X_{(n)} \\leq \\beta \\} = 0"} />, so the likelihood function is constant <Formula profile="math357" tex={"0"} />. When <Formula profile="math357" tex={"\\beta > X_{(n)}"} />, we see that since <Formula profile="math357" tex={"\\displaystyle{\\left(\\frac{1}{\\beta}\\right)^{\\alpha-1}}"} /> is decreasing, so it will attain its maximum at <Formula profile="math357" tex={"X_{(n)}"} />, and thus the MLE for <Formula profile="math357" tex={"\\beta"} /> is given by <Formula profile="math357" tex={"\\hat{\\beta} = X_{(n)}"} />.</p>
+
+<p>For <Formula profile="math357" tex={"\\alpha"} />, the likelihood function now takes the form</p>
+
+<Formula profile="math357" display tex={"L_n(\\alpha) = K\\prod_{i=1}^n \\alpha \\left( \\frac{x_i}{\\beta}\\right)^{\\alpha-1}"} />
+
+<p>for some constant that does not depend on <Formula profile="math357" tex={"\\alpha"} />. Then the <Formula profile="math357" tex={"\\log"} />-likelihood is given by</p>
+
+<Formula profile="math357" display tex={"\\ell_n(\\alpha) = n\\log \\alpha +(\\alpha-1) \\log \\prod x_i - n(\\alpha-1) \\log\\beta"} />
+
+<p>and we solve for</p>
+
+<Formula profile="math357" display tex={"\\frac{d \\ell_n(\\alpha)}{d\\alpha} = \\frac{n}{\\alpha} + \\log\\prod x_i -n\\log\\beta = 0"} />
+
+<p>we get</p>
+
+<Formula profile="math357" display tex={"\\hat\\alpha = \\frac{n}{-\\log\\prod x_i +n\\log\\beta}"} />
+
+<p>where we already computed that <Formula profile="math357" tex={"\\hat\\beta = X_{(n)}"} />, so we get</p>
+
+<Formula profile="math357" display tex={"\\hat\\alpha = \\frac{n}{-\\log\\prod_{i=1}^n x_i + n\\log x_{(n)}}."} />
+
+<p>By second derivative test, we find that</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2 \\ell_n(\\alpha)}{d\\alpha^2}\\Bigg|_{\\alpha = \\hat\\alpha} <0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat\\alpha"} /> is indeed the MLE of <Formula profile="math357" tex={"\\alpha"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-36">
+<span slot="title">Exercise 36 | I am Derivative!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> with pdf</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\theta x^{\\theta-1}, 0<x<1,\\theta>0"} />
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Find the CRLB of <Formula profile="math357" tex={"\\tau(\\theta) = \\theta"} />.</p>
+
+<p>(iii) Find the MLE of <Formula profile="math357" tex={"\\theta"} />, and show that the variance of MLE goes to <Formula profile="math357" tex={"0"} /> as <Formula profile="math357" tex={"n \\to \\infty"} />.</p>
+
+<p>(iv) Find the method of moment estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>The joint pdf can be written as</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}f(\\vec x,\\theta) &= \\prod_{i=1}^n \\theta x^{\\theta-1} \n= \\theta^n \\left(\\prod_{i=1}^n x_i \\right)^{\\theta - 1}\\end{aligned}"} />
+
+<p>so by Neyman-Fisher theorem, a sufficient statistics is given by</p>
+
+<Formula profile="math357" display tex={"T(\\vec X) = \\prod_{i=1}^n X_i."} />
+
+<p>(ii)</p>
+
+<p>Now we have</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\frac{d}{d\\theta}\\log f(\\vec x,\\theta) = \\frac{d}{d\\theta}\\left[ n\\log\\theta + (\\theta-1) \\log \\prod_{i=1}^n x_i \\right] = \\frac{n}{\\theta} + \\log \\prod_{i=1}^n x_i\\end{aligned}"} />
+
+<p>furthermore we take the second derivative, given by</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2}{d\\theta^2} \\log f(\\vec x,\\theta) = -\\frac{n}{\\theta^2}"} />
+
+<p>so the Fisher information is given by</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}(\\theta) = -\\E\\left[\\frac{d^2}{d\\theta^2} \\log f(\\vec x,\\theta) \\right] = -\\E\\left[-\\frac{n}{\\theta^2}\\right] = \\frac{n}{\\theta^2}."} />
+
+<p>Also we have <Formula profile="math357" tex={"[\\tau'(\\theta)]^2 = 1"} />, so the CRLB is given by</p>
+
+<Formula profile="math357" display tex={"CRLB = \\frac{[\\tau'(\\theta)]^2}{\\mathcal{I}(\\theta)} = \\frac{\\theta^2}{n}."} />
+
+<p>(iii)</p>
+
+<p>From (ii), we already know that</p>
+
+<Formula profile="math357" display tex={"\\frac{d}{d\\theta}\\ell_n(\\theta) = \\frac{n}{\\theta} + \\log\\prod_{I=1}^n x_i"} />
+
+<p>so by setting <Formula profile="math357" tex={"\\displaystyle{\\frac{d}{d\\theta}\\ell_n(\\theta) = 0}"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_n = -\\frac{n}{\\sum_{i=1}^n\\log  x_i},"} />
+
+<p>furthermore by second derivative test,we have</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2}{d\\theta^2}\\ell_n(\\theta) \\Bigg|_{\\theta = \\hat\\theta} <0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat\\theta"} /> is the MLE. Note that since <Formula profile="math357" tex={"X_i \\sim f = \\theta x^{\\theta-1}"} />, if we let <Formula profile="math357" tex={"Y_i = -\\log X_i"} />, then by the theorem of function of random variables, we have</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Y_i = g(X_i) &=  f(g^{-1}(Y_i))\\cdot \\Bigg\\vert \\frac{d}{dy} g^{-1}(Y_i) \\Bigg\\vert\\\\\n&=f(e^{-Y}) \\cdot\\Bigg\\vert \\frac{d}{dy} e^{-Y} \\Bigg\\vert\\\\\n&=\\theta e^{-\\theta Y}.\\end{aligned}"} />
+
+<p>Thus <Formula profile="math357" tex={"Y_i \\sim Exponential(\\theta)"} />, with pdf <Formula profile="math357" tex={"g(y) = \\theta e^{-\\theta y}"} />. Then using the property of an exponential distribution, we know that <Formula profile="math357" tex={"Y_1+\\cdots+Y_n \\sim Gamma(n,\\theta)"} />, so now the MLE is of the form <Formula profile="math357" tex={"\\hat\\theta = \\displaystyle{\\frac{n}{Y}}"} />, where <Formula profile="math357" tex={"Y \\sim Gamma(n,\\theta)"} />. Hence we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[ \\frac{n}{Y} \\right] = \\int_0^\\infty \\frac{n}{y} \\cdot \\frac{\\theta^n}{\\Gamma(n)} y^{n-1} e^{-\\theta y} dy = \\frac{n}{n-1}\\theta"} />
+
+<p>and similarly we can find</p>
+
+<Formula profile="math357" display tex={"Var\\left(\\frac{n}{Y}\\right) = \\int_0^\\infty \\frac{n^2}{y^2} \\cdot \\frac{\\theta^n}{\\Gamma(n)} y^{n-1} e^{-\\theta y} dy - \\left(\\E\\left[ \\frac{n}{Y}\\right] \\right)^2 = \\frac{n^2}{(n-1)^2(n-2)^2}\\theta^2."} />
+
+<p>Hence the variance of the MLE goes to <Formula profile="math357" tex={"0"} /> as <Formula profile="math357" tex={"n \\to \\infty"} />.</p>
+
+<p>(iv)</p>
+
+<p>We can see that</p>
+
+<Formula profile="math357" display tex={"\\E X = \\int_0^1 x \\theta x^{\\theta-1}dx = \\frac{\\theta}{\\theta+1}x^{\\theta+1}  \\Bigg|_{x=0}^{x=1} = \\frac{\\theta}{\\theta+1}."} />
+
+<p>Then we set</p>
+
+<Formula profile="math357" display tex={"\\frac{X_1+\\cdots+X_n}{n} \\equiv \\frac{\\theta}{\\theta+1}"} />
+
+<p>and we get the estimate to be</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta = \\frac{\\sum_{i=1}^n X_i}{n+\\sum_{i=1}^n X_i}."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-37">
+<span slot="title">Exercise 37 | Make it Positive!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> with pdf</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\frac{1}{2}e^{-|x-\\theta|}, x\\in\\mathbb{R},\\theta\\in\\mathbb{R}"} />
+
+<p>(i) Find the method of moments estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Find the MLE of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We first find the expected value for <Formula profile="math357" tex={"X_i"} />, given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\E X &= \\int_{-\\infty}^\\infty x \\frac{1}{2} e^{-|x-\\theta|}dx\\\\\n&= \\frac{1}{2}\\int_{-\\infty}^{\\theta}  xe^{x-\\theta}dx + \\frac{1}{2} \\int_{\\theta}^\\infty xe^{\\theta-x}dx\\\\\n&=\\frac{1}{2}\\left( xe^{x-\\theta} \\Bigg|_{-\\infty}^\\theta - \\int_{-\\infty}^\\theta e^{x-\\theta} dx\\right) + \\frac{1}{2}\\left(-xe^{\\theta-x} \\Bigg|_\\theta^\\infty - \\int_\\theta^\\infty -e^{\\theta-x} dx \\right)\\\\\n&= \\frac{1}{2} \\left( \\theta - e^{x-\\theta} \\Bigg|_{-\\infty}^\\theta + \\theta  - e^{\\theta-x}\\Bigg|_{\\theta}^\\infty\\right) = \\theta.\\end{aligned}"} />
+
+<p>So we set</p>
+
+<Formula profile="math357" display tex={"\\frac{X_1+\\cdots+X_n}{n} \\equiv \\theta"} />
+
+<p>and we get the method of moment estimator to be <Formula profile="math357" tex={"\\hat\\theta_n = \\overline{X}_n"} />.</p>
+
+<p>(ii)</p>
+
+<p>The likelihood function is given by</p>
+
+<Formula profile="math357" display tex={"L_n(\\theta) = \\prod_{i=1}^n \\frac{1}{2} e^{-|x_i - \\theta |} = \\left( \\frac{1}{2} \\right)^n \\prod_{i=1}^n e^{-|x_i - \\theta |}."} />
+
+<p>Now, we define the order statistics <Formula profile="math357" tex={"x_{(1)} \\leq x_{(2)} \\leq \\cdots \\leq x_{(n)}"} />, and then we know there exists integer <Formula profile="math357" tex={"1\\leq j \\leq n"} /> such that <Formula profile="math357" tex={"x_{(j)} \\leq \\theta"} /> and <Formula profile="math357" tex={"x_{(j+1)} \\geq \\theta"} />, so now we can simplify the likelihood function as</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}L_n(\\theta) &= \\left( \\frac{1}{2}\\right)^n \\left(\\prod_{x_{(i)} \\leq x_{(j)}} e^{-(\\theta-x_i)} \\right)\\cdot \\left(\\prod_{x_{(i)} \\geq x_{(j+1)}} e^{-(x_i-\\theta)} \\right)\\\\\n&=\\left( \\frac{1}{2}\\right)^n \\exp \\left\\{ \\sum_{x_{(i)} \\leq x_{(j)}} (x_i -\\theta)  + \\sum_{x_{(i)} \\geq x_{(j+1)}}( -x_i +\\theta)\\right\\}\\\\\n&=\\left( \\frac{1}{2}\\right)^n \\exp \\left\\{ (n-2j)\\theta + \\sum_{x_{(i)} \\leq x_{(j)}} x_i - \\sum_{x_(i) \\geq x_{(j+1)}} x_i\\right\\}\\end{aligned}"} />
+
+<p>Now we solve</p>
+
+<Formula profile="math357" display tex={"\\frac{d}{d\\theta}L_n(\\theta) = K\\exp \\left\\{ (n-2j)\\theta + \\sum_{x_{(i)} \\leq x_{(j)}} x_i - \\sum_{x_{(i)} \\geq x_{(j+1)}} x_i\\right\\} (n-2j) = 0"} />
+
+<p>where <Formula profile="math357" tex={"K"} /> is a positive constant that does not depend on <Formula profile="math357" tex={"\\theta"} />, and since the exponential is always positive, we have <Formula profile="math357" tex={"n = 2j"} />. When <Formula profile="math357" tex={"n"} /> is even, we have <Formula profile="math357" tex={"j = \\frac{n}{2}"} />, meaning <Formula profile="math357" tex={"X_{(\\frac{n}{2})}"} /> is the MLE, when <Formula profile="math357" tex={"n"} /> is odd, then we take the ``mid-point'', given by <Formula profile="math357" tex={"X_{(\\frac{n+1}{2})}"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-38">
+<span slot="title">Exercise 38 | I Look Scary!</span>
+
+<p>Suppose <Formula profile="math357" tex={"X"} /> has a pdf</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\left(\\frac{\\theta}{2}\\right)^{|x|} \\cdot (1-\\theta)^{1-|x|}, x=-1,0,1,0\\leq \\theta\\leq 1,"} />
+
+<p>Show that the estimator</p>
+
+<Formula profile="math357" display tex={"T(X) =\\begin{cases} 2 & x=1 \\\\ 0 &\\text{otherwise}\\end{cases},"} />
+
+<p>is an unbiased estimator of <Formula profile="math357" tex={"\\theta"} />, and find a better estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>In <Formula profile="math357" tex={"T(X)"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\E[T(X)] = 2\\times P(X=1) +0\\times P(X=0,-1) = 2\\times\\left(\\frac{\\theta}{2}\\right) =\\theta."} />
+
+<p>Hence <Formula profile="math357" tex={"T(X)"} /> is unbiased. Next we consider the MLE of <Formula profile="math357" tex={"\\theta"} />, when <Formula profile="math357" tex={"x=1,-1"} />, we have <Formula profile="math357" tex={"L(\\theta) = \\displaystyle{\\frac{\\theta}{2}}"} />, and we see that the likelihood function is increasing on <Formula profile="math357" tex={"[0,1]"} />, and hence the maximum likelihood is when <Formula profile="math357" tex={"\\theta = 1"} />, given by <Formula profile="math357" tex={"\\hat\\theta = 1"} />. When <Formula profile="math357" tex={"x=0"} />, we have the likelihood function is <Formula profile="math357" tex={"L(\\theta) = 1-\\theta"} />, and we see when <Formula profile="math357" tex={"\\theta = 0"} />, the likelihood function is maximized and hence <Formula profile="math357" tex={"\\hat\\theta = 0"} />, so the MLE is given by</p>
+
+<Formula profile="math357" display tex={"MLE(\\theta) = \\begin{cases} 1 & x=1 \\\\ 1 & x=-1 \\\\ 0 & x=0 \\end{cases}"} />
+
+<p>We can easily varify that the MLE is unbiased, since</p>
+
+<Formula profile="math357" display tex={"\\E[MLE(\\theta)] = 1\\times P(X=1) +1\\times P(X=-1) + 0\\times P(X=0) = \\frac{\\theta}{2}+\\frac{\\theta}{2}=\\theta."} />
+
+<p>The variance of the MLE is</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var[MLE(\\theta)] &=\\E[MLE^2(\\theta)] - \\theta^2\\\\\n&= 1^2\\times P(X=1)+1^2\\times P(X=-1) +0^2 \\times P(X=0) - \\theta^2\\\\\n&= \\theta-\\theta^2.\\end{aligned}"} />
+
+<p>Also</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var(T(X)) &= \\E[T^2(X)] - \\theta^2\\\\\n&= 4\\times P(X=1) +0\\times P(X=0) - \\theta^2\\\\\n&= 2\\theta - \\theta^2.\\end{aligned}"} />
+
+<p>When <Formula profile="math357" tex={"0\\leq \\theta \\leq 1"} />, we see that <Formula profile="math357" tex={"Var(MLE(\\theta)) \\leq Var(T(X))"} />, so the MLE is indeed a better estimator of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-39">
+<span slot="title">Exercise 39 | Am I Normal?</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"Y_1,\\cdots,Y_n"} /> where</p>
+
+<Formula profile="math357" display tex={"Y_i = \\beta x_i +\\epsilon_i"} />
+
+<p>where <Formula profile="math357" tex={"\\epsilon_i \\sim N(0,\\sigma^2)"} />. The parameters are <Formula profile="math357" tex={"\\beta"} /> and <Formula profile="math357" tex={"\\sigma^2"} />, and <Formula profile="math357" tex={"x_1,\\cdots,x_n"} /> are fixed constants.</p>
+
+<p>(i) Find a sufficient statistics for <Formula profile="math357" tex={"(\\beta,\\sigma^2)"} />.</p>
+
+<p>(ii) Find the MLE of <Formula profile="math357" tex={"\\beta"} />, and show the MLE is unbiased.</p>
+
+<p>(iii) Furthermore, let</p>
+
+<Formula profile="math357" display tex={"W_n = \\frac{\\sum Y_i}{\\sum x_i}, Z_n = \\frac{\\sum Y_i/x_i}{n}"} />
+
+<p>then show that both <Formula profile="math357" tex={"W_n,Z_n"} /> are unbiased, and compute both variances.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>First note that <Formula profile="math357" tex={"Y_i \\sim N(\\beta x_i , \\sigma^2)"} />, then the joint pdf of <Formula profile="math357" tex={"Y_i"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}f(\\vec Y,\\vec\\theta) &= \\prod_{i=1}^n \\left( \\frac{1}{\\sqrt{2\\pi}\\sigma} \\right)^n \\cdot e^{-\\frac{(y_i - \\beta x_i)^2}{2\\sigma^2}} = \\left(\\frac{1}{\\sqrt{2\\pi}\\sigma} \\right)^n \\cdot \\exp\\left\\{ -\\frac{1}{2\\sigma^2} \\sum_{i=1}^n (y_i - \\beta x_i)^2\\right\\}\\\\\n&=\\left(\\frac{1}{\\sqrt{2\\pi}\\sigma}\\right)^n \\cdot \\exp\\left\\{-\\frac{1}{2\\sigma^2} \\sum_{i=1}^n y_i^2 +\\frac{1}{\\sigma^2}\\sum \\beta x_i y_i - \\frac{1}{2\\sigma^2} \\sum_{i=1}^n \\beta^2 x_i^2\\right\\}\\end{aligned}"} />
+
+<p>where if we let <Formula profile="math357" tex={"T(\\vec Y) = \\displaystyle{\\left(  \\sum_{i=1}^n x_i Y_i,\\sum_{i=1}^n Y_i^2 \\right)}"} /> , then by Neyman-Fisher theorem, we know that <Formula profile="math357" tex={"T(\\vec Y)"} /> is a sufficient statistics for <Formula profile="math357" tex={"(\\beta,\\sigma^2)"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-40">
+<span slot="title">Exercise 40 | Multiplier!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(p)"} />, <Formula profile="math357" tex={"0<p<1"} />.</p>
+
+<p>(i) Show that the MLE of <Formula profile="math357" tex={"p"} /> attains the Cramér-Rao lower bound.</p>
+
+<p>(ii) For <Formula profile="math357" tex={"n \\geq 4"} />, find the UMVUE of <Formula profile="math357" tex={"\\tau(p) = p^4"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>First of all we find the MLE of <Formula profile="math357" tex={"p"} />: The likelihood function is defined as</p>
+
+<Formula profile="math357" display tex={"L_n(p)= \\prod_{i=1}^n p^{x_i}(1-p)^{1-x_i}"} />
+
+<p>so the <Formula profile="math357" tex={"\\log"} />-likelihood is</p>
+
+<Formula profile="math357" display tex={"\\ell_n(p) = n\\overline{x}_n \\log p + (n-n\\overline{x}_n)\\log(1-p)"} />
+
+<p>we take the derivative w.r.t <Formula profile="math357" tex={"p"} />:</p>
+
+<Formula profile="math357" display tex={"\\frac{d \\ell_n(p)}{dp} = \\frac{n\\overline{x}_n}{p} - \\frac{n-n\\overline{x}_n}{1-p}"} />
+
+<p>by solving <Formula profile="math357" tex={"\\displaystyle{\\frac{d \\ell_n(p)}{dp} = 0}"} />, we get <Formula profile="math357" tex={"\\hat p = \\overline{x}_n"} />, since furthermore</p>
+
+<Formula profile="math357" display tex={"\\frac{d^2\\ell_n(p)}{dp^2} \\Bigg|_{p=\\hat p} <0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat p = \\overline{x}_n"} /> is indeed the MLE. Note that</p>
+
+<Formula profile="math357" display tex={"\\frac{d\\ell_n(p)}{dp} = \\frac{n}{p(1-p)}(\\overline{x}_n - p)"} />
+
+<p>where we let <Formula profile="math357" tex={"\\displaystyle{a(p) = \\frac{n}{p(1-p)}, T(\\vec X) = \\overline{X}_n}"} />, with <Formula profile="math357" tex={"\\E[T(\\vec X)] = p"} /> unbiased, so by the theorem about CRLB, we claim that <Formula profile="math357" tex={"T(\\vec X)=\\overline{x}_n"} /> attains the CRLB.</p>
+
+<p>(ii)</p>
+
+<p>By independence, we can easily see that <Formula profile="math357" tex={"X_1X_2X_3X_4"} /> is an unbiased estimator for <Formula profile="math357" tex={"p^4"} />. Now since the joint pdf of the random sample is given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,p) = p^{n\\overline{x}_n}(1-p)^{n-n\\overline{x}_n} = \\left( \\frac{p}{1-p} \\right)^{n\\overline{x}_n} \\cdot(1-p)^n"} />
+
+<p>so by Neyman-Fisher theorem, <Formula profile="math357" tex={"T(\\vec X)"} /> is a sufficient statistics, and furthermore it is complete. So by Rao-Blackwell theorem, the UMVUE for <Formula profile="math357" tex={"p^4"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\delta(\\vec X) &= \\E\\left[ X_1X_2X_3X_4 \\Bigg| \\sum_{i=1}^n X_i = t \\right]\\\\\n&=1\\times P\\left( X_1X_2X_3X_4 = 1 \\Bigg| \\sum_{i=1}^n X_i = t \\right) + 0 \\times P\\left( X_1X_2X_3X_4 = 0 \\Bigg| \\sum_{i=1}^n X_i = t \\right)\\\\\n&=\\frac{\\displaystyle{P\\left( X_1X_2X_3X_4 = 1 , \\sum_{i=1}^n X_i = t \\right)}}{\\displaystyle{P\\left(\\sum_{i=1}^n X_i = t \\right)}}\\\\\n&=\\frac{\\displaystyle{p^4 \\cdot \\binom{n-4}{t-4}p^{t-4}(1-p)^{n-t}}}{\\displaystyle{\\binom{n}{t}p^t(1-p)^{n-t}}}\\\\\n&=\\frac{\\displaystyle{\\binom{n-4}{t-4}}}{\\displaystyle{\\binom{n}{t}}}\\end{aligned}"} />
+
+<p>where <Formula profile="math357" tex={"\\displaystyle{t = \\sum_{i=1}^n X_i}"} />. This is the UMVUE of <Formula profile="math357" tex={"\\tau(\\theta) = p^4"} />.</p>
+
+<p><strong>Remark: </strong> <em>It is completely doable if I make <Formula profile="math357" tex={"\\tau(\\theta) = p^{2025}"} />!</em></p>
+
+</details>
+
+</Chapter>

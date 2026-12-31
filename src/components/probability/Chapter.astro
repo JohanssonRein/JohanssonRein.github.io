@@ -68,6 +68,10 @@ const {home, index, title, slug, total, previous, next} = Astro.props;
 .measure-notes .contents {columns:2;column-gap:2rem;font-size:.95em}
 .measure-notes .contents li {break-inside:avoid;margin:0 0 .4em}
 @media(max-width:640px){.measure-notes .contents {columns:1}}
+.measure-notes .exercise-jumps {display:flex;flex-wrap:wrap;align-items:center;gap:.45em;font:600 .85rem system-ui,sans-serif}
+.measure-notes .exercise-jumps a {padding:.35em .55em;border:1px solid currentColor;border-radius:4px;text-decoration:none}
+.measure-notes .exercise-jumps a:hover {background:color-mix(in srgb,var(--plum) 10%,transparent)}
+.measure-notes section.exercise:target {outline:2px solid var(--ink);outline-offset:3px}
 </style>
 
 

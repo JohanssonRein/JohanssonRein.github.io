@@ -9,7 +9,7 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="1" total="2" next={{"title": "Solved Exercises", "href": "/posts/math357-exercises/"}}>
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="1" total="8" next={{"title": "Consistency, Efficiency and Sufficiency", "href": "/posts/math357-sufficiency/"}}>
 <p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
 
 <ul class="contents">
@@ -135,7 +135,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-1">Exercises 1–2 →</a>
+<a href="/posts/math357-sufficiency/#exercise-1">Exercises 1–2 →</a>
 
 <Statement kind="definition" id="definition-3">
 <span slot="title">Definition 3</span>
@@ -167,7 +167,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-3">Exercise 3 →</a>
+<a href="/posts/math357-sufficiency/#exercise-3">Exercise 3 →</a>
 
 <Statement kind="theorem" id="theorem-3">
 <span slot="title">Theorem 3</span>
@@ -212,7 +212,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-4">Exercise 4 →</a>
+<a href="/posts/math357-sufficiency/#exercise-4">Exercise 4 →</a>
 
 <Statement kind="theorem" id="theorem-5">
 <span slot="title">Theorem 5</span>
@@ -227,7 +227,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-5">Exercises 5–6 →</a>
+<a href="/posts/math357-sufficiency/#exercise-5">Exercises 5–6 →</a>
 
 <Statement kind="theorem" id="theorem-6">
 <span slot="title">Theorem 6</span>
@@ -238,7 +238,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-7">Exercise 7 →</a>
+<a href="/posts/math357-sufficiency/#exercise-7">Exercise 7 →</a>
 
 <Statement kind="theorem" id="theorem-7">
 <span slot="title">Theorem 7</span>
@@ -249,7 +249,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-8">Exercise 8 →</a>
+<a href="/posts/math357-sufficiency/#exercise-8">Exercise 8 →</a>
 
 <Statement kind="definition" id="definition-5">
 <span slot="title">Definition 5</span>
@@ -286,7 +286,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-9">Exercises 9–10 →</a>
+<a href="/posts/math357-estimators/#exercise-9">Exercises 9–10 →</a>
 
 <Statement kind="theorem" id="theorem-10">
 <span slot="title">Theorem 10</span>
@@ -301,7 +301,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-11">Exercise 11 →</a>
+<a href="/posts/math357-estimators/#exercise-11">Exercise 11 →</a>
 
 <Statement kind="theorem" id="theorem-11">
 <span slot="title">Theorem 11</span>
@@ -314,7 +314,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-12">Exercise 12 →</a>
+<a href="/posts/math357-estimators/#exercise-12">Exercise 12 →</a>
 
 <Statement kind="theorem" id="theorem-12">
 <span slot="title">Theorem 12</span>
@@ -329,7 +329,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-13">Exercises 13–14 →</a>
+<a href="/posts/math357-estimators/#exercise-13">Exercises 13–14 →</a>
 
 <Statement kind="theorem" id="theorem-13">
 <span slot="title">Theorem 13</span>
@@ -351,7 +351,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-15">Exercise 15 →</a>
+<a href="/posts/math357-estimators/#exercise-15">Exercise 15 →</a>
 
 <p>Finally, here are some distributions, that you might encounter, make sure you know everything about them!!!</p>
 
@@ -441,7 +441,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <p><em>Note: <Formula profile="math357" tex={"z_p"} /> is called the <Formula profile="math357" tex={"p"} />-th quantile in a standard normal distribution, and <Formula profile="math357" tex={"P(Z<z_p) = p"} />, where <Formula profile="math357" tex={"Z \\sim N(0,1)"} />. The same idea applies in <Formula profile="math357" tex={"t(n-1,\\alpha/2)"} />, where <Formula profile="math357" tex={"n-1"} /> indicates the degrees of freedom, and <Formula profile="math357" tex={"\\alpha/2"} /> is the quantle.</em></p>
 
-<a href="/posts/math357-exercises/#exercise-16">Exercise 16 →</a>
+<a href="/posts/math357-intervals/#exercise-16">Exercise 16 →</a>
 
 <p>(ii) <strong>Confidence interval for <Formula profile="math357" tex={"\\sigma^2"} /> in a normal family:</strong></p>
 
@@ -461,7 +461,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <Formula profile="math357" display tex={"\\left( \\frac{(n-1)\\sum(X_i-\\mu)^2}{\\chi^2_{(n,\\alpha/2)}}, \\frac{(n-1)\\sum (X_i - \\mu)^2}{\\chi^2_{(n,1-\\alpha/2)}}\\right)"} />
 
-<a href="/posts/math357-exercises/#exercise-17">Exercise 17 →</a>
+<a href="/posts/math357-intervals/#exercise-17">Exercise 17 →</a>
 
 <p>(iii) <strong>Confidence Interval Approximation for <Formula profile="math357" tex={"\\mu"} /> of non-normal large sample:</strong></p>
 
@@ -483,7 +483,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <Formula profile="math357" display tex={"\\left( \\overline{X}_n - z_{\\alpha/2} \\cdot \\frac{S_n}{\\sqrt{n}} , \\overline{X}_n + z_{\\alpha/2} \\cdot \\frac{S_n}{\\sqrt{n}} \\right)."} />
 
-<a href="/posts/math357-exercises/#exercise-18">Exercise 18 →</a>
+<a href="/posts/math357-intervals/#exercise-18">Exercise 18 →</a>
 
 <p>(iv) <strong>Mean Difference in Two Mutually Independent Normal Random Samples:</strong></p>
 
@@ -499,7 +499,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <Formula profile="math357" display tex={"\\left( (\\overline{X}_m - \\overline{Y}_n) - t(m+n-2,\\alpha/2) \\cdot S\\sqrt{\\frac{1}{m} +\\frac{1}{n}},(\\overline{X}_m -\\overline{Y}_n) + t(n+m-2,\\alpha/2) \\cdot S\\sqrt{\\frac{1}{m}+\\frac{1}{n}}\\right)"} />
 
-<a href="/posts/math357-exercises/#exercise-19">Exercise 19 →</a>
+<a href="/posts/math357-intervals/#exercise-19">Exercise 19 →</a>
 
 <p>(v) <strong>Mean Difference in Two Mutually Independent Non-normal Random Samples:</strong></p>
 
@@ -513,7 +513,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <p>Note that as <Formula profile="math357" tex={"n\\to\\infty"} />, <Formula profile="math357" tex={"S_m^2 \\overset{P}{\\to} \\sigma_1^2"} /> and <Formula profile="math357" tex={"S_n^2 \\overset{P}{\\to} \\sigma_2^2"} />, so we can swap to whichever is easier for us to compute.</p>
 
-<a href="/posts/math357-exercises/#exercise-20">Exercise 20 →</a>
+<a href="/posts/math357-intervals/#exercise-20">Exercise 20 →</a>
 
 <p>(vi) <strong>Population Proportion:</strong></p>
 
@@ -529,7 +529,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <Formula profile="math357" display tex={"\\left( \\hat\\theta_n - z_{\\alpha/2} \\cdot \\sqrt{\\frac{\\hat\\theta_n(1-\\hat\\theta_n)}{n}}, \\hat\\theta_n +z_{\\alpha/2} \\cdot \\sqrt{\\frac{\\hat\\theta_n(1-\\hat\\theta_n)}{n}}\\right)"} />
 
-<a href="/posts/math357-exercises/#exercise-21">Exercise 21 →</a>
+<a href="/posts/math357-intervals/#exercise-21">Exercise 21 →</a>
 
 <p>(vii) <strong>Difference in Two Population Proportion:</strong></p>
 
@@ -541,7 +541,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <Formula profile="math357" display tex={"\\left((\\hat\\theta_1 - \\hat\\theta_2) - z_{\\alpha/2} \\cdot \\sqrt{\\frac{\\hat\\theta_1(1-\\hat\\theta_1)}{m}+\\frac{\\hat\\theta_2(1-\\hat\\theta_2)}{n}},(\\hat\\theta_1 - \\hat\\theta_2) + z_{\\alpha/2} \\cdot \\sqrt{\\frac{\\hat\\theta_1(1-\\hat\\theta_1)}{m}+\\frac{\\hat\\theta_2(1-\\hat\\theta_2)}{n}}\\right)"} />
 
-<a href="/posts/math357-exercises/#exercise-22">Exercise 22 →</a>
+<a href="/posts/math357-intervals/#exercise-22">Exercise 22 →</a>
 
 <p>(viii) <strong>Approximate Using MLE Theory:</strong></p>
 
@@ -567,7 +567,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <Formula profile="math357" display tex={"\\left(g(\\hat\\theta_n) - z_{\\alpha/2} \\cdot \\sqrt{\\frac{1}{n} \\mathcal{I}_1^{-1}(\\hat\\theta_n) \\cdot|g'(\\hat\\theta_n)|^2}\\hspace{0.2cm}, \\hspace{0.2cm}g(\\hat\\theta_n)+z_{\\alpha/2} \\cdot \\sqrt{\\frac{1}{n} \\mathcal{I}_1^{-1}(\\hat\\theta_n) \\cdot|g'(\\hat\\theta_n)|^2}\\right)"} />
 
-<a href="/posts/math357-exercises/#exercise-23">Exercise 23 →</a>
+<a href="/posts/math357-intervals/#exercise-23">Exercise 23 →</a>
 
 <p>(ix) <strong>One-Sided Confidence Interval:</strong></p>
 
@@ -615,7 +615,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 </Statement>
 
-<a href="/posts/math357-exercises/#exercise-24">Exercise 24 →</a>
+<a href="/posts/math357-testing/#exercise-24">Exercise 24 →</a>
 
 <Statement kind="theorem" id="theorem-16">
 <span slot="title">Theorem 16</span>
@@ -757,22 +757,22 @@ import Formula from "../../src/components/probability/Formula.astro";
 
 <p>Now I have listed a bunch of exercises, do it carefully, and identify which of the above <Formula profile="math357" tex={"7"} /> cases! The values of <Formula profile="math357" tex={"z,t,\\chi"} /> can all be found in the standard table.</p>
 
-<a href="/posts/math357-exercises/#exercise-25">Exercise 25 →</a>
+<a href="/posts/math357-testing/#exercise-25">Exercise 25 →</a>
 
-<a href="/posts/math357-exercises/#exercise-26">Exercise 26 →</a>
+<a href="/posts/math357-testing/#exercise-26">Exercise 26 →</a>
 
-<a href="/posts/math357-exercises/#exercise-27">Exercise 27 →</a>
+<a href="/posts/math357-testing/#exercise-27">Exercise 27 →</a>
 
-<a href="/posts/math357-exercises/#exercise-28">Exercise 28 →</a>
+<a href="/posts/math357-testing/#exercise-28">Exercise 28 →</a>
 
-<a href="/posts/math357-exercises/#exercise-29">Exercise 29 →</a>
+<a href="/posts/math357-testing/#exercise-29">Exercise 29 →</a>
 
-<a href="/posts/math357-exercises/#exercise-30">Exercise 30 →</a>
+<a href="/posts/math357-testing/#exercise-30">Exercise 30 →</a>
 
-<a href="/posts/math357-exercises/#exercise-31">Exercise 31 →</a>
+<a href="/posts/math357-testing/#exercise-31">Exercise 31 →</a>
 
-<a href="/posts/math357-exercises/#exercise-32">Exercise 32 →</a>
+<a href="/posts/math357-testing/#exercise-32">Exercise 32 →</a>
 
-<a href="/posts/math357-exercises/#exercise-33">Exercise 33 →</a>
+<a href="/posts/math357-testing/#exercise-33">Exercise 33 →</a>
 
 </Chapter>

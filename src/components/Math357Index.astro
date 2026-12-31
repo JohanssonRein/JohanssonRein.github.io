@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import routes from "../../scripts/math357/routes.json";
+const paths = [...new Set(Object.values(routes).map(url => url.split("#")[0]))];
+const posts = await getCollection("post");
+const titles = new Map(posts.map(post => ["/posts/" + post.id + "/", post.data.title]));
+---
+<div id="exercise-index" data-routes={JSON.stringify(routes)}>
+	<a href="/notes/stats/">MATH 357 · Honors Statistics</a>
+	<ol>{paths.map(path => <li><a href={path}>{titles.get(path)?.replace("MATH 357 · ", "")}</a></li>)}</ol>
+</div>
+<script>
+	function followExercise() {
+		const id = location.hash.match(/^#exercise-(\d+)$/)?.[1];
+		const routes = document.getElementById("exercise-index")?.dataset.routes;
+		if (id && routes) {
+			const url = JSON.parse(routes)[id];
+			if (url) location.replace(url);
+		}
+	}
+	followExercise();
+	window.addEventListener("hashchange", followExercise);
+</script>
