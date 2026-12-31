@@ -63,14 +63,17 @@ const groups = topics.map(topic => {
 <style>
 	.intro, nav { display:flex; align-items:center; flex-wrap:wrap; gap:14px; }
 	.intro { justify-content:space-between; }
-	nav { font: 500 15px system-ui,sans-serif; gap:10px 20px; }
+	.catalogue nav, .catalogue h2 { font-family: system-ui, sans-serif; }
+	nav { font-size: 15px; font-weight: 500; line-height: normal; gap:10px 20px; }
 	nav a { text-decoration:underline; text-underline-offset:4px; }
 	nav a:hover { color:var(--color-accent); }
 	.catalogue h2 {
 		margin: 38px 0 20px;
 		padding-bottom: 7px;
 		border-bottom: 3px solid currentColor;
-		font: 700 1.55rem/1.15 system-ui, sans-serif;
+		font-size: 1.55rem;
+		font-weight: 600;
+		line-height: 1.15;
 		scroll-margin-top: 16px;
 	}
 	ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
