@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
-import Illustration from "./NoteIllustration.astro";
 
 interface Props { note: CollectionEntry<"note"> }
 const { note } = Astro.props;
@@ -12,6 +11,12 @@ const colors: Record<string,string> = {
 	linearalg:"#94403e", ode:"#45692e", pde:"#285e9c", realanalysis:"#80547b",
 };
 const pdf = note.body?.match(/\]\((\/notes\/[^)]+\.pdf)\)/i)?.[1];
+// Use the author's opening sentence, skipping cover images and update notices.
+const opening = note.body?.split(/\r?\n/)
+	.map(line => line.trim())
+	.find(line => line && !/^(?:!\[|\*?Latest update:|#|<!--|A PDF copy)/i.test(line));
+const intro = opening?.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+	.split(/(?<=[.!?])\s+/)[0] || note.data.description;
 const date = note.data.publishDate;
 const formatted = new Intl.DateTimeFormat("en-GB", {
 	day: "numeric", month: "short", year: "numeric", timeZone:"America/Vancouver",
@@ -19,7 +24,7 @@ const formatted = new Intl.DateTimeFormat("en-GB", {
 ---
 <article style={{ "--ink": colors[note.id] ?? "#495d89" }}>
 	<h3><a href={"/notes/" + note.id + "/"}>{note.data.title}</a></h3>
-	<Illustration topic={note.id} />
+	<p>{intro}</p>
 	<div class="meta">
 		<time datetime={date.toISOString()}>{formatted}</time>
 		{pdf && <a href={pdf} aria-label={note.data.title + " PDF"}>
@@ -41,6 +46,7 @@ const formatted = new Intl.DateTimeFormat("en-GB", {
 	h3 a::after { content:""; position:absolute; inset:0; border-radius:5px; }
 	h3 a:focus-visible::after { outline:3px solid var(--color-global-text); outline-offset:3px; }
 	article:hover h3 a, .meta a:hover { text-decoration:underline; text-underline-offset:3px; }
+	p { flex:1; margin:0; padding:12px 14px 6px; font-size:17px; line-height:1.45; color:var(--color-global-text); }
 	.meta { display:flex; justify-content:space-between; align-items:center; padding:0 14px 4px;
 		font: 500 14px system-ui,sans-serif; }
 	time { color:var(--color-muted); }
