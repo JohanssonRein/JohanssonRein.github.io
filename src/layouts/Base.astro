@@ -1,4 +1,5 @@
 ---
+import "@/styles/academic.css";
 import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
@@ -26,7 +27,7 @@ const {
 	>
 		<SkipLink />
 		<Header />
-		<main id="main">
+		<main id="main" class="academic-text">
 			<slot />
 		</main>
 		<Footer />

@@ -1,6 +1,14 @@
-/* Shared by lecture notes and articles that opt into academic typography. */
+/* The masthead keeps the monospace typography inherited from the body. */
+:root {
+	--reading-font: Georgia, serif;
+}
+
+body > footer {
+	font-family: var(--reading-font);
+}
+
 .academic-text {
-	font: 1.12rem/1.65 Georgia, serif;
+	font: 1.12rem/1.65 var(--reading-font);
 	overflow-wrap: anywhere;
 }
 
@@ -12,26 +20,31 @@
 	font-size: 1.04em;
 }
 
-.prose.academic-text strong {
+.academic-text .prose:not(.prose-sm) {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.academic-text .prose strong:where(:not(.not-prose *)) {
 	font-size: 0.94em;
 	font-weight: 650;
 }
 
-.prose.academic-text :is(code, pre, kbd) {
+.academic-text .prose :is(code, pre, kbd) {
 	font-family: var(--font-mono, monospace);
 }
 
-.prose.academic-text .katex-display {
+.academic-text .prose .katex-display:where(:not(.not-prose *)) {
 	overflow-x: auto;
 	overflow-y: hidden;
 	padding-block: 0.2em;
 }
 
-.prose.academic-text .katex-display > .katex {
+.academic-text .prose .katex-display:where(:not(.not-prose *)) > .katex {
 	width: max-content;
 	min-width: 100%;
 }
 
-.prose.academic-text :not(.katex-display) > .katex {
+.academic-text .prose :not(.katex-display) > .katex {
 	white-space: normal;
 }

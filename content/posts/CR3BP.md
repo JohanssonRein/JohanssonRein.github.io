@@ -1,5 +1,4 @@
 ---
-academicTypography: true
 title: "The Circular Restricted Three-Body Problem"
 description: "A visual introduction to Lagrange points, orbital stability, and how a relay satellite can reach the Moon’s far side."
 publishDate: "2025-04-11"
