@@ -1,5 +1,5 @@
 ---
-title: Statistical Inference
+title: Introductory Statistics
 description: An introduction to statistics
 publishDate: "2026-12-31"
 category: "Statistics"
