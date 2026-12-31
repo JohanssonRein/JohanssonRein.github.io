@@ -18,6 +18,7 @@ const topics = [
 	{ id: "probability", name: "Probability", tint: "#f9dfe8", ink: "#853953", courses: ["prob1", "probability2"] },
 	{ id: "group-1", name: "Statistics", tint: "#dcefe7", ink: "#275e50", courses: [] },
 	{ id: "analysis", name: "Analysis", tint: "#dcecfb", ink: "#2d557d", courses: ["realanalysis", "complex", "functional"] },
+	{ id: "differential-equations", name: "Differential Equations", tint: "#fae6d5", ink: "#804724", courses: ["ode", "pde"] },
 	{ id: "group-2", name: "Applied Mathematics", tint: "#ebe5f7", ink: "#5f497e", courses: [] },
 ];
 const byTopic = Object.groupBy(notes, note =>
@@ -69,6 +70,7 @@ const groups = topics.map(topic => {
 	h2::after { content:""; flex:1; height:1px; background:currentColor; opacity:.18; }
 	ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 	ul:has(> li:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+	li:only-child { grid-column:1 / -1; }
 	@media(max-width:900px){ ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
 	@media(max-width:560px){ ul, ul:has(> li:nth-child(2):last-child) {grid-template-columns:1fr} }
 </style>
