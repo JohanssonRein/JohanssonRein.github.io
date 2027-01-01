@@ -15,9 +15,7 @@ What books to read? Well, based on my experience, I am listing them as follow:
 
 <img src="/books/9781285740621.jpg" alt="" loading="lazy" />
 
-#*Free PDFs are marked below. Other publisher links may require university access or a purchase. Available editions may differ from the covers shown.*
-
-## Calculus
+### Calculus
 
 *James Stewart*
 

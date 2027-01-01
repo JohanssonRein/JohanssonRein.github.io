@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, render } from "astro:content";
 import type { HTMLTag, Polymorphic } from "astro/types";
+import TOC from "@/components/blog/TOC.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
@@ -9,7 +10,8 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 };
 
 const { as: Tag = "div", note, isPreview = false } = Astro.props;
-const { Content } = await render(note);
+const { Content, headings } = await render(note);
+const showMenu = note.id === "books" && !isPreview;
 ---
 
 <article
@@ -37,15 +39,47 @@ const { Content } = await render(note);
 		}}
 		date={note.data.publishDate}
 	/>
+	<div class:list={[showMenu ? "reading-list" : "contents"]}>
+	{showMenu && <TOC headings={headings} />}
 	<div
 		class="prose prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
 		class:list={{ "prose-sm line-clamp-6": isPreview }}
 	>
 		<Content />
 	</div>
+	</div>
 </article>
 
 <style>
+  .reading-list { margin-top: 1rem; }
+  .reading-list :global(details) {
+    margin: 0;
+    padding: .85rem 1rem;
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    border-radius: .5rem;
+    max-height: 55dvh;
+    overflow-y: auto;
+  }
+  .reading-list :global(nav) { margin: 0; }
+  .reading-list :global(nav a) { display: block; font-size: .9rem; line-height: 1.3; }
+  .reading-list :global(nav > ol > li > a) { font-weight: bold; font-size: 1rem; }
+  .reading-list :global(nav a span) { display: none; }
+  .reading-list :global(:is(h2,h3)) { scroll-margin-top: 1rem; }
+  @media (min-width: 64rem) {
+    .reading-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      gap: 2rem;
+      align-items: start;
+      margin-inline: max(-8rem, calc(50% - 47vw));
+    }
+    .reading-list :global(details) {
+      order: 2;
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100dvh - 4rem);
+    }
+  }
   article :global(.book-entry) {
     display: flow-root;
     padding-block: 1.25rem;
