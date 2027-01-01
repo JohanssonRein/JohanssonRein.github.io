@@ -7,19 +7,23 @@ category: "General"
 
 What books to read? Well, based on my experience, I am listing them as follow:
 
+*Free PDFs are marked below. Other publisher links may require university access or a purchase. Available editions may differ from the covers shown.*
+
 ## Calculus
 
 <div class="book-entry">
 
 <img src="/books/9781285740621.jpg" alt="" loading="lazy" />
 
-### Calculus
+#*Free PDFs are marked below. Other publisher links may require university access or a purchase. Available editions may differ from the covers shown.*
+
+## Calculus
 
 *James Stewart*
 
 For first-year calculus courses (Calculus 1 and 2).
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781285740621)
+[Cengage ↗](https://www.cengage.com/c/calculus-8e-stewart/9781285740621) · [Google Books ↗](https://books.google.com/books?vid=ISBN9781285740621)
 
 </div>
 
@@ -33,7 +37,7 @@ For first-year calculus courses (Calculus 1 and 2).
 
 The multivariate version of James Stewart’s *Calculus* (for Calculus 3 and 4) is also very good.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781305266643)
+[Cengage ↗](https://www.cengage.com/c/multivariable-calculus-8e-stewart/9781305266643) · [Google Books ↗](https://books.google.com/books?vid=ISBN9781305266643)
 
 </div>
 
@@ -49,7 +53,7 @@ The multivariate version of James Stewart’s *Calculus* (for Calculus 3 and 4) 
 
 Of these two introductory analysis books, Abbott’s is more suitable for majors students.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781493927111)
+[SpringerLink ↗](https://link.springer.com/book/10.1007/978-1-4939-2712-8) · [Google Books ↗](https://books.google.com/books?vid=ISBN9781493927111)
 
 </div>
 
@@ -63,7 +67,7 @@ Of these two introductory analysis books, Abbott’s is more suitable for majors
 
 Bartle and Sherbert’s book is more advanced and suitable for honors students.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780471433316)
+[Wiley (4th ed.) ↗](https://www.wiley.com/en-us/shop/general-introductory-mathematics/introduction-to-real-analysis-4th-edition-p-9781119496786R150) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780471433316)
 
 </div>
 
@@ -77,7 +81,7 @@ Bartle and Sherbert’s book is more advanced and suitable for honors students.
 
 This is a more advanced analysis book targeting measure theory and Lebesgue integration.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113869)
+[Princeton eBook ↗](https://press.princeton.edu/books/ebook/9781400835560/real-analysis-0) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780691113869)
 
 </div>
 
@@ -91,7 +95,7 @@ Stein and Shakarchi wrote four volumes in the *Princeton Lectures in Analysis* s
 
 *Elias M. Stein and Rami Shakarchi*
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113845)
+[Princeton eBook ↗](https://press.princeton.edu/books/ebook/9781400831234/fourier-analysis) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780691113845)
 
 </div>
 
@@ -103,7 +107,7 @@ Stein and Shakarchi wrote four volumes in the *Princeton Lectures in Analysis* s
 
 *Elias M. Stein and Rami Shakarchi*
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113852)
+[Princeton eBook ↗](https://press.princeton.edu/books/ebook/9781400831159/complex-analysis-pdf) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780691113852)
 
 </div>
 
@@ -115,7 +119,7 @@ Stein and Shakarchi wrote four volumes in the *Princeton Lectures in Analysis* s
 
 *Elias M. Stein and Rami Shakarchi*
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113876)
+[Princeton eBook ↗](https://press.princeton.edu/books/ebook/9781400840557/functional-analysis-pdf) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780691113876)
 
 </div>
 
@@ -129,7 +133,7 @@ Stein and Shakarchi wrote four volumes in the *Princeton Lectures in Analysis* s
 
 This book is a graduate level measure theory and functional analysis textbook. In my experience it is not easy to read, but accompanied with lectures everything becomes much more clear.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780471317166)
+[Wiley ↗](https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780471317166)
 
 </div>
 
@@ -143,7 +147,7 @@ This book is a graduate level measure theory and functional analysis textbook. I
 
 This book is a very niche introductory book to measure theory and functional analysis. It is not as theoretical as Folland, but it covers all the important concepts and has very good examples, explanations, and motivations. Although I do not like the formatting for some sections.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9783030331429)
+[Free PDF via SpringerLink ↗](https://link.springer.com/book/10.1007/978-3-030-33143-6) · [Google Books ↗](https://books.google.com/books?vid=ISBN9783030331429)
 
 </div>
 
@@ -159,7 +163,7 @@ This book is a very niche introductory book to measure theory and functional ana
 
 It has all the necessary theory for elementary probability without getting into measure theory.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780134753119)
+[Pearson ↗](https://www.pearson.com/en-us/subject-catalog/p/first-course-in-probability-a/P200000006334/9780138027889) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780134753119)
 
 </div>
 
@@ -173,7 +177,7 @@ It has all the necessary theory for elementary probability without getting into 
 
 This is a very dense book that covers measure-theoretic probability and its applications to stochastic process, PDEs, and many more. A bit hard to understand, but very rewarding.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9783030564018)
+[SpringerLink ↗](https://link.springer.com/book/10.1007/978-3-030-56402-5) · [Google Books ↗](https://books.google.com/books?vid=ISBN9783030564018)
 
 </div>
 
@@ -187,7 +191,7 @@ This is a very dense book that covers measure-theoretic probability and its appl
 
 I have not carefully read this book, but it seems like everyone is recommending it.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781108473682)
+[Free PDF at Duke ↗](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf) · [Google Books ↗](https://books.google.com/books?vid=ISBN9781108473682)
 
 </div>
 
@@ -203,7 +207,7 @@ I have not carefully read this book, but it seems like everyone is recommending 
 
 This book is similar to James-Stewart calculus due to its detailed explanations, many examples and exercises. (I guess it is because the book is for engineers not mathematicians so they have to make it easy)
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781119382874)
+[Wiley ↗](https://www.wiley.com/en-us/shop/general-introductory-mathematics/elementary-differential-equations-and-boundary-value-problems-11th-edition-p-9781119812807) · [Google Books ↗](https://books.google.com/books?vid=ISBN9781119382874)
 
 </div>
 
@@ -217,7 +221,7 @@ This book is similar to James-Stewart calculus due to its detailed explanations,
 
 This book is an introductory level book on dynamical systems. If you have ODE background and are interested in some theory behind the behavior of solutions to an ODE, this book is for you.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780813349107)
+[Taylor & Francis ↗](https://doi.org/10.1201/9780429492563) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780813349107)
 
 </div>
 
@@ -231,7 +235,7 @@ This book is an introductory level book on dynamical systems. If you have ODE ba
 
 An introductory PDE course. Nothing too crazy and with some basic analysis and ODE background it is very easy to understand.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780470054567)
+[Wiley ↗](https://www.wiley.com/en-us/shop/general-introductory-mathematics/partial-differential-equations-an-introduction-2nd-edition-p-9781119496694) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780470054567)
 
 </div>
 
@@ -245,7 +249,7 @@ An introductory PDE course. Nothing too crazy and with some basic analysis and O
 
 Probably the most famous PDE book so far. It does require more advanced background in analysis, in particular some measure theory and functional analysis.
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780821849743)
+[American Mathematical Society ↗](https://doi.org/10.1090/gsm/019) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780821849743)
 
 </div>
 
@@ -257,6 +261,6 @@ Probably the most famous PDE book so far. It does require more advanced backgrou
 
 *Haim Brezis*
 
-[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780387709130)
+[SpringerLink ↗](https://link.springer.com/book/10.1007/978-0-387-70914-7) · [Google Books ↗](https://books.google.com/books?vid=ISBN9780387709130)
 
 </div>
