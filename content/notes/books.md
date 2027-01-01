@@ -7,62 +7,256 @@ category: "General"
 
 What books to read? Well, based on my experience, I am listing them as follow:
 
-* Calculus:
+## Calculus
 
-  **Jame Stewart calculus** for first year calculus courses (Namely, Calculus 1 and 2). The multivariate version of James-Stewart calculus (for Calculus 3 & 4) is also very good.
+<div class="book-entry">
 
-* Analysis:
+<img src="/books/9781285740621.jpg" alt="" loading="lazy" />
 
-**Understanding Analysis**, by Stephen Abbott and **Introduction to Real Analysis** by Robert G. Bartle and Donald R. Sherbert.
-Those two books are *introductory* level analysis courses. Stephen's book is more suitable for majors students, while Robert & Donald's book is more advanced and suitable for honors students.
+### Calculus
 
-**Real Analysis: Measure theory, Integration and Hilbert spaces** by Elias M. Stein and Rami Shakarchi. This is a more advanced analysis book targeting measure theory and Lebesgue integration. 
-In fact, Elias and Rami wrote 4 books in total and they are called "Princeton lectures in analysis". The other three books are **Fourier analysis**, **Functional Analysis** and **Complex Analysis**. They are all very good books,
-but you do need a somehow solid background in order to understand.
+*James Stewart*
 
-**Real Analysis: Modern Techniques and Their Applications** by Gerald B. Folland. This book is a graduate level measure theory and functional analysis textbook. In my experience it is not easy to read, but accompanied with 
-lectures everything becomes much more clear. 
+For first-year calculus courses (Calculus 1 and 2).
 
-**Measure, Integration and Real Analysis** by Sheldon Axler: This book is a very niche introductory book to measure theory and functional analysis. It is not as theoretical as Folland, but it covers all the important concepts and has very
-good examples, explainations, and motivations. Although I do not like the formatting for some sections.
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781285740621)
 
-* Probability:
+</div>
 
-**A First Course in Probability** by Sheldon Ross. It has all the necessary theory for elementary probability without getting into measure theory.
+<div class="book-entry">
 
-**Probability Theory: A Comprehensive Course** by Achim Klenke. This is a very dense book that covers measure-theoretic probability and its applications to stochastic process, PDEs, and many more. A bit hard to understand, but very rewarding.
+<img src="/books/9781305266643.jpg" alt="" loading="lazy" />
 
-**Probability: Theory and Examples** by Rick Durrett. I have not carefully read this book, but it seems like everyone is recommending it.
+### Multivariable Calculus
 
-* Differential Equations:
+*James Stewart*
 
-**Elementary Differential Equations and Boundary Value Problems** by Boyce, Diprima and Meade. This book is similar to James-Stewart calculus due to its detailed explainations, many examples and exercises. (I guess it is because the book is for
-engineers not mathematicans so they have to make it easy)
+The multivariate version of James Stewart’s *Calculus* (for Calculus 3 and 4) is also very good.
 
-**Nonlinear Dynamics and Chaos** by Steven H. Strogatz. This book is an introductory level book on dynamical systems. If you have ODE background and are interested in some theory behind the behavior of solutions to an ODE, this book is for you.
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781305266643)
 
-**Partial Differential Equations: An Introduction** by Walter A. Strauss: An introductory PDE course. Nothing to crazy and with some basic analysis and ODE background it is very easy to understand.
+</div>
 
-**Partial Differential Equations** by Lawrence C. Evans: Probably the most famous PDE book so far. It does require more advanced background in analysis, in particular some measure theory and functional analysis.
+## Analysis
 
-**Functional Analysis, Sobolev Spaces, and Partial Differential Equations** by Haim Brezis. 
+<div class="book-entry">
 
+<img src="/books/9781493927111.jpg" alt="" loading="lazy" />
 
+### Understanding Analysis
 
+*Stephen Abbott*
 
+Of these two introductory analysis books, Abbott’s is more suitable for majors students.
 
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781493927111)
 
+</div>
 
+<div class="book-entry">
 
+<img src="/books/9780471433316.jpg" alt="" loading="lazy" />
 
+### Introduction to Real Analysis
 
+*Robert G. Bartle and Donald R. Sherbert*
 
+Bartle and Sherbert’s book is more advanced and suitable for honors students.
 
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780471433316)
 
+</div>
 
+<div class="book-entry">
 
+<img src="/books/9780691113869.jpg" alt="" loading="lazy" />
 
+### Real Analysis: Measure Theory, Integration, and Hilbert Spaces
 
+*Elias M. Stein and Rami Shakarchi*
 
+This is a more advanced analysis book targeting measure theory and Lebesgue integration.
 
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113869)
 
+</div>
+
+Stein and Shakarchi wrote four volumes in the *Princeton Lectures in Analysis* series. The other three are listed below. They are all very good books, but you do need a solid background to understand them.
+
+<div class="book-entry">
+
+<img src="/books/9780691113845.jpg" alt="" loading="lazy" />
+
+### Fourier Analysis: An Introduction
+
+*Elias M. Stein and Rami Shakarchi*
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113845)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780691113852.jpg" alt="" loading="lazy" />
+
+### Complex Analysis
+
+*Elias M. Stein and Rami Shakarchi*
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113852)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780691113876.jpg" alt="" loading="lazy" />
+
+### Functional Analysis: Introduction to Further Topics in Analysis
+
+*Elias M. Stein and Rami Shakarchi*
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780691113876)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780471317166.jpg" alt="" loading="lazy" />
+
+### Real Analysis: Modern Techniques and Their Applications
+
+*Gerald B. Folland*
+
+This book is a graduate level measure theory and functional analysis textbook. In my experience it is not easy to read, but accompanied with lectures everything becomes much more clear.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780471317166)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9783030331429.jpg" alt="" loading="lazy" />
+
+### Measure, Integration and Real Analysis
+
+*Sheldon Axler*
+
+This book is a very niche introductory book to measure theory and functional analysis. It is not as theoretical as Folland, but it covers all the important concepts and has very good examples, explanations, and motivations. Although I do not like the formatting for some sections.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9783030331429)
+
+</div>
+
+## Probability
+
+<div class="book-entry">
+
+<img src="/books/9780134753119.jpg" alt="" loading="lazy" />
+
+### A First Course in Probability
+
+*Sheldon Ross*
+
+It has all the necessary theory for elementary probability without getting into measure theory.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780134753119)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9783030564018.jpg" alt="" loading="lazy" />
+
+### Probability Theory: A Comprehensive Course
+
+*Achim Klenke*
+
+This is a very dense book that covers measure-theoretic probability and its applications to stochastic process, PDEs, and many more. A bit hard to understand, but very rewarding.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9783030564018)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9781108473682.jpg" alt="" loading="lazy" />
+
+### Probability: Theory and Examples
+
+*Rick Durrett*
+
+I have not carefully read this book, but it seems like everyone is recommending it.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781108473682)
+
+</div>
+
+## Differential Equations
+
+<div class="book-entry">
+
+<img src="/books/9781119382874.jpg" alt="" loading="lazy" />
+
+### Elementary Differential Equations and Boundary Value Problems
+
+*William E. Boyce, Richard C. DiPrima and Douglas B. Meade*
+
+This book is similar to James-Stewart calculus due to its detailed explanations, many examples and exercises. (I guess it is because the book is for engineers not mathematicians so they have to make it easy)
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9781119382874)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780813349107.jpg" alt="" loading="lazy" />
+
+### Nonlinear Dynamics and Chaos
+
+*Steven H. Strogatz*
+
+This book is an introductory level book on dynamical systems. If you have ODE background and are interested in some theory behind the behavior of solutions to an ODE, this book is for you.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780813349107)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780470054567.jpg" alt="" loading="lazy" />
+
+### Partial Differential Equations: An Introduction
+
+*Walter A. Strauss*
+
+An introductory PDE course. Nothing too crazy and with some basic analysis and ODE background it is very easy to understand.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780470054567)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780821849743.jpg" alt="" loading="lazy" />
+
+### Partial Differential Equations
+
+*Lawrence C. Evans*
+
+Probably the most famous PDE book so far. It does require more advanced background in analysis, in particular some measure theory and functional analysis.
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780821849743)
+
+</div>
+
+<div class="book-entry">
+
+<img src="/books/9780387709130.jpg" alt="" loading="lazy" />
+
+### Functional Analysis, Sobolev Spaces, and Partial Differential Equations
+
+*Haim Brezis*
+
+[View on Google Books ↗](https://books.google.com/books?vid=ISBN9780387709130)
+
+</div>

@@ -44,3 +44,22 @@ const { Content } = await render(note);
 		<Content />
 	</div>
 </article>
+
+<style>
+  article :global(.book-entry) {
+    display: flow-root;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  }
+  article :global(.book-entry img) {
+    float: right;
+    width: clamp(4.5rem, 20%, 6.5rem);
+    height: auto;
+    margin: .25rem 0 .6rem 1rem;
+    box-shadow: 0 3px 9px #0002;
+  }
+  article :global(.book-entry h3) { margin: 0; line-height: 1.25; }
+  article :global(.book-entry p) { margin: .65rem 0 0; }
+  article :global(.book-entry h3 + p) { margin-top: .25rem; }
+  article :global(.book-entry p:last-child) { font-size: .9em; }
+</style>
