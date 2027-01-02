@@ -1,4 +1,4 @@
-"""Regenerate MATH 249 (--math249), MATH 325 (--math325), MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
+"""Regenerate MATH 454 (--math454), MATH 249 (--math249), MATH 325 (--math325), MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
 import json, re, html, sys
@@ -14,6 +14,10 @@ regression = "--math533" in sys.argv
 ode = "--math325" in sys.argv
 honors = "--math357" in sys.argv
 complex_analysis = "--math249" in sys.argv
+real_analysis = "--math454" in sys.argv
+if real_analysis:
+    series,home,course,date="math454","realanalysis","MATH 454","2026-11-28T10:50:00-08:00"
+    here=root/"scripts/math454"
 if complex_analysis:
     series,home,course,date="math249","complex","MATH 249","2026-11-28T11:00:00-08:00"
     here=root/"scripts/math249"
@@ -28,6 +32,9 @@ if regression:
     here=root/"scripts/math533"
 if functional:
     here = root/"scripts/math565"
+
+out=root/'content/posts'/('math475' if series=='pde' else series)
+out.mkdir(exist_ok=True)
 
 def number(kind):
     counts[kind]+=1
@@ -78,6 +85,9 @@ def convert(i,body):
             tex=tex.replace(r'\vline',r'\vert')
             # The complex eigenvector display ends with a stray equals and backslash.
             if tex.startswith(r'\vec u_1 = \ker'): tex=tex.removesuffix('= \\').rstrip()
+        if real_analysis:
+            tex=re.sub('[①-⑳]',lambda m:'('+str(ord(m[0])-9311)+r')\;',tex)
+            tex=tex.replace(r'\vline',r'\vert').replace(r'\card',r'\text{Card}')
         if functional: tex=tex.replace(r'= \\lim_',r'= \lim_')
         if m[1]: tex=tex.removesuffix(r'\\')
         if m[2]:
@@ -211,7 +221,24 @@ chapters=[]
 labels={}
 posts=[]
 def sources():
-    if complex_analysis:
+    if real_analysis:
+        source=(here/'main.tex').read_text(encoding='utf8').split(r'\end{document}')[0]
+        source=re.sub(r'(?<!\\)%.*','',source)
+        source=re.sub(r'\\hrulefill(?:\\\\)?|\\(?:begin|end){center}|\\vspace{[^}]*}','',source)
+        source=re.sub(r'\\textcircled{(\d+)}',lambda m:chr(9311+int(m[1])),source)
+        source=re.sub(r'\\scshape{([^{}]+)}',r'\1',source)
+        for n,block in enumerate(source.split(r'\section{')[1:],1):
+            heading,body=block.split('}',1)
+            parts=re.split(r'\\subsection{(.*?)}\s*$',body,flags=re.M)
+            if len(parts)==1:
+                # The fourth bibliography item in the source has no text.
+                parts=['',heading,re.sub(r'\\textbf{4\.}\s*$','',body)]
+            for k in range(1,len(parts),2):
+                for tex,label in [(r'$\sigma$','σ'),(r'$\mathbb{R}$','ℝ'),(r'$\mathcal{L}^p$','ℒᵖ'),
+                                  (r'$\mathfrak{B}_{\mathbb{R}}$','𝔅ℝ'),(r'$\mathcal{M}$','ℳ'),('$0$','0'),(r'\&','&')]:
+                    parts[k]=parts[k].replace(tex,label)
+            yield ('closing' if n>4 else f'chapter-{n}'),heading,parts
+    elif complex_analysis:
         for path in sorted(here.glob('section*.tex')):
             source=re.sub(r'(?<!\\)%.*','',path.read_text(encoding='utf8'))
             heading=re.search(r'\\section{([^}]+)}',source)
@@ -272,7 +299,9 @@ for chapter,(key,heading,parts) in enumerate(sources(),1):
         continue
     parts[1]=intro+'\n'+parts[1]
     pages=[dict(title=f'{chapter}.{i} {t}',href=f'/posts/{series}-{chapter}-{i:02}/') for i,t in enumerate(parts[::2],1)]
-    chapters.append(dict(slug=key,title=f'Chapter {chapter} · {heading}',sections=pages))
+    if real_analysis and chapter>4:
+        pages[0]['title']=heading
+    chapters.append(dict(slug=key,title="Further reading" if real_analysis and chapter>4 else f'Chapter {chapter} · {heading}',sections=pages))
     if honors and chapter==1:
         # The combined t/F heading has no text. Preserve the two original section numbers.
         chapters[-1]['sections']=[p for p in pages if p['title']!='1.2 t Distribution and F distribution' or parts[3].strip()]
@@ -295,11 +324,12 @@ title: {title}
 description: "{course} · {heading}"
 publishDate: "{date}"
 lectureNote: true
+slug: {page["href"].split("/")[-2]}
 ---
 
-import Chapter from "../../src/components/probability/Chapter.astro";
-import Statement from "../../src/components/probability/Statement.astro";
-import Formula from "../../src/components/probability/Formula.astro";
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
 
 <Chapter home="/notes/{home}/#{key}" title="{heading}" slug="{series}" index="{i}" total="{total}" {nav}>
 {body}
@@ -309,6 +339,9 @@ import Formula from "../../src/components/probability/Formula.astro";
         text=text.replace('profile="math357"', 'profile="honors"')
     text=re.sub(r'§ref:([^§]+)§',link,text)
     assert '§' not in text
-    (root/'content/posts'/(page['href'].split('/')[-2]+'.mdx')).write_text(text,encoding='utf8',newline='\n')
+    (out/(page['href'].split('/')[-2]+'.mdx')).write_text(text,encoding='utf8',newline='\n')
+if real_analysis:
+    references=chapters.pop()
+    chapters[-1]['sections'].extend(references['sections'])
 (here/'chapters.json').write_text(json.dumps(chapters,indent=2,ensure_ascii=False),encoding='utf8')
 print(len(posts),'posts',figure,'figures')

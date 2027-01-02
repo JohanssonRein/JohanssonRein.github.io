@@ -1,0 +1,132 @@
+---
+title: "1.5 Defining Measurable Sets"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-05
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="5" total="11" previous={{"title": "1.4 Construction of Lebesgue Measure on ℝ", "href": "/posts/math454-1-04/"}} next={{"title": "1.6 Properties of a Lebesgue Measure", "href": "/posts/math454-1-06/"}}>
+<Statement kind="definition" id="definition-1.7">
+<span slot="title">Definition 1.7</span>
+
+<p>A set <Formula profile="math454" tex={"M \\subset \\mathbb{R}"} /> is called <em><Formula profile="math454" tex={"m^*"} />-measurable</em>, if <Formula profile="math454" tex={"\\forall B \\subset \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"m^*(B) = m^*(B \\cap M) + m^*(B \\cap M^C)"} />
+
+<p>Otherwise, <Formula profile="math454" tex={"M"} /> is called <em>non-measurable</em>.</p>
+
+</Statement>
+
+<p><em>Remarks :</em><br/></p>
+
+<p>① By subadditivity, we already know that <Formula profile="math454" tex={"\\forall A,B \\subset \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"m^*(B) \\leq m^*(B \\cap A) + m^*(B \\cap A^C)"} />
+
+<p>thus to show that <Formula profile="math454" tex={"A"} /> is <Formula profile="math454" tex={"m^*"} />-measurable, we only need to show that</p>
+
+<Formula profile="math454" display tex={"m^*(B) \\geq m^*(B \\cap A) + m^*(B \\cap A^C)"} />
+
+<p>② Whether or not <Formula profile="math454" tex={"A"} /> is <Formula profile="math454" tex={"m^*"} />-measurable depends on whether or not <Formula profile="math454" tex={"<"} /> can occur for some <Formula profile="math454" tex={"B"} />.<br/></p>
+
+<p>③ Non-measurable set exists, it relies on the <em>Axioms of Choice</em> (AC).<br/></p>
+
+<Statement kind="theorem" id="theorem-1.2">
+<span slot="title">Theorem 1.2</span>
+
+<p>(Carathéodory's)</p>
+
+<p>Let <Formula profile="math454" tex={"\\mathcal{M} := \\lbrace A \\subset \\mathbb{R} \\rbrace"} /> where <Formula profile="math454" tex={"A"} /> is <Formula profile="math454" tex={"m^*"} />-measurable, then <Formula profile="math454" tex={"\\mathcal{M}"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra of subsets of <Formula profile="math454" tex={"\\mathbb{R}"} />, define</p>
+
+<Formula profile="math454" display tex={"m : \\mathcal{M} \\longrightarrow [0,+\\infty] , \\forall A \\in \\mathcal{M}, m(A) = m^*(A)"} />
+
+<p>then <Formula profile="math454" tex={"m"} /> is a measure called the <em>Lebesgue Measure</em> on <Formula profile="math454" tex={"\\mathbb{R}"} />. If <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />, we say <Formula profile="math454" tex={"A"} /> is <em>(Lebesgue) measurable</em>.<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First we show that <Formula profile="math454" tex={"\\mathcal{M}"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra. The first two properties are trivial, thus we remain to show that if <Formula profile="math454" tex={"\\lbrace A_n : n \\geq 1 \\rbrace \\subset \\mathcal{M}"} />, then <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} A_n \\in \\mathcal{M}"} />.<br/></p>
+
+<p>To prove this, we first check that <Formula profile="math454" tex={"\\mathcal{M}"} /> is closed under finite union, i.e if <Formula profile="math454" tex={"A_1,A_2,\\cdots,A_N \\in \\mathcal{M}"} />, then <Formula profile="math454" tex={"\\bigcup_{n=1}^N A_n \\in \\mathcal{M}"} />.<br/></p>
+
+<p>It is sufficient to show <Formula profile="math454" tex={"A_1 \\bigcup A_2 \\in \\mathcal{M}"} /> since we may perform the induction on <Formula profile="math454" tex={"N"} />. By definition,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\forall B \\in \\mathbb{R}, m^*(B) &= m^*(B \\cap A_1) + m^*(B \\cap A_1^C)\\\\\n&= m^*(B \\cap A_1) + m^*((B \\cap A_1^C) \\cap A_2) + m^*((B \\cap A_1^C) \\cap A_2^C)\\end{aligned}"} />
+
+<p>Notice that <Formula profile="math454" tex={"(B \\cap A_1) \\cup (B \\cap A_1^C \\cap A_2) = B \\cap (A_1 \\cup A_2)"} />, then</p>
+
+<Formula profile="math454" display tex={"m^*(B) \\geq m^*(B \\cap (A_1 \\cup A_2)) + m^*(B \\cap (A_1 \\cup A_2)^C)"} />
+
+<p>Now consider the countable sequence <Formula profile="math454" tex={"\\lbrace A_n : n\\geq 1 \\rbrace \\subset \\mathcal{M}"} />, set</p>
+
+<Formula profile="math454" display tex={"B_1 = A_1, B_n = A_n \\Big\\backslash \\left( \\bigcup_{i=1}^{n-1} A_i \\right), n\\geq 2"} />
+
+<p>then we notice that <Formula profile="math454" tex={"B_n"} />'s are disjoint, and <Formula profile="math454" tex={"\\bigcup_{i=1}^{\\infty} B_n = \\bigcup_{i=1}^{\\infty} A_n"} /> where <Formula profile="math454" tex={"B_n \\in \\mathcal{M}, n \\geq 1"} />. To show that <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} A_n\\in \\mathcal{M}"} />, we only need to show that <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} B_n \\in \\mathcal{M}"} />. For every <Formula profile="math454" tex={"n \\geq 1"} />, let <Formula profile="math454" tex={"E_n = \\bigcup_{i=1}^n B_i"} />, thus we know that <Formula profile="math454" tex={"E_n \\in \\mathcal{M}, n \\geq 1"} />.<br/></p>
+
+<p>Now <Formula profile="math454" tex={"\\forall B \\in \\mathbb{R}, n \\geq 1"} />, we have</p>
+
+<Formula profile="math454" display tex={"m^*(B) = m^*(B \\cap E_n ) + m^*(B \\cap E_n^C)"} />
+
+<p>where <Formula profile="math454" tex={"E_n \\subset \\bigcup_{n=1}^{\\infty} B_n"} /> and <Formula profile="math454" tex={"\\displaystyle{\\left( \\bigcup_{n=1}^{\\infty} B_n \\right)^C \\subset E_n^C}"} />, that is</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m^*(B) &\\geq m^*(B \\cap E_n \\cap B_n) + m^*(B \\cap E_n \\cap B_n^C) + m^*( B \\cap \\left(\\bigcup_{n=1}^{\\infty} B_n \\right)^C )\\\\\n& \\geq m^*(B \\cap B_n) + m^*(B \\cap E_{n-1}) +m^*( B \\cap \\left(\\bigcup_{n=1}^{\\infty} B_n \\right)^C )\\\\\n&\\vdots\\\\\n&\\geq \\sum_{i=1}^n m^*(B \\cap B_i) + m^*(B \\cap \\left( \\bigcup_{n=1}^{\\infty} B_n \\right)^C )\\end{aligned}"} />
+
+<p>As <Formula profile="math454" tex={"n \\rightarrow \\infty"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m^*(B) &\\geq \\sum_{n=1}^{\\infty} m^*(B \\cap B_n) + m^*( B \\cap \\left( \\bigcup_{n=1}^{\\infty} B_n \\right)^C )\\\\\n&\\geq m^*(B \\cap \\left( \\bigcup_{n=1}^{\\infty} B_n \\right) ) + m^*( B \\cap \\left( \\bigcup_{n=1}^{\\infty} B_n \\right)^C)\\end{aligned}"} />
+
+<p>thus <Formula profile="math454" tex={"\\mathcal{M}"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra.<br/></p>
+
+<p>Next, we will check that <Formula profile="math454" tex={"m = m^* \\vert_{\\mathcal{M}}"} /> is a measure.<br/></p>
+
+<p>Since <Formula profile="math454" tex={"m(A) \\geq 0"} /> and <Formula profile="math454" tex={"m (\\varnothing) = 0"} /> are obvious, we will only check the countable additivity.<br/></p>
+
+<p>Given <Formula profile="math454" tex={"\\lbrace A_n , n\\geq 1 \\rbrace \\subset \\mathcal{M}"} /> where <Formula profile="math454" tex={"A_i"} />'s are disjoint, we follow the ame argument as above, and we get for every <Formula profile="math454" tex={"n \\geq 1"} />,</p>
+
+<Formula profile="math454" display tex={"m^* \\left( \\bigcup_{i=1}^n A_i \\right) = \\sum_{i=1}^n m(A_i)"} />
+
+<p>Therefore, for every <Formula profile="math454" tex={"\\displaystyle{m \\left( \\bigcup_{i=1}^{\\infty} A_i \\right) \\geq m \\left( \\bigcup_{i=1}^n A_i \\right) = \\sum_{i=1}^{n} m(A_i)}"} />, as <Formula profile="math454" tex={"n \\longrightarrow \\infty"} />,</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcup_{i=1}^{\\infty} A_i \\right) \\geq \\sum_{i=1}^{\\infty} m(A_i)"} />
+
+<p>and by subadditivity, the other direction is trivial, which means <Formula profile="math454" tex={"\\mathcal{M}"} /> is a measure.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.16">
+<span slot="title">Proposition 1.16</span>
+
+<p><Formula profile="math454" tex={"\\mathcal{M}"} /> and <Formula profile="math454" tex={"m"} /> are translation invariant, i.e <Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}, x \\in \\mathbb{R}, A + x \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(A) = m(A+x)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\forall B \\in \\mathbb{R}, m^*(B) &= m^*(B - x)\\\\\n& = m^*(B -x \\cap A) + m^*(B-x \\cap A^C) \\\\\n& = m^*(B \\cap A + x) + m^*(B \\cap (A+x)^C)\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-1.3">
+<span slot="title">Theorem 1.3</span>
+
+<p><Formula profile="math454" tex={"\\forall a, b \\in \\mathbb{R}, a<b"} />, then <Formula profile="math454" tex={"(a,b) \\in \\mathcal{M}"} /> and</p>
+
+<Formula profile="math454" display tex={"m((a,b)) = b-a"} />
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-1.1">
+<span slot="title">Corollary 1.1</span>
+
+<p>Every Borel Set is Lebesgue Measurable.</p>
+
+</Statement>
+</Chapter>

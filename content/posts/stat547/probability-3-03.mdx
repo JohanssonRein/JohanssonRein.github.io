@@ -1,0 +1,178 @@
+---
+title: "3.3 Strong LLN for independent random variables"
+description: "Probability Theory I · Law of Large Numbers · 3.3 Strong LLN for independent random variables"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-3-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Law of Large Numbers" slug="law-of-large-numbers" total="3" index="3" previous={{"title": "3.2 Weak LLN for independent random variables", "href": "/posts/probability-3-02/"}}>
+<p>We need 2 technical lemmas to be established first.</p>
+
+<Statement kind="lemma" id="lemma-3.3">
+<span slot="title">Lemma 3.3 | <strong>Kolmogorov's inequality</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of independent random variables such that <Formula tex={"\\E[X_n]=0, \\E[X_n^2]<\\infty"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />, then for any <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\P\\left( \\max_{1\\leq j\\leq n} |S_j| > \\epsilon \\right) \\leq \\frac{\\E[S_n^2]}{\\epsilon^2}.\\end{aligned}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For each <Formula tex={"j\\in[1,n]"} />, define</p>
+
+<Formula display tex={"A_j = \\{ |S_j|>\\epsilon, |S_i|<\\epsilon, \\forall 1\\leq i\\leq j-1\\}."} />
+
+<p>In other words, <Formula tex={"A_j"} /> is the event that <Formula tex={"|S_n|>\\epsilon"} /> first happens at <Formula tex={"n=j"} />. Then <Formula tex={"A_j"} /> are disjoint. Let <Formula tex={"A = \\bigcup_{j=1}^n A_j"} />, then</p>
+
+<Formula display tex={"\\begin{aligned}\\E[S_n^2] \\geq \\E[S_n^2\\mathbb{1}_A] =\\sum_{j=1}^n \\E\\Big[S_n^2\\mathbb{1}_{A_j}\\Big]=\\sum_{j=1}^n \\left( \\E\\Big[(S_n-S_j)^2\\mathbb{1}_{A_j}\\Big] +2\\E\\Big[(S_n-S_j)S_j \\mathbb{1}_{A_j}\\Big] + \\E\\Big[S_j^2\\mathbb{1}_{A_j}\\Big]\\right).\\end{aligned}"} />
+
+<p>Note that the first two terms in the last equation are positive, hence</p>
+
+<Formula display tex={"\\E[S_n^2] \\geq \\sum_{i=1}^n\\E\\Big[S_j^2\\mathbb{1}_{A_j}\\Big] = \\sum_{j=1}^n \\P(S_j^2|A_j)\\P(A_j) \\geq \\epsilon^2 \\sum_{j=1}^n \\P(A_j) = \\epsilon^2\\P(A)"} />
+
+<p>as desired.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.5">
+<span slot="title">Theorem 3.5</span>
+
+<p>If <Formula tex={"\\{X_n\\}"} /> is a sequence of independent random variables such that <Formula tex={"\\E[Y_n]=0"} /> and <Formula tex={"\\sum_{n} \\E[Y_n^2]<\\infty"} />, then <Formula tex={"\\sum_n Y_n"} /> converges almost surely. That is, let <Formula tex={"T_n = \\sum_{j=1}^n Y_j"} />, then <Formula tex={"\\lim_n T_n"} /> exists in <Formula tex={"\\mathbb{R}"} /> almost surely.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Fix <Formula tex={"N>0"} />, define a sequence <Formula tex={"\\{K_m\\}_{m=1}^\\infty"} /> by</p>
+
+<Formula display tex={"K_n := \\sum_{j=1}^n Y_{N+j}."} />
+
+<p>By Kolmogorov's inequality, for all <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\P\\left( \\max_{1\\leq j\\leq n} |K_j|>\\epsilon\\right) \\leq\\frac{1}{\\epsilon^2} \\E[K_n^2] = \\frac{1}{\\epsilon^2}\\sum_{j=1}^n \\E[Y^2_{N+j}]."} />
+
+<p>Note that <Formula tex={"\\max_{1\\leq j\\leq n}|K_j| \\nearrow \\sup_{j\\geq 1}|K_j|"} />, so by continuity from below,</p>
+
+<Formula display tex={"\\P\\left( \\sup_{j\\geq 1} |K_j|>\\epsilon\\right) =\\lim_{n\\to\\infty} \\P\\left( \\max_{1\\leq j\\leq n}|K_j|>\\epsilon\\right)\\leq \\frac{1}{\\epsilon^2}\\sum_{j=1}^\\infty \\E[Y_{N+j}^2]\n=\\frac{1}{\\epsilon^2}\\sum_{j=N+1}^\\infty \\E[Y_j^2]"} />
+
+<p>where the last term goes to <Formula tex={"0"} /><sup><a id="fnref-1" href="#fn-1">1</a></sup> as <Formula tex={"N\\to\\infty"} />. Set</p>
+
+<Formula display tex={"W_N := \\sup_{n\\geq N+1} \\left| \\sum_{k=N+1}^n Y_k \\right|, \\quad W'_N := \\sup_{n'\\geq n\\geq N+1} \\left| \\sum_{k=n}^{n'} Y_k \\right|=\\sup_{n'\\geq n\\geq N+1}\\left| T_{n'} - T_n \\right|,"} />
+
+<p>then by construction <Formula tex={"\\P(W_N > \\epsilon) \\to 0"} /> as <Formula tex={"N\\to\\infty"} />, and <Formula tex={"W_N' \\leq 2W_N"} /> by triangle inequality. Therefore <Formula tex={"W'_N \\overset{\\P}{\\to} 0"} />. Since <Formula tex={"W'_N"} /> is decreasing in <Formula tex={"N"} />, we have a monotonic sequence converging in probability, meaning it converges almost surely (Proposition <a href="/posts/probability-2-05/#proposition-2.21">2.21</a>). That is, <Formula tex={"\\{ T_n\\}"} /> is Cauchy almost surely. Since <Formula tex={"\\mathbb{R}"} /> is complete, <Formula tex={"\\lim_n T_n"} /> exists almost surely.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.6">
+<span slot="title">Theorem 3.6 | <strong>Kolmogorov's SLLN 2</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of independent random variables with <Formula tex={"\\E[X_n^2]<\\infty"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. If there exists a sequence <Formula tex={"\\{b_n\\}_{n=1}^\\infty \\subset\\mathbb{R}^+"} /> with <Formula tex={"b_n \\nearrow\\infty"} /> such that</p>
+
+<Formula display tex={"\\sum_{i=1}^n \\frac{\\Var(X_n)}{b_n^2} <\\infty,"} />
+
+<p>then the SSLN holds for <Formula tex={"\\{X_n\\}"} /> in the sense that</p>
+
+<Formula display tex={"\\frac{S_n - \\E[S_n]}{b_n} \\overset{a.s}{\\to} 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"Y_n = \\frac{X_n-\\E[X_n]}{b_n}"} />, then <Formula tex={"\\{Y_n\\}"} /> is independent, <Formula tex={"\\E[Y_n]=0"} />, <Formula tex={"\\sum_{n=1}^\\infty \\E[Y_n^2] = \\sum_{n=1}^\\infty \\frac{\\Var(X_n)}{b_n} <\\infty"} />. Then by the previous theorem,</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty Y_n = \\sum_{n=1}^\\infty \\frac{X_n-\\E[X_n]}{b_n} \\text{ converges almost surely.}"} />
+
+<p>To conclude this, we introduce a technical lemma:</p>
+
+<Statement kind="lemma" id="lemma-3.4">
+<span slot="title">Lemma 3.4 | Kronecker's lemma</span>
+
+<p>Let <Formula tex={"\\{x_n\\} \\subset\\mathbb{R}"} /> be a sequence of real numbers, <Formula tex={"\\{a_n\\}\\subset\\mathbb{R}^+"} /> be a sequence of positive real numbers, and assume <Formula tex={"a_n \\nearrow \\infty"} />. Then</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\frac{x_n}{a_n} \\text{ converges} \\implies \\frac{1}{a_n} \\sum_{j=1}^n x_j \\to 0 \\text{ as $n\\to\\infty$}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of lemma</summary>
+
+<p>Assume <Formula tex={"\\sum_n \\frac{x_n}{a_n} = s"} />, and let <Formula tex={"s_0=0"} />, <Formula tex={"s_n := \\sum_{k=1}^n\\frac{x_k}{a_k}"} />. By assumption, <Formula tex={"s_n \\to s"} />. Observe that</p>
+
+<Formula display tex={"s_k-s_{k-1} = \\frac{x_k}{a_k}"} />
+
+<p>therefore</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{k=1}^n x_k&=\\sum_{k=1}^n a_k(s_k-s_{k-1})\\\\\n&=\\sum_{k=1}^n a_k s_k - \\sum_{k=1}^n a_k s_{k-1}\\\\\n&=\\sum_{k=1}^n a_ks_k - \\sum_{k=0}^{k-1} a_{k+1}s_k\\\\\n&=a_ns_n - \\sum_{k=1}^{n-1}(a_{k+1}-a_k)s_k.\\end{aligned}"} />
+
+<p>Divide both sides by <Formula tex={"a_n"} /> yields</p>
+
+<Formula display tex={"\\frac{1}{a_n}\\sum_{k=1}^n x_k = s_n - \\frac{1}{a_n}\\sum_{k=1}^{n-1}(a_{k+1}-a_k)s_k."} />
+
+<p>Since <Formula tex={"s_n \\to s"} />, so it suffices to show that</p>
+
+<Formula display tex={"\\frac{1}{a_n}\\sum_{k=1}^{n-1}(a_{k+1}-a_K)s_k \\to s."} />
+
+<p>By adding and subtracting <Formula tex={"s"} />, we have that</p>
+
+<Formula display tex={"\\begin{aligned}\\frac{1}{a_n}\\sum_{k=1}^n x_k &= s_n - \\frac{1}{a_n}\\sum_{k=1}^{n-1} (a_{k+1}-a_k)(s_k-s) - \\frac{s}{a_n}\\sum_{k=1}^{n-1}(a_{k+1}-a_k)\\\\\n&=(s_n-s) + \\frac{a_1}{a_n}\\cdot s - \\frac{1}{a_n}\\sum_{k=1}^{n-1}(a_{k+1}-a_k)(s_k-s)\\end{aligned}"} />
+
+<p>therefore triangle inequality yields</p>
+
+<Formula display tex={"\\left| \\frac{1}{a_n}\\sum_{k=1}^n x_k \\right| \\leq \\underbrace{|s_n-s|}_\\text{A1}+\\underbrace{\\frac{a_1}{a_n}\\cdot|s|}_\\text{A2} + \\underbrace{\\frac{1}{a_n}\\sum_{k=1}^{n-1}(a_{k+1}-a_k)\\cdot|s_k-s|}_\\text{A3}"} />
+
+<p>where A1 <Formula tex={"\\to 0"} /> by definition, and A2 <Formula tex={"\\to 0"} /> because <Formula tex={"a_n \\nearrow \\infty"} />. Fix any <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"N \\in\\mathbb{N}"} /> such that <Formula tex={"|s_n-s|<\\epsilon"} /> whenever <Formula tex={"n\\geq N"} />. Hence as <Formula tex={"n"} /> gets large,</p>
+
+<Formula display tex={"\\begin{aligned}\\text{A3} &= \\frac{1}{a_n}\\sum_{k=1}^{N-1}(a_{k+1}-a_k)\\cdot|s_k-s| + \\frac{1}{a_n} \\sum_{k=N}^\\infty (a_{k+1}-a_k)\\cdot|s_k-s|\\\\\n&\\leq \\frac{1}{a_n}\\cdot C_N +\\epsilon \\to 0.\\end{aligned}"} />
+
+</details>
+
+<p>Hence by Kronecker's lemma, SLLN 2 holds for <Formula tex={"\\{X_n\\}"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.7">
+<span slot="title">Theorem 3.7 | <strong>Kolmogorov's SLLN 3</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of i.i.d random variables.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>If <Formula tex={"\\E|X_1|<\\infty"} /> then <Formula tex={"\\displaystyle{\\frac{S_n}{n} \\overset{a.s}{\\to} \\E[X_1]}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>If <Formula tex={"\\E|X_1|=\\infty"} />, then <Formula tex={"\\displaystyle{\\limsup_{n\\to\\infty} \\frac{|S_n|}{n} = \\infty}"} /> almost surely.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of 1 <span class="unfinished">(incomplete)</span></summary>
+
+<p>Truncate the <Formula tex={"X_n"} /> by <Formula tex={"Y_n := X_n\\cdot\\mathbb{1}_{|X_n|\\leq n}"} />. Then we claim that <Formula tex={"\\{X_n\\},\\{Y_n\\}"} /> are equivalent. To see this, note that</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\P(X_n \\neq Y_n) = \\sum_{n=1}^\\infty \\P(|X_n|>n) = \\sum_{n=1}^\\infty \\P(|X_1|>n)<\\infty"} />
+
+<p>since <Formula tex={"\\E|X_1|<\\infty"} />. Hence by Borel-Cantelli lemma (BC 1), <Formula tex={"\\P(\\{ X_n \\neq Y_n \\text{ i.o.} \\})=0"} />, proving equivalence. Furthermore, <Formula tex={"Y_n"} /> are independent, <Formula tex={"\\E[Y_n^2]<\\infty"} />. Therefore</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{n=1}^\\infty \\frac{\\Var(Y_n)}{n^2} \\leq \\sum_{i=1}^n \\frac{\\E[Y_n^2]}{n^2}\n=\\sum_{n=1}^\\infty \\frac{\\E[X_n^2]\\cdot\\mathbb{1}_{|X_n|\\leq n}}{n^2}&\\leq\\sum_{n=1}^\\infty \\frac{1}{n^2}\\sum_{j=1}^n \\E[X_n^2]\\cdot\\mathbb{1}_{j-1\\leq|X_n|\\leq j}\\\\\n&\\leq\\end{aligned}"} />
+
+</details>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> Recall that, the tail of a convergent series converges to zero.</aside>
+</Chapter>

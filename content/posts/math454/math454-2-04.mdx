@@ -1,0 +1,121 @@
+---
+title: "2.4 Egorov's Theorem and Lusin's Theorem"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="4" total="12" previous={{"title": "2.3 Convergence Almost Everywhere and Convergence in Measure", "href": "/posts/math454-2-03/"}} next={{"title": "2.6 Integral of Simple Functions", "href": "/posts/math454-2-06/"}}>
+<p>Recall that if <Formula profile="math454" tex={"f"} /> is measurable, then there exists a sequence of step functions <Formula profile="math454" tex={"\\lbrace \\theta_n \\rbrace"} /> such that <Formula profile="math454" tex={"\\theta_n \\to f"} /> almost everywhere.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.8">
+<span slot="title">Theorem 2.8</span>
+
+<p>(Egorov's)</p>
+
+<p>Given <Formula profile="math454" tex={"\\lbrace f_n \\rbrace, f"} /> are measurable and finite-valued functions, and <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> with <Formula profile="math454" tex={"m(A) < +\\infty"} />. If <Formula profile="math454" tex={"f_n \\to f"} /> almost everywhere on <Formula profile="math454" tex={"A"} />, then <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, there exists a closed set <Formula profile="math454" tex={"A_{\\epsilon} \\subset A"} /> with <Formula profile="math454" tex={"m(A \\backslash A_{\\epsilon}) < \\epsilon"} /> such that <Formula profile="math454" tex={"f_n \\to f"} /> uniformly on <Formula profile="math454" tex={"A_{\\epsilon}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We first assume that <Formula profile="math454" tex={"f"} /> is finite-valued on <Formula profile="math454" tex={"A"} />, we want to show that <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, there exists a closed set <Formula profile="math454" tex={"A_{\\epsilon}"} /> with <Formula profile="math454" tex={"m(A \\backslash A_{\\epsilon} ) \\leq \\epsilon"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\sup_{x \\in A_{\\epsilon}} \\vert f_n(x) - f(x) \\vert \\to 0, n \\to \\infty"} />
+
+<p>For each <Formula profile="math454" tex={"k \\geq 1"} />, (Now we fix <Formula profile="math454" tex={"k"} />), and each <Formula profile="math454" tex={"n \\geq 1"} />, set</p>
+
+<Formula profile="math454" display tex={"E_n^{(k)} := \\left\\{ x \\in A : \\vert f_j(x) - f(x) \\vert < \\frac{1}{k} , \\forall j \\geq n \\right\\},"} />
+
+<p>we see that <Formula profile="math454" tex={"E_n^{(k)} \\subset E_{n+1}^{(k)}"} />, thus</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{n=1}^{\\infty} E_n^{(k)} := \\left\\{ x \\in A : \\exists n \\geq 1 , \\forall j \\geq n , \\vert f_j(x) - f(x) \\vert \\leq \\frac{1}{k} \\right\\}"} />
+
+<p>where</p>
+
+<Formula profile="math454" display tex={"\\lbrace x \\in A  : \\lim_{n \\to \\infty} f_n(x) = f(x) \\rbrace \\subset \\bigcup_{n=1}^{\\infty} E_n^{(k)}"} />
+
+<p>If we let <Formula profile="math454" tex={"A' = \\lbrace x \\in A : \\lim_{n \\to \\infty} f_n(x) = f(x) \\rbrace"} />, then by hypothesis, we have <Formula profile="math454" tex={"m(A') = m(A)"} />, and thus</p>
+
+<Formula profile="math454" display tex={"m(A) = m(A') \\leq m \\left( \\bigcup_{n=1}^{\\infty} E_n^{(k)} \\right) = \\lim_{n \\to \\infty} m (E_n^{(k)}) \\leq m(A)"} />
+
+<p>meaning <Formula profile="math454" tex={"\\lim_{n \\to \\infty} m(E_n^{(k)}) = m(A)"} />. <br/></p>
+
+<p>Now given <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, <Formula profile="math454" tex={"\\exists n_k \\geq 1"} />, such that <Formula profile="math454" tex={"m(A \\backslash E_{n_k}^{(k)} ) = m(A) - m(E_{n_k}^{(k)}) < \\displaystyle{\\frac{1}{2^n} \\frac{\\epsilon}{2}}"} />. Also set</p>
+
+<Formula profile="math454" display tex={"B := A \\Big\\backslash \\bigcap_{k=1}^{\\infty} E_{n_k}^{(k)}"} />
+
+<p>then</p>
+
+<Formula profile="math454" display tex={"m(B) = m \\left( \\bigcup_{k=1}^{\\infty} A \\backslash E_{n_k}^{(k)} \\right) \\leq \\sum_{k=1}^{\\infty} m(A \\backslash E_{n_k}^{(k)} )\\leq \\frac{\\epsilon}{2}"} />
+
+<p>Now set <Formula profile="math454" tex={"G := A \\backslash B = \\bigcap_{k=1}^{\\infty} E_{n_k}^{(k)}"} />, then if <Formula profile="math454" tex={"x \\in A"} />, of course <Formula profile="math454" tex={"x \\in E_{n_k}^{(k)}"} />, <Formula profile="math454" tex={"\\forall k \\geq 1"} />.<br/></p>
+
+<p>Thus <Formula profile="math454" tex={"\\forall k \\geq 1"} />, <Formula profile="math454" tex={"\\forall j = n_k , \\vert f_j(x) - f(x) \\vert \\leq \\displaystyle{\\frac{1}{k}}"} />, meaning that <Formula profile="math454" tex={"f_n \\to f"} /> uniformly on <Formula profile="math454" tex={"G"} />. By the properties of the regularity, there exists a closed <Formula profile="math454" tex={"A_{\\epsilon}"} />, <Formula profile="math454" tex={"A_{\\epsilon} \\subset G"} /> with <Formula profile="math454" tex={"m(G \\backslash A_{\\epsilon} ) < \\epsilon / 2"} />, thus <Formula profile="math454" tex={"f_n \\to f"} /> uniformly on <Formula profile="math454" tex={"A_{\\epsilon}"} /> and <Formula profile="math454" tex={"m(A \\backslash A_{\\epsilon} )= m(A \\backslash G) + m(G \\backslash A_{\\epsilon})"} />, meaning that</p>
+
+<Formula profile="math454" display tex={"m(A \\backslash A_{\\epsilon} ) = m(B) + m(G \\backslash A_{\\epsilon} ) \\leq \\epsilon"} />
+
+<p>If <Formula profile="math454" tex={"f = \\pm \\infty"} />, split <Formula profile="math454" tex={"f"} /> into three parts and do the exact same as above.</p>
+
+</details>
+
+<p>Here are some remarks:<br/></p>
+
+<p>① The assumption that <Formula profile="math454" tex={"m(A) < +\\infty"} /> is necessary. For example. we set <Formula profile="math454" tex={"f_n = \\mathbf{1}_{[n,+\\infty)}"} />, then <Formula profile="math454" tex={"f_n \\to 0"} /> pointwisely, but <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f_n"} /> does not converge to <Formula profile="math454" tex={"0"} /> uniformly.<br/></p>
+
+<p>② In general, Egorov's theorem does not apply that <Formula profile="math454" tex={"f_n \\to f"} /> almost everywhere. For example, on <Formula profile="math454" tex={"[0,1]"} /> consider <Formula profile="math454" tex={"f_n(x) = x^n"} />, <Formula profile="math454" tex={"f(x) = 0"} />. <Formula profile="math454" tex={"\\forall x \\in [0,1)"} />, <Formula profile="math454" tex={"f_n(x) \\to f(x)"} /> as <Formula profile="math454" tex={"n \\to \\infty"} />, and <Formula profile="math454" tex={"f_n(x) \\to f(x)"} /> almost everywhere on <Formula profile="math454" tex={"[0,1]"} />. If <Formula profile="math454" tex={"A \\subset [0,1]"} /> is closed and <Formula profile="math454" tex={"1 \\in A"} />, then <Formula profile="math454" tex={"f_n \\nrightarrow f"} /> uniformly on <Formula profile="math454" tex={"A"} />. To see this, take <Formula profile="math454" tex={"\\lbrace x_m \\rbrace \\subset A"} /> with <Formula profile="math454" tex={"\\lbrace x_m \\rbrace"} /> increasing and <Formula profile="math454" tex={"\\lim x_m =1"} />. Consider</p>
+
+<Formula profile="math454" display tex={"\\sup_{x \\in A} \\vert f_n(x) - f(x) \\vert \\geq \\sup_m \\vert f_n(x_m) - f(x_m) \\vert = \\sup_m x_m^n = 1"} />
+
+<p>thus <Formula profile="math454" tex={"f \\nrightarrow f"} /> uniformly on <Formula profile="math454" tex={"A"} />. But in fact, <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, <Formula profile="math454" tex={"f_n \\to f"} /> uniformly on <Formula profile="math454" tex={"[0,1-\\epsilon]"} />.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.9">
+<span slot="title">Theorem 2.9</span>
+
+<p>(Lusin's)</p>
+
+<p>Given <Formula profile="math454" tex={"f"} /> is measurable, <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> with <Formula profile="math454" tex={"m(A) < +\\infty"} />, then <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, there exists a closed <Formula profile="math454" tex={"A_{\\epsilon} \\subset A"} /> with <Formula profile="math454" tex={"m(A \\backslash A_{\\epsilon}) < \\epsilon"} /> such that</p>
+
+<Formula profile="math454" display tex={"f \\Big\\vert_{A_{\\epsilon}} \\hspace{0.2cm} \\text{is continuous}"} />
+
+</Statement>
+
+<p>Here is an important remark: Lusin's Theorem says that <Formula profile="math454" tex={"f \\Big\\vert_{A_{\\epsilon}}"} /> as a function on <Formula profile="math454" tex={"A_{\\epsilon}"} /> is continuous, NOT the same as <Formula profile="math454" tex={"f"} /> as a function on <Formula profile="math454" tex={"A"} /> is continuous at points in <Formula profile="math454" tex={"A_{\\epsilon}"} />. Given <Formula profile="math454" tex={"f = \\mathbf{1}_{\\mathbb{Q} \\cap [0,1]}"} />, we know that <Formula profile="math454" tex={"f"} /> is not continuous everywhere, however <Formula profile="math454" tex={"f \\Big\\vert_{\\mathbb{Q} \\cap [0,1]}"} /> is a constant and therefore continuous on <Formula profile="math454" tex={"[0,1]\\cap \\mathbb{Q}"} />.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Recall that there exists a sequence <Formula profile="math454" tex={"\\lbrace \\theta_n \\rbrace"} /> of step functions such that <Formula profile="math454" tex={"\\theta_n \\to f"} /> almost everywhere on <Formula profile="math454" tex={"A"} />,, and <Formula profile="math454" tex={"\\theta_n"} /> is piecewise constant and piecewise continuous.Given <Formula profile="math454" tex={"\\epsilon >0"} />, it is possible to find <Formula profile="math454" tex={"E_n"} /> open, such that</p>
+
+<Formula profile="math454" display tex={"m(E_n) \\leq \\frac{\\epsilon}{2} \\frac{1}{2^n}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\theta_n \\Big\\vert_{E_n^C}"} />
+
+<p>is continuous. Meanwhile, by Egorov's theorem, we know that <Formula profile="math454" tex={"\\exists B \\subset A"} /> where <Formula profile="math454" tex={"B"} /> is closed, such that <Formula profile="math454" tex={"m(A \\backslash B) \\leq \\epsilon/2"} /> and <Formula profile="math454" tex={"\\theta_n \\to f"} /> uniformly on <Formula profile="math454" tex={"B"} />. We now set</p>
+
+<Formula profile="math454" display tex={"A_{\\epsilon} = B \\Bigg\\backslash \\bigcup_{n=1}^{\\infty} E_n"} />
+
+<p>and we know that <Formula profile="math454" tex={"A_{\\epsilon} \\subset A"} />, and</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m(A \\backslash A_{\\epsilon} ) &\\leq m(A \\backslash B) + m(B \\backslash A_{\\epsilon})\\\\\n& \\leq m(A \\backslash B) + m \\left( \\bigcup_{n=1}^{\\infty} E_n \\right)\\\\\n& \\leq \\frac{\\epsilon}{2} + \\sum_{n=1}^{\\epsilon} + \\sum_{n=1}^{\\infty} m(E_n) \\leq \\epsilon\\end{aligned}"} />
+
+<p>Finally, on <Formula profile="math454" tex={"A_{\\epsilon}"} />, <Formula profile="math454" tex={"\\theta_n \\to f"} /> uniformly and <Formula profile="math454" tex={"\\theta_n \\Big\\vert_{A_{\\epsilon}}"} /> is continuous, implies <Formula profile="math454" tex={"f \\Big\\vert_{A_{\\epsilon}}"} /> is continuous.</p>
+
+</details>
+
+<p>Here are more remarks:<br/></p>
+
+<p>① Lusin's Theorem does not apply that <Formula profile="math454" tex={"f"} /> is continuous almost everywhere.<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\theta_n"} /> used in the proof is not continuous on <Formula profile="math454" tex={"\\mathbb{R}"} />, but in fact, we can choose a sequence <Formula profile="math454" tex={"\\lbrace \\widetilde{\\theta_n} \\rbrace"} /> that is continuous on <Formula profile="math454" tex={"\\mathbb{R}"} /> such that <Formula profile="math454" tex={"\\widetilde{\\theta_n} \\to f"} /> almost everywhere.<br/></p>
+
+<p>③ Lusin's theorem implies that <Formula profile="math454" tex={"\\forall k"} /> large enough, <Formula profile="math454" tex={"\\exists"} /> closed <Formula profile="math454" tex={"A_k \\subset A"} /> such that <Formula profile="math454" tex={"m(A \\backslash A_k) \\leq 1/k"} /> and <Formula profile="math454" tex={"f \\Big\\vert_{A_k}"} /> is continuous. In fact, we can take <Formula profile="math454" tex={"A_k"} /> to be increasing, otherwise use <Formula profile="math454" tex={"\\widetilde{A_k} := \\bigcup_{i=1}^{k} A_i"} /> to replace <Formula profile="math454" tex={"A_k"} />.<br/></p>
+</Chapter>

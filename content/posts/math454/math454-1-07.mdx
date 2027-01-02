@@ -1,0 +1,100 @@
+---
+title: "1.7 Relation Between 𝔅ℝ and ℳ"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-07
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="7" total="11" previous={{"title": "1.6 Properties of a Lebesgue Measure", "href": "/posts/math454-1-06/"}} next={{"title": "1.8 Some Special Sets", "href": "/posts/math454-1-08/"}}>
+<p>Recall that <Formula profile="math454" tex={"(\\mathbb{R},\\mathcal{M},m)"} /> is complete, i.e <Formula profile="math454" tex={"\\forall B \\in \\mathbb{R}"} />, if <Formula profile="math454" tex={"\\exists A \\in\\mathcal{M}"} /> such that <Formula profile="math454" tex={"m(A) = 0"} />. If <Formula profile="math454" tex={"B \\subset A"} /> then <Formula profile="math454" tex={"B \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(B) = 0"} />.<br/></p>
+
+<Statement kind="definition" id="definition-1.10">
+<span slot="title">Definition 1.10</span>
+
+<p>Given a measure space <Formula profile="math454" tex={"(X,\\mathcal{F},\\mu)"} />, consider the following collection of subsets of <Formula profile="math454" tex={"X"} />, called <Formula profile="math454" tex={"\\mathcal{N}"} />, such that</p>
+
+<Formula profile="math454" display tex={"\\mathcal{N} := \\lbrace B \\subset X : \\exists A \\in \\mathcal{F}, \\mu(A) = 0, B \\subset A"} />
+
+<p>then define <Formula profile="math454" tex={"\\overline{\\mathcal{F}} := \\sigma(\\mathcal{F} \\bigcup \\mathcal{N})"} />, called the <em>completion of <Formula profile="math454" tex={"\\mathcal{F}"} /></em> with respect to <Formula profile="math454" tex={"\\mu"} />, if <Formula profile="math454" tex={"\\mathcal{N} \\subset \\mathcal{F}"} />, then <Formula profile="math454" tex={"\\overline{\\mathcal{F}} = \\mathcal{F}"} /> in which case <Formula profile="math454" tex={"\\mathcal{F}"} /> is already complete.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.29">
+<span slot="title">Proposition 1.29</span>
+
+<p>We have</p>
+
+<Formula profile="math454" display tex={"\\overline{\\mathcal{F}} := \\lbrace \nF \\subset X ; \\exists E,G \\in \\mathcal{F}, E \\subset F \\subset G, \\mu(G \\backslash E) = 0 \\rbrace"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Denote <Formula profile="math454" tex={"\\mathcal{R}"} /> to be the collection on the <Formula profile="math454" tex={"R.H.S"} />, we first check that <Formula profile="math454" tex={"\\mathcal{R}"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra. (to be implemented)</p>
+
+</details>
+
+<Statement kind="definition" id="definition-1.11">
+<span slot="title">Definition 1.11</span>
+
+<p>Given a measure space <Formula profile="math454" tex={"(X,\\mathcal{F},\\mu)"} />, then it can be extended to <Formula profile="math454" tex={"\\overline{\\mathcal{F}}"} /> as follows:<br/></p>
+
+<p>If <Formula profile="math454" tex={"F \\in \\overline{\\mathcal{F}}"} />, assume <Formula profile="math454" tex={"E,G \\in \\mathcal{F}"} /> such that <Formula profile="math454" tex={"E \\subset F \\subset G"} /> where <Formula profile="math454" tex={"\\mu(G \\backslash E) = 0"} />, then we define</p>
+
+<Formula profile="math454" display tex={"\\mu(E) = \\mu(F) = \\mu(G)"} />
+
+<p>and now <Formula profile="math454" tex={"(X,\\overline{\\mathcal{F}},\\mu)"} /> is a complete measure space.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.6">
+<span slot="title">Theorem 1.6</span>
+
+<p><Formula profile="math454" tex={"(\\mathbb{R},\\mathcal{M},m)"} /> is the completion of <Formula profile="math454" tex={"(\\mathbb{R},\\mathfrak{B}_{\\mathbb{R}},m)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Given <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />, then <Formula profile="math454" tex={"\\forall n \\geq 1"} />, there exists an open set <Formula profile="math454" tex={"G_n"} /> such that <Formula profile="math454" tex={"A \\subset G_n"} /> and</p>
+
+<Formula profile="math454" display tex={"m^*(G_n \\backslash A) < \\epsilon = \\frac{1}{n}"} />
+
+<p>Similarly, there also exists a closed set <Formula profile="math454" tex={"F_n"} /> such that <Formula profile="math454" tex={"F_n \\subset A"} /> and</p>
+
+<Formula profile="math454" display tex={"m^*(A \\backslash F) < \\epsilon = \\frac{1}{n}"} />
+
+<p>Set</p>
+
+<Formula profile="math454" display tex={"C := \\bigcap_{n=1}^{\\infty} G_n , B := \\bigcup_{n=1}^{\\infty} F_n"} />
+
+<p>then by definition, <Formula profile="math454" tex={"B,C \\in \\mathfrak{B}_{\\mathbb{R}}"} />, we know that <Formula profile="math454" tex={"\\forall n \\geq 1"} />,</p>
+
+<Formula profile="math454" display tex={"m(C \\backslash A) \\leq m(G_n \\backslash A) < \\frac{1}{n}"} />
+
+<Formula profile="math454" display tex={"m(A \\backslash B) \\leq m(A \\backslash F_n) < \\frac{1}{n}"} />
+
+<p>meaning that</p>
+
+<Formula profile="math454" display tex={"m(C \\backslash B) = m(C) - m(B) < \\frac{2}{n}"} />
+
+<p>and the choice of <Formula profile="math454" tex={"n"} /> is arbitrarily large.<br/></p>
+
+<p>Thus <Formula profile="math454" tex={"m(C \\backslash B) = 0"} /> as <Formula profile="math454" tex={"n \\longrightarrow \\infty"} />, meaning that <Formula profile="math454" tex={"A \\in \\mathfrak{B}_{\\mathbb{R}}"} />, and <Formula profile="math454" tex={"\\mathcal{M} \\in \\overline{\\mathfrak{B}_{\\mathbb{R}}}"} /> and <Formula profile="math454" tex={"\\mathcal{M} = \\overline{\\mathfrak{B}_{\\mathbb{R}}}"} />.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-1.2">
+<span slot="title">Corollary 1.2</span>
+
+<p>Any measurable set is different from a Borel set by at most a null set, meaning that if <Formula profile="math454" tex={"m = (cB) = \\vert c \\vert m(B)"} /> for all <Formula profile="math454" tex={"B \\in \\mathfrak{B}_{\\mathbb{R}}"} />, then <Formula profile="math454" tex={"m(cA) = \\vert c \\vert m(A)"} /> for all <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />.</p>
+
+</Statement>
+</Chapter>

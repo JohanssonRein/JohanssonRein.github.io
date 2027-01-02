@@ -11,7 +11,7 @@ for part in ['concepts',*parts]:
     name='math357-'+part
     path='/posts/'+name+'/'
     assert path in index
-    mdx=(root/'content/posts'/f'{name}.mdx').read_text(encoding='utf8')
+    mdx=(root/'content/posts/math357'/f'{name}.mdx').read_text(encoding='utf8')
     doc=BeautifulSoup((root/'dist'/path.strip('/')/'index.html').read_text(encoding='utf8'),'html.parser')
     docs[path]=doc.select_one('#chapter')
     assert not doc.select('.katex-error')
@@ -42,7 +42,7 @@ print('Links, questions and collapsed answers verified')
 
 # Lecture chapters share the sidebar with the existing final review.
 counts = dict(proofs=0,solutions=0,statements=0,formulas=0)
-for file in sorted((root/'content/posts').glob('math357-[1-5]-*.mdx')):
+for file in sorted((root/'content/posts/math357').glob('math357-[1-5]-*.mdx')):
     page=BeautifulSoup((root/'dist/posts'/file.stem/'index.html').read_bytes(),'html.parser')
     expected=[json.loads(t) for t in re.findall(r'<Formula profile="honors" (?:display )?tex=\{(.*?)\} />',file.read_text(encoding='utf8'))]
     assert expected==[t.text for t in page.select('#chapter .katex annotation')],file

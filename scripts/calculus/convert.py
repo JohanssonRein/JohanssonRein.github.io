@@ -6,7 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 base = Path(__file__).resolve().parent
-out = base.parents[1] / 'content/posts'
+out = base.parents[1] / 'content/posts/calculus'
+out.mkdir(exist_ok=True)
 pages = [
     ('trig', 'Trigonometric Integrals and Substitution'),
     ('fractions', 'Partial Fraction Decomposition'),
@@ -147,11 +148,12 @@ title: "{title}"
 description: "First-year calculus · {title}"
 publishDate: "2026-12-31T12:00:00Z"
 lectureNote: true
+slug: calculus-{key}
 ---
 
-import Chapter from "../../src/components/probability/Chapter.astro";
-import Statement from "../../src/components/probability/Statement.astro";
-import Formula from "../../src/components/probability/Formula.astro";
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
 
 <Chapter title="Calculus" home="/notes/calculus/" slug="calculus" index="{i+1}" total="{len(pages)}"{nav}>
 {convert(key)}

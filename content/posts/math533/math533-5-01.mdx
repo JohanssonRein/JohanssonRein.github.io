@@ -1,0 +1,210 @@
+---
+title: "5.1 Analysis of Variance"
+description: "MATH 533 · Analysis of Variance"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+slug: math533-5-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c5" title="Analysis of Variance" slug="math533" index="1" total="1" previous={{"title": "4.1 Asymptotic Properties and Inference", "href": "/posts/math533-4-01/"}}>
+<p>In this section, we will restrict our attention to the case where the covariates <Formula profile="math533" tex={"x_1,\\cdots,x_p"} /> are <strong>categorical</strong>. We will use dummy variables to transform the covariates so the design matrix <Formula profile="math533" tex={"\\vec X"} /> is numerical. Assume that <Formula profile="math533" tex={"p=1"} /> and <Formula profile="math533" tex={"x"} /> is a categorical variables with <Formula profile="math533" tex={"G"} /> categories, the covariate support is finite, with elements to be understood as <strong>labels</strong> :<Formula profile="math533" tex={"Supp(x) = \\{1,\\cdots, G\\}"} />. Then we may partition <Formula profile="math533" tex={"Supp(x)"} /> by creating <Formula profile="math533" tex={"G"} /> new covariates such that</p>
+
+<Formula profile="math533" display tex={"z_g = \\mathbb{1}_{X=g}, g\\in [G]"} />
+
+<p>and <Formula profile="math533" tex={"\\vec Z"} /> as he new design matrix with columns given by the new covariates <Formula profile="math533" tex={"z_1,\\cdots,z_p"} />. For example, with only one covariate, suppose the category is “<Formula profile="math533" tex={"\\textcolor{red}{\\text{Bad}}"} />, <Formula profile="math533" tex={"\\textcolor{Green}{\\text{Medium}}"} />, <Formula profile="math533" tex={"\\textcolor{Orange}{\\text{Good}}"} />", and our observation (design matrix) conststing <Formula profile="math533" tex={"4"} /> samples is given by</p>
+
+<Formula profile="math533" display tex={"\\vec X = \\begin{bmatrix} \\text{\\textcolor{Orange}{Good}} \\\\ \\text{\\textcolor{red}{Bad}} \\\\ \\text{\\textcolor{red}{Bad}} \\\\ \\text{\\textcolor{Green}{Medium}} \\end{bmatrix}"} />
+
+<p>then under the transformation, the new design matrix <Formula profile="math533" tex={"\\vec Z"} /> is given by</p>
+
+<Formula profile="math533" display tex={"\\vec Z = \\begin{bmatrix}\n\t0 & 0 & \\textcolor{Orange}{1}\\\\ \\textcolor{red}{1}  & 0 & 0 \\\\ \\textcolor{red}{1}  & 0 & 0 \\\\ 0 & \\textcolor{Green}{1} & 0\n\\end{bmatrix}"} />
+
+<p>where the first column is the indicator for “<Formula profile="math533" tex={"\\textcolor{red}{\\text{Bad}}"} />", second column for “<Formula profile="math533" tex={"\\textcolor{Green}{\\text{Medium}}"} />" and third column for "<Formula profile="math533" tex={"\\textcolor{Orange}{\\text{Good}}"} />". The <Formula profile="math533" tex={"i"} />th row is just the <Formula profile="math533" tex={"i"} />th observation. With intercept intrduced, we have</p>
+
+<Formula profile="math533" display tex={"\\vec Z = \\begin{bmatrix}\n\t\\textit{1}&0 & 0 & \\textcolor{Orange}{1} \\\\ \\textit{1}& \\textcolor{red}{1} & 0 & 0 \\\\ \\textit{1} & \\textcolor{red}{1} & 0 & 0 \\\\ \\textit{1} &0 & \\textcolor{Green}{1}& 0\n\\end{bmatrix}"} />
+
+<p>where the first column shown in blue is the intercept.</p>
+
+<Statement kind="proposition" id="proposition-5.1">
+<span slot="title">Proposition 5.1</span>
+
+<p>Under the transformation where <Formula profile="math533" tex={"\\vec Z"} /> is the new design matrix, with the intercept the matrix <Formula profile="math533" tex={"\\vec Z"} /> has rank <Formula profile="math533" tex={"G"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>This is simply a linear algebra argument.</p>
+
+</details>
+
+<p>So we see that if we assume intercept, then the design matrix <Formula profile="math533" tex={"\\vec Z"} /> is not full rank, this problem is often called the “dummy variable trap". To adoid this issue we may just delete one column.</p>
+
+<p>Now the regression function <Formula profile="math533" tex={"m(x)"} /> is defined on a finite set <Formula profile="math533" tex={"\\{1,\\cdots,G\\}"} /> and we have</p>
+
+<Formula profile="math533" display tex={"m(i) = \\E[y|x=i] := \\beta_i \\quad i \\in [G]"} />
+
+<p>which is the expectation of <Formula profile="math533" tex={"y"} /> for elements in the group <Formula profile="math533" tex={"i"} />. We define the group sizes by</p>
+
+<Formula profile="math533" display tex={"n_j=\\sum_{i \\in [n]} \\mathbb{1}_{x_i = j}"} />
+
+<p>as the number of element in group <Formula profile="math533" tex={"j"} />, <Formula profile="math533" tex={"j \\in [G]"} />.</p>
+
+<Statement kind="definition" id="definition-5.1">
+<span slot="title">Definition 5.1</span>
+
+<p><strong>One-way Classification</strong> refers to the situation of one categorical covariate with a numeric response.</p>
+
+</Statement>
+
+<p>Following the traditional literature, we sort the observations in the following manner:</p>
+
+<ul>
+
+<li>
+
+<p>We use the first <Formula profile="math533" tex={"n_1"} /> rows to place elements in <Formula profile="math533" tex={"g_1"} /></p>
+
+</li>
+
+<li>
+
+<p>We use the rows <Formula profile="math533" tex={"n_1"} /> up to <Formula profile="math533" tex={"n_1+n_2"} /> to place <Formula profile="math533" tex={"n_2"} /> elements in <Formula profile="math533" tex={"g_2"} />, etc.</p>
+
+</li>
+</ul>
+
+<p>We use a double subscript to index the individual observations and merge responses with a common covariate value. We have <Formula profile="math533" tex={"\\vec y = (\\vec y_1,\\cdots,\\vec y_G)^\\top"} /> where</p>
+
+<Formula profile="math533" display tex={"\\vec y_j = ( y_{j,1},\\cdots,y_{j,n_j})^\\top = (y_{n_1+\\cdots+n_{j-1}+1}, \\cdots, y_{n_1+\\cdots+n_j})^\\top \\quad j \\in [G]"} />
+
+<Statement kind="definition" id="definition-5.2">
+<span slot="title">Definition 5.2</span>
+
+<p>When only qualitative covariates are involved in a linear model, we refers to it as an <strong>Analysis Of VAriance (ANOVA)</strong> mode. In cases where both qualitative and quantitative covariates are involved, we refer to it as a <strong>Analysis of COVAriance</strong> model.</p>
+
+</Statement>
+
+<p>An example: A health researcher wishes to compare the effects of fouranti-inflammatory drugs on arthritis patients. She takes a randomsample of patients and divides them randomly into four groups ofequal size, each of which receives one of the drugs. In the courseof the study several patients became seriously ill and had towithdraw, leaving four unequal-sized groups. We thus have fourindependent samples, each receiving a di!erent treatment.</p>
+
+<Statement kind="definition" id="definition-5.3">
+<span slot="title">Definition 5.3</span>
+
+<p>In the ANOVA literature, a categorical variable is often called a <strong>factor</strong>. The different categories of the covariate are called the <strong>levels</strong> of the factor.</p>
+
+</Statement>
+
+<p>In the previous example, the drug is the factor, and the levelsare the four di!erent anti-inflammatory drugs. We can view the data as <Formula profile="math533" tex={"G"} /> samples where in each sample <Formula profile="math533" tex={"s_g"} /> we have access to the data <Formula profile="math533" tex={"\\{ y_{ig}\\}_{i \\in [n_g]}"} />. Each sample <Formula profile="math533" tex={"s_g"} /> is then regarded as coming from its own underlying hypothetical population, distributed i.i.d. according to <Formula profile="math533" tex={"\\P_{y|\\vec x = g}"} />. It is typically assumed that</p>
+
+<Formula profile="math533" display tex={"y_{ig} = \\beta_g + \\epsilon_{ig} , \\quad i \\in [n_g], g \\in [G],\\epsilon_{ig} \\sim \\mathcal{N}(0,\\sigma^2)."} />
+
+<p>We may also write</p>
+
+<Formula profile="math533" display tex={"y_{ig} = \\beta+\\alpha_g + \\epsilon_{ig}"} />
+
+<p>where <Formula profile="math533" tex={"\\alpha_g = \\beta_g - \\beta"} />. This can be seen as a linear model since for <Formula profile="math533" tex={"i \\in s_g"} />,</p>
+
+<Formula profile="math533" display tex={"y_i = \\vec z_i^\\top \\vec\\beta + \\epsilon_i = \\sum_{j=1}^G z_{ij} \\beta_j + \\epsilon_i = \\beta_g + \\epsilon_i."} />
+
+<Statement kind="theorem" id="theorem-5.1">
+<span slot="title">Theorem 5.1</span>
+
+<p>For an ANOVA model, the followings hold:<br/></p>
+
+<p>(i) The best linear approximation coefficient is</p>
+
+<Formula profile="math533" display tex={"\\vec\\beta:=\\E[\\vec z_1\\vec z_1^\\top ]^{-1} \\E[\\vec z_1 y_1 ] = [m(1),m(2),\\cdots,m(G)]^\\top"} />
+
+<p>(ii) The design matrix is orthogonal, and the OLS estimator of <Formula profile="math533" tex={"\\vec\\beta"} /> is given by</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} = \\begin{pmatrix} \\bar{y}_1 \\\\ \\vdots \\\\ \\bar{y}_G \\end{pmatrix}"} />
+
+<p>where <Formula profile="math533" tex={"\\bar{y}_g = n_g^{-1} \\sum_{i \\in s_g} y_i"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For (i), note that</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\vec z_1\\vec z_1^\\top &= \\begin{pmatrix} \\mathbb{1}_{\\vec x_1 = 1} \\\\ \\vdots \\\\ \\mathbb{1}_{\\vec x_1 = G} \\end{pmatrix} \\cdot \\begin{pmatrix} \\mathbb{1}_{\\vec x_1=1} & \\cdots & \\mathbb{1}_{\\vec x_1=G} \\end{pmatrix}=\\diag\\begin{pmatrix} \\mathbb{1}_{\\vec x_1=1} & \\cdots & \\mathbb{1}_{\\vec x_1=G} \\end{pmatrix}\\tag{5.1}\\end{align}"} />
+
+<p>also</p>
+
+<Formula profile="math533" display tex={"\\vec z_1 y_1 = \\begin{pmatrix} \\mathbb{1}_{\\vec x_1=1} \\cdot y_1 \\\\ \\vdots \\\\ \\mathbb{1}_{\\vec x_1 = G} \\cdot y_1 \\end{pmatrix}"} />
+
+<p>so we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E[\\vec z_1 y_1] = \\E[\\E[\\vec z_1 y_1| \\vec x]]&= \\E[\\vec z_1 \\cdot \\E[\\vec y_1|\\vec x]]\\tag{5.2}\\\\\n\t\t&=\\begin{pmatrix}\n\t\t\t\\E[\\mathbb{1}_{\\vec x_1=1} \\cdot \\E[y_1|\\vec x ]] \\\\\n\t\t\t\\vdots\\\\\n\t\t\t\\E[\\mathbb{1}_{\\vec x_1=G} \\cdot \\E[y_1|\\vec x]]\n\t\t\\end{pmatrix}\\tag{5.3}\\\\\n\t\t&=\\begin{pmatrix}\n\t\t\t\\E[y_1|\\vec x=1] \\cdot \\P(\\vec x_1=1) \\\\\n\t\t\t\\vdots\\\\\n\t\t\t\\E[y_1| \\vec x=G] \\cdot \\P(\\vec x_1=G)\n\t\t\\end{pmatrix}.\\tag{5.4}\\end{align}"} />
+
+<p>On the other hand,</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E[\\vec z_1\\vec z_1^\\top]^{-1}  &=  \\diag \\begin{pmatrix} \\P(\\vec x_1=1) & \\cdots & \\P(\\vec x_1=G) \\end{pmatrix}^{-1}\\tag{5.5}\\\\\n\t&=\\diag\\left( \\frac{1}{\\P(\\vec x=1)} , \\cdots, \\frac{1}{\\P(\\vec x=G)} \\right).\\tag{5.6}\\end{align}"} />
+
+<p>Hence</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\vec\\beta &= \\E[\\vec z_1\\vec z_1^\\top]^{-1} \\E[\\vec z_1 y_1]\\tag{5.7}\\\\\n\t&=\\diag\\left( \\frac{1}{\\P(\\vec x=1)} , \\cdots, \\frac{1}{\\P(\\vec x=G)} \\right)\\cdot\\begin{pmatrix}\n\t\t\\E[y_1|\\vec x=1] \\cdot \\P(\\vec x_1=1) \\\\\n\t\t\\vdots\\\\\n\t\t\\E[y_1| \\vec x=G] \\cdot \\P(\\vec x_1=G)\n\t\\end{pmatrix}\\tag{5.8}\\\\\n\t&=\\begin{pmatrix} m(1) & \\cdots & m(G) \\end{pmatrix}^\\top\\tag{5.9}\\end{align}"} />
+
+<p>where <Formula profile="math533" tex={"m(g) := \\E[y | \\vec x = g]"} />.<br/></p>
+
+<p>Using the formula, the OLS estimate is simply</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\hat{\\vec\\beta} &= \\left(\\frac{1}{n} \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\right)^{-1}\\cdot \\frac{1}{n}\\sum_{i=1}^n \\vec x_i y_i\\tag{5.10}\\end{align}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-5.2">
+<span slot="title">Theorem 5.2</span>
+
+<p>Assume a Gaussian homoskedastic linear model with <Formula profile="math533" tex={"G"} /> dummy variables, then</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} | \\vec Z \\sim \\mathcal{N}(\\vec\\mu,\\sigma^2\\vec V)"} />
+
+<p>where <Formula profile="math533" tex={"\\vec\\mu = [m(1),\\cdots,m(G)]^\\top"} /> and</p>
+
+<Formula profile="math533" display tex={"\\vec V = \\diag\\left( \\frac{1}{n_1}, \\cdots,\\frac{1}{n_G} \\right)^\\top"} />
+
+</Statement>
+
+<p>The goal of ANOVA i to test whether the population means of each subpopulation are the same. We have the null hypothesis</p>
+
+<Formula profile="math533" display tex={"\\mathcal{H}_0:\\beta_1=\\cdots=\\beta_G"} />
+
+<p>against the alternative <Formula profile="math533" tex={"\\mathcal{H}_1:"} /> there exists a subpopulation with a different mean. Under null hypothesis, we may write</p>
+
+<Formula profile="math533" display tex={"\\beta_2-\\beta_1=0,\\cdots,\\beta_G-\\beta_1=0"} />
+
+<p>and we define the following:<br/></p>
+
+<Formula profile="math533" display tex={"TSS = \\sum_{g \\in [G]} \\sum_{i \\in [n_g]} (y_{g,i} - \\bar{y})^2  \\quad \\text{(Total Sum of Squares (SS))}"} />
+
+<Formula profile="math533" display tex={"WSS = \\sum_{g \\in [G]}\\sum_{i \\in [n_g]} (y_{g,i} - \\bar{y}_g)^2 \\quad \\text{(With group SS)}"} />
+
+<Formula profile="math533" display tex={"BSS = \\sum_{g \\in [G]} n_g (\\bar{y}_g - \\bar{y})^2 \\quad \\text{(Between group SS)}"} />
+
+<Statement kind="theorem" id="theorem-5.3">
+<span slot="title">Theorem 5.3</span>
+
+<p><Formula profile="math533" tex={"TSS=WSS+BSS"} />.</p>
+
+</Statement>
+
+<p>The proof is just some simple algebra.</p>
+
+<Statement kind="definition" id="definition-5.4">
+<span slot="title">Definition 5.4</span>
+
+<p>The <Formula profile="math533" tex={"F"} /> statistic in a one-way ANOVA model is defined as</p>
+
+<Formula profile="math533" display tex={"F = \\frac{BSS/(G-1)}{WSS/(n-G)}"} />
+
+<p>and under <Formula profile="math533" tex={"\\mathcal{H}_0"} />, the one-way ANOVA statistic follows a Fisherdistribution <Formula profile="math533" tex={"F(G-1,n-G)"} />.</p>
+
+</Statement>
+</Chapter>

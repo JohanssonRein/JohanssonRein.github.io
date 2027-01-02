@@ -1,0 +1,91 @@
+---
+title: "2.2 d'Alembert's Formula"
+description: "MATH 475 · Wave Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-2-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#c2" title="Wave Equations" slug="pde" index="2" total="3" previous={{"title": "2.1 Interpretations and Derivations", "href": "/posts/pde-2-01/"}} next={{"title": "2.3 Energy Conservation", "href": "/posts/pde-2-03/"}}>
+<p>We first focus on the initial value problem for <Formula profile="pde" tex={"u(x,t)"} /> defined on <Formula profile="pde" tex={"\\mathbb{R} \\times (0,\\infty)"} />. Consider the system</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} u_{tt} - u_{xx} = 0 &\\text{in $\\mathbb{R} \\times (0,\\infty)$}\\\\ u=g, u_t = h & \\text{ on $\\mathbb{R} \\times \\{ t=0\\}$}\\end{cases}."} />
+
+<Statement kind="theorem" id="theorem-2.1">
+<span slot="title">Theorem 2.1</span>
+
+<p>The general solution to the wave equation <Formula profile="pde" tex={"u_{tt} = c^2 u_{xx}"} /> takes the form</p>
+
+<Formula profile="pde" display tex={"u(x,t) = f(x+ct)+g(x-ct)"} />
+
+<p>through some functions <Formula profile="pde" tex={"f,g"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By direct computation, we have</p>
+
+<Formula profile="pde" display tex={"u_x=f'(x+ct)+g'(x-ct), u_{xx} = f''(x+ct) +g''(x-ct)"} />
+
+<p>and</p>
+
+<Formula profile="pde" display tex={"u_t = f'(x+ct)\\cdot c+ g'(x-ct)\\cdot(-c) , u_{tt} = c^2 f''(x+ct) +c^2g''(x-ct)"} />
+
+<p>and the results follows trivially.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.2">
+<span slot="title">Theorem 2.2 | d'Alembert's Formula for Wave Equation</span>
+
+<p>The d'Alembert's formula for wave equation <Formula profile="pde" tex={"u_{tt} = u_{xx}"} /> is given by</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{2}[ g(x+t) + g(x-t)] + \\frac{1}{2} \\int_{x-t}^{x+t} h(y) dy\\hspace{0.5cm} \\text{for $x\\in\\mathbb{R},t\\geq 0$}."} />
+
+<p>with initial condition <Formula profile="pde" tex={"u(x,0) = g, u_x(x,0) = h"} /></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(Evan's) Observe that we can rewrite the PDE as</p>
+
+<Formula profile="pde" display tex={"u_{tt}-u_{xx} = \\left( \\frac{\\pl}{\\pl t} + \\frac{\\pl}{\\pl x} \\right) \\left( \\frac{\\pl}{\\pl t} - \\frac{\\pl}{\\pl x} \\right) u=0"} />
+
+<p>we define <Formula profile="pde" tex={"v"} /> as</p>
+
+<Formula profile="pde" display tex={"v(x,t) :=\\left( \\frac{\\pl}{\\pl t} - \\frac{\\pl}{\\pl x} \\right) u(x,t)"} />
+
+<p>then we have <Formula profile="pde" tex={"v_t(x,t) + v_x(x,t) = 0"} />. This is a transport equation, where we see the directional derivative along <Formula profile="pde" tex={"(1,1)"} /> is zero and the function is constant along this constraint. So we have a general solution defined by <Formula profile="pde" tex={"v(x,t) = a(x-t)"} /> for any function <Formula profile="pde" tex={"a"} /> that defined through <Formula profile="pde" tex={"x-t"} /> and <Formula profile="pde" tex={"a(x)=v(x,0)"} />. Hence we finally have</p>
+
+<Formula profile="pde" display tex={"u_t(x,t) - u_x(x,t) = a(x-t) \\hspace{1cm} \\text{in $\\mathbb{R} \\times (0,\\infty)$}"} />
+
+<p>which appears to be another transport equation, the general solution takes the form</p>
+
+<Formula profile="pde" display tex={"\\begin{align}u(x,t)&=\\int_0^t a(x + (t-s)-s)ds+b(x+t)\\tag{2.1}\\\\\n&=\\frac{1}{2}\\int_{x-t}^{x+t} a(y)dy + b(x+t)\\tag{2.2}\\end{align}"} />
+
+<p>with <Formula profile="pde" tex={"b(x):=b(x,0)"} />. With initial conditions <Formula profile="pde" tex={"b(x)=g(x)"} /> when <Formula profile="pde" tex={"t=0"} />, also</p>
+
+<Formula profile="pde" display tex={"a(x)=v(x,0)=u_t(x,0)-u_x(x,0)=h(x)-g'(x)"} />
+
+<p>we finally have</p>
+
+<Formula profile="pde" display tex={"u(x,t) =\\frac{1}{2}\\int_{x-t}^{x+t} \\Big(g(y) - g'(y)\\Big) dy + g(x+t)."} />
+
+<p>after simplification we have</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{2}[ g(x+t) + g(x-t)] + \\frac{1}{2} \\int_{x-t}^{x+t} h(y) dy, x\\in\\mathbb{R},t\\geq 0."} />
+
+</details>
+
+<p>And d'Alembert's formula will give us the solution of the PDE equipped with the boundary value problem. If in general we have <Formula profile="pde" tex={"u_{tt} - c^2 u_{xx} = 0"} /> for some <Formula profile="pde" tex={"c \\in \\mathbb{R}"} />, then d'Alembert's formula will yield</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{2}[g(x+ct)+g(x-ct)] + \\frac{1}{2c} \\int_{x-ct}^{x+ct} h(y)dy."} />
+</Chapter>

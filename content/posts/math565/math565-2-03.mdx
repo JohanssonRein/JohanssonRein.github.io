@@ -1,0 +1,34 @@
+---
+title: "2.3 Arzelà-Ascoli Theorem"
+description: "MATH 565 · Metric and Topological Space"
+publishDate: "2026-11-28T10:55:00-08:00"
+lectureNote: true
+slug: math565-2-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/functional/#chapter-2" title="Metric and Topological Space" slug="math565" index="3" total="3" previous={{"title": "2.2 Compactness and Separability", "href": "/posts/math565-2-02/"}} next={{"title": "3.5 Open Mapping Theorem", "href": "/posts/math565-3-05/"}}>
+<Statement kind="theorem" id="theorem-8">
+<span slot="title">Theorem 8</span>
+
+<p>Let <Formula profile="math565" tex={"C(X):= \\{ f: X \\to \\mathbb{R} , \\text{$f$ is continuous}\\}"} /> and we define <Formula profile="math565" tex={"\\Vert f \\Vert_{\\infty} := \\max_{x \\in X} \\vert f(x) \\vert"} />, then if <Formula profile="math565" tex={"(X,\\rho)"} /> is compact, then <Formula profile="math565" tex={"(C(X),\\Vert \\cdot \\Vert_{\\infty})"} /> is complete.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-3">
+<span slot="title">Proposition 3</span>
+
+<p>Any Cauchy sequence coverges if it has a convergent subsequence.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-17">
+<span slot="title">Definition 17</span>
+
+<p>A family <Formula profile="math565" tex={"\\mathcal{F} \\subset C(X)"} /> is called equicontinuous at <Formula profile="math565" tex={"x \\in X"} /> if <Formula profile="math565" tex={"\\forall \\epsilon>0"} /> there exists <Formula profile="math565" tex={"\\delta >0"} /> such that if <Formula profile="math565" tex={"\\rho(x,x') < \\delta"} /> then <Formula profile="math565" tex={"| f(x) - f(x') | < \\epsilon"} /> for every <Formula profile="math565" tex={"f \\in \\mathcal{F}"} />.</p>
+
+</Statement>
+</Chapter>

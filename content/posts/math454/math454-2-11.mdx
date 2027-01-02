@@ -1,0 +1,272 @@
+---
+title: "2.11 ℒᵖ Space"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-11
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="11" total="12" previous={{"title": "2.10 Riemann & Lebesgue Integral", "href": "/posts/math454-2-10/"}} next={{"title": "2.12 Convergence and Uniform Integrability", "href": "/posts/math454-2-12/"}}>
+<Statement kind="definition" id="definition-2.11">
+<span slot="title">Definition 2.11</span>
+
+<p>Assume <Formula profile="math454" tex={"f"} /> is a measurable function, and <Formula profile="math454" tex={"1 \\leq p \\leq +\\infty"} />. Then we say that <Formula profile="math454" tex={"f"} /> is <Formula profile="math454" tex={"p"} />-integrable, written as <Formula profile="math454" tex={"f \\in \\mathcal{L}^p(\\mathbb{R})"} />, if</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\vert f \\vert^p < +\\infty."} />
+
+<p>i.e <Formula profile="math454" tex={"\\vert f \\vert^p \\in \\mathcal{L}^1(\\mathbb{R})"} />, and we define the <Formula profile="math454" tex={"\\mathcal{L}^p"} /> norm of <Formula profile="math454" tex={"f"} />, given by</p>
+
+<Formula profile="math454" display tex={"\\Vert f \\Vert_p = \\left( \\int_{\\mathbb{R}} \\vert f \\vert^p \\right)^{\\frac{1}{p}}."} />
+
+</Statement>
+
+<p>When <Formula profile="math454" tex={"p=1"} />, we just have <Formula profile="math454" tex={"\\displaystyle{\\Vert f \\Vert_1 = \\int_{\\mathbb{R}} f}"} />, and this is a norm on <Formula profile="math454" tex={"\\mathcal{L}^1(\\mathbb{R})"} />.</p>
+
+<Statement kind="definition" id="definition-2.12">
+<span slot="title">Definition 2.12</span>
+
+<p>Say <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_p"} /> is a norm on <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />, if <Formula profile="math454" tex={"f,g \\in \\mathcal{L}^p(\\mathbb{R})"} />, we have the following:<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\Vert f \\Vert_p = 0"} />, then <Formula profile="math454" tex={"f \\equiv 0"} /> a.e;<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"\\Vert af \\Vert_p = \\vert a \\vert \\cdot \\Vert f \\Vert_p"} />;<br/></p>
+
+<p>③ (Triangle Inequality) <Formula profile="math454" tex={"\\Vert f + g \\Vert_p \\leq \\Vert f \\Vert_p + \\Vert g \\Vert_p"} />.</p>
+
+</Statement>
+
+<p>In fact, for any <Formula profile="math454" tex={"1 \\leq p \\leq \\infty"} />, <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_p"} /> is indeed a norm defined on <Formula profile="math454" tex={"\\mathcal{L}^p"} />, when <Formula profile="math454" tex={"p = \\infty"} />, we define</p>
+
+<Formula profile="math454" display tex={"\\Vert f \\Vert_{\\infty} := \\inf \\{ a \\in \\overline{\\mathbb{R}} : \\vert f \\vert \\leq a \\hspace{0.2cm} a.e \\}"} />
+
+<p>We will then study some important inequalities.</p>
+
+<Statement kind="theorem" id="theorem-2.18">
+<span slot="title">Theorem 2.18</span>
+
+<p>(H<Formula profile="math454" tex={"\\ddot{o}"} />lder's Inequality)</p>
+
+<p>Let <Formula profile="math454" tex={"1 < p < \\infty"} /> and <Formula profile="math454" tex={"\\frac{1}{p} + \\frac{1}{q} = 1"} />, where <Formula profile="math454" tex={"q"} /> is called the H<Formula profile="math454" tex={"\\ddot{o}"} />lder conjugate. If <Formula profile="math454" tex={"f \\in \\mathcal{L}^p(\\mathbb{R}), g \\in \\mathcal{L}^q(\\mathbb{R})"} />, we then have</p>
+
+<Formula profile="math454" display tex={"\\Vert f \\cdot g \\Vert_1 \\leq \\Vert f \\Vert_p \\cdot \\Vert g \\Vert_q"} />
+
+</Statement>
+
+<p><strong>Remark :</strong> If <Formula profile="math454" tex={"p=q=2"} />, then it is just Cauchy-Schwarz Inequality.</p>
+
+<p>Before the proof of H<Formula profile="math454" tex={"\\ddot{o}"} />lder's Inequality, we need some results from other famous inequalities:<br/></p>
+
+<Statement kind="theorem" id="theorem-2.19">
+<span slot="title">Theorem 2.19</span>
+
+<p>(Young's Inequality)</p>
+
+<p><Formula profile="math454" tex={"\\forall a,b \\geq 0"} />, if <Formula profile="math454" tex={"p,q > 1"} /> and <Formula profile="math454" tex={"\\frac{1}{p} + \\frac{1}{q} = 1"} />, then</p>
+
+<Formula profile="math454" display tex={"ab \\leq \\frac{a^p}{p} + \\frac{b^q}{q}"} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.20">
+<span slot="title">Theorem 2.20</span>
+
+<p>(Jensen's Inequality)</p>
+
+<p>Let <Formula profile="math454" tex={"f"} /> defined on <Formula profile="math454" tex={"I\\subset \\mathbb{R}"} />, then <Formula profile="math454" tex={"\\forall x_1,x_2,\\cdots,x_n \\in I"} />, <Formula profile="math454" tex={"a_1,a_2,\\cdots,a_n >0, a_1+a_2+\\cdots+a_n = 1"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> If <Formula profile="math454" tex={"f"} /> is convex, then <Formula profile="math454" tex={"f(a_1x_1 + a_2x_2 + \\cdots+a_nx_n) \\leq a_1f(x_1) + a_2f(x_2) + \\cdots + a_n f(x_n)"} />;<br/></p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> If <Formula profile="math454" tex={"f"} /> is concave, then <Formula profile="math454" tex={"f(a_1x_1 + a_2x_2 + \\cdots+a_nx_n) \\geq a_1f(x_1) + a_2f(x_2) + \\cdots + a_n f(x_n)"} />;</p>
+
+</Statement>
+
+<p>We will not prove theorem 27 &amp; 28, however let's give H<Formula profile="math454" tex={"\\ddot{o}"} />lder's Inequality a proof:<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula profile="math454" tex={"f \\in \\mathcal{L}^p, g \\in \\mathcal{L}^q"} />, then set <Formula profile="math454" tex={"\\displaystyle{\\widetilde{f} = \\frac{f}{\\Vert f \\Vert_p} , \\widetilde{g} = \\frac{g}{\\Vert g \\Vert} }"} />, then for almost everywhere. By Young's inequality, we have</p>
+
+<Formula profile="math454" display tex={"\\vert \\widetilde{f} \\cdot \\widetilde{g} \\vert \\leq \\frac{\\vert \\widetilde{f} \\vert^p}{p} + \\frac{\\vert \\widetilde{g} \\vert^q}{q}, \\text{where}"} />
+
+<Formula profile="math454" display tex={"\\frac{\\int_{\\mathbb{R}} \\vert f \\cdot g \\vert}{\\Vert f \\Vert_p \\cdot \\Vert g \\Vert_q} \\leq \\frac{1}{p} \\frac{\\int_{\\mathbb{R}} \\vert f \\vert^p}{\\Vert f \\Vert_p^p} + \\frac{1}{q} \\frac{\\int_{\\mathbb{R}} \\vert g \\vert^q}{\\Vert g \\Vert_q^q} = \\frac{1}{p} + \\frac{1}{q} = 1,"} />
+
+<p>and thus we get H<Formula profile="math454" tex={"\\ddot{o}"} />lder's Inequality.</p>
+
+</details>
+
+<p><strong>Remark:</strong> H<Formula profile="math454" tex={"\\ddot{o}"} />lder's Inequality also holds for <Formula profile="math454" tex={"p=1, q=\\infty"} />. The proof is a bit challenging, those who interested are urged to try.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.21">
+<span slot="title">Theorem 2.21</span>
+
+<p>(Minkouski's Inequality)</p>
+
+<p>Let <Formula profile="math454" tex={"1 \\leq p < +\\infty"} />, <Formula profile="math454" tex={"f,g \\in \\mathcal{L}^p(\\mathbb{R})"} />, then <Formula profile="math454" tex={"f + g \\in \\mathcal{L}^p(\\mathbb{R})"} /> and</p>
+
+<Formula profile="math454" display tex={"\\Vert f + g \\Vert_p \\leq \\Vert f \\Vert_p + \\Vert g \\Vert_p"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First we notice that <Formula profile="math454" tex={"\\vert f + g \\vert^p \\leq 2^p (\\vert f \\vert + \\vert g \\vert^p )"} />, meaning that <Formula profile="math454" tex={"f + g \\in \\mathcal{L}^p(\\mathbb{R})"} />, thus</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{\\mathbb{R}} \\vert f + g \\vert^p &= \\int_{\\mathbb{R}} \\vert f+g \\vert \\cdot \\vert f + g \\vert^{p-1} \\\\\n& \\leq \\int_{\\mathbb{R}} \\vert f \\vert \\cdot \\vert f + g \\vert^{p-1} + \\int_{\\mathbb{R}} \\vert g \\vert \\cdot \\vert f + g \\vert^{p-1} \\\\\n&\\text{By H$\\ddot{o}$lder's Inequality,} \\\\\n&\\leq \\left( \\int_{\\mathbb{R}} \\vert f \\vert^p \\right)^{\\frac{1}{p}} \\left( \\int_{\\mathbb{R}} \\vert f + g \\vert^{(p-1)q} \\right)^{\\frac{1}{q}} + \\left( \\int_{\\mathbb{R}} \\vert g \\vert^p \\right)^{\\frac{1}{p}}  \\left( \\int_{\\mathbb{R}} \\vert f + g \\vert^{(p-1)q} \\right)^{\\frac{1}{q}} \\\\\n& = ( \\Vert f \\Vert_p + \\Vert g \\Vert_p)\\left( \\int_{\\mathbb{R}} \\vert f + g \\vert^p \\right)^{\\frac{1}{q}}\\end{aligned}"} />
+
+<p>Thus it implies Minkouski's inequality.</p>
+
+</details>
+
+<p><strong>Remark:</strong> Minkouski's inequality also holds for <Formula profile="math454" tex={"p = +\\infty"} />.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.22">
+<span slot="title">Theorem 2.22</span>
+
+<p>Let <Formula profile="math454" tex={"1 \\leq p < +\\infty"} />, if a sequence <Formula profile="math454" tex={"\\{ g_k \\} \\subset \\mathcal{L}^p(\\mathbb{R})"} /> such that <Formula profile="math454" tex={"\\sum_k \\Vert g_k \\Vert_p"} /> converges, then <Formula profile="math454" tex={"\\exists G \\in \\mathcal{L}^p(\\mathbb{R})"} /> such that as <Formula profile="math454" tex={"m \\to \\infty"} />, <Formula profile="math454" tex={"G_m := \\sum_{k=1}^m g_k \\to G"} /> a.e and in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Set <Formula profile="math454" tex={"\\widetilde{G_m} := \\sum_{k=1}^m \\vert g_k \\vert"} />, and <Formula profile="math454" tex={"\\widetilde{G} := \\sum_{k=1}^{\\infty} \\vert g_k \\vert"} />, then <Formula profile="math454" tex={"\\widetilde{G_m}"} /> is increasing and <Formula profile="math454" tex={"\\lim_{m \\to \\infty} \\widetilde{G_m} = \\widetilde{G}"} />, thus by MON, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{\\mathbb{R}} (\\widetilde{G})^p & := \\lim_{m \\to \\infty} \\int_{\\mathbb{R}} (\\widetilde{G_m})^p \\\\\n& = \\lim_{m \\to \\infty} ( \\Vert \\widetilde{G_m} \\Vert_p )^p \\\\\n& \\leq \\lim_{m \\to \\infty} \\left( \\sum_{k=1}^m \\Vert g_k \\Vert_p \\right)^p = \\left( \\sum_{k=1}^{\\infty} \\Vert g_k \\Vert^p \\right)^p < +\\infty\\end{aligned}"} />
+
+<p>Thus <Formula profile="math454" tex={"\\widetilde{G} \\in \\mathcal{L}^p(\\mathbb{R})"} /> and <Formula profile="math454" tex={"\\Vert \\widetilde{G} \\Vert_p \\leq \\sum_{k=1}^{\\infty} \\Vert g_k \\Vert_p"} />, <Formula profile="math454" tex={"\\widetilde{G}"} /> is finite valued a.e, then <Formula profile="math454" tex={"\\sum_{k=1}^{\\infty} g_k"} /> is absolutely convergent (a.e).<br/></p>
+
+<p>Now set <Formula profile="math454" tex={"G = \\lim_{n \\to \\infty} G_m = \\sum_{k=1}^{\\infty} g_k"} /> a.e, moreover we know that <Formula profile="math454" tex={"\\vert G \\vert \\leq \\widetilde{G} \\implies G \\in \\mathcal{L}^p(\\mathbb{R})"} />, now <Formula profile="math454" tex={"\\vert G - G_m \\vert \\leq \\sum_{k=m+1}^{\\infty} \\vert g_k \\vert"} />, and <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, there exists <Formula profile="math454" tex={"M"} /> large enough, such that</p>
+
+<Formula profile="math454" display tex={"\\sum_{k =M+1}^{\\infty} \\Vert g_k \\Vert_p < \\epsilon,"} />
+
+<p>which implies</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{\\mathbb{R}} \\vert G - G_M \\vert^p \\leq \\int_{\\mathbb{R}} \\left( \\sum_{k=M+1}^{\\infty} \\vert g_k \\vert \\right)^p &= \\lim_{L \\to \\infty} \\int_{\\mathbb{R}} \\left( \\sum_{k=M+1}^L \\vert g_k \\vert \\right)^p \\\\\n&\\leq \\lim_{L \\to \\infty} \\left( \\sum_{k=M+1}^L \\Vert g_k \\Vert_p \\right)^{\\frac{1}{p}} = \\left( \\sum_{k=M+1}^{\\infty} \\Vert g_k \\Vert_p \\right)^{\\frac{1}{p}} \\leq \\epsilon\\end{aligned}"} />
+
+<p>Which implies <Formula profile="math454" tex={"\\Vert G - G_m \\Vert_p \\leq \\sum_{k=M+1}^{\\infty} \\Vert g_k \\Vert_p \\leq \\epsilon"} />, thus <Formula profile="math454" tex={"G_m \\to G"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />.</p>
+
+</details>
+
+<p>Now we give the definition of a complete <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} /> space:<br/></p>
+
+<Statement kind="definition" id="definition-2.13">
+<span slot="title">Definition 2.13</span>
+
+<p>The space <Formula profile="math454" tex={"\\mathcal{L}^p"} /> is a complete norm space under <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_p"} />, if a sequence <Formula profile="math454" tex={"\\{ f_n \\} \\subset \\mathcal{L}^p(\\mathbb{R})"} /> is Cauchy under <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_p"} />, then <Formula profile="math454" tex={"\\exists f \\in \\mathcal{L}^p(\\mathbb{R})"} /> such that <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} /> and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\Vert f_n - f \\Vert_p = 0"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.23">
+<span slot="title">Theorem 2.23</span>
+
+<p>Let <Formula profile="math454" tex={"1 \\leq p < +\\infty"} />, then <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} /> is a complete norm space under <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_p"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"\\{ f_n \\} \\subset \\mathcal{L}^p(\\mathbb{R})"} /> be Cauchy under <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_p"} />, then we may choose a sub-sequence <Formula profile="math454" tex={"\\{ n_k \\}"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\forall k \\geq 1 : \\Vert f_{n_{k+1}} - f_{n_k} \\Vert_p \\leq 2^{-k}"} />
+
+<p>Now set <Formula profile="math454" tex={"g_k := f_{n_{k+1}} - f_{n_k}"} />, <Formula profile="math454" tex={"G_m = \\sum_{k=1}^m g_k"} />, then by theorem 30, there exists <Formula profile="math454" tex={"G"} />, such that <Formula profile="math454" tex={"G_m \\to G"} /> a.e and in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />. In fact,</p>
+
+<Formula profile="math454" display tex={"G_m = \\sum_{k=1}^m (f_{n_{k+1}} - f_{n_k} ) = f_{n_{m+1}} - f_{n_1}"} />
+
+<p>That means <Formula profile="math454" tex={"G = \\lim_{m \\to \\infty} G_m = \\lim_{m \\to \\infty} f_{n_{m+1}} - f_{n_1}"} />. Define <Formula profile="math454" tex={"f = G + f_{n_1}"} />, then <Formula profile="math454" tex={"f = \\lim_{m \\to \\infty} f_{n_m}"} /> a.e and since <Formula profile="math454" tex={"G_m \\to G"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />, so <Formula profile="math454" tex={"f_{n_m} \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />. Now <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, there exists <Formula profile="math454" tex={"N"} /> large enough such that</p>
+
+<Formula profile="math454" display tex={"\\sup_{k,l \\geq n} \\Vert f_k - f_l \\Vert_p < \\epsilon"} />
+
+<p>Choose <Formula profile="math454" tex={"m"} /> large enough as well, such that <Formula profile="math454" tex={"n_m >n"} />, then <Formula profile="math454" tex={"\\Vert f_{n_m} - f \\Vert_p < \\epsilon"} />, it means</p>
+
+<Formula profile="math454" display tex={"\\Vert f_n - f \\Vert_p \\leq \\Vert f_n - f_{n_m} \\Vert_p + \\Vert f_{n_m} - f \\Vert_p \\leq 2\\epsilon"} />
+
+</details>
+
+<p><strong>Remark:</strong> <Formula profile="math454" tex={"\\mathcal{L}^{\\infty}"} /> is also a complete normed space under <Formula profile="math454" tex={"\\Vert \\cdot \\Vert_{\\infty}"} />.<br/></p>
+
+<p>Next we want to identify some dense subspaces of <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />, where <Formula profile="math454" tex={"1 \\leq p <+\\infty"} />.</p>
+
+<Statement kind="corollary" id="corollary-2.12">
+<span slot="title">Corollary 2.12</span>
+
+<p>Bounded and compactly supported functions are dense in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>To prove this, we will show that <Formula profile="math454" tex={"\\forall f \\in \\mathcal{L}^p(\\mathbb{R})"} />, there exists a sequence of bounded and compact supported functions that converge to <Formula profile="math454" tex={"f"} />. For each <Formula profile="math454" tex={"n"} />, set <Formula profile="math454" tex={"f_n = \\mathbf{1}_{[-n,n]}(x) \\cdot f(x) \\cdot \\mathbf{1}_{\\vert f \\vert \\leq n} (x)"} />, and <Formula profile="math454" tex={"f_n"} /> is bounded and compactly supported on <Formula profile="math454" tex={"[-n,n]"} />, and we claim that <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />, since</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\vert f_n - f \\vert^p \\leq \\int_{\\mathbb{R} \\backslash [-n,n]} \\vert f \\vert^p + \\int_{\\vert f \\vert > n } \\vert f \\vert^p \\to 0 \\hspace{0.3cm} \\text{as $n \\to \\infty$}."} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.13">
+<span slot="title">Corollary 2.13</span>
+
+<p>Simple functions are dense in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R}), 1 \\leq p < +\\infty"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"f_n"} /> be the sequence constructed the same as above. Then for each <Formula profile="math454" tex={"n \\geq 1, k = 0,1,\\cdots,n2^{n}-1"} />, set</p>
+
+<Formula profile="math454" display tex={"A_{n,k} = \\left\\{ x \\in [-n,n] : \\frac{k}{2^n} \\leq f_n^{+} < \\frac{k+1}{2^n} \\right\\}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"B_{n,k} = \\left\\{ x \\in [-n,n] : \\frac{k}{2^n} \\leq f_n^- < \\frac{k+1}{2^n} \\right\\}"} />
+
+<p>We define</p>
+
+<Formula profile="math454" display tex={"\\phi_n^+ = \\sum_{k=0}^{n2^n-1} \\frac{k}{2^n} \\mathbf{1}_{A_{n,k}} \\hspace{0.2cm} \\phi_n^- = \\sum_{k=0}^{n2^n-1} \\frac{k}{2^n} \\mathbf{1}_{B_{n,k}}"} />
+
+<p>and we say that <Formula profile="math454" tex={"\\phi_n = \\phi_n^+ - \\phi_n^="} /> is again simple, <Formula profile="math454" tex={"\\vert \\phi_n \\vert \\leq n"} />, and thus <Formula profile="math454" tex={"\\phi_n \\in \\mathcal{L}^p(\\mathbb{R})"} />, and <Formula profile="math454" tex={"\\phi_n \\to f"} />, <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n(x) = f(x)"} />, also</p>
+
+<Formula profile="math454" display tex={"\\vert f_n(x) - \\phi_n(x) \\vert \\leq \\vert f_n^+(x) - \\phi_n^+(x) \\vert + \\vert f_n^-(x) - \\phi_n^-(x) \\vert \\leq 2\\cdot 2^{-n}"} />
+
+<p>which implies</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\Vert f - \\phi_n \\Vert_p \\leq \\underbrace{\\Vert f - f_n \\Vert_p}_\\text{$=0$, as $n \\to \\infty$} + &\\Vert f_n - \\phi_n \\Vert_p \\\\\n&\\leq \\left( \\int_{\\mathbb{R}} \\vert f_n - \\phi_n \\vert^p \\right)^{\\frac{1}{p}} \\\\\n&\\leq \\left( (2\\cdot 2^{-n} )^p \\cdot m([-n,n]) \\right)^{\\frac{1}{p}} \\\\\n& = (2^p \\cdot 2^{-np} \\cdot 2^n )^{\\frac{1}{p}} \\to 0, \\text{as $n \\to \\infty$.}\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.24">
+<span slot="title">Theorem 2.24</span>
+
+<p>Denote by <Formula profile="math454" tex={"C_C(\\mathbb{R})"} />, the space of continuous and compactly supported functions, then <Formula profile="math454" tex={"C_C(\\mathbb{R})"} /> is dense in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />, <Formula profile="math454" tex={"1 \\leq p < +\\infty"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Given <Formula profile="math454" tex={"f \\in \\mathcal{L}^p(\\mathbb{R})"} />, choose a sequence <Formula profile="math454" tex={"\\{ \\phi_n \\}"} /> the same as above, recall that <Formula profile="math454" tex={"\\forall n \\geq 1"} />, there exists a step function <Formula profile="math454" tex={"\\theta_n"} /> such that <Formula profile="math454" tex={"\\theta_n"} /> is bounded by <Formula profile="math454" tex={"\\sup_x \\vert \\phi_n(x) \\vert \\leq n"} />, and <Formula profile="math454" tex={"\\theta_n"} /> is supported on <Formula profile="math454" tex={"[-n-1,n+1]"} /> and <Formula profile="math454" tex={"\\{ \\theta_n \\neq \\phi_n \\}"} /> has arbitrarily small measure, in particular choose <Formula profile="math454" tex={"m( \\{ \\theta_n \\neq \\phi_n \\} ) \\leq 2^{-n-1}"} />. Recall that given <Formula profile="math454" tex={"\\theta_n"} /> as a step function, there exists a continuous function <Formula profile="math454" tex={"\\widetilde{\\theta_n}"} /> on <Formula profile="math454" tex={"\\mathbb{R}"} /> such that <Formula profile="math454" tex={"\\widetilde{\\theta_n}"} /> is supported on <Formula profile="math454" tex={"[-n-2,n+2]"} /> and <Formula profile="math454" tex={"m(\\{ \\widetilde{\\theta_n} \\neq \\theta_n \\} ) \\leq 2^{-n-1}"} />. Thus <Formula profile="math454" tex={"\\{ \\widetilde{\\ \\{ theta_n \\}}"} /> is continuous and compactly supported, and</p>
+
+<Formula profile="math454" display tex={"m(\\{ \\widetilde{\\theta_n} \\neq \\phi_n \\} ) \\leq m( \\{ \\widetilde{\\theta_n} \\neq \\theta_n \\} ) + m(\\{ \\widetilde{\\theta_n} \\neq \\phi_n \\}) \\leq 2^{-n}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\Vert f - \\widetilde{\\theta_n} \\Vert_p \\leq \\underbrace{\\Vert f - \\phi_n \\Vert_p}_\\text{$=0$, as $n \\to \\infty$} + &\\Vert \\phi_n - \\widetilde{\\theta_n} \\Vert_p \\\\\n&  \\leq \\left( \\int_{\\mathbb{R}} \\vert \\phi_n - \\widetilde{\\theta_n} \\vert^p \\right)^{\\frac{1}{p}} \\\\\n& =  \\left( \\int_{\\widetilde{\\theta_n} \\neq \\phi_n} \\vert \\phi_n - \\widetilde{\\theta_n} \\vert^p \\right)^{\\frac{1}{p}} \\\\\n& \\leq ((2n)^p\\cdot 2^{-n})^{\\frac{1}{p}} \\to 0, \\text{as $n \\to \\infty$}\\end{aligned}"} />
+
+</details>
+
+<p>Here are some remarks:<br/></p>
+
+<p>① The density of <Formula profile="math454" tex={"C_C(\\mathbb{R})"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R}"} /> is useful to study of properties of generic <Formula profile="math454" tex={"\\mathcal{L}^p"} /> functions, for example, if <Formula profile="math454" tex={"f \\in \\mathcal{L}^p(\\mathbb{R})"} />, then</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\Bigg\\vert f\\left( x + \\frac{1}{n} \\right) - f(x) \\Bigg\\vert^p dx= 0"} />
+
+<p>② However, <Formula profile="math454" tex={"C_C(\\mathbb{R})"} /> is not dense in <Formula profile="math454" tex={"\\mathcal{L}^{\\infty}(\\mathbb{R})"} />.<br/></p>
+</Chapter>

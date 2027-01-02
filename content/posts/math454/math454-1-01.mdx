@@ -1,0 +1,108 @@
+---
+title: "1.1 σ-Algebra"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="1" total="11" next={{"title": "1.2 Borel σ-Algebra", "href": "/posts/math454-1-02/"}}>
+<p>Let's recap the definition of a Riemann Integral, suppose a function <Formula profile="math454" tex={"f(x)"} /> is continuous on the interval <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"\\displaystyle{\\int_a^b f(x) dx}"} /> represents the area of the region under the graph of <Formula profile="math454" tex={"f(x)"} /> on the interval <Formula profile="math454" tex={"[a,b]"} />. To compute this, consider a following partition:</p>
+
+<Formula profile="math454" display tex={"a = x_0 < x_1 < x_2 < \\cdots < x_n = b"} />
+
+<p>Then, the Upper Riemann Integral is given by</p>
+
+<Formula profile="math454" display tex={"\\overline{\\int_a^b} f(x) dx =  \\inf \\left\\{ \\sum_{i=1}^n \\left( \\sup_{[x_{i-1},x_i]} f(x) \\right) \\left( x_i - x_{i-1} \\right) \\right\\} , \\text{where} \\max \\vert x_i - x_{i-1} \\vert \\rightarrow 0"} />
+
+<p>Similarly, the Lower Riemann Integral is given by</p>
+
+<Formula profile="math454" display tex={"\\underline{\\int_a^b} f(x) dx = \\sup \\left\\{ \\sum_{i=1}^n \\left( \\inf_{[x_{i-1},x_i]} f(x) \\right) \\left( x_i - x_{i-1} \\right) \\right\\} , \\text{where} \\max \\vert x_i - x_{i-1} \\vert \\rightarrow 0"} />
+
+<p>By definition, we know that</p>
+
+<Formula profile="math454" display tex={"\\underline{\\int_a^b} f(x) dx \\leq \\int_a^b f(x) dx \\leq \\overline{\\int_a^b} f(x) dx"} />
+
+<Statement kind="theorem" id="theorem-1.1">
+<span slot="title">Theorem 1.1</span>
+
+<p>A function <Formula profile="math454" tex={"f(x)"} /> is said to be Riemann-Integrable over <Formula profile="math454" tex={"[a,b]"} /> if</p>
+
+<Formula profile="math454" display tex={"\\overline{\\int_a^b} f(x) dx = \\underline{\\int_a^b} f(x)dx"} />
+
+</Statement>
+
+<p>This definition has some drawbacks. To illustrate this, let's take a look at one example: <br/></p>
+
+<p>Suppose <Formula profile="math454" tex={"f : [a,b] \\mapsto \\lbrace 0, 1 \\rbrace"} />, such that <Formula profile="math454" tex={"f(x) = \n\\begin{cases}\n1, \\text{if} \\hspace{0.2cm} x \\in \\mathbb{Q} \\cap [a,b] \\\\\n\\\\\n0, \\text{if} \\hspace{0.2cm} x \\in \\mathbb{Q}^C \\cap [a,b]\n\\end{cases}"} />, we will notice that <Formula profile="math454" tex={"f(x)"} /> is not Riemann-Integrable. Since <Formula profile="math454" tex={"\\mathbb{Q}"} /> is dense in <Formula profile="math454" tex={"[a,b]"} />, it means that for each possible partitions, we have <Formula profile="math454" tex={"\\displaystyle{\\overline{\\int_a^b} f(x) dx = 1 \\cdot (b-a)}"} />; Similarly we can also conclude <Formula profile="math454" tex={"\\displaystyle{\\underline{\\int_a^b} f(x) dx = 0}"} />, thus <Formula profile="math454" tex={"f(x)"} /> is not Riemann-Integrable.<br/></p>
+
+<p>Now, we would like to extend the notation of "integral" to include such function. Let's consider "slicing" the region horizontally, say <Formula profile="math454" tex={"y_1,y_2,\\cdots,y_n \\in f(x)"} />.<br/></p>
+
+<p>Denote</p>
+
+<Formula profile="math454" display tex={"A_i = \\left\\{ x \\in [a,b] ; y_{i-1} \\leq f(x) < y_i \\right\\}"} />
+
+<p>Another drawback arises. See that the length for each interval <Formula profile="math454" tex={"A_i"} /> is not fixed, and it varies according to the behavior of <Formula profile="math454" tex={"f(x)"} />. That's why we would like to introduce the concept of a measure space.</p>
+
+<Statement kind="definition" id="definition-1.1">
+<span slot="title">Definition 1.1</span>
+
+<p>Let <Formula profile="math454" tex={"X"} /> be a space (i.e a non-empty set) and <Formula profile="math454" tex={"\\mathcal{F}"} /> be a collection of subsets of <Formula profile="math454" tex={"X"} /> (here <Formula profile="math454" tex={"\\mathcal{F}"} /> is the collection of subsets of <Formula profile="math454" tex={"X"} /> which we are going to measure). <Formula profile="math454" tex={"\\mathcal{F}"} /> is called a <em><Formula profile="math454" tex={"\\sigma"} />-algebra</em> of subsets of <Formula profile="math454" tex={"X"} /> if:<br/></p>
+
+<p>① <Formula profile="math454" tex={"X \\in \\mathcal{F}"} /> <br/></p>
+
+<p>② If <Formula profile="math454" tex={"A \\in \\mathcal{F}"} />, then <Formula profile="math454" tex={"A^C := X \\backslash A \\in \\mathcal{F}"} />. (Closed Under Taking Complement) <br/></p>
+
+<p>③ If a series of subsets <Formula profile="math454" tex={"\\lbrace A_n, n \\geq 1 \\rbrace \\in \\mathcal{F}"} />, then <Formula profile="math454" tex={"\\displaystyle{\\bigcup_{n=1}^{\\infty}} A_n \\in \\mathcal{F}"} />. (Closed Under Countable Union) <br/></p>
+
+</Statement>
+
+<p>Based on the definition, the following propositions also hold. <br/></p>
+
+<Statement kind="proposition" id="proposition-1.1">
+<span slot="title">Proposition 1.1</span>
+
+<p>The definition of <Formula profile="math454" tex={"\\sigma"} />-algebra leads to:<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\varnothing \\in \\mathcal{F}"} /> <br/></p>
+
+<p>② <Formula profile="math454" tex={"X \\in \\mathcal{F}"} /> <br/></p>
+
+<p>③ If a series of subsets <Formula profile="math454" tex={"\\lbrace A_n , n \\geq 1 \\rbrace \\in \\mathcal{F}"} />, then <Formula profile="math454" tex={"\\displaystyle{\\bigcap_{n=1}^{\\infty} }A_n \\in \\mathcal{F}"} />. (Closed Under Countable Intersection)<br/></p>
+
+<p>④ If <Formula profile="math454" tex={"A_1, A_2, \\cdots, A_N \\in \\mathcal{F}"} />, then <Formula profile="math454" tex={"\\displaystyle{\\bigcap_{n=1}^{N} }A_n \\in \\mathcal{F}"} /> and <Formula profile="math454" tex={"\\displaystyle{\\bigcup_{n=1}^{N} }A_n \\in \\mathcal{F}"} />. (Closed Under Taking Finite Union or Intersection)<br/></p>
+
+<p>⑤ If <Formula profile="math454" tex={"A,B \\in \\mathcal{F}"} />, then <Formula profile="math454" tex={"A \\backslash B, B \\backslash A \\in \\mathcal{F}"} /><br/></p>
+
+</Statement>
+
+<p>We say <Formula profile="math454" tex={"\\mathcal{F}_1"} /> is bigger than <Formula profile="math454" tex={"\\mathcal{F}_2"} />, if <Formula profile="math454" tex={"\\mathcal{F}_1 \\subset \\mathcal{F}_2"} />. In this case, for any space <Formula profile="math454" tex={"X"} />, we may conclude that <Formula profile="math454" tex={"\\lbrace \\varnothing, X \\rbrace"} /> is the smallest <Formula profile="math454" tex={"\\sigma"} />-algebra and <Formula profile="math454" tex={"2^X"} /> is the biggest <Formula profile="math454" tex={"\\sigma"} />-algebra. A <Formula profile="math454" tex={"\\sigma"} />-algebra can also be generated by a collection of sets.<br/></p>
+
+<Statement kind="definition" id="definition-1.2">
+<span slot="title">Definition 1.2</span>
+
+<p>Let <Formula profile="math454" tex={"X"} /> be a space and <Formula profile="math454" tex={"\\mathcal{C}"} /> be a collection of subsets of <Formula profile="math454" tex={"X"} />, then the <Formula profile="math454" tex={"\\sigma"} />-algebra generated by <Formula profile="math454" tex={"\\mathcal{C}"} />, denoted by <Formula profile="math454" tex={"\\sigma(\\mathcal{C})"} />, is such that<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\sigma(\\mathcal{C}"} />) is itself a <Formula profile="math454" tex={"\\sigma"} />-algebra with <Formula profile="math454" tex={"\\mathcal{C}\\subset \\sigma(\\mathcal{C})"} /><br/></p>
+
+<p>② If <Formula profile="math454" tex={"\\mathcal{F}'"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra with <Formula profile="math454" tex={"\\mathcal{C} \\subset \\mathcal{F}'"} />, then <Formula profile="math454" tex={"\\sigma(\\mathcal{C}) \\subset \\mathcal{F}'"} />. i.e <Formula profile="math454" tex={"\\sigma(\\mathcal{C})"} /> is the smallest <Formula profile="math454" tex={"\\sigma"} />-algebra that is a super set of <Formula profile="math454" tex={"\\mathcal{C}"} />.</p>
+
+</Statement>
+
+<p>Again, we have the following propositions:<br/></p>
+
+<Statement kind="proposition" id="proposition-1.2">
+<span slot="title">Proposition 1.2</span>
+
+<p>① <Formula profile="math454" tex={"\\sigma(\\mathcal{C}) = \\displaystyle{\\bigcap} \\left\\{ \\mathcal{F} : \\mathcal{C} \\subset \\mathcal{F} \\right\\}"} /> for all <Formula profile="math454" tex={"\\sigma"} />-algebra <Formula profile="math454" tex={"\\mathcal{F}"} /><br/></p>
+
+<p>② If <Formula profile="math454" tex={"\\mathcal{C}"} /> itself is a <Formula profile="math454" tex={"\\sigma"} />-algebra, then <Formula profile="math454" tex={"\\sigma(\\mathcal{C}) = \\mathcal{C}"} /><br/></p>
+
+<p>③ If <Formula profile="math454" tex={"\\mathcal{C}_1, \\mathcal{C}_2"} /> are 2 collections of subsets of <Formula profile="math454" tex={"X"} /> with <Formula profile="math454" tex={"\\mathcal{C}_1 \\subset \\mathcal{C}_2"} />, then <Formula profile="math454" tex={"\\sigma(\\mathcal{C}_1) \\subset \\sigma(\\mathcal{C}_2)"} /></p>
+
+</Statement>
+</Chapter>

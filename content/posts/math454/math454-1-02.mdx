@@ -1,0 +1,82 @@
+---
+title: "1.2 Borel σ-Algebra"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="2" total="11" previous={{"title": "1.1 σ-Algebra", "href": "/posts/math454-1-01/"}} next={{"title": "1.3 Measures", "href": "/posts/math454-1-03/"}}>
+<p>An important example of <Formula profile="math454" tex={"\\sigma"} />-algebra on <Formula profile="math454" tex={"\\mathbb{R}"} /> (of subsets of <Formula profile="math454" tex={"\\mathbb{R})"} /> is called a <em>Borel <Formula profile="math454" tex={"\\sigma"} />-Algebra</em>.</p>
+
+<Statement kind="definition" id="definition-1.3">
+<span slot="title">Definition 1.3</span>
+
+<p>The Borel <Formula profile="math454" tex={"\\sigma"} />-algebra of <Formula profile="math454" tex={"\\mathbb{R}"} /> is defined by</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace \\text{Open Sets of $\\mathbb{R}$} \\rbrace )"} />
+
+</Statement>
+
+<p>Also we need to know that the generator of <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} /> is not unique. By standard definition, we give</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace (a,b) : a,b \\in \\mathbb{R}, a < b \\rbrace )"} />
+
+<p>But we still have the following proposition: <br/></p>
+
+<Statement kind="proposition" id="proposition-1.3">
+<span slot="title">Proposition 1.3</span>
+
+<Formula profile="math454" display tex={"\\begin{aligned}&(1)\\; \\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace (a,b] : a,b \\in \\mathbb{R}, a < b \\rbrace )\\\\\n&(2)\\; \\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace [a,b) : a,b \\in \\mathbb{R}, a < b \\rbrace )\\\\\n&(3)\\; \\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace [a,b] : a,b \\in \\mathbb{R}, a < b \\rbrace )\\\\\n&(4)\\; \\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace (-\\infty,c) : c \\in \\mathbb{Q} )\\\\\n&(5)\\; \\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace (c,+\\infty) : c \\in \\mathbb{Q} )\\end{aligned}"} />
+
+</Statement>
+
+<p>I shall illustrate why those are indeed equal. Let's just take a look at ②, we need to show</p>
+
+<Formula profile="math454" display tex={"\\sigma( \\lbrace (a,b) : a,b \\in \\mathbb{R}, a < b \\rbrace ) = \\sigma( \\lbrace [a,b) : a,b \\in \\mathbb{R}, a < b \\rbrace )"} />
+
+<p>We could indeed prove <Formula profile="math454" tex={"L.H.S \\subset R.H.S"} /> and <Formula profile="math454" tex={"R.H.S \\subset L.H.S"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> To show that <Formula profile="math454" tex={"L.H.S \\subset R.H.S"} />, we need to show</p>
+
+<Formula profile="math454" display tex={"(a,b) \\in \\sigma( \\lbrace [a,b) : a,b \\in \\mathbb{R}, a < b \\rbrace )"} />
+
+<p>and we have</p>
+
+<Formula profile="math454" display tex={"(a,b) = \\bigcup_{n=1}^{\\infty} \\left[a + \\frac{1}{n} , b \\right) \\in R.H.S"} />
+
+<p><Formula profile="math454" tex={"\\bullet"} /> Similarly,</p>
+
+<Formula profile="math454" display tex={"[a,b) = \\bigcap_{n=1}^{\\infty} \\left(a - \\frac{1}{n} , b \\right) \\in L.H.S"} />
+
+<p>And that's why they are indeed equal. <br/></p>
+
+<Statement kind="definition" id="definition-1.4">
+<span slot="title">Definition 1.4</span>
+
+<p>A set <Formula profile="math454" tex={"G"} /> is called a <em>Borel Set</em> if <Formula profile="math454" tex={"G \\in \\mathfrak{B}_{\\mathbb{R}}"} />.<br/></p>
+
+</Statement>
+
+<p>In fact, any set produced by countable operations are also Borel Sets.</p>
+
+<Statement kind="proposition" id="proposition-1.4">
+<span slot="title">Proposition 1.4</span>
+
+<p>A set with a single element (or singletons) <Formula profile="math454" tex={"\\lbrace x \\rbrace"} /> is also a Borel Set.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For a singleton <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\lbrace x \\rbrace = \\bigcap_{n=1}^{\\infty} \\left( x - \\frac{1}{n} , x+ \\frac{1}{n} \\right)."} />
+
+</details>
+</Chapter>

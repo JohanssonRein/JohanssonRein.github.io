@@ -16,7 +16,7 @@ for url,doc in docs.items():
     assert menu and len(menu.select('a'))==28,url
     if url.startswith('/posts/'):
         assert menu.select_one('a[aria-current="page"]')['href']==url
-        mdx=(root/'content/posts'/(url.split('/')[-2]+'.mdx')).read_text(encoding='utf8')
+        mdx=(root/'content/posts/stat560'/(url.split('/')[-2]+'.mdx')).read_text(encoding='utf8')
         expected=[json.loads(t) for t in re.findall(r'<Formula(?: display)? tex=\{(.*?)\} />',mdx)]
         assert expected==[t.text for t in doc.select('.katex annotation')],url
     assert not doc.select('.katex-error,details.proof[open]')

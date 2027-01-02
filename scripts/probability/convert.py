@@ -7,6 +7,8 @@ here = Path(__file__).resolve().parent
 root = here.parents[1]
 stat560='--stat560' in sys.argv
 series='stat560' if stat560 else 'probability'
+out=root/'content/posts'/('stat560' if stat560 else 'stat547')
+out.mkdir(exist_ok=True)
 if stat560:
     here=root/'scripts/stat560'
 
@@ -270,16 +272,17 @@ for chapter,title,slug in catalogue:
         assert '§' not in body,(page,body[body.index('§')-60:body.index('§')+60])
         nav=' '.join(name+'={'+json.dumps(pages[j],ensure_ascii=False)+'}' for name,j in [('previous',i-1),('next',i+1)] if 0<=j<len(pages))
         home=f'home="/notes/statstheory/#{slug}" ' if stat560 else ''
-        files[root/'content/posts'/(page['href'].split('/')[-2]+'.mdx')]=f"""---
+        files[out/(page['href'].split('/')[-2]+'.mdx')]=f"""---
 title: "{page['title']}"
 description: "{'STAT 560' if stat560 else 'Probability Theory I'} · {title} · {page['title']}"
 publishDate: "{'2026-11-28T10:00:00-08:00' if stat560 else '2026-12-27T12:00:00-08:00'}"
 lectureNote: true
+slug: {page["href"].split("/")[-2]}
 ---
 
-import Chapter from "../../src/components/probability/Chapter.astro";
-import Statement from "../../src/components/probability/Statement.astro";
-import Formula from "../../src/components/probability/Formula.astro";
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
 
 <Chapter {home}title="{title}" slug="{slug}" total="{len(titles)}" index="{i+1 if i<len(titles) else 'Exercises'}" {nav}>
 {body}
@@ -294,11 +297,12 @@ if stat560:
     entries='\n'.join(f'<p id="{key}">[{j}] {html.escape(text)}</p>' for j,(key,text) in enumerate(refs.items(),1))
     missing=sorted(set(re.findall(r'/posts/stat560-references/#([\w-]+)', '\n'.join(files.values())))-refs.keys())
     entries+='\n'+'\n'.join(f'<p id="{key}">[{key}] Citation details missing from the source bibliography.</p>' for key in missing)
-    files[root/'content/posts/stat560-references.mdx']=f"""---
+    files[out/'stat560-references.mdx']=f"""---
 title: "STAT 560 Bibliography"
 description: "References for Statistical Inference"
 publishDate: "2026-11-28T10:00:00-08:00"
 lectureNote: true
+slug: stat560-references
 ---
 
 [Back to Statistical Inference](/notes/statstheory/)

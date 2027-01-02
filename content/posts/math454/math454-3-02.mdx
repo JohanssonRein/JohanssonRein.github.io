@@ -1,0 +1,181 @@
+---
+title: "3.2 Product Measure"
+description: "MATH 454 · Product Spaces"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-3-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-3" title="Product Spaces" slug="math454" index="2" total="3" previous={{"title": "3.1 Product σ-Algebra", "href": "/posts/math454-3-01/"}} next={{"title": "3.3 Fubini-Tonelli Theorem", "href": "/posts/math454-3-03/"}}>
+<Statement kind="definition" id="definition-3.5">
+<span slot="title">Definition 3.5</span>
+
+<p>Given <Formula profile="math454" tex={"E \\in \\mathcal{M}^2"} />, define functions <Formula profile="math454" tex={"I^1_E : \\mathbb{R} \\to \\overline{\\mathbb{R}}"} /> by <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}, I^1_E(x) := m(E_x)"} /> and <Formula profile="math454" tex={"I_E^2 : \\mathbb{R} \\to \\overline{\\mathbb{R}}"} /> by <Formula profile="math454" tex={"\\forall y \\in \\mathbb{R}, I^2_E(y) := m(E^y)"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-3.1">
+<span slot="title">Theorem 3.1</span>
+
+<p>Given <Formula profile="math454" tex={"E \\in \\mathcal{M}^2"} /> and claim that <Formula profile="math454" tex={"I_E^1, I_E^2"} /> are <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable functions, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_E^1(x) dx = \\int_{\\mathbb{R}} I_E^2(y) dy\n\\hspace{0.4cm} (*)"} />
+
+</Statement>
+
+<p>Are you ready for the longest proof in this course so far?<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>If indeed <Formula profile="math454" tex={"I_E^1, I_E^2"} /> are <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable, then <Formula profile="math454" tex={"(*)"} /> is well defined, since <Formula profile="math454" tex={"I_E^1,I_E^2"} /> are non-negative, set</p>
+
+<Formula profile="math454" display tex={"\\Sigma := \\{ E \\in \\mathcal{M}^2 , \\text{all the above hold for $E_N = E \\cap [-N,N]^2$ } \\}"} />
+
+<p>i.e</p>
+
+<Formula profile="math454" display tex={"\\Sigma := \\{ E \\in \\mathcal{M}^2, I_{E_N}^1, I_{E_N}^2 \\hspace{0.2cm} \\text{are measurable and (*) holds} \\}"} />
+
+<p>Note that <Formula profile="math454" tex={"\\forall E \\in \\mathcal{M}^2, N>0, I_{E_N}^1(x) = \\begin{cases} m((E_N)_x), x \\in [-N,N] \\\\ 0, \\text{otherwise} \\end{cases}"} /> and likewise we also have<br/></p>
+
+<p><Formula profile="math454" tex={"I_{E_N}^y = \\begin{cases} m((E_N)^y) , y \\in [-N,N] \\\\ 0, \\text{otherwise} \\end{cases}"} />, and furthermore</p>
+
+<Formula profile="math454" display tex={"I_{E_N}^1(x) = \\mathbf{1}_{[-N,N]} I_{E_N}(x)"} />
+
+<Formula profile="math454" display tex={"I_{E_N}^2(x) = \\mathbf{1}_{[-N,N]} I_{E_N}^2(y)"} />
+
+<p>We denote</p>
+
+<Formula profile="math454" display tex={"\\mathcal{C} := \\{ A \\times B, A,B \\in \\mathcal{M} \\}, \\mathcal{M}^2 = \\sigma(\\mathcal{C})"} />
+
+<p><strong>Claim 1</strong> : <Formula profile="math454" tex={"\\mathcal{C} \\subset \\Sigma"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\forall E \\in \\mathcal{C}"} />, <Formula profile="math454" tex={"\\exists A,B \\in \\mathcal{M}"} /> s.t <Formula profile="math454" tex={"E =A \\times B"} />, and <Formula profile="math454" tex={"\\forall N >0"} />, <Formula profile="math454" tex={"E_N = (A \\times B) \\cap [-N,N]^2"} />, we also denote <Formula profile="math454" tex={"A_N = A \\cap [-N,N] ; B_N = B \\cap [-N,N]"} />, now we have</p>
+
+<Formula profile="math454" display tex={"I_{E_N}^1(x) = I_{A_N \\times B_N}^1(x) = \\begin{cases} m(B_N) , x \\in A_N \\\\ 0 , \\text{otherwise} \\end{cases}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"I_{E_N}^2(y) = I_{A_N \\times B_N}^2(y) = \\begin{cases} m(A_N) , y \\in B_N \\\\ 0, \\text{otherwise} \\end{cases}"} />
+
+<p>So it is clear that <Formula profile="math454" tex={"I_{A_N \\times B_N}^1, I_{A_N \\times B_N}^2"} /> are <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{A_N \\times B_N}^1(x) dx = m(B_N) \\cdot m(A_N) = \\int_{\\mathbb{R}} I^2_{A_N \\times B_N} (y) dy"} />
+
+<p>which means <Formula profile="math454" tex={"(*)"} /> holds, and thus <Formula profile="math454" tex={"\\mathcal{C} \\subset \\Sigma"} />.<br/></p>
+
+<p><strong>Claim 2</strong> : <Formula profile="math454" tex={"\\mathbb{R}^2 \\in \\Sigma"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\forall N >0"} />, we know that</p>
+
+<Formula profile="math454" display tex={"I^1_{[-N,N]^2} (x) = \\begin{cases} 2N , x \\in [-N,N] \\\\ 0 ,\\text{otherwise} \\end{cases}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"I^2_{[-N,N]^2}(y) = \\begin{cases} 2N, y \\in [-N,N] \\\\ 0, \\text{otherwise} \\end{cases}"} />
+
+<p>Then clearly <Formula profile="math454" tex={"I^1_{[-N,N]^2} (x), I^2_{[-N,N]^2}(y)"} /> are <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable and <Formula profile="math454" tex={"(*)"} /> holds trivially, which is <Formula profile="math454" tex={"4N^2"} />.<br/></p>
+
+<p><strong>Claim 3</strong>: If <Formula profile="math454" tex={"E \\in \\Sigma"} />, then <Formula profile="math454" tex={"E^C \\in \\Sigma"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\forall N >0"} />, denote by <Formula profile="math454" tex={"F_N = E^C \\cap [-N,N]^2"} />. Obviously <Formula profile="math454" tex={"I_{F_N}^1(x) = 0"} /> if <Formula profile="math454" tex={"x \\notin [-N,N]"} /> and if <Formula profile="math454" tex={"x \\in [-N,N]"} />, <Formula profile="math454" tex={"(F_N)_x = \\{ y : (x,y) \\in E^C \\cap [-N,N]^2 \\} = [-N,N] \\backslash E_x = [-N,N] \\backslash (E_N)_x"} />, which means</p>
+
+<Formula profile="math454" display tex={"I_{F_N}^1(x) = 2N - I_{E_N}^1(x)"} />
+
+<p>Likewise we can do the same for <Formula profile="math454" tex={"I_{F_N}^2(y)"} />, that is,</p>
+
+<Formula profile="math454" display tex={"I_{F_N}^2(y) = \\begin{cases} 2N - I_{E_N}^2(y), y \\in [-N,N] \\\\ 0, \\text{otherwise} \\end{cases}"} />
+
+<p>So again, <Formula profile="math454" tex={"I_{F_N}^1(x) ; I_{F_N}^2(y)"} /> are measurable, as for their integrals, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{F_N}^1(x) dx = \\int_{[-N,N]} (2N - I_{E_N}^1(x) )dx = 4N^2 - \\int_{\\mathbb{R}} I_{E_N}^1(x) dx"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{F_N}^2(y) dy = \\int_{[-N,N]} (2N - I_{E_N}^2(y) )dy = 4N^2 - \\int_{\\mathbb{R}} I_{E_N}^2(y) dy"} />
+
+<p>thus <Formula profile="math454" tex={"(*)"} /> holds trivially.<br/></p>
+
+<p><strong>Claim 4</strong>: <Formula profile="math454" tex={"\\Sigma"} /> is closed under taking countable union.<br/></p>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, assume that <Formula profile="math454" tex={"\\{ E_K \\} \\subset \\Sigma"} /> are disjoint, now for each fixed <Formula profile="math454" tex={"N>0"} />, let</p>
+
+<Formula profile="math454" display tex={"E_N = \\bigcup_{k=1}^{+\\infty} E_{kN} ; E_{kN} = E_K \\cap [-N,N]^2"} />
+
+<p>therefore</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}I_{E_N}^1(x) &= \\mathbf{1}_{[-N,N]}(x) \\cdot m \\left( \\bigcup_{k=1}^{+\\infty} (E_{kN})_x \\right) \\\\\n& = \\mathbf{1}_{-N,N]}(x) \\cdot \\sum_{k=1}^{+\\infty} m ((E_{kN})_x)\\\\\n& = \\sum_{k=1}^{+\\infty} I_{E_{kN}}^1(x)\\end{aligned}"} />
+
+<p>So likewise,</p>
+
+<Formula profile="math454" display tex={"I_{E_N}^2(y) = \\sum_{k=1}^{+\\infty} I^2_{E_{kN}}(y)"} />
+
+<p>and we have <Formula profile="math454" tex={"I_{E_N}^1, I_{E_N}^2"} /> both measurable, moreover</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{E_N}^1(x) dx = \\sum_{k=1}^{+\\infty} \\int_{\\mathbb{R}} I_{E_{kN}}^1(x) dx"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{E_N}^2 (y) dy = \\sum_{k=1}^{+\\infty} \\int_{\\mathbb{R}} I_{E_{kN}}^2(y) dy"} />
+
+<p>which means <Formula profile="math454" tex={"(*)"} /> holds trivially, thus <Formula profile="math454" tex={"\\Sigma"} /> i closed under taking countable union.<br/></p>
+
+<p><strong>Claim 5</strong>: <Formula profile="math454" tex={"\\Sigma"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra of subsets of <Formula profile="math454" tex={"\\mathbb{R}^2"} />, also <Formula profile="math454" tex={"\\mathcal{C} \\subset \\Sigma"} />, so <Formula profile="math454" tex={"\\Sigma = \\mathcal{M}^2"} />.<br/></p>
+
+<p>This claim is easy to check based on our construction of the previous claims.<br/></p>
+
+<p>Now, <Formula profile="math454" tex={"\\forall E \\in \\mathcal{M}^2"} />, <Formula profile="math454" tex={"E \\in \\Sigma"} />. So all the statements are true for <Formula profile="math454" tex={"E_N"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}I_E^1(x) &= \\lim_{N \\to \\infty} \\mathbf{1}_{[-N,N]} (x) \\cdot m((E_N)_x) \\\\\n& = \\lim_{N \\to \\infty} I_{E_N}^1(x)\\end{aligned}"} />
+
+<p>Moreover <Formula profile="math454" tex={"I_{E_N}^1(x)"} /> is increasing, thus <Formula profile="math454" tex={"I_E^1(x)"} /> is measurable, so</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{E}^1(x) dx = \\lim_{N \\to \\infty} \\int_{\\mathbb{R}} I_{E_N}^1(x) dx"} />
+
+<p>Likewise, <Formula profile="math454" tex={"I_E^2"} /> is measurable, and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_E^2(y) dy = \\lim_{N \\to \\infty} \\int_{\\mathbb{R}} I_{E_N}^2(y) dy"} />
+
+<p>and <Formula profile="math454" tex={"(*)"} /> holds trivially.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-3.6">
+<span slot="title">Definition 3.6</span>
+
+<p>We define a non-negative set function on the measurable space <Formula profile="math454" tex={"(\\mathbb{R}^2,\\mathcal{M}^2)"} /> by:</p>
+
+<Formula profile="math454" display tex={"\\forall E \\in \\mathcal{M}^2, m(E) := \\int_{\\mathbb{R}} I_E^1(x) dx = \\int_{\\mathbb{R}} I_E^2(y) dy"} />
+
+<p>this function <Formula profile="math454" tex={"m"} /> is called the Lebesgue measure on <Formula profile="math454" tex={"\\mathbb{R}^2"} />.</p>
+
+</Statement>
+
+<p>Indeed, <Formula profile="math454" tex={"m"} /> is a measure on <Formula profile="math454" tex={"(\\mathbb{R}^2,\\mathcal{M}^2)"} />, i.e<br/></p>
+
+<p>① <Formula profile="math454" tex={"m(\\varnothing) = 0"} />;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"\\{ E_k \\} \\subset \\mathcal{M}^2"} /> are disjoint, then</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcup_{k=1}^{+\\infty} E_k \\right) = \\sum_{k=1}^{+\\infty} m(E_k)"} />
+
+<p>Here are some remarks:<br/></p>
+
+<p>① For any rectangle <Formula profile="math454" tex={"E = I_1 \\times I_2"} />, <Formula profile="math454" tex={"m(E) = \\mathbf{Area} (I_1 \\times I_2)"} />, thus any singleton, countable set, line segment are null set in <Formula profile="math454" tex={"\\mathbb{R}^2"} />;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"A \\subset \\mathbb{R}"} /> is a null set under the Lebesgue measure on <Formula profile="math454" tex={"\\mathbb{R}"} />, then <Formula profile="math454" tex={"A \\times \\mathbb{R}, \\mathbb{R} \\times A"} /> are again null sets under the Lebesgue measure on <Formula profile="math454" tex={"\\mathbb{R}^2"} />;<br/></p>
+
+<p>③ <Formula profile="math454" tex={"\\mathcal{M}^2"} /> is not complete under the Lebesgue measure on <Formula profile="math454" tex={"\\mathbb{R}^2"} />, e.g suppose <Formula profile="math454" tex={"N"} /> is the Vitalli set on <Formula profile="math454" tex={"\\mathbb{R}"} /> (non-measurable), and <Formula profile="math454" tex={"a \\in \\mathbb{R}"} />, by definition the set <Formula profile="math454" tex={"\\{ a \\} \\times N"} /> should be of the measure <Formula profile="math454" tex={"0"} />, which leads a contradiction;<br/></p>
+
+<p>④ It is possible to construct Lebesgue measure on <Formula profile="math454" tex={"\\mathbb{R}^2"} /> through the approach using outer measure, we denote <Formula profile="math454" tex={"\\overline{\\mathcal{M}^2}"} /> to be the completion of <Formula profile="math454" tex={"\\mathcal{M}^2"} /> under the Lebesgue measure;<br/></p>
+
+<p>⑤ The Lebesgue measure <Formula profile="math454" tex={"m"} /> on <Formula profile="math454" tex={"\\mathbb{R}^2"} /> is the <strong>ONLY</strong> measure on <Formula profile="math454" tex={"\\mathcal{M}^2"} />, <Formula profile="math454" tex={"\\mathfrak{B}(\\mathbb{R}^2), \\overline{\\mathcal{M}^2}"} /> such that for all rectangle <Formula profile="math454" tex={"E = I_1 \\times I_2"} />, <Formula profile="math454" tex={"m(E) = m(I_1) \\cdot m(I_2)"} />. Because in fact <Formula profile="math454" tex={"\\mathcal{I} := \\{ I_1 \\times I_2 , I_1, I_2 \\hspace{0.2cm} \\text{are finite} \\}"} /> is a <Formula profile="math454" tex={"\\pi"} />-system and <Formula profile="math454" tex={"\\sigma(\\mathcal{I}) = \\mathfrak{B}(\\mathbb{R}^2)"} />;<br/></p>
+
+<p>⑥ The Lebesgue measure <Formula profile="math454" tex={"m"} /> on <Formula profile="math454" tex={"\\mathbb{R}^2"} /> is translation invariant;<br/></p>
+
+<p>⑦ The Lebesgue measure <Formula profile="math454" tex={"m"} /> on <Formula profile="math454" tex={"\\mathbb{R}^2"} /> is the <strong>only</strong> measure on <Formula profile="math454" tex={"\\mathcal{M}^2"} />, <Formula profile="math454" tex={"\\mathfrak{B}(\\mathbb{R}^2), \\overline{\\mathcal{M}^2}"} /> such that it's translation invariant and assigns <Formula profile="math454" tex={"1"} /> to the unit rectangle <Formula profile="math454" tex={"[0,1]^2"} />.</p>
+</Chapter>

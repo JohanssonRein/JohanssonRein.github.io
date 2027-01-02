@@ -8,7 +8,9 @@ import ode from "../../../scripts/math325/chapters.json";
 import honors from "../../../scripts/math357/chapters.json";
 import review from "../../../scripts/math357/review.json";
 import complex from "../../../scripts/math249/chapters.json";
+import real from "../../../scripts/math454/chapters.json";
 const courses = {
+  realanalysis: { chapters: real, label: "MATH 454" },
   complex: { chapters: complex, label: "MATH 249" },
   stats: { chapters: [...honors, { slug: "final-review", title: "Final review", sections: review }], label: "MATH 357" },
   ode: { chapters: ode, label: "MATH 325" },

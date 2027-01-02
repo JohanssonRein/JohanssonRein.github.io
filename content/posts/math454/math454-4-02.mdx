@@ -1,0 +1,209 @@
+---
+title: "4.2 Lebesgue Differentiation Theorem"
+description: "MATH 454 · Differentiation Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-4-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-4" title="Differentiation Theory" slug="math454" index="2" total="5" previous={{"title": "4.1 Hardy-Littlewoood (HL) maximal function", "href": "/posts/math454-4-01/"}} next={{"title": "4.3 Increasing Functions", "href": "/posts/math454-4-03/"}}>
+<Statement kind="theorem" id="theorem-4.2">
+<span slot="title">Theorem 4.2</span>
+
+<p>Given <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then for a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />, if <Formula profile="math454" tex={"\\{ I_n \\}"} /> is a sequence of open intervals such that <Formula profile="math454" tex={"x \\in I_n"} /> for every <Formula profile="math454" tex={"n"} /> and <Formula profile="math454" tex={"\\lim_{n \\to +\\infty} m(I_n) = 0"} /> ( <Formula profile="math454" tex={"\\{ I_n \\}"} /> is a sequence shrinking to <Formula profile="math454" tex={"x"} />), then</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to +\\infty} \\frac{1}{m(I_n)} \\int_{I_n} \\vert f(t) - f(x) \\vert dt = 0"} />
+
+<p>In particular,</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to +\\infty} \\frac{1}{m(I_n)} \\int_{I_n} f(t)dt = f(x)"} />
+
+</Statement>
+
+<p>The last statement (in particular part) is due the fact that (assume <Formula profile="math454" tex={"x"} /> is such that <Formula profile="math454" tex={"\\vert f(x) \\vert < +\\infty"} />)</p>
+
+<Formula profile="math454" display tex={"\\Bigg\\vert \\frac{1}{m(I_n)}\\left( \\int_{I_n} f(t) dt \\right) - f(x) \\Bigg\\vert = \\Bigg\\vert \\frac{1}{m(I_n)} \\int_{I_n} (f(t) - f(x))dt \\Bigg\\vert \\leq \\frac{1}{m(I_n)} \\int_{I_n} \\vert f(t) - f(x) \\vert dt"} />
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, assume that <Formula profile="math454" tex={"f"} /> is finite valued <strong>EVERYWHERE</strong>, and we will only consider finite intervals <Formula profile="math454" tex={"I_n"} />. For every <Formula profile="math454" tex={"k \\geq 1"} />, consider</p>
+
+<Formula profile="math454" display tex={"B_k := \\left\\{ \\text{$  x \\in \\mathbb{R} : \\exists \\{ I_n \\} \\subset \\mathcal{I}(x)$ with $\\lim m(I_n) = 0$ and $\\displaystyle{\\lim_{n \\to +\\infty} \\frac{1}{m(I_n)} \\int_{I_n} \\vert f(t) - f(x) \\vert dt \\geq \\frac{1}{k}}$ } \\right\\}"} />
+
+<p>Thus <Formula profile="math454" tex={"\\{ B_k \\}"} /> is increasing, and</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{k=1}^{+\\infty} B_k := \\{ x \\in \\mathbb{R} : \\text{the statement of the theorem fails} \\}."} />
+
+<p>It's now sufficient to show that <Formula profile="math454" tex={"m(B_k) = 0"} /> for every <Formula profile="math454" tex={"k"} />. Fix an arbitrary <Formula profile="math454" tex={"\\epsilon >0"} />, since <Formula profile="math454" tex={"C_C(\\mathbb{R})"} /> is dense in <Formula profile="math454" tex={"\\mathcal{L}^1(\\mathbb{R})"} />, thus <Formula profile="math454" tex={"\\exists g \\in C_C(\\mathbb{R})"} /> such that we have <Formula profile="math454" tex={"\\Vert f - g \\Vert_1 \\leq \\epsilon"} />. Since <Formula profile="math454" tex={"g"} /> is continuous and supported on a compact set, thus for all <Formula profile="math454" tex={"k \\geq 1"} /> and <Formula profile="math454" tex={"x"} />, there exists <Formula profile="math454" tex={"\\alpha >0"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\vert t - x \\vert \\leq \\alpha \\implies \\vert g(t) - g(x) \\vert \\leq \\frac{1}{3k}"} />
+
+<p><Formula profile="math454" tex={"\\forall x"} />, given any sequence <Formula profile="math454" tex={"\\{ I_n \\} \\subset \\mathcal{I}(x)"} /> such that <Formula profile="math454" tex={"\\lim_{n \\to \\infty} (I_n) = 0"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\frac{1}{m(I)} \\int_{I_n} \\vert f(t) - f(x) \\vert dt \\leq \\underbrace{\\frac{1}{m(I_n)} \\int_{I_n} \\vert f(t) - g(t) \\vert dt}_\\text{$(*)$} + \\underbrace{\\frac{1}{m(I_n)} \\int_{I_n} \\vert g(t) + g(x) \\vert dt}_\\text{$(**)$} + \\underbrace{\\vert g(x) - f(x) \\vert}_\\text{$(***)$}"} />
+
+<p>According to the analysis of <Formula profile="math454" tex={"g"} />, we know that when <Formula profile="math454" tex={"n"} /> is sufficiently large such that <Formula profile="math454" tex={"m(I_n) \\leq \\alpha"} />, we have <Formula profile="math454" tex={"\\vert g(t) - g(x) \\vert \\leq \\frac{1}{3k}, \\forall t \\in I_n"} />, so <Formula profile="math454" tex={"(**) \\leq \\frac{1}{3k}"} />. In order for <Formula profile="math454" tex={"x"} /> to be in <Formula profile="math454" tex={"B_k"} />, we need <Formula profile="math454" tex={"\\limsup ((*)+(**)+(***)) \\geq \\frac{1}{k}"} />, since <Formula profile="math454" tex={"(**) \\leq \\frac{1}{3k}"} />, we must have</p>
+
+<Formula profile="math454" display tex={"\\limsup((*)+(***)) \\geq \\frac{2k}{3}"} />
+
+<p>Now we define</p>
+
+<Formula profile="math454" display tex={"C_k := \\left\\{ x \\in \\mathbb{R} : \\limsup (*) \\geq \\frac{1}{2k} \\right\\} \\hspace{0.1cm} \\text{and} \\hspace{0.1cm} D_k := \\left\\{ x \\in \\mathbb{R} : \\limsup (***) \\geq \\frac{1}{3k} \\right\\}."} />
+
+<p>Thus <Formula profile="math454" tex={"m(B_k) \\leq m(C_k) + m(D_K)"} /> and</p>
+
+<Formula profile="math454" display tex={"m(D_k) = m\\left( \\left\\{ \\vert f - g \\vert \\geq \\frac{1}{3k} \\right\\} \\right) \\leq sk \\Vert f - g \\Vert_1 \\leq 3k\\epsilon"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m(C_K) &= m \\left( \\left\\{ \\limsup \\frac{1}{m(I_n)} \\int_{I_n} \\vert f - g \\vert \\geq \\frac{1}{3k} \\right\\} \\right)\\\\\n&\\leq m \\left( \\left\\{ (f - g)^* \\geq \\frac{1}{3k} \\right\\} \\right)\\\\\n&\\leq 3\\cdot3k \\Vert f - g \\Vert_1\\end{aligned}"} />
+
+<p>Thus <Formula profile="math454" tex={"m(B_k) \\leq 12k\\epsilon"} />, <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />.</p>
+
+</details>
+
+<aside>
+
+<p>Remark</p>
+
+<p>In the statement of the Lebesgue differentiation theorem, a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> can not be replaced by pointwise. To see this, construct <Formula profile="math454" tex={"f = \\mathbf{1}_{[0,1]} \\in \\mathcal{L}^1(\\mathbb{R})"} />, and <Formula profile="math454" tex={"I_n = \\left( -\\frac{1}{n} , \\frac{1}{n} \\right) \\in \\mathcal{I}(0)"} />, then</p>
+
+<Formula profile="math454" display tex={"\\frac{1}{m(I_n)} \\int_{I_n} f(t)dt = \\frac{2}{n} \\int_{-\\frac{1}{n}}^{\\frac{1}{n}} f(t)dt = \\frac{1}{2} \\neq 0."} />
+
+<p>and thus <Formula profile="math454" tex={"0"} /> is not a Lebesgue point.<br/></p>
+
+</aside>
+
+<Statement kind="corollary" id="corollary-4.2">
+<span slot="title">Corollary 4.2</span>
+
+<p>If <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to +\\infty} \\frac{1}{2h} \\int_{x-h}^{x+h} \\Big\\vert f(t) - f(x) \\Big\\vert dt = 0"} />
+
+<p>and equivalently,</p>
+
+<Formula profile="math454" display tex={"\\lim_{h \\to 0} \\frac{1}{2h} \\int_{-h}^h \\Big\\vert f(x+y) - f(x) \\Big\\vert dy = 0"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that it is trivial that</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to +\\infty} \\frac{1}{2h} \\int_{x-h}^{x+h} \\Big\\vert f(t) - f(x) \\Big\\vert dt = 0 \\implies \\lim_{h \\to 0} \\frac{1}{2h} \\int_{-h}^h \\Big\\vert f(x+y) - f(x) \\Big\\vert dy = 0"} />
+
+<p>If <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> is such that the original equation will fail, then there exists <Formula profile="math454" tex={"\\{ h_n \\} \\in \\mathbb{R}^+"} /> such that <Formula profile="math454" tex={"\\lim_{n \\to +\\infty} h_n = 0"} /> and</p>
+
+<Formula profile="math454" display tex={"\\lim_{h \\to +\\infty} \\frac{1}{2} \\int_{x -h_n}^{x+h_n} \\vert f(t) - f(x) \\vert dt\\neq 0"} />
+
+<p>thus the Lebesgue differentiation theorem fails at <Formula profile="math454" tex={"x"} /> with <Formula profile="math454" tex={"I_n = (x-h_n,x+h_n)"} />, thus <Formula profile="math454" tex={"x"} /> is not a Lebesgue point of <Formula profile="math454" tex={"f"} />, and so that <Formula profile="math454" tex={"\\{ x \\in \\mathbb{R} : \\text{the equation fails} \\}"} /> is a null set.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.3">
+<span slot="title">Corollary 4.3</span>
+
+<p>Given <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, <Formula profile="math454" tex={"f^*"} /> be the HL-maximal function of <Formula profile="math454" tex={"f"} />, then <Formula profile="math454" tex={"\\vert f \\vert \\leq f^*"} /> a.e.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Apply Lebesgue differentiation theorem to <Formula profile="math454" tex={"\\vert f \\vert"} />, thus for a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> with <Formula profile="math454" tex={"I_n = \\left( x - \\frac{1}{n}, x+ \\frac{1}{n} \\right)"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\vert f(x) \\vert = \\lim_{n \\to +\\infty} \\frac{1}{m(I_n)} \\int_{I_n} \\vert f(t) \\vert dt \\leq \\sup \\left\\{ \\frac{1}{m(I)} \\int_{I} \\vert f \\vert \\right\\} \\overset{\\text{def}}{=} f^*(x)."} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.4">
+<span slot="title">Corollary 4.4</span>
+
+<p>If <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, <Formula profile="math454" tex={"\\exists \\delta > 0"} /> such that <Formula profile="math454" tex={"\\forall"} /> interval <Formula profile="math454" tex={"I"} /> with <Formula profile="math454" tex={"m(I) \\leq \\delta"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_I \\vert f \\vert \\leq \\epsilon."} />
+
+<p>In fact, <Formula profile="math454" tex={"I"} /> can be replace by any <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> measurable.</p>
+
+</Statement>
+
+<p>We will prove this corollary based on the fact that <Formula profile="math454" tex={"I"} /> is an interval, but it can be generalized for all measurable sets as the theorem suggested.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Recall that <Formula profile="math454" tex={"f^* < +\\infty"} /> a.e, if <Formula profile="math454" tex={"A_N := \\{x\\in\\mathbb{R} : f^*(x) > N \\}"} />, then <Formula profile="math454" tex={"\\mathbf{1}_{A_N} \\to 0"} /> as <Formula profile="math454" tex={"N \\to +\\infty"} />, thus</p>
+
+<Formula profile="math454" display tex={"\\lim_{N \\to +\\infty} \\int_{\\mathbb{R}} \\mathbf{1}_{A_N} \\vert f \\vert = 0"} />
+
+<p>Then by DOM, we have</p>
+
+<Formula profile="math454" display tex={"\\lim_{N \\to +\\infty} \\int_{f^* > N} \\vert f \\vert = 0"} />
+
+<p>Then <Formula profile="math454" tex={"\\forall \\epsilon >0, \\exists N >0"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\int_{f^* > N} \\vert f \\vert < \\frac{\\epsilon}{2}"} />
+
+<p>Now with this choice of <Formula profile="math454" tex={"N"} />, set <Formula profile="math454" tex={"\\delta = \\frac{\\epsilon}{2N}"} />, then <Formula profile="math454" tex={"W.L.O.G"} /> assume that <Formula profile="math454" tex={"I"} /> is an open interval, then choose <Formula profile="math454" tex={"m(I) \\leq \\delta"} /> and we then have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_I \\vert f \\vert &= \\int_{I \\cap \\{ f^* > N\\}} \\vert f \\vert + \\int_{I \\cap \\{ f^* \\leq N \\}} \\vert f \\vert\\\\\n&\\leq \\underbrace{\\int_{\\{f^* > N\\}} \\vert f \\vert}_\\text{$\\leq \\epsilon/2$} + \\underbrace{N \\cdot m(I)}_\\text{$\\leq N \\delta \\epsilon / 2$} \\leq \\epsilon\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.3">
+<span slot="title">Theorem 4.3</span>
+
+<p>Given <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"a \\in \\mathbb{R}"} />, define</p>
+
+<Formula profile="math454" display tex={"F(x) = \\int_a^x f(t) dt \\hspace{0.3cm} \\text{for} \\hspace{0.3cm} x \\geq a"} />
+
+<p>Then <Formula profile="math454" tex={"F"} /> is uniformly continuous and <Formula profile="math454" tex={"F'(x)"} /> exists and <Formula profile="math454" tex={"F'(x) = f(x)"} /> for a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We want to show that</p>
+
+<Formula profile="math454" display tex={"F(x) = \\int_a^x f(t) dt"} />
+
+<p>is uniformly continuous, so <Formula profile="math454" tex={"\\forall \\epsilon >0"} /> let <Formula profile="math454" tex={"\\delta"} /> be constructed in the previous corollary, then <Formula profile="math454" tex={"\\forall x>y>a"} /> such that <Formula profile="math454" tex={"\\vert x - y \\vert \\leq \\delta"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\Vert F(x) - F(y) \\vert = \\Bigg\\vert \\int_y^x f(t) dt \\Bigg\\vert \\leq \\int_{(y,x)} \\vert f(t) \\vert dt \\leq \\epsilon."} />
+
+<p>and thus <Formula profile="math454" tex={"F"} /> is uniformly continuous.<br/></p>
+
+<p>Next, we will show that <Formula profile="math454" tex={"F'"} /> exists a.e, to show that <Formula profile="math454" tex={"F' = f"} /> a.e and</p>
+
+<Formula profile="math454" display tex={"\\lim_{h \\to 0} \\frac{1}{h} (F(x+h) - F(x)) = f(x)"} />
+
+<Formula profile="math454" display tex={"\\lim_{h \\to 0} \\frac{1}{h} (F(x) - F(x-h)) = f(x)"} />
+
+<p>for a,e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />.<br/></p>
+
+<p>If <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> is a Lebesgue point of <Formula profile="math454" tex={"f"} /> and <Formula profile="math454" tex={"f(x)"} /> is finite-valued, then we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\Bigg\\vert \\frac{1}{h} (F(x+h) - F(x)) - f(x) \\Bigg\\vert &= \\Bigg\\vert \\frac{1}{h} \\int_x^{x+h} f(t)dt - f(x) \\Bigg\\vert \\\\\n& = \\Bigg\\vert \\frac{1}{h} \\int_x^{x+h} [f(t) - f(x)]dt \\Bigg\\vert \\\\\n& \\leq \\frac{1}{h} \\int_x^{x+h} \\vert f(t) - f(x) \\vert dt \\\\\n& \\leq 2 \\cdot \\frac{1}{2h} \\int_{x-h}^{x+h} \\vert f(t) - f(x) \\vert dt \\overset{h \\to 0}{\\longrightarrow}  0.\\end{aligned}"} />
+
+<p>And similar statements can be drawn for the other equation.<br/></p>
+
+</details>
+
+<aside>
+
+<p>Remark</p>
+
+<p>In general, a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> cannot be dropped, to see this, construct <Formula profile="math454" tex={"f = \\mathbf{1}_{\\{0\\}}"} /> , then</p>
+
+<Formula profile="math454" display tex={"F = \\int_a^x f, F \\equiv 0, F'(0) \\neq f'(0)"} />
+
+</aside>
+</Chapter>

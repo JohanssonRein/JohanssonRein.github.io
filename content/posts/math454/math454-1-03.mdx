@@ -1,0 +1,163 @@
+---
+title: "1.3 Measures"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="3" total="11" previous={{"title": "1.2 Borel σ-Algebra", "href": "/posts/math454-1-02/"}} next={{"title": "1.4 Construction of Lebesgue Measure on ℝ", "href": "/posts/math454-1-04/"}}>
+<p>Given a space <Formula profile="math454" tex={"X"} /> and a <Formula profile="math454" tex={"\\sigma"} />-algebra <Formula profile="math454" tex={"\\mathcal{F}"} /> of subsets of <Formula profile="math454" tex={"X"} />, <Formula profile="math454" tex={"(X,\\mathcal{F})"} /> is called a measurable space.<br/></p>
+
+<Statement kind="definition" id="definition-1.5">
+<span slot="title">Definition 1.5</span>
+
+<p>Given a measure space <Formula profile="math454" tex={"(X,\\mathcal{F})"} />, define</p>
+
+<Formula profile="math454" display tex={"\\mu : \\mathcal{F} \\longrightarrow [0,+\\infty]"} />
+
+<p>is a non-negative set function, then <Formula profile="math454" tex={"\\mu"} /> is a <em>measure</em> if<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\mu \\lbrace \\varnothing \\rbrace = 0"} />;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"\\lbrace A_n, n \\geq 1 \\rbrace \\subset \\mathcal{F}"} /> such that <Formula profile="math454" tex={"A_n"} />'s are (pairwise) disjoint, then</p>
+
+<Formula profile="math454" display tex={"\\mu \\left\\{ \\bigcup_{n=1}^{\\infty} A_n \\right\\} = \n\\sum_{n=1}^{\\infty} \\mu (A_n)"} />
+
+<p>this is known as <em>countable additivity</em>.<br/></p>
+
+</Statement>
+
+<p>We say that <Formula profile="math454" tex={"\\mu"} /> is <em>finite</em> if <Formula profile="math454" tex={"\\mu(X) < +\\infty"} />, we say that <Formula profile="math454" tex={"\\mu"} /> is a <em>probability measure</em> if <Formula profile="math454" tex={"\\mu(X) = 1"} />.<br/></p>
+
+<p>We say <Formula profile="math454" tex={"\\mu"} /> is <em><Formula profile="math454" tex={"\\sigma"} />-finite</em> if <Formula profile="math454" tex={"\\exists \\lbrace A_n , n \\geq 1\\rbrace \\subset \\mathcal{F}"} /> such that <Formula profile="math454" tex={"\\displaystyle{X = \\bigcup_{n=1}^{\\infty} A_n}"} /> with <Formula profile="math454" tex={"\\mu(A_n) < +\\infty"} />.<br/></p>
+
+<p>We call the triple <Formula profile="math454" tex={"(X,\\mathcal{F},\\mu)"} /> a <em>measure space</em>.</p>
+
+<p>Here are a few examples of measures on <Formula profile="math454" tex={"(\\mathbb{R},\\mathfrak{B}_{\\mathbb{R}})"} />:<br/></p>
+
+<p>① A measure <Formula profile="math454" tex={"\\mu_1"} /> given by</p>
+
+<Formula profile="math454" display tex={"\\mu_1 : \\mathfrak{B}_{\\mathbb{R}} \\longrightarrow [0,+\\infty], \\text{such that} \\hspace{0.2cm} \\forall A \\in \\mathfrak{B}_{\\mathbb{R}},\n\\mu_1(A) = \\begin{cases} \\vert A \\vert, \\text{if $A$ is finite} \\\\ \\\\+\\infty, \\text{otherwise} \\end{cases}"} />
+
+<p>We say <Formula profile="math454" tex={"\\mu_1"} /> is the <em>counting measure</em>.<br/></p>
+
+<p>② Let <Formula profile="math454" tex={"x_0 \\in \\mathbb{R}"} />, a measure <Formula profile="math454" tex={"\\mu_2"} /> is such that</p>
+
+<Formula profile="math454" display tex={"\\forall A \\in \\mathfrak{B}_{\\mathbb{R}}, \\mu_2(A) = \n\\begin{cases} 1, (x_0 \\in A) \\\\ \\\\ 0, (x_0 \\notin A) \n\\end{cases}"} />
+
+<p>We say <Formula profile="math454" tex={"\\mu_2"} /> is the <em>probability measure</em>.<br/></p>
+
+<p>We now give some propositions for the measure space. Below, let <Formula profile="math454" tex={"(X,\\mathcal{F}, \\mu)"} /> be a measure space.<br/></p>
+
+<Statement kind="proposition" id="proposition-1.5">
+<span slot="title">Proposition 1.5</span>
+
+<p>(Finite Additivity)</p>
+
+<p>If <Formula profile="math454" tex={"A_1,A_2,\\cdots,A_N \\in \\mathcal{F}"} /> are disjoint, then</p>
+
+<Formula profile="math454" display tex={"\\mu\\left(A_1 \\bigcup A_2 \\bigcup \\cdots \\bigcup A_N \\right) = \\sum_{n=1}^N \\mu(A_n)."} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.6">
+<span slot="title">Proposition 1.6</span>
+
+<p>(Monotoncity)</p>
+
+<p>Given <Formula profile="math454" tex={"A,B \\in \\mathcal{F}"} />, if <Formula profile="math454" tex={"A \\subset B"} />, then <Formula profile="math454" tex={"\\mu(A) \\leq \\mu(B)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that since <Formula profile="math454" tex={"\\mu(A),\\mu(B)"} /> could both be infinite, so taking <Formula profile="math454" tex={"\\mu(B)-\\mu(A)"} /> is incorrect. Indeed, we may construct <Formula profile="math454" tex={"B = A \\bigcup (B \\backslash A)"} />, where</p>
+
+<Formula profile="math454" display tex={"\\mu(B) = \\mu(A) + \\mu(B \\backslash A) \\geq \\mu(A)."} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.7">
+<span slot="title">Proposition 1.7</span>
+
+<p>(Countable / Finite Subadditivity)</p>
+
+<p>If <Formula profile="math454" tex={"\\lbrace A_n, n \\geq 1 \\rbrace \\subset \\mathcal{F}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\mu \\left( \\bigcup_{n=1}^{\\infty} A_n \\right) \\leq \n\\sum_{n=1}^{\\infty} \\mu(A_n) \\hspace{0.2cm} \\text{and} \\hspace{0.2cm} \n\\mu \\left( \\bigcup_{n=1}^{N} A_n \\right) \\leq \n\\sum_{n=1}^{N} \\mu(A_n)"} />
+
+<p>Note that if <Formula profile="math454" tex={"A_n"} />'s are disjoint, then it should be "<Formula profile="math454" tex={"="} />". <br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"B_1 = A_1"} />, and <Formula profile="math454" tex={"B_n := A_n \\backslash \\left( \\bigcup_{i=1}^{n-1} A_i \\right)"} /> for every <Formula profile="math454" tex={"n \\geq 2"} />, then we know that <Formula profile="math454" tex={"\\lbrace B_n, n \\geq 1 \\rbrace \\subset \\mathcal{F}"} /> and <Formula profile="math454" tex={"B_n"} />'s are disjoint. More importantly, by our construction we have <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} B_n = \\bigcup_{n=1}^{\\infty} A_n"} />. Thus by countable additivity, we have</p>
+
+<Formula profile="math454" display tex={"\\mu \\left( \\bigcup_{n=1}^{\\infty} A_n \\right) = \\mu \\left( \\bigcup_{n=1}^{\\infty} B_n \\right) = \\sum_{n=1}^{\\infty} \\mu(B_n) \\leq \\sum_{n=1}^{\\infty} \\mu(A_n)"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.8">
+<span slot="title">Proposition 1.8</span>
+
+<p>(Coutinuity From Below)</p>
+
+<p>Given <Formula profile="math454" tex={"\\lbrace A_n , n\\geq 1\\rbrace \\subset \\mathcal{F}"} /> such that <Formula profile="math454" tex={"A_n \\subset A_{n+1}"} /> for every <Formula profile="math454" tex={"n"} />, then</p>
+
+<Formula profile="math454" display tex={"\\mu\\left(\\bigcup_{n=1}^{\\infty} A_n \\right) = \\lim_{n \\rightarrow \\infty} \\mu(A_n)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Set <Formula profile="math454" tex={"B_1 = A_1"} />, <Formula profile="math454" tex={"B_n = A_n \\backslash A_{n-1}"} /> for all <Formula profile="math454" tex={"n \\geq 2"} />. By definition we have <Formula profile="math454" tex={"\\lbrace B_n, n \\geq 1 \\rbrace \\subset \\mathcal{F}"} /> is disjoint, and we have <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} B_n = \\bigcup_{n=1}^{\\infty} A_n"} />; also for each <Formula profile="math454" tex={"N \\geq 1"} />, <Formula profile="math454" tex={"\\bigcup_{n=1}^N B_n = A_n"} />, which means</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\mu \\left( \\bigcup_{n=1}^{\\infty} A_n \\right) = \n\\mu \\left( \\bigcup_{n=1}^{\\infty} B_n \\right) = \n\\sum_{n=1}^{\\infty} \\mu(B_n) &= \\lim_{N \\rightarrow \\infty} \\sum_{n=1}^{N} \\mu(B_n)\\\\\n&= \\lim_{N \\rightarrow \\infty} \\mu \\left( \\bigcup_{n=1}^N B_n \\right)\\\\\n&= \\lim_{n \\rightarrow \\infty} (A_n)\\end{aligned}"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.9">
+<span slot="title">Proposition 1.9</span>
+
+<p>(Continuity From Above)</p>
+
+<p>Given <Formula profile="math454" tex={"\\lbrace A_n, n \\geq 1 \\rbrace \\in \\mathcal{F}"} /> such that <Formula profile="math454" tex={"A_{n+1} \\subset A_n"} /> for every <Formula profile="math454" tex={"n \\geq 1"} />, if <Formula profile="math454" tex={"\\mu(A_1) < +\\infty"} />, then</p>
+
+<Formula profile="math454" display tex={"\\mu \\left( \\bigcap_{n=1}^{\\infty} A_n \\right) = \n\\lim_{n \\rightarrow \\infty} \\mu(A_n)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Set <Formula profile="math454" tex={"B_n = A_1 \\backslash A_n"} />, then we know that the sequence <Formula profile="math454" tex={"\\lbrace B_n , n\\geq 1 \\rbrace"} /> is increasing, then we have</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{n=1}^{\\infty} B_n = A_1 \\backslash \\bigcap_{n=1}^{\\infty} A_n"} />
+
+<p>Thus,</p>
+
+<Formula profile="math454" display tex={"\\mu \\left( A_1 \\backslash \\bigcap_{n=1}^{\\infty} A_n \\right)= \\mu \\left( \\bigcup_{n=1}^{\\infty} B_n \\right)\n= \\lim_{n \\rightarrow \\infty} \\mu(B_n) = \\lim_{n \\rightarrow \\infty} \\mu(A \\backslash A_n) \\hspace{3cm} (*)"} />
+
+<p>Given that the measure of <Formula profile="math454" tex={"A_n"} /> is always finite, so <Formula profile="math454" tex={"\\mu(A_1 \\backslash A_n ) = \\mu(A_1) - \\mu(A_n)"} /> and</p>
+
+<Formula profile="math454" display tex={"\\mu \\left( A_1 \\backslash \\bigcap_{n=1}^{\\infty} A_n \\right)= \\mu(A_1) - \\mu \\left( \\bigcap_{n=1}^{\\infty} A_n \\right)"} />
+
+<p>Thus, by equation <Formula profile="math454" tex={"(*)"} />,</p>
+
+<Formula profile="math454" display tex={"\\mu(A_1) - \\mu \\left( \\bigcap_{n=1}^{\\infty} A_n \\right)\n= \\lim_{n \\rightarrow \\infty} \\left(\\mu(A_1) - \\mu(A_n)\\right)"} />
+
+<p>that is</p>
+
+<Formula profile="math454" display tex={"\\mu \\left( \\bigcap_{n=1}^{\\infty} A_n \\right) = \n\\lim_{n \\rightarrow \\infty} \\mu(A_n)"} />
+
+</details>
+</Chapter>

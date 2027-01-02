@@ -1,0 +1,43 @@
+---
+title: "2.2 Examples of holomorphic functions"
+description: "MATH 249 · Holomorphic functions"
+publishDate: "2026-11-28T11:00:00-08:00"
+lectureNote: true
+slug: math249-2-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/complex/#section2" title="Holomorphic functions" slug="math249" index="2" total="3" previous={{"title": "2.1 Cauchy-Riemann equations", "href": "/posts/math249-2-01/"}} next={{"title": "2.3 Power series", "href": "/posts/math249-2-03/"}}>
+<p>We investigate some holomorphic functions:<br/></p>
+
+<p>① <Formula profile="math249" tex={"f(z)=z^n"} />. We have that</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\lim_{h \\to 0} \\frac{f(z+h)-f(z)}{h} &=\\lim_{h \\to 0} \\frac{(z+h)^n - z^n}{h}\\\\\n&=\\lim_{h \\to 0} \\frac{\\sum_{k=0}^n \\binom{n}{k}z^{n-k} h^k}{h}\\\\\n&=\\lim_{h \\to 0} nz^{n-1}+\\binom{n}{2}hz^{n-2}+\\cdots+h^{n-1}\\\\\n&=nz^{n-1}.\\end{aligned}"} />
+
+<p>We have <Formula profile="math249" tex={"f'(z)=nz^{n-1}"} />.<br/></p>
+
+<p>② If <Formula profile="math249" tex={"f(z),g(z)"} /> are holomorphic, then so is</p>
+
+<Formula profile="math249" display tex={"\\lambda_1 f(z)+\\lambda_2g(z), \\quad \\lambda_1,\\lambda_2\\in\\mathbb{C},"} />
+
+<p>and</p>
+
+<Formula profile="math249" display tex={"(\\lambda_1f(z)+\\lambda_2g(z))'=\\lambda_1f'(z)+\\lambda_2 g'(z)."} />
+
+<p>Based on this property, <Formula profile="math249" tex={"f(z) \\in \\mathbb{C}[z]"} /> is holomorphic.<br/></p>
+
+<p>③ Power series: A power series is an infinite sum</p>
+
+<Formula profile="math249" display tex={"\\sum_{n=0}^\\infty a_n z^n,\\quad a_n \\in \\mathbb{C},"} />
+
+<p>we say the series converges at <Formula profile="math249" tex={"z_0 \\in \\mathbb{C}"} /> if</p>
+
+<Formula profile="math249" display tex={"\\lim_{N \\to \\infty}\\sum_{n=0}^N a_n z_0^n\\quad\\text{exists}."} />
+
+<p>We will see later that, if the power series converges absolutely in <Formula profile="math249" tex={"\\Omega \\subset \\mathbb{C}"} />, then it defines a holomorphic function.<br/></p>
+
+<p>④ A function that is not holomorphic: <Formula profile="math249" tex={"f(z) = \\bar{z}"} />. Derivative differ if you approach from real and imaginary axis.</p>
+</Chapter>

@@ -1,0 +1,46 @@
+---
+title: "5.3 Estimation with Nuisance Parameters"
+description: "STAT 560 · M and Z Estimators · 5.3 Estimation with Nuisance Parameters"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+slug: stat560-5-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section6" title="M and Z Estimators" slug="section6" total="3" index="3" previous={{"title": "5.2 Asymptotic normality", "href": "/posts/stat560-5-02/"}}>
+<p>In many cases of practical importance, interest is in one parameter, say <Formula tex={"\\theta"} />. In order to get accurate estimates for <Formula tex={"\\theta"} /> we sometimes need to estimate other parameter(s), say <Formula tex={"\\eta"} />. For example, in causal inference <Formula tex={"\\theta"} /> may be a causal effect of interest, and <Formula tex={"\\eta"} /> is covariates. We call <Formula tex={"\\eta"} /> as the <strong>nuisance parameter(s)</strong>.</p>
+
+<Statement kind="theorem" id="theorem-5.4">
+<span slot="title">Theorem 5.4</span>
+
+<p>Let <Formula tex={"\\vec\\theta \\in \\mathbb{R}^k"} />, <Formula tex={"\\eta"} /> be an element of a metric space. For each <Formula tex={"(\\vec\\theta,\\eta)"} />, let <Formula tex={"x \\mapsto \\psi_{\\vec\\theta,\\eta}(x)"} /> be a function taking values in <Formula tex={"\\mathbb{R}^k"} /> such that the class of functions</p>
+
+<Formula display tex={"\\{ \\psi_{\\vec\\theta,\\eta} : \\Vert \\vec\\theta-\\vec\\theta_0 \\Vert <\\delta , d(\\eta,\\eta_0) < \\delta\\}"} />
+
+<p>is <strong>Donsker</strong> and <Formula tex={"P\\Vert \\psi_{\\vec\\theta,\\eta} - \\psi_{\\vec\\theta_0,\\eta_0} \\Vert^2 \\to 0"} /> as <Formula tex={"(\\vec\\theta,\\eta) \\to (\\vec\\theta_0,\\eta_0)"} /> for some <Formula tex={"\\delta>0"} />. Assume that <Formula tex={"P\\psi_{\\vec\\theta_0,\\eta_0} = 0"} />, and that the maps <Formula tex={"\\vec\\theta \\mapsto P\\psi_{\\vec\\theta,\\eta}"} /> are differentiable at <Formula tex={"\\vec\\theta_0"} />, uniformly in <Formula tex={"\\eta"} /> in a neighbourhood of <Formula tex={"\\eta_0"} /> with nonsingular Jacobians <Formula tex={"V_{\\vec\\theta_0,\\eta}"} /> such that <Formula tex={"V_{\\vec\\theta_0,\\eta} \\to V_{\\vec\\theta_0,\\eta_0}"} /> if <Formula tex={"\\sqrt{n} \\hat{P}_n\\psi_{\\hat{\\vec\\theta}_n,\\hat{\\eta}_n} = o_P(1)"} /> and <Formula tex={"(\\hat{\\vec\\theta}_n , \\hat{\\eta}_n) \\overset{P}{\\to} (\\vec\\theta_0,\\eta_0)"} />, then</p>
+
+<Formula display tex={"\\sqrt{n} (\\hat{\\vec\\theta}_n - \\vec\\theta_0) = -V^{-1}_{\\vec\\theta_0,\\vec\\eta_0} \\cdot \\sqrt{n} P\\psi_{\\vec\\theta_0,\\hat{\\eta}_n} - V^{-1}_{\\vec\\theta_0,\\eta_0} \\frac{1}{\\sqrt{n}}\\sum_{i=1}^n \\psi_{\\vec\\theta_0,\\eta_0} (X_i) + o_P(1+\\sqrt{n}\\Vert P\\psi_{\\vec\\theta_0,\\hat{\\eta}_n}\\Vert)."} />
+
+</Statement>
+
+<p>Recall that, in the last section we learned that the asymptotic variance of Z estimators satisfy</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) = -V_{\\theta_0}^{-1} \\cdot\\frac{1}{\\sqrt{n}} \\sum_{i=1}^n \\psi_{\\theta_0}(X_i) + o_P(1)"} />
+
+<p>where <Formula tex={"V_{\\theta_0}"} /> is the Jacobian evaluated at <Formula tex={"\\theta_0"} />. If <Formula tex={"\\theta = (\\theta_1,\\cdots,\\theta_p)^\\top"} /> is a vector, then we have</p>
+
+<Formula display tex={"V_{\\theta_0} := \\frac{\\pl}{\\pl\\theta} \\E[\\psi_{\\theta}(x)]\\Big|_{\\theta=\\theta_0} = \\begin{pmatrix}\n\\frac{\\pl\\psi_1}{\\pl\\theta_1} & \\cdots & \\frac{\\pl\\psi_1}{\\pl\\theta_p}\\\\\n\\vdots & \\ddots & \\vdots\\\\\n\\frac{\\pl\\psi_p}{\\pl\\theta_1} & \\cdots & \\frac{\\pl\\psi_p}{\\pl\\theta_p}\n\\end{pmatrix}"} />
+
+<p>where the interchange of derivatives and expectation is taken under regularity conditions. The above theorem is a special case of the asymptotic variance we already known. We may assume the nuisance parameter <Formula tex={"\\eta"} /> is contained in the parameter vector, but in the end we only care about the behaviour of the true parameter <Formula tex={"\\theta"} />, so we somehow "marginalize" the joint density of <Formula tex={"(\\theta,\\eta)"} /> into a variance term related to <Formula tex={"\\eta"} />, and a variance term related to <Formula tex={"\\theta"} />.</p>
+
+<p>Compared to the asymptotic normality of Z estimators without nuisance parameters, we typically pay the cost of extra variance from estimating <Formula tex={"\\eta"} />. Assume <Formula tex={"\\sqrt{n}\\Vert P\\psi_{\\theta_0,\\hat{\\eta}_n}\\Vert = O_P(1)"} />, <Formula tex={"\\sqrt{n} (\\hat{\\eta}_n - \\eta_0) \\overset{d}{\\to} N(0,\\vec\\Sigma_{\\eta_0})"} />, and <Formula tex={"\\eta \\mapsto P\\psi_{\\theta_0,\\eta}"} /> is differentiable at <Formula tex={"\\eta_0"} /> with derivative matrix <Formula tex={"W_{\\theta_0,\\eta_0}"} />, and moreover <Formula tex={"\\Cov((\\hat{\\eta}_n - \\eta_0),\\psi_{\\theta_0,\\eta_0}(X_i)) \\to 0"} />, then the limiting distribution of <Formula tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta_0)"} /> is</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) = -V^{-1}_{\\theta_0,\\eta_0} W_{\\theta_0,\\eta_0} \\sqrt{n}(\\hat{\\eta}_n - \\eta_0) - V^{-1}_{\\theta_0,\\eta_0} \\sqrt{n}\\sum_{i=1}^n \\psi_{\\theta_0,\\psi_0}(X_i) + o_P(1+\\sqrt{n}\\Vert P\\psi_{\\theta_0,\\hat{\\eta}_n}\\Vert)"} />
+
+<p>with asymptotic distribution</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) \\overset{d}{\\to} N\\Big( 0,\\hspace{0.1cm},\\hspace{0.1cm} V^{-1}_{\\theta_0,\\eta_0} W_{\\theta_0,\\eta_0} \\Sigma_{\\eta_0} W^\\top_{\\theta_0,\\eta_0}(V^{-1}_{\\theta_0,\\eta_0})^\\top + V^{-1}_{\\theta_0,\\eta_0} P(\\psi_{\\theta_0,\\eta_0} \\psi^\\top_{\\theta_0,\\eta_0} )(V^{-1}_{\\theta_0,\\eta_0})^\\top \\Big)."} />
+</Chapter>

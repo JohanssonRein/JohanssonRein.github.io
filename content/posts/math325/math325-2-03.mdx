@@ -1,0 +1,229 @@
+---
+title: "2.3 Exact Equations"
+description: "MATH 325 · First Order Scalar Equations"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+slug: math325-2-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-2" title="First Order Scalar Equations" slug="math325" index="3" total="3" previous={{"title": "2.2 Separable Equations", "href": "/posts/math325-2-02/"}} next={{"title": "3.1 Higher order Equations and Systems", "href": "/posts/math325-3-01/"}}>
+<p>Recall that separable equations can be written as</p>
+
+<Formula profile="math325" display tex={"M(x) +N(y) \\frac{dy}{dx} = 0"} />
+
+<p>In general, a first order scalar ODE can be written as</p>
+
+<Formula profile="math325" display tex={"M(x,y) + N(x,y)\\frac{dy}{dx} = 0."} />
+
+<Statement kind="definition" id="definition-2.2">
+<span slot="title">Definition 2.2</span>
+
+<p>Consider <Formula profile="math325" tex={"D \\subset \\mathbb{R}^2"} /> open, we say that the ODE</p>
+
+<Formula profile="math325" display tex={"M(x,y) +N(x,y) \\frac{dx}{dy} = 0"} />
+
+<p>is exact in the domain <Formula profile="math325" tex={"D"} /> if there exists a potential function <Formula profile="math325" tex={"\\psi(x,y)"} /> such that</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl \\psi}{\\pl x} = M(x,y) \\hspace{0.5cm} \\text{and} \\hspace{0.5cm} \\frac{\\pl \\psi}{\\pl y} = N(x,y)."} />
+
+</Statement>
+
+<p>If the ODE is exact, then we have</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl \\psi}{\\pl x} + \\frac{\\pl \\psi}{\\pl y} \\frac{dy}{dx} = 0,"} />
+
+<p>which by Chain rule, we have</p>
+
+<Formula profile="math325" display tex={"\\frac{d}{dx} [ \\psi(x,y) ] = 0."} />
+
+<p>Hence we have a general solution for an exact equation:</p>
+
+<aside>
+
+<Formula profile="math325" display tex={"\\psi(x,y) = C"} />
+
+</aside>
+
+<Statement kind="theorem" id="theorem-2.2">
+<span slot="title">Theorem 2.2</span>
+
+<p>Let <Formula profile="math325" tex={"M"} /> and <Formula profile="math325" tex={"N"} />, <Formula profile="math325" tex={"\\displaystyle{\\frac{\\pl M}{\\pl y}}"} /> and <Formula profile="math325" tex={"\\displaystyle{\\frac{\\pl N}{\\pl x}}"} /> be continuous functions of <Formula profile="math325" tex={"x,y"} /> on some simply connected open domain <Formula profile="math325" tex={"D \\subset \\mathbb{R}^2"} />, then the ODE</p>
+
+<Formula profile="math325" display tex={"M(x,y) + N(x,y) \\frac{dy}{dx} = 0"} />
+
+<p>is exact in <Formula profile="math325" tex={"D"} /> if and only if</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl M}{\\pl y} = \\frac{\\pl N}{\\pl x}, \\forall (x,y) \\in D."} />
+
+</Statement>
+
+<p><strong>Remark :</strong> Separable equations are exact.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We will prove for both directions:<br/></p>
+
+<p>(<Formula profile="math325" tex={"\\Longrightarrow"} />) Assume <Formula profile="math325" tex={"\\displaystyle{M(x,y) +N(x,y)\\frac{dy}{dx} = 0}"} /> is exact, thus <Formula profile="math325" tex={"\\exists \\psi(x,y)"} /> such that <Formula profile="math325" tex={"\\displaystyle{M = \\frac{\\pl \\psi}{\\pl x}, N= \\frac{\\pl \\psi}{\\pl y}}"} />, thus we have</p>
+
+<Formula profile="math325" display tex={"\\begin{cases}\n\\displaystyle{\\frac{\\pl M}{\\pl y} = \\frac{\\pl}{\\pl y} \\cdot \\frac{\\pl \\psi}{\\pl x} = \\frac{\\pl^2 \\psi}{\\pl y \\pl x}} \\\\\n\\\\\n\\displaystyle{\\frac{\\pl N}{\\pl x} = \\frac{\\pl}{\\pl x} \\cdot \\frac{\\pl \\psi}{\\pl y} = \\frac{\\pl^2 \\psi}{\\pl x \\pl y}}\n\\end{cases}\n\\implies \\frac{\\pl M}{\\pl y} = \\frac{\\pl N}{\\pl x}."} />
+
+<p>(<Formula profile="math325" tex={"\\Longleftarrow"} />) Assume we have <Formula profile="math325" tex={"\\displaystyle{\\frac{\\pl M}{\\pl y} = \\frac{\\pl N}{\\pl x}}"} />, and assume <Formula profile="math325" tex={"D"} /> is a rectangle <Formula profile="math325" tex={"[x_0,x] \\times [y_0,y]"} /> (general case requires a bit of knowledge from topology), what we aim at finding is a function <Formula profile="math325" tex={"\\psi(x,y)"} /> such that <Formula profile="math325" tex={"\\displaystyle{M = \\frac{\\pl \\psi}{\\pl x}, N = \\frac{\\pl \\psi}{\\pl y}}"} />. If we integrate <Formula profile="math325" tex={"M"} />, we get</p>
+
+<Formula profile="math325" display tex={"\\psi(x,y) = \\int_{x_0}^x M(s,y)ds + f(y) \\hspace{2cm} (*)"} />
+
+<p>Now we differentiate <Formula profile="math325" tex={"(*)"} /> with respect to <Formula profile="math325" tex={"y"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\frac{\\pl \\psi}{\\pl y} &= \\frac{\\pl}{\\pl y} \\int_{x_)}^x M(s,y)dx + f'(y) \\\\\n& = \\int_{x_0}^x \\frac{\\pl M}{\\pl y} (s,y) ds + f'(y) \\hspace{1.5cm} (**)\\end{aligned}"} />
+
+<p>our goal is to show that <Formula profile="math325" tex={"(**)"} /> is equal to <Formula profile="math325" tex={"N(x,y)"} />, i.e</p>
+
+<Formula profile="math325" display tex={"f'(y) = N(x,y) - \\int_{x_0}^x \\frac{\\pl M}{\\pl y}(s,y)ds"} />
+
+<p>Note that</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl}{\\pl x} \\left[ N(x,y) - \\int_{x_0}^x \\frac{\\pl M}{\\pl y}(s,y)ds \\right] = \\frac{\\pl N}{\\pl x} - \\frac{\\pl M}{\\pl y} = 0,"} />
+
+<p>which proved the theorem.<br/></p>
+
+</details>
+
+<p><strong>Example 1:</strong> Solve the ODE</p>
+
+<Formula profile="math325" display tex={"y\\cos(x)+2xe^y + (\\sin(x)+x^2e^y-1)\\frac{dy}{dx} = 0"} />
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.3</summary>
+
+<p>We first note that <Formula profile="math325" tex={"M,N,M_y,N_x \\in C^{\\infty}(\\mathbb{R})"} />, so we may proceed. Note that</p>
+
+<Formula profile="math325" display tex={"M_y = \\frac{\\pl}{\\pl y} [y \\cos(x) + 2xe^y] = \\cos(x)+2xe^y ; N_x = \\frac{\\pl}{\\pl x}[\\sin(x) + x^2e^y - 1] = \\cos(x)+2xe^y,"} />
+
+<p>which means the ODE is exact. So there exists a potential function <Formula profile="math325" tex={"\\psi(x,y)"} /> such that <Formula profile="math325" tex={"\\psi_x = M, \\psi_y = N"} />. Now we integrate <Formula profile="math325" tex={"M"} /> with respect to <Formula profile="math325" tex={"x"} />, then we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\psi(x,y) &= \\int M(x,y) dx + h(y)\\\\\n&= \\int (y\\cos(x) + 2xe^y)dx+h(y)\\\\\n\\implies \\psi(x,y) &=y\\sin(x)+x^2e^y+h(y).\\end{aligned}"} />
+
+<p>Now we differentiate <Formula profile="math325" tex={"\\psi(x,y)"} /> with respect to <Formula profile="math325" tex={"y"} />, and hence</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl}{\\pl y} \\psi(x,y) = N(x,y) = \\sin(x)+x^2e^y + h'(y),"} />
+
+<p>and compared to <Formula profile="math325" tex={"N(x,y)"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\sin(x)+x^2e^y-1 = \\sin(x) +x^2e^y+h'(y),"} />
+
+<p>which means <Formula profile="math325" tex={"h'(y) = 1 \\implies h(y) = y"} />. The reason why we dropped the <Formula profile="math325" tex={"+C"} /> constant is because it will finally be generalized in the level curve <Formula profile="math325" tex={"\\psi(x,y) = C"} />. Thus the potential function is given by <Formula profile="math325" tex={"\\psi(x,y) = y\\sin(x)+x^2e^y-y"} /> and hence the general solution is given by the level curve <Formula profile="math325" tex={"\\psi(x,y) = C"} />, namely</p>
+
+<Formula profile="math325" display tex={"y\\sin(x) + x^2e^y - y = C, C\\in \\mathbb{R}."} />
+
+</details>
+
+<p>In the ODE</p>
+
+<Formula profile="math325" display tex={"M(x,y) + N(x,y)\\frac{dy}{dx} = 0,"} />
+
+<p>one question may arise: What if an ODE is not exact? That is, <Formula profile="math325" tex={"M_y \\neq N_x"} />. In this case are we still be able to find a general solution? The answer is somehow yes. We will use integrating factors, as we have seen in first order linear ODEs. We would like to construct a function <Formula profile="math325" tex={"\\mu(x,y)"} /> such that now the new ODE</p>
+
+<Formula profile="math325" display tex={"\\mu(x,y)M(x,y) + \\mu(x,y)N(x,y) \\frac{dy}{dx} = 0"} />
+
+<p>is exact. Then we may proceed with the similar technique, that is to find a potential function <Formula profile="math325" tex={"\\psi(x,y)"} /> with <Formula profile="math325" tex={"\\psi_x = \\mu M, \\psi_y = \\mu N"} />. Let's investigate this case further. If our new PDE is exact, it means that</p>
+
+<Formula profile="math325" display tex={"(\\mu M)_y = (\\mu N)_x."} />
+
+<p>By chain rule, we have</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl \\mu}{\\pl y} M + \\mu \\frac{\\pl M}{\\pl y} = \\frac{\\pl \\mu}{\\pl x}N + \\mu\\frac{\\pl N}{\\pl x},"} />
+
+<p>which is, we have a equation like this:</p>
+
+<aside>
+
+<Formula profile="math325" display tex={"\\frac{\\pl \\mu}{\\pl y} M - \\frac{\\pl \\mu}{\\pl x}N + \\mu \\left( \\frac{\\pl M}{\\pl y} - \\frac{\\pl N}{\\pl x} \\right) = 0"} />
+
+</aside>
+
+<p>But there is one problem: This equation is a PDE, since the unknown <Formula profile="math325" tex={"\\mu"} /> depends on its two different partial derivatives, so we currently cannot develop a technique to solve them. <br/></p>
+
+<p>We may want to re-investigate our <Formula profile="math325" tex={"\\mu"} />. Why not being picky? Let assume that <Formula profile="math325" tex={"\\mu"} /> only depends on one variable, then the equation above becomes an ODE!<br/></p>
+
+<p><Formula profile="math325" tex={"\\bullet"} /> <strong>We assume <Formula profile="math325" tex={"\\mu"} /> is a function of <Formula profile="math325" tex={"x"} /> only, i.e <Formula profile="math325" tex={"\\mu_y = 0"} />: </strong><br/></p>
+
+<p>Then in this case we have</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl \\mu}{\\pl x} N = \\mu \\left( \\frac{\\pl M}{\\pl y} - \\frac{\\pl N}{\\pl x} \\right)"} />
+
+<p>since <Formula profile="math325" tex={"\\displaystyle{\\frac{\\pl \\mu}{\\pl y} = 0}"} />. We may re-arrange the equation above to get</p>
+
+<Formula profile="math325" display tex={"\\frac{\\displaystyle{\\frac{d\\mu}{dx}}}{\\mu} = \\frac{\\displaystyle{\\frac{\\pl M}{\\pl y} - \\frac{\\pl N}{\\pl x}}}{N}"} />
+
+<p>Now, it looks like a separable equation, but not quite. In order for the ODE to become separable, we need to further assume that <Formula profile="math325" tex={"\\frac{M_y - N_x}{N}"} /> is a function of <Formula profile="math325" tex={"x"} /> only. Then we can solve this ODE, and we have a general solution of <Formula profile="math325" tex={"\\mu(x)"} /> given by</p>
+
+<aside>
+
+<Formula profile="math325" display tex={"\\mu(x) = e^{\\int \\frac{M_y - N_x}{N} dx}"} />
+
+</aside>
+
+<p>Note that again the constant <Formula profile="math325" tex={"+C"} /> doesn't matter since we are multiplying the original ODE all by <Formula profile="math325" tex={"\\mu"} />, so they will eventually cancel out with each other.<br/></p>
+
+<p><Formula profile="math325" tex={"\\bullet"} /> <strong>We assume that <Formula profile="math325" tex={"\\mu"} /> is a function of <Formula profile="math325" tex={"y"} /> only, i.e <Formula profile="math325" tex={"\\mu_x = 0"} />: </strong><br/></p>
+
+<p>Similarly, we have</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl \\mu}{\\pl y} M = -\\left( \\frac{\\pl M}{\\pl y} - \\frac{\\pl N}{\\pl x} \\right) \\mu"} />
+
+<p>which is</p>
+
+<Formula profile="math325" display tex={"\\frac{\\displaystyle{\\frac{d\\mu}{dy}}}{\\mu} = -\\frac{\\displaystyle{\\frac{\\pl M}{\\pl y} - \\frac{\\pl N}{\\pl x}}}{M}"} />
+
+<p>If <Formula profile="math325" tex={"-\\frac{M_y - N_x}{M}"} /> is a function of <Formula profile="math325" tex={"y"} /> only, we can solve this separable ODE, and we get</p>
+
+<aside>
+
+<Formula profile="math325" display tex={"\\mu(y) = e^{-\\int \\frac{M_y - N_x}{M}}dy"} />
+
+</aside>
+
+<p><strong>Example 2: </strong> Solve the ODE</p>
+
+<Formula profile="math325" display tex={"3xy+y^2+(x^2+xy)\\frac{dy}{dx} = 0"} />
+
+<p>First, it is easy to see that <Formula profile="math325" tex={"M,N,M_y,N_x \\in C^{\\infty}(\\mathbb{R})"} />, so we may proceed. Since <Formula profile="math325" tex={"M_y = 3x+2y \\neq N_x = 2x+y"} />, so this ODE is not exact. We now aim to find an integrating factor. And fortunately we have</p>
+
+<Formula profile="math325" display tex={"\\frac{M_y - N_x}{N} = \\frac{x+y}{x^2+xy} = \\frac{1}{x}"} />
+
+<p>is a function of <Formula profile="math325" tex={"x"} /> only, so such an integrating factor exists, and is given by the ODE</p>
+
+<Formula profile="math325" display tex={"\\frac{d\\mu}{dx} = \\mu \\left( \\frac{M_y - N_x}{N} \\right) = \\mu\\frac{1}{x}"} />
+
+<p>which is</p>
+
+<Formula profile="math325" display tex={"\\mu(x) = e^{\\int \\frac{1}{x} dx} = x."} />
+
+<p>So now we multiply the original ODE by the integrating factor <Formula profile="math325" tex={"\\mu(x) = \\frac{1}{x}"} />, we get</p>
+
+<Formula profile="math325" display tex={"(3x^2y+xy^2)+(x^3+x^2y) \\frac{dy}{dx} = 0,"} />
+
+<p>which is exact, since <Formula profile="math325" tex={"M_y = 3x^2+2xy = N_x = 3x^2+2xy"} />. Let <Formula profile="math325" tex={"\\psi(x,y)"} /> to be the potential function, then <Formula profile="math325" tex={"\\psi_x = M, \\psi_y = N"} />. Integrate <Formula profile="math325" tex={"\\psi_x"} /> with respect to <Formula profile="math325" tex={"x"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\psi(x,y) = x^3y+\\frac{1}{2}x^2y^2+h(y),"} />
+
+<p>and differentiate with respect to <Formula profile="math325" tex={"y"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\frac{\\pl}{\\pl y} \\psi(x,y) = x^3+x^2y+h'(y),"} />
+
+<p>and we have</p>
+
+<Formula profile="math325" display tex={"x^3+x^2y+h'(y) = x^3+x^2y,"} />
+
+<p>which means <Formula profile="math325" tex={"h(y) \\equiv 0"} />, and thus the potential function is given by</p>
+
+<Formula profile="math325" display tex={"\\psi(x,y) = x^3y+\\frac{1}{2}x^2y^2,"} />
+
+<p>and the general solution is of the form</p>
+
+<Formula profile="math325" display tex={"x^3y+ \\frac{1}{2}x^2y^2 = C."} />
+</Chapter>

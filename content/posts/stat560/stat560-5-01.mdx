@@ -1,0 +1,153 @@
+---
+title: "5.1 Consistency of M, Z estimators"
+description: "STAT 560 · M and Z Estimators · 5.1 Consistency of M, Z estimators"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+slug: stat560-5-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section6" title="M and Z Estimators" slug="section6" total="3" index="1" next={{"title": "5.2 Asymptotic normality", "href": "/posts/stat560-5-02/"}}>
+<p>Suppose <Formula tex={"X_1,\\cdots,X_N \\overset{\\text{i.i.d}}{\\sim} f_\\theta"} /> where <Formula tex={"\\theta"} /> is the parameter (or functionals of parameter) of interest. Let <Formula tex={"\\hat{\\theta}_n = \\hat{\\theta}(X_1,\\cdots,X_n)"} /> be an estimator of <Formula tex={"\\theta"} /> (that is, a measurable function that only depends on <Formula tex={"X_1,\\cdots,X_n"} />).</p>
+
+<Statement kind="definition" id="definition-5.1">
+<span slot="title">Definition 5.1</span>
+
+<p>Let <Formula tex={"m_{\\theta}"} /> be a known function mapping from <Formula tex={"\\mathcal{X}\\times\\Theta"} /> to <Formula tex={"\\bar{\\mathbb{R}}"} />, define</p>
+
+<Formula display tex={"M_n(\\theta) = \\frac{1}{n}\\sum_{i=1}^n m_{\\theta}(X_i)."} />
+
+<p>An estimator <Formula tex={"\\hat{\\theta}_n"} /> obtained by maximizing <Formula tex={"M_n(\\theta)"} /> over <Formula tex={"\\Theta"} /> is called an <strong>M-estimator</strong>.</p>
+
+</Statement>
+
+<p>Often times, maximizing the value of a function can also be done by setting its derivative to zero.</p>
+
+<Statement kind="definition" id="definition-5.2">
+<span slot="title">Definition 5.2</span>
+
+<p>Let <Formula tex={"\\psi_{\\theta}"} /> be a known function mapping from <Formula tex={"\\mathcal{X}\\times\\Theta"} /> to <Formula tex={"\\bar{\\mathbb{R}}"} />, define</p>
+
+<Formula display tex={"\\Psi_n(\\theta) = \\frac{1}{n}\\sum_{i=1}^n \\psi_{\\theta}(X_i),"} />
+
+<p>an estimator <Formula tex={"\\hat{\\theta}_n"} /> that is obtained by solving <Formula tex={"\\Psi_n(\\theta) = 0"} /><sup><a id="fnref-1" href="#fn-1">1</a></sup> is called a <strong>Z-estimator</strong>.</p>
+
+</Statement>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f_\\theta"} />, then the log-likelihood of the data is given by</p>
+
+<Formula display tex={"\\ell(\\theta) = \\sum_{i=1}^n \\log f(x_i,\\theta)."} />
+
+<p>The <strong>maximum likelihood estimator</strong> of <Formula tex={"\\theta"} /> is therefore obtained by maximizing the log-likelihood function <Formula tex={"\\ell(\\theta)"} />, and hence the maximum likelihood estimator is an M-estimator, with</p>
+
+<Formula display tex={"m_\\theta(X_i) = \\log f(X_i,\\theta)."} />
+
+<p>The maximum likelihood estimator is also a Z-estimator, since maximizing the log-likelihood can be viewed as solving (if we assume <Formula tex={"f(x,\\theta)"} /> is differentiable on <Formula tex={"\\Theta"} />)</p>
+
+<Formula display tex={"\\frac{\\pl\\ell(\\theta)}{\\pl\\theta} = \\sum_{i=1}^n \\frac{\\pl}{\\pl\\theta} \\log f(x_i,\\theta) = 0,"} />
+
+<p>with <Formula tex={"\\psi_\\theta(X_i) = \\frac{\\pl}{\\pl\\theta} \\log f(X_i,\\theta)"} />.</p>
+
+<Statement kind="example" id="example-5.1">
+<span slot="title">Example 5.1</span>
+
+<p>Assume <Formula tex={"X_1,\\cdots,X_n"} /> are real-valued random variables, then the sample mean and sample median (assuming no ties) can be written as Z-estimators.<br/></p>
+
+<p>Note that the solution to</p>
+
+<Formula display tex={"\\Psi_n(\\theta) = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\theta) = 0"} />
+
+<p>is precisely <Formula tex={"\\theta = \\bar{X}_n"} />. Hence the sample mean is a Z-estimator with <Formula tex={"\\psi_\\theta(x) = x-\\theta"} />. The sample median is also obtained by the solution to</p>
+
+<Formula display tex={"\\psi_\\theta(x) = \\text{sign}(x-\\theta),"} />
+
+<p>and</p>
+
+<Formula display tex={"\\Psi_n(\\theta) = \\frac{1}{n}\\sum_{i=1}^n \\psi_\\theta(X_i) = 0."} />
+
+</Statement>
+
+<p>Let <Formula tex={"P"} /> be the probability measure, and <Formula tex={"\\hat{P}_n"} /> be the empirical measure, where</p>
+
+<Formula display tex={"Pf = \\int f(x)dP(x),\\quad\\hat{P}_n(A) = \\frac{1}{n}\\sum_{i=1}^n \\delta_{X_i}(A),"} />
+
+<p>we can compactly write <Formula tex={"M_n(\\theta), \\Psi_n(\\theta)"} /> as</p>
+
+<Formula display tex={"M_n(\\theta) = \\hat{P}_n m_\\theta, \\quad \\Psi_n(\\theta) = \\hat{P}_n \\psi_\\theta."} />
+
+<p>These <Formula tex={"M_n, \\Psi_n"} /> are called <strong>random functions</strong>, where the randomness comes from the sample <Formula tex={"X_1,\\cdots,X_n"} />. By laws of large numbers, we have</p>
+
+<Formula display tex={"M_n(\\theta) \\overset{P}{\\to} M(\\theta) := P m_\\theta, \\quad \\Psi_n(\\theta) \\overset{P}{\\to} \\Psi(\\theta) := P\\psi_\\theta."} />
+
+<p>We next establish the consistency theorems for M and Z-estimators. Assume <Formula tex={"\\Theta"} /> is a <strong>metric space</strong> with metric <Formula tex={"d(\\cdot,\\cdot)"} />, hence the consistency of estimators <Formula tex={"\\hat{\\theta}_n"} /> can be viewed as</p>
+
+<Formula display tex={"d(\\hat{\\theta}_n,\\theta_0) \\overset{P}{\\to} 0"} />
+
+<p>where <Formula tex={"\\theta_0"} /> is the true parameter value.</p>
+
+<Statement kind="theorem" id="theorem-5.1">
+<span slot="title">Theorem 5.1 | <strong>Consistency of M-estimators</strong></span>
+
+<p>Let <Formula tex={"M_n"} /> be random functions and <Formula tex={"M"} /> a fixed function of <Formula tex={"\\theta"} /> such that</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\sup_{\\theta \\in \\Theta} |M_n(\\theta) - M(\\theta)| \\overset{P}{\\to} 0"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\forall \\epsilon>0"} />, <Formula tex={"\\sup_{\\theta: d(\\theta,\\theta_0)\\geq\\epsilon} M(\\theta) < M(\\theta_0)"} />.</p>
+
+</li>
+</ul>
+
+<p>If <Formula tex={"\\hat{\\theta}_n"} /> is a sequence of estimators such that <Formula tex={"M_n(\\hat{\\theta}_n) \\geq M_n(\\theta_0) - o_P(1)"} />, then <Formula tex={"\\hat{\\theta}_n \\overset{P}{\\to}\\theta_0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By assumption 1, we have <Formula tex={"M_n(\\theta_0) \\overset{P}{\\to} M(\\theta_0)"} />, hence <Formula tex={"M_n(\\hat{\\theta}_n) \\geq M(\\theta_0)-o_P(1)"} />, therefore</p>
+
+<Formula display tex={"\\begin{aligned}M(\\theta_0) - M(\\hat{\\theta}_n) & \\leq M_n(\\hat{\\theta}_n) - M(\\hat{\\theta}_n) + o_P(1)\\\\\n&\\leq \\sup_{\\theta\\in\\Theta} |M_n(\\theta) - M(\\theta)| +o_P(1)\\\\\n&\\overset{P}{\\to} 0.\\end{aligned}"} />
+
+<p>By assumption 2, <Formula tex={"\\forall \\epsilon>0"} />, there exists <Formula tex={"\\delta>0"} /> such that <Formula tex={"M(\\theta)<M(\\theta_0)-\\delta"} /> for every <Formula tex={"d(\\theta,\\theta_0)\\geq\\epsilon"} />. Hence <Formula tex={"d(\\theta,\\theta_0)\\geq\\epsilon"} /> implies <Formula tex={"M(\\theta)<M(\\theta_0)-\\delta"} /> and hence</p>
+
+<Formula display tex={"\\P(d(\\hat{\\theta}_n,\\theta_0)\\geq\\epsilon) \\leq \\P(M(\\hat{\\theta}_n) < M(\\theta_0)-\\delta) \\to 0."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-5.2">
+<span slot="title">Theorem 5.2 | <strong>Consistency of Z-estimators</strong></span>
+
+<p>Let <Formula tex={"\\Theta \\subset \\mathbb{R}"} />, let <Formula tex={"\\Psi_n"} /> be random functions and <Formula tex={"\\Psi"} /> a fixed function of <Formula tex={"\\theta"} /> such that <Formula tex={"\\Psi_n(\\theta) \\overset{P}{\\to} \\Psi(\\theta)"} /> for every <Formula tex={"\\theta \\in \\Theta"} />. Assume the map <Formula tex={"\\theta \\mapsto \\Psi_n(\\theta)"} /> satisfies</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>Continuous and has exactly one zero <Formula tex={"\\hat{\\theta}_n"} />, <strong>or</strong></p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>Nondecreasing with <Formula tex={"\\Psi_n(\\hat{\\theta}_n) \\overset{P}{\\to} 0"} />.</p>
+
+</li>
+</ul>
+
+<p>Let <Formula tex={"\\theta_0"} /> be a point such that <Formula tex={"\\Psi(\\theta_0-\\epsilon) < \\Psi(\\theta_0+\\epsilon)"} /> for every <Formula tex={"\\epsilon>0"} />, then <Formula tex={"\\hat{\\theta}_n \\overset{P}{\\to} \\theta_0"} />.</p>
+
+</Statement>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> It can also be vector valued, where we equate each component to <Formula tex={"0"} />.</aside>
+</Chapter>

@@ -1,0 +1,100 @@
+---
+title: "2.3 Convergence Almost Everywhere and Convergence in Measure"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="3" total="12" previous={{"title": "2.2 Approximation by simple functions", "href": "/posts/math454-2-02/"}} next={{"title": "2.4 Egorov's Theorem and Lusin's Theorem", "href": "/posts/math454-2-04/"}}>
+<p>We begin by introducing the definitions:<br/></p>
+
+<Statement kind="definition" id="definition-2.5">
+<span slot="title">Definition 2.5</span>
+
+<p>Suppose <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace"} /> and <Formula profile="math454" tex={"f"} /> are all measurable functions, we say the sequence <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace"} /> <em>convergence to <Formula profile="math454" tex={"f"} /> almost everywhere</em> and write <Formula profile="math454" tex={"f_n \\to f"} /> if for almost every <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n(x) = f(x)"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.6">
+<span slot="title">Definition 2.6</span>
+
+<p>Suppose <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace"} /> and <Formula profile="math454" tex={"f"} /> are all measurable functions, we say the sequence <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> <em>convergence to <Formula profile="math454" tex={"f"} /> in measure</em> and write <Formula profile="math454" tex={"f \\to f"} /> in measure if</p>
+
+<Formula profile="math454" display tex={"\\forall \\delta >0, \\lim_{n \\to \\infty} m( \\lbrace x \\in \\mathbb{R} : \\vert f_n(x) - f(x) \\vert \\geq \\delta \\rbrace) = 0"} />
+
+</Statement>
+
+<p>The relation between convergence in measure and convergence almost everywhere can be described by the following proposition:<br/></p>
+
+<Statement kind="proposition" id="proposition-2.11">
+<span slot="title">Proposition 2.11</span>
+
+<p>Given a sequence of finite-valued measurable functions <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> and <Formula profile="math454" tex={"f"} />, and <Formula profile="math454" tex={"A\\in \\mathcal{M}"} /> where <Formula profile="math454" tex={"m(A) < +\\infty"} />. If <Formula profile="math454" tex={"f_n \\to f"} /> almost everywhere on <Formula profile="math454" tex={"A"} />, then <Formula profile="math454" tex={"f_n \\to f"} /> in measure on <Formula profile="math454" tex={"A"} />.</p>
+
+</Statement>
+
+<p>The converse is not true!<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall \\delta >0"} />,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}&\\bigcap_{m=1}^{\\infty} \\bigcup_{n=m}^{\\infty} \\lbrace x \\in A : \\vert f_n(x) - f(x) \\vert > \\delta \\rbrace \\subset \\lbrace x \\in A, \\lim_{n \\to \\infty} f_n(x) \\neq f(x) \\rbrace \\\\\n&\\implies m \\left( \\bigcap_{m=1}^{\\infty} \\bigcup_{n=m}^{\\infty} \\lbrace x \\in A : \\vert f_n(x) - f(x) \\vert > \\delta \\rbrace \\right) = 0\\\\\n&\\implies \\lim_{m \\to \\infty} m(B_m) = 0\\\\\n&\\implies \\lbrace \\vert f_n(x) - f(x) \\vert > \\delta \\rbrace \\subset \\bigcup_{n=m}^{\\infty} \\lbrace \\vert f_n - f \\vert > \\delta \\rbrace\\\\\n&\\implies m(\\lbrace \\vert f_m - f \\vert > \\delta \\rbrace ) \\leq m(B_m) = 0, n \\to \\infty\\end{aligned}"} />
+
+</details>
+
+<p>Note that in the proposition, the assumption <Formula profile="math454" tex={"m(A) < +\\infty"} /> is necessary.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"f_n = \\mathbf{1}_{[n,+\\infty)}, f = 0"} />. Then <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n(x) = f(x) = 0"} />, however <Formula profile="math454" tex={"m ( \\lbrace x \\in \\mathbb{R} : \\vert f_n(x) = f(x) \\vert = 1 \\rbrace = m( [n,+\\infty)) = +\\infty"} />, a contradiction.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.6">
+<span slot="title">Theorem 2.6</span>
+
+<p>Given <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace"} /> and <Formula profile="math454" tex={"f"} /> are measurable, finite-valued functions, if <Formula profile="math454" tex={"f_n \\to f"} /> in measure, then there exists a subsequence <Formula profile="math454" tex={"\\lbrace n_k : k \\geq 1 \\rbrace \\subset \\mathbb{N}"} /> such that <Formula profile="math454" tex={"f_{n_k} \\to f"} /> almost everywhere.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="math454" tex={"f_n \\to f"} /> in measure, then <Formula profile="math454" tex={"\\forall \\delta > 0"} />, <Formula profile="math454" tex={"m( \\lbrace \\vert f_n - f \\vert > \\delta \\rbrace) \\to 0"} /> as <Formula profile="math454" tex={"n \\to \\infty"} />, meaning that <Formula profile="math454" tex={"\\forall k \\geq 1"} />, <Formula profile="math454" tex={"\\exists n_k"} /> such that <Formula profile="math454" tex={"m(\\lbrace f_{n_k} - f \\vert > 1/k \\rbrace) \\leq 1/k^2"} />, denote <Formula profile="math454" tex={"A_k := \\lbrace f_{n_k} - f \\vert > 1/k \\rbrace"} />, then by <em>Borel-Cantelli Lemma</em>, we have</p>
+
+<Formula profile="math454" display tex={"m\\left( \\bigcap_{l=1}^{\\infty} \\bigcup_{k=l}^{\\infty} A_k \\right) = \\lim_{l \\to \\infty} m \\left( \\bigcup_{k=l}^{\\infty} A_k \\right) \\leq \n\\lim_{l \\to \\infty} \\sum_{k=l}^{\\infty} m(A_k) = 0,"} />
+
+<p>meaning that for almost everywhere, <Formula profile="math454" tex={"\\exists l"} />, such that <Formula profile="math454" tex={"\\forall k \\geq l :\\vert f_{n_k} - f \\vert \\leq 1/k"} />, which means that for almost everywhere, <Formula profile="math454" tex={"\\lim_{k \\to \\infty} \\vert f_{n_k} - f \\vert = 0"} />, thus <Formula profile="math454" tex={"f_{n_k} \\to f"} /> almost everywhere.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.7">
+<span slot="title">Theorem 2.7</span>
+
+<p>(Subsequence Test)</p>
+
+<p>Given <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace"} /> and <Formula profile="math454" tex={"f"} /> are measurable and finite-valued functions, then <Formula profile="math454" tex={"f_n \\to f"} /> in measure if and only if for any subsequence <Formula profile="math454" tex={"\\lbrace n_k \\rbrace"} />, there exists a sub-subsequence <Formula profile="math454" tex={"\\lbrace n_{k_l} \\rbrace \\subset \\lbrace n_k \\rbrace \\subset \\mathbb{N}"} /> such that <Formula profile="math454" tex={"f_{n_{k_l}} \\to f"} /> in measure as <Formula profile="math454" tex={"l \\to \\infty"} /></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"(\\Longrightarrow)"} /> is obvious, now consider <Formula profile="math454" tex={"(\\Longleftarrow)"} />. We will prove by contradiction. Assume otherwise, that is, assume <Formula profile="math454" tex={"f_n \\nrightarrow f"} /> in measure, then <Formula profile="math454" tex={"\\exists \\delta > 0 , \\lbrace n_k \\rbrace"} />, such that</p>
+
+<Formula profile="math454" display tex={"m( \\lbrace \\vert f_{n_k} - f \\vert > \\delta \\rbrace ) > \\delta, \\forall k"} />
+
+<p>Then by the hypothesis on the right hand side, <Formula profile="math454" tex={"\\exists \\lbrace n_{k_l} \\rbrace"} /> such that <Formula profile="math454" tex={"f_{n_{k_l}} \\to f"} /> in measure, which yields a contradiction.</p>
+
+</details>
+
+<p>Here is an exercise for the reader: Assume all functions are measurable and finite-valued, if <Formula profile="math454" tex={"f_n \\to f"} />, <Formula profile="math454" tex={"g_n \\to g"} /> in measure, then <Formula profile="math454" tex={"f_n g_n \\to fg"} /> in measure.<br/></p>
+</Chapter>

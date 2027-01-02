@@ -1,0 +1,255 @@
+---
+title: "1.5 Convergence of Random Variables"
+description: "STAT 560 · Review of Probability · 1.5 Convergence of Random Variables"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+slug: stat560-1-05
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section1" title="Review of Probability" slug="section1" total="5" index="5" previous={{"title": "1.4 Multiple Random Variables", "href": "/posts/stat560-1-04/"}}>
+<p>We will study the convergence of sequence of random variables <Formula tex={"\\{ X_n\\}_{n=1}^\\infty"} />. We introduce <Formula tex={"4"} /> different kinds of convergence:</p>
+
+<Statement kind="definition" id="definition-1.11">
+<span slot="title">Definition 1.11</span>
+
+<p>Let <Formula tex={"\\{ X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables, <Formula tex={"X"} /> be another random variable.</p>
+
+<ul>
+
+<li>
+
+<p><strong>Weak convergence:</strong> We say <Formula tex={"X_n \\to X"} /> weakly (or convergence in distribution, convergence in law), if <Formula tex={"\\lim_{n\\to \\infty} \\P(X_n \\leq x) = \\P(X\\leq x)"} /> for every <Formula tex={"x"} /> such that <Formula tex={"x \\mapsto \\P(X\\leq x)"} /> is continuous.</p>
+
+</li>
+
+<li>
+
+<p><strong>Convergence in probability:</strong> We say <Formula tex={"X_n \\to X"} /> in probability (<Formula tex={"X_n \\overset{P}{\\to} X"} />), if <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\P(\\omega:|X_n(\\omega)-X(\\omega)|>\\epsilon)=0."} />
+
+</li>
+
+<li>
+
+<p><strong>Convergence in <Formula tex={"L^p"} />:</strong> We say <Formula tex={"X_n \\to X"} /> in <Formula tex={"L^p"} /> (<Formula tex={"X_n \\overset{L^p}{\\to} X"} />), if <Formula tex={"\\lim_{n\\to\\infty} \\E|X_n-X|^k = 0"} />. When <Formula tex={"p=2"} />, we way <Formula tex={"X_n \\to X"} /> in quadratic mean.</p>
+
+</li>
+
+<li>
+
+<p><strong>Convergence almost surely:</strong> We say <Formula tex={"X_n \\to X"} /> almost surely (<Formula tex={"X_n \\overset{a.s}{\\to} X"} />), if</p>
+
+<Formula display tex={"\\P\\left( \\lim_{n\\to\\infty} |X_n-X| =0 \\right)=1."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.15">
+<span slot="title">Theorem 1.15</span>
+
+<p>If <Formula tex={"X_n \\overset{L^p}{\\to} X"} />, then <Formula tex={"X_n \\overset{P}{\\to} X"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is straightforward, we have</p>
+
+<Formula display tex={"\\P\\left\\{ |X_n - X| > \\epsilon \\right\\} =\\P\\{ |X_n - X|^p > \\epsilon^p \\}\\leq \\frac{\\E|X_n-X|^p}{\\epsilon^p}  \\to 0."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-1.16">
+<span slot="title">Theorem 1.16</span>
+
+<p>If <Formula tex={"X_n \\overset{P}{\\to} X"} />, then there exists a subsequence <Formula tex={"n_k"} /> of <Formula tex={"\\mathbb{N}"} /> such that <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula tex={"X_n \\overset{P}{\\to} X"} />, then <Formula tex={"\\forall k \\geq 1"} />, <Formula tex={"\\exists n_k"} /> such that <Formula tex={"\\P(\\lbrace X_{n_k} - X \\vert > 1/k \\rbrace) \\leq 1/k^2"} />, denote <Formula tex={"A_k := \\lbrace |X_{n_k} - X \\vert > 1/k \\rbrace"} />, then by <em>Borel-Cantelli Lemma</em>, we have</p>
+
+<Formula display tex={"\\P\\left( \\bigcap_{l=1}^{\\infty} \\bigcup_{k=l}^{\\infty} A_k \\right) = \\lim_{l \\to \\infty} \\P \\left( \\bigcup_{k=l}^{\\infty} A_k \\right) \\leq \n\\lim_{l \\to \\infty} \\sum_{k=l}^{\\infty} \\P(A_k) = 0,"} />
+
+<p>meaning that for almost everywhere, <Formula tex={"\\exists l"} />, such that <Formula tex={"\\forall k \\geq l :\\vert X_{n_k} - X \\vert \\leq 1/k"} />, which means that for almost everywhere, <Formula tex={"\\lim_{k \\to \\infty} \\vert X_{n_k} - X \\vert = 0"} />, thus <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />.</p>
+
+</details>
+
+<p>The figure below shows the relations between different modes of convergence. The arrows in red means direct implication without any further condition, while arrows in orange will hold if extra conditions are given. The general structure is that, convergence in probability implies convergence almost surely along a subsequence; Convergence in probability with uniform integrability would imply convergence in <Formula tex={"L^p"} />; Convergence almost surely when dominated convergence theorem applies will imply convergence in <Formula tex={"L^p"} />.</p>
+
+<figure id="figure-1"><img src="/stat560/convergence.png" alt="Relations between modes of convergence"/><figcaption>Figure 1. Different modes of convergences and their relations</figcaption></figure>
+
+<Statement kind="theorem" id="theorem-1.17">
+<span slot="title">Theorem 1.17 | <strong>Continuous mapping theorem</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}\\subset\\mathbb{R}^k"} /> be a sequence of random vectors, <Formula tex={"X\\subset\\mathbb{R}^k"} /> be another random vector. Suppose <Formula tex={"g:\\mathbb{R}^k \\to \\mathbb{R}^m"} /> is continuous almost everywhere on the support of <Formula tex={"\\{X_n\\},X"} />, then</p>
+
+<Formula display tex={"X_n {\\to} X\\implies g(X_n) \\to g(X),"} />
+
+<p>where the convergence could be convergence in distribution, in probability, or almost everywhere.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.18">
+<span slot="title">Theorem 1.18 | <strong>Slutsky's theorem</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\},\\{Y_n\\},X,Y"} /> be random vectors, <Formula tex={"c\\in\\mathbb{R}"} />. Assume <Formula tex={"X_n \\overset{d}{\\to} X, Y_n \\overset{P}{\\to} c"} />, then</p>
+
+<Formula display tex={"X_n+Y_n \\overset{d}{\\to} X+c;\\quad Y_nX_n \\overset{d}{\\to} cX;\\quad \\frac{X_n}{Y_n} \\overset{d}{\\to} \\frac{X}{c},\\quad c,Y_n\\neq0."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.19">
+<span slot="title">Theorem 1.19 | <strong>Lévy's continuity theorem</strong></span>
+
+<p>The characteristic function of <Formula tex={"X"} /> is defined as</p>
+
+<Formula display tex={"\\mathds{1}_X(t) := \\E[\\exp(itX)]."} />
+
+<p>Then <Formula tex={"X_n \\overset{d}{\\to} X"} /> iff <Formula tex={"\\mathds{1}_{X_n(t)}\\overset{\\text{pointwise}}{\\to} \\mathds{1}_{X(t)}"} /> for all <Formula tex={"t \\in \\mathbb{R}"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-1.12">
+<span slot="title">Definition 1.12 | <strong>Stochastic <Formula tex={"o"} /> notations</strong></span>
+
+<p>.</p>
+
+<ul>
+
+<li>
+
+<p>A sequence of random vectors <Formula tex={"\\{X_n\\}"} /> is <strong>bounded in probability</strong> (or uniformly tight), if <Formula tex={"\\forall \\epsilon >0"} />, <Formula tex={"\\exists M_\\epsilon"} />, such that <Formula tex={"\\sup_n \\P(||X_n|| \\geq M_\\epsilon)\\leq \\epsilon"} />. In this case we say <Formula tex={"X_n = O_P(1)"} />.</p>
+
+</li>
+
+<li>
+
+<p>If a sequence of random vectors <Formula tex={"\\{X_n\\}"} /> satisfies <Formula tex={"X_n \\overset{P}{\\to} 0"} />, then we say <Formula tex={"X_n = o_P(1)"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>The <Formula tex={"o"} /> notation is not strictly ”equal”, it is meant to be read from left to right. For example, the expression</p>
+
+<Formula display tex={"o_P(1)+o_P(1)=o_P(1)"} />
+
+<p>means: If <Formula tex={"X_n \\overset{P}{\\to} 0"} /> and <Formula tex={"Y_n \\overset{P}{\\to} 0"} />, then <Formula tex={"X_n+Y_n \\overset{P}{\\to} 0"} />. To see this, for any <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\P(|X_n+Y_n| \\geq \\epsilon) \\leq \\P(|X_n| \\geq \\epsilon/2 \\vee |Y_n| \\geq \\epsilon/2 ) \\leq \\P(|X_n| \\geq \\epsilon/2) +\\P(|Y_n| \\geq \\epsilon/2) \\to 0,"} />
+
+<p><sup><a id="fnref-1" href="#fn-1">1</a></sup> for large <Formula tex={"n"} />.</p>
+
+<Statement kind="proposition" id="proposition-1.1">
+<span slot="title">Proposition 1.1</span>
+
+<p>The following hold:</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"o_P(1)\\cdot O_P(1) = o_P(1)"} />;</p>
+
+</li>
+
+<li>
+
+<p><Formula tex={"o_P(1)+O_P(1)=O_P(1)"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The first ”equation” is saying that, if <Formula tex={"X_n \\overset{P}{\\to} 0"} /> and <Formula tex={"Y_n"} /> is bounded in probability, then <Formula tex={"X_n\\cdot Y_n \\overset{P}{\\to} 0"} />. For any <Formula tex={"\\epsilon>0"} />, by definition <Formula tex={"\\exists M_\\epsilon"} /> such that <Formula tex={"\\sup_n \\P(|Y_n| \\geq M_\\epsilon) \\leq \\epsilon"} />. Note that</p>
+
+<Formula display tex={"\\begin{aligned}\\P(|X_n Y_n| \\geq\\epsilon) =\\P(|X_n|\\cdot|Y_n| \\geq \\epsilon) &\\leq \\P\\left( |X_n| \\geq \\frac{\\epsilon}{M_\\epsilon} \\vee |Y_n| \\geq M_\\epsilon \\right)\\\\\n&\\leq \\P\\left(|X_n| \\geq \\frac{\\epsilon}{M_\\epsilon} \\right)+\\P(|Y_n| \\geq M_\\epsilon).\\end{aligned}"} />
+
+<p>Since <Formula tex={"X_n \\overset{P}{\\to} 0"} />. So there exists <Formula tex={"N \\in \\mathbb{N}"} /> such that for all <Formula tex={"n \\geq N"} />, we have <Formula tex={"\\P(|X_n| \\geq\\epsilon/M_\\epsilon) \\leq\\epsilon"} />. Hence combine with the equation above, we have</p>
+
+<Formula display tex={"\\P(|X_nY_n| \\geq \\epsilon) \\leq 2\\epsilon,"} />
+
+<p>hence <Formula tex={"X_nY_n \\overset{P}{\\to} 0"} /> as desired.<br/></p>
+
+<p>The second “equation” is saying that, if <Formula tex={"X_n \\overset{P}{\\to} 0"} /> and <Formula tex={"Y_n"} /> is bounded in probability, then <Formula tex={"X_n+Y_n"} /> is bounded in probability. For any <Formula tex={"\\epsilon>0"} />, by definition <Formula tex={"\\exists M_\\epsilon"} /> such that <Formula tex={"\\sup_n \\P(|Y_n| \\geq M_\\epsilon) \\leq \\epsilon"} />; also <Formula tex={"\\exists \\delta_\\epsilon"} /> such that <Formula tex={"\\P(|X_n| \\geq \\delta_\\epsilon) \\leq \\epsilon"} /> for large <Formula tex={"n"} />. Note that</p>
+
+<Formula display tex={"\\P(|X_n+Y_n| \\geq M_\\epsilon + \\delta) \\leq \\P(|X_n| \\geq \\delta \\vee |Y_n| \\geq M_\\epsilon) \\leq \\P(|X_n| \\geq \\delta_\\epsilon) + \\P(|Y_n| \\geq M_\\epsilon) \\leq 2\\epsilon,"} />
+
+<p>so <Formula tex={"X_n+Y_n"} /> is bounded i probability.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-1.20">
+<span slot="title">Theorem 1.20 | <strong>Central limit theorem</strong></span>
+
+<p>Let <Formula tex={"\\{ X_i \\}_{i=1}^\\infty \\overset{\\text{i.i.d}}{\\sim} f"} /> and assume <Formula tex={"\\E[X^2]<\\infty"} />, then</p>
+
+<Formula display tex={"\\sqrt{n} \\Big( \\overline{X}_n - \\E[X] \\Big) \\overset{d}{\\to} N(0,\\Var(X))."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>WLOG assume <Formula tex={"\\E X = 0, \\Var(X)=1"} /> then</p>
+
+<Formula display tex={"\\begin{aligned}\\mathds{1}_{\\sqrt{n} \\overline{X}_n}(t) &= \\E\\Big[ \\exp\\Big( \\sqrt{n} it\\overline{X}_n \\Big) \\Big]\\\\\n&=\\E\\left[ \\exp\\left( \\frac{it (X_1+\\cdots+X_n)}{\\sqrt{n}} \\right) \\right]\\\\\n&=\\left( \\E\\left[ \\exp\\left( \\frac{itX}{\\sqrt{n}} \\right) \\right] \\right)^n\\\\\n&=\\left[\\mathds{1}_{X}\\left( \\frac{t}{\\sqrt{n}} \\right)\\right]^n.\\end{aligned}"} />
+
+<p>Then a Taylor expansion around <Formula tex={"0"} /> will yield</p>
+
+<Formula display tex={"\\begin{aligned}\\mathds{1}_X\\left( \\frac{t}{\\sqrt{n}} \\right)&= \\mathds{1}_X(0) + \\mathds{1}_X'(0) \\cdot \\frac{t}{\\sqrt{n}} + \\mathds{1}_X” \\cdot \\frac{t^2}{2n} + o \\left( \\frac{1}{n} \\right)\\\\\n&=1 - \\frac{t^2}{2n} + o\\left( \\frac{1}{n} \\right)\\end{aligned}"} />
+
+<p>This is because</p>
+
+<Formula display tex={"\\begin{aligned}\\mathds{1}'_X(t)\\Bigg|_{t=0} &= \\frac{d}{dt}\\Bigg|_{t=0} \\int_B f(x) \\cdot \\exp(itX) dx\\\\\n&=\\int_B \\frac{d}{dt}\\Bigg|_{t=0} f(x) \\cdot \\exp(itX) dx\\\\\n&=\\int_B ix f(x) \\cdot\\exp(itX) \\Bigg|_{t=0} dx\\\\\n&:=i\\E[X]\\\\\n&=0.\\end{aligned}"} />
+
+<p>A similar statement can be drawn: <Formula tex={"\\mathds{1}_X”(0) = i^2 \\E[X^2] = -1"} />. Use the fact that <Formula tex={"\\displaystyle{\\left( 1+\\frac{x}{n} \\right)^n \\sim e^x}"} /> for large <Formula tex={"n"} />, we have</p>
+
+<Formula display tex={"\\begin{aligned}\\mathds{1}_{\\sqrt{n} \\overline{X}_n}(t) &= \\left[\\mathds{1}_X \\left( \\frac{t}{\\sqrt{n}} \\right)\\right]^n\\notag\\\\\n&=\\left[ 1 - \\frac{t^2}{2n} + o\\left( \\frac{1}{n} \\right) \\right]^n\\notag\\\\\n=&\\exp\\left(-\\frac{t^2}{2} \\right).\\end{aligned}"} />
+
+<p>By the uniqueness of the characteristic function, we have finished the proof.</p>
+
+</details>
+
+<p>We next present a ”stronger” central limit theorem:</p>
+
+<Statement kind="theorem" id="theorem-1.21">
+<span slot="title">Theorem 1.21 | <strong>Lindeberg-Feller CLT</strong></span>
+
+<p>For each <Formula tex={"n\\geq 1"} />, let <Formula tex={"Y_{n,1}, Y_{n,2},\\cdots, Y_{n, k_n}"} /> be independent with finite variance, and <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\sum_{i=1}^{k_n} \\E\\Big[ ||Y_{n,i} ||^2\\cdot\\mathbb{1}_{||Y_{n,i}|| >\\epsilon}\\Big] \\to 0, \\quad \\sum_{i=1}^{k_n} \\Var(Y_{n,i}) \\to \\sigma^2, \\quad \\text{ as $n\\to\\infty$}."} />
+
+<p>Then <Formula tex={"\\displaystyle{\\sum_{i=1}^{k_n} (Y_{n,i} - \\E[Y_{n,i}] ) \\overset{d}{\\to} N(0,\\sigma^2)}."} /></p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.22">
+<span slot="title">Theorem 1.22 | <strong>Delta method</strong></span>
+
+<p>Suppose <Formula tex={"T_n"} /> is a estimator (a <Formula tex={"\\mathfrak{B}(\\mathbb{R})"} />-measurable function of data independent of unknown parameter <Formula tex={"\\theta"} />) of <Formula tex={"\\theta"} />. Let <Formula tex={"\\phi:\\mathbb{R}^k \\to \\mathbb{R}^m"} /> be a map defined on a subset of <Formula tex={"\\mathbb{R}^k"} /> and differentiable at <Formula tex={"\\theta"} />, and <Formula tex={"T_n"} /> takes values inside the domain of <Formula tex={"\\phi"} />. If <Formula tex={"r_n(T_n-\\theta) \\overset{d}{\\to} T"} /> as <Formula tex={"n\\to\\infty"} />, then</p>
+
+<Formula display tex={"r_n(\\phi(T_n)-\\phi(\\theta)) \\overset{d}{\\to} \\phi'_\\theta\\cdot T;\\quad r_n(\\phi(T_n)-\\phi(\\theta))-\\phi'_\\theta(r_n(T_n-\\theta)) \\overset{P}{\\to} 0."} />
+
+<p>Here <Formula tex={"\\phi_\\theta'"} /> is the Jacobian of <Formula tex={"\\phi"} /> evaluated at <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> The symbol ”<Formula tex={"\\vee"} />” means ”or”; In contrast ”<Formula tex={"\\wedge"} />” means ”and”.</aside>
+</Chapter>

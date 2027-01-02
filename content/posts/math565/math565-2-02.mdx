@@ -1,0 +1,65 @@
+---
+title: "2.2 Compactness and Separability"
+description: "MATH 565 · Metric and Topological Space"
+publishDate: "2026-11-28T10:55:00-08:00"
+lectureNote: true
+slug: math565-2-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/functional/#chapter-2" title="Metric and Topological Space" slug="math565" index="2" total="3" previous={{"title": "2.1 Introduction to Metric Spaces", "href": "/posts/math565-2-01/"}} next={{"title": "2.3 Arzelà-Ascoli Theorem", "href": "/posts/math565-2-03/"}}>
+<p>We first define a complete metric space.<br/></p>
+
+<Statement kind="definition" id="definition-14">
+<span slot="title">Definition 14</span>
+
+<p>Let <Formula profile="math565" tex={"(X,\\rho)"} /> be a metric space, we say <Formula profile="math565" tex={"(X,\\rho)"} /> is complete if every Cauchy sequence in <Formula profile="math565" tex={"(X,\\rho)"} /> converges to a point in <Formula profile="math565" tex={"X"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1">
+<span slot="title">Proposition 1</span>
+
+<p>If <Formula profile="math565" tex={"(X,\\rho)"} /> is complete and <Formula profile="math565" tex={"E\\subset X"} />, then <Formula profile="math565" tex={"(E,\\rho)"} /> is complete iff <Formula profile="math565" tex={"E"} /> is closed in <Formula profile="math565" tex={"X"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-15">
+<span slot="title">Definition 15</span>
+
+<p>Let <Formula profile="math565" tex={"X"} /> be a set, <Formula profile="math565" tex={"\\Omega"} /> be an arbitrary index set with <Formula profile="math565" tex={"X_n"} /> open, <Formula profile="math565" tex={"\\{ X_{n} \\}_{n \\in\\Omega} \\subset 2^X"} />, and we say that <Formula profile="math565" tex={"\\{ X_{n} \\}_{n \\in \\Omega}"} /> is an open cover of <Formula profile="math565" tex={"X"} /> if <Formula profile="math565" tex={"\\forall x \\in X"} />, <Formula profile="math565" tex={"\\exists n \\in \\Omega"} /> such that <Formula profile="math565" tex={"x \\in X_n"} />.</p>
+
+</Statement>
+
+<p>We define <Formula profile="math565" tex={"X"} /> is compact, if every open cover has a compact subcover. We say that <Formula profile="math565" tex={"(X,\\rho)"} /> is totally bounded if <Formula profile="math565" tex={"\\forall \\epsilon>0"} />, there is a finite cover of <Formula profile="math565" tex={"X"} /> of balls of radius <Formula profile="math565" tex={"\\epsilon"} />. If <Formula profile="math565" tex={"E \\subset X"} />, an <Formula profile="math565" tex={"\\epsilon"} />-net of <Formula profile="math565" tex={"E"} /> is a collection <Formula profile="math565" tex={"\\{ B(x_i,\\epsilon)\\}_{i=1}^N"} /> such that <Formula profile="math565" tex={"E \\subset \\bigcup_{i=1}^N B(x_i,\\epsilon)"} /> and <Formula profile="math565" tex={"x_i \\in X"} />.<br/></p>
+
+<Statement kind="definition" id="definition-16">
+<span slot="title">Definition 16</span>
+
+<p>We say <Formula profile="math565" tex={"(X,\\rho)"} /> is sequentially compact if every sequence in <Formula profile="math565" tex={"X"} /> has a convergent subsequence whose limit is in <Formula profile="math565" tex={"X"} />, a set <Formula profile="math565" tex={"E \\subset X"} /> is relatively compact if <Formula profile="math565" tex={"\\overline{E}"} /> is compact.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2">
+<span slot="title">Proposition 2</span>
+
+<p><Formula profile="math565" tex={"E \\subset X"} /> is relatively compact if every sequence in <Formula profile="math565" tex={"E"} /> has a convergent sub-sequence.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-7">
+<span slot="title">Theorem 7</span>
+
+<p>The following statements are equivalent:<br/></p>
+
+<p>(i) <Formula profile="math565" tex={"X"} /> is complete and totally bounded;<br/></p>
+
+<p>(ii) <Formula profile="math565" tex={"X"} /> is compact;<br/></p>
+
+<p>(iii) <Formula profile="math565" tex={"X"} /> is sequentially compact.</p>
+
+</Statement>
+</Chapter>

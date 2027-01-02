@@ -1,0 +1,159 @@
+---
+title: "Exercises for Chapter 2"
+description: "Probability Theory I · Probability Spaces · Exercises for Chapter 2"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-2-exercises
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="Exercises" previous={{"title": "2.8 Sums of independent random variables", "href": "/posts/probability-2-08/"}}>
+<p>Below, let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, <Formula tex={"X"} /> a real valued random variable.</p>
+
+<ol>
+
+<li id="exercise-1">
+
+<p>(<strong>Conditional probability and Bayes theorem</strong>) Suppose <Formula tex={"A,B \\in \\H"} />, the conditional probability of <Formula tex={"A"} /> given <Formula tex={"B"} />, denote as <Formula tex={"\\P(A|B)"} />, satisfies</p>
+
+<Formula display tex={"\\P(A|B) = \\frac{\\P(A\\cap B)}{\\P(B)}"} />
+
+<p>whenever <Formula tex={"\\P(B)\\neq 0"} />. Suppose <Formula tex={"\\{ H_n\\}_{n=1}^\\infty"} /> is a partition of <Formula tex={"\\Omega"} />, where <Formula tex={"\\P(H_n)>0, H_n \\in \\H"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />.</p>
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p>Fix <Formula tex={"B\\in\\H"} />, <Formula tex={"\\P(B)>0"} />. Define</p>
+
+<Formula display tex={"\\P_B(A) :=\\P(A|B), \\quad A \\in \\H."} />
+
+<p>Prove that <Formula tex={"(\\Omega,\\H,\\P_B)"} /> is a probability space.</p>
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p>Prove that <Formula tex={"\\forall B \\in \\H"} />,</p>
+
+<Formula display tex={"\\P(B) = \\sum_{n=1}^\\infty \\P(B|H_n)\\P(H_n)."} />
+
+<p>This is known as the <strong>law of total probability</strong>.</p>
+
+</li>
+
+<li class="marked" data-mark="iii">
+
+<p>Prove the Bayes theorem: For all <Formula tex={"B \\in \\H"} /> such that <Formula tex={"\\P(B)\\neq 0"} />, and all <Formula tex={"n\\in\\mathbb{N}"} />,</p>
+
+<Formula display tex={"\\P(H_n|B) =\\frac{\\P(B|H_n)\\P(H_n)}{\\displaystyle{\\sum_{i=1}^\\infty \\P(B|H_i)\\P(H_i)}}."} />
+
+</li>
+</ul>
+
+</li>
+
+<li id="exercise-2">
+
+<p>(<strong>Lyapunov's inequality</strong>) Prove that <Formula tex={"L^p"} /> spaces are nested in the sense that</p>
+
+<Formula display tex={"L^1 \\supset L^2 \\supset L^3 \\supset \\cdots,"} />
+
+<p>and deduce that for <Formula tex={"1\\leq q<p<\\infty"} /> and a random variable <Formula tex={"X\\in L^p(\\P)"} />, we have <Formula tex={"X\\in L^q(\\P)"} /> and <Formula tex={"\\Vert X\\Vert_q\\leq\\Vert X\\Vert_p"} />.</p>
+
+</li>
+
+<li id="exercise-3">
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of random variables. Prove that</p>
+
+<Formula display tex={"\\Big\\{ \\omega \\in \\Omega: \\lim_{n\\to\\infty} X_n(\\omega) = X(\\omega)\\Big\\} \\in \\H."} />
+
+</li>
+
+<li id="exercise-4">
+
+<p>(<strong>Generalised Hölder and Minkowski inequality</strong>) Recall that the <Formula tex={"L^\\infty(\\P)"} /> space is defined as</p>
+
+<Formula display tex={"L^\\infty(\\P) := \\left\\{ X: \\Omega \\to \\R \\text{ measurable}\\hspace{0.1cm} : \\Vert X \\Vert_\\infty <\\infty \\right\\}"} />
+
+<p>with</p>
+
+<Formula display tex={"\\Vert X\\Vert_\\infty := \\inf\\{ M\\geq 0: \\P(|X|>M)=0\\}."} />
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p>Let <Formula tex={"p,q\\in [1,\\infty]"} /> such that <Formula tex={"1/p + 1/q=1"} />. Let <Formula tex={"X \\in L^p(\\P), Y \\in L^q(\\P)"} />. Prove that <Formula tex={"XY \\in L^1(\\P)"} /> and</p>
+
+<Formula display tex={"\\E|XY|\\leq\\Vert X\\Vert_p\\Vert Y\\Vert_q."} />
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p>Let <Formula tex={"p \\in [1,\\infty]"} />, <Formula tex={"X,Y\\in L^p(\\P)"} />. Prove that <Formula tex={"X+Y \\in L^p(\\P)"} /> and</p>
+
+<Formula display tex={"\\Vert X+Y\\Vert_p \\leq\\Vert X\\Vert_p +\\Vert Y\\Vert_p."} />
+
+</li>
+</ul>
+
+</li>
+
+<li id="exercise-5">
+
+<p>(<strong>Cauchy Criterion for almost sure convergence</strong>) Let <Formula tex={"\\{X_n\\}"} /> be a sequence of real valued random variables. Prove that <Formula tex={"X_n"} /> converges almost surely to some random variable <Formula tex={"X"} /> if and only if</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\sup_{i,j\\geq n} |X_i - X_j| = 0 \\hspace{0.2cm}\\text{ almost surely.}"} />
+
+</li>
+
+<li id="exercise-6">
+
+<p>(<strong>Convergence theorems revisited</strong>) Recall that in Section <a href="/posts/probability-1-05/#sec-1.5.2">1.5.2</a>, we established several integral convergence theorems. The goal of this exercise is to investigate whether convergence theorems remain valid when almost sure convergence is replaced by convergence in probability.</p>
+
+<p>Hint for (i) - (iv): You may find Proposition <a href="/posts/probability-2-05/#proposition-2.21">2.21</a> helpful.</p>
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p>(<strong><Formula tex={"\\P"} />-Monotone convergence theorem</strong>) Let <Formula tex={"\\{X_n\\}"} /> be a sequence of real valued, increasing positive random variables, such that <Formula tex={"X_n\\overset{\\P}{\\to} X"} />. Prove that</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\E[X_n] = \\E[X]."} />
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p>(<strong><Formula tex={"\\P"} />-Fatou's lemma</strong>) Let <Formula tex={"\\{X_n\\}"} /> be a sequence of nonnegative random variables such that <Formula tex={"X_n \\overset{\\P}{\\to} X"} />. Prove that</p>
+
+<Formula display tex={"\\E\\big[X\\big] \\leq \\liminf_{n\\to\\infty} \\E\\big[X_n\\big]."} />
+
+</li>
+
+<li class="marked" data-mark="iii">
+
+<p>(<strong><Formula tex={"\\P"} />-Dominated convergence theorem</strong>) Let <Formula tex={"\\{X_n\\}"} /> be a sequence of real valued random variables such that <Formula tex={"X_n\\overset{\\P}{\\to} X"} />. Assume that there exists a random variable <Formula tex={"Y"} /> such that <Formula tex={"Y\\in L^1(\\P)"} /> and <Formula tex={"|X_n|\\leq Y"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. Prove that</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\E[X_n] = \\E[X]."} />
+
+</li>
+
+<li class="marked" data-mark="iv">
+
+<p>(<strong><Formula tex={"\\P"} />-Scheffé lemma</strong>) Let <Formula tex={"\\{X_n\\}"} /> be a sequence of real valued random variables. Assume <Formula tex={"X \\in L^1(\\P), X_n\\in L^1(\\P)"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />, and <Formula tex={"X_n\\overset{\\P}{\\to} X"} />. Prove that <Formula tex={"X_n\\overset{L^1}{\\to} X"} /> if and only if</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\E|X_n| = \\E|X|."} />
+
+</li>
+</ul>
+
+</li>
+</ol>
+</Chapter>

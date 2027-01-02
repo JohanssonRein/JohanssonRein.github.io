@@ -1,0 +1,117 @@
+---
+title: "3.2 Bayesian Estimation"
+description: "MATH 357 · Three Ways of Point Estimation"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+slug: math357-3-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/stats/#chapter-3" title="Three Ways of Point Estimation" slug="math357" index="2" total="3" previous={{"title": "3.1 Methods of Moments", "href": "/posts/math357-3-01/"}} next={{"title": "3.3 Maximum Likelihood Estimator", "href": "/posts/math357-3-03/"}}>
+<p>The idea of Bayesian estimation is to work with conditional probability, and we treat the parameter <Formula profile="honors" tex={"\\theta"} /> as another random variable having its owning distribution, called the <em>prior distribution</em> of <Formula profile="honors" tex={"\\theta"} />, so in this case <Formula profile="honors" tex={"p_\\theta(\\vec x)"} /> is the conditional distribution given <Formula profile="honors" tex={"\\theta"} />, usually denote as <Formula profile="honors" tex={"p(\\vec x| \\theta)"} />.</p>
+
+<Statement kind="definition" id="definition-3.2">
+<span slot="title">Definition 3.2</span>
+
+<p>Let the random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} f(x,\\theta)"} /> with joint density <Formula profile="honors" tex={"p_\\theta(\\vec x)"} />, assume the prior distribution of <Formula profile="honors" tex={"\\theta"} /> is given by <Formula profile="honors" tex={"\\pi(\\theta)"} />, then the posterior distribution of <Formula profile="honors" tex={"\\theta"} /> given data <Formula profile="honors" tex={"\\vec x"} /> is defined by</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta|\\vec x) = \\frac{p_\\theta(\\vec x) \\cdot \\pi(\\theta)}{\\displaystyle{\\int_{\\Theta} p_\\theta(\\vec x) \\cdot\\pi(\\theta)d\\theta}}."} />
+
+</Statement>
+
+<p>The prior distribution <Formula profile="honors" tex={"\\pi(\\theta)"} /> reflects our original belief about <Formula profile="honors" tex={"\\theta"} />, it is pre-determined. Then the posterior distribution <Formula profile="honors" tex={"\\pi(\\theta|\\vec x)"} /> can be viewed as an update of our belief about <Formula profile="honors" tex={"\\theta"} /> given the observed sample using conditional probability.</p>
+
+<Statement kind="definition" id="definition-3.3">
+<span slot="title">Definition 3.3</span>
+
+<p>Given data <Formula profile="honors" tex={"\\vec X = (X_1,\\cdots,X_n)"} />, the loss function <Formula profile="honors" tex={"L(\\delta(\\vec X), \\theta)"} /> measures the loss when <Formula profile="honors" tex={"\\theta"} /> is estimated by <Formula profile="honors" tex={"\\delta(\\vec X)"} />. The Bayes' risk of <Formula profile="honors" tex={"\\delta(\\vec X)"} /> is defined by</p>
+
+<Formula profile="honors" display tex={"R(\\delta(\\vec X)) = \\E_{\\pi} \\{ \\E_{x|\\theta} [L(\\delta(\\vec X),\\theta)]\\}."} />
+
+<p>The Bayes estimator is given by <Formula profile="honors" tex={"\\hat{\\delta(\\vec X)}_{\\text{Bayes}} = \\arg \\min_{\\delta(\\vec X)} R(\\delta)"} />.</p>
+
+</Statement>
+
+<p>By definition, we may compute <Formula profile="honors" tex={"R(\\delta(\\vec X))"} />:</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}R(\\delta(\\vec X)) &= \\int_{\\Theta} \\int_X L(\\delta(\\vec X), \\theta) p_\\theta(\\vec x)d\\vec x\\pi(\\theta) d\\theta\\\\\n&=\\int_X \\int_{\\Theta} L(\\delta(\\vec X),\\theta) \\pi(\\theta | \\vec x) d\\theta p_\\theta(\\vec x) dx\\\\\n&=\\int_\\Theta L(\\delta(\\vec X),\\theta) \\pi(\\theta|\\vec x)d\\theta\\end{aligned}"} />
+
+<p>One common loss function is squared-error loss: <Formula profile="honors" tex={"L(\\delta(\\vec X) - \\theta) = (\\delta(\\vec X) - \\theta)^2"} />, using this loss function, we have</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\hat{\\delta(\\vec X)}_{\\text{Bayes}} &= \\arg\\min_{\\delta(\\vec X)} \\left\\{ \\int_\\Theta (\\delta(\\vec X) - \\theta)^2 \\pi(\\theta|\\vec x) d\\theta\\right\\}\\end{aligned}"} />
+
+<p>now in order to find the <Formula profile="honors" tex={"\\delta(\\vec X)"} /> that minimizes the term above, we differentiate with respect to <Formula profile="honors" tex={"\\delta(\\vec X)"} /> and we have</p>
+
+<Formula profile="honors" display tex={"\\frac{df}{d\\delta(\\vec X)} =  \\int_\\Theta 2(\\delta(\\vec X) - \\theta) \\pi(\\theta|\\vec x)d\\theta"} />
+
+<p>set the derivative equal to <Formula profile="honors" tex={"0"} /> and we solve for <Formula profile="honors" tex={"\\delta(\\vec X)"} />:</p>
+
+<Formula profile="honors" display tex={"\\delta(\\vec X)\\int_\\Theta \\pi(\\theta|\\vec x)d\\theta = \\int_\\Theta \\theta \\pi(\\theta|\\vec x)d\\theta"} />
+
+<p>while the integral on the left hand side is equal to <Formula profile="honors" tex={"1"} />, and hence we have</p>
+
+<Formula profile="honors" display tex={"\\delta(\\vec X) = \\int_\\Theta \\theta \\pi(\\theta|\\vec x) d\\theta = \\E[\\theta|\\vec X = \\vec x]."} />
+
+<p>Hence under square error loss, the Bayesian estimator of <Formula profile="honors" tex={"\\theta"} /> is simply the mean of the posterior function.<br/></p>
+
+<p><strong>Example:</strong> Consider the random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\sim Uniform(0,\\theta)"} />, and the prior distribution for <Formula profile="honors" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta) = \\frac{\\alpha \\beta^\\alpha}{\\theta^{\\alpha+1}}, \\alpha,\\beta>0;\\theta>1"} />
+
+<p>Find the Bayes estimator of <Formula profile="honors" tex={"\\theta"} /> under the squared error loss.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.2</summary>
+
+<p>Recall that the posterior distribution takes the form</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta|x) = \\frac{p(x|\\theta)\\pi(\\theta)}{\\displaystyle{\\int_\\Theta p(x|\\theta)\\pi(\\theta)d\\theta}}"} />
+
+<p>where</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}p(x|\\theta)\\pi(\\theta) &= \\left(\\frac{1}{\\theta}\\right)^n \\cdot \\chi\\{ X_{(1)} >0\\} \\chi\\{ X_{(n)} <\\theta\\} \\cdot \\frac{\\alpha\\beta^\\alpha}{\\theta^{\\alpha+1}} \\cdot \\chi\\{ \\theta>1\\}\\\\\n&=\\theta^{-(n+\\alpha+1)} \\cdot \\alpha \\beta^\\alpha \\cdot \\chi\\{ \\theta > \\max\\{1, X_{(n)}\\}\\} \\cdot \\chi\\{ X_{(1)}>0\\}.\\end{aligned}"} />
+
+<p>So it follows that</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\int_{\\Theta} p(x|\\theta) \\pi(\\theta)d\\theta &= \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha+1)} \\alpha \\beta^\\alpha \\chi\\{ X_{(1)} >0\\}d\\theta \\hspace{0.2cm} \\text{where $T(\\vec X) = \\max\\{ 1, X_{(n)}\\}$}\\\\\n&= \\chi\\{ X_{(1)}>0\\} \\alpha\\beta^\\alpha \\left[ -\\frac{1}{n+\\alpha} \\theta^{-(n+\\alpha)} \\right]\\Bigg\\vert_{\\theta = T(\\vec X)}^{\\infty}\\\\\n&= \\chi\\{ X_{(1)} >0\\} \\alpha\\beta^\\alpha \\left[ \\frac{1}{n+\\alpha} (T(\\vec X))^{-(n+\\alpha)} \\right]\\end{aligned}"} />
+
+<p>so now the posterior distribution is the ratio of what we get, and we can simplify to</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta|x) = (n+\\alpha) \\cdot\\left( \\frac{1}{\\theta}\\right)^{n+\\alpha+1} \\cdot [T(\\vec X)]^{-(n+\\alpha)}; \\theta>T(\\vec X)."} />
+
+<p>Now, under the squared error loss, the Bayes estimator of <Formula profile="honors" tex={"\\theta"} /> is given by the expected value of the posterior distribution, hence</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\hat\\theta_{\\text{Bayes}} = \\E[\\pi(\\theta|x)] &= \\int_{T(\\vec X)}^\\infty \\theta \\cdot (n+\\alpha)\\cdot \\theta^{-(n+\\alpha+1)} \\cdot [T(\\vec X)]^{-(n+\\alpha)} d\\theta\\\\\n&= (n+\\alpha) \\cdot [T(\\vec X)]^{-(n+\\alpha)} \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha)} d\\theta\\\\\n&= \\frac{n+\\alpha}{-(n+\\alpha)+1} [T(\\vec X)]^{-(n+\\alpha)} [ \\theta^{-(n+\\alpha)+1}]\\Bigg\\vert_{\\theta = T(\\vec X)}^\\infty\\\\\n&= \\frac{n+\\alpha}{n+\\alpha-1}T(\\vec X).\\end{aligned}"} />
+
+<p>where <Formula profile="honors" tex={"T(\\vec X) = \\max\\{ 1, X_{(n)}\\}"} />.<br/></p>
+
+</details>
+
+<p><strong>Example:</strong> Consider the random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} Bernoulli(\\theta)"} />, and the prior distribution of <Formula profile="honors" tex={"\\theta"} /> is <Formula profile="honors" tex={"\\pi(\\theta) \\sim Beta(\\alpha,\\beta), \\alpha,\\beta>0"} />. Under square error loss, find the Bayesian estimator of <Formula profile="honors" tex={"\\theta"} />. The Beta distribution has density</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta) \\sim Beta(\\alpha,\\beta) = \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)} \\theta^{\\alpha-1} (1-\\theta)^{\\beta-1}."} />
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.3</summary>
+
+<p>Note that in the formula</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta|x) = \\frac{p(x|\\theta)\\pi(\\theta)}{\\displaystyle{\\int_\\Theta p(x|\\theta)\\pi(\\theta)d\\theta}},"} />
+
+<p>the denominator is independent of <Formula profile="honors" tex={"\\theta"} />, hence we have</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\pi(\\theta|\\vec x) &\\propto p_\\theta(\\vec x) \\cdot \\pi(\\theta)\\\\\n&= \\theta^{\\sum x_i} (1-\\theta)^{n-\\sum x_i} \\cdot \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)} \\theta^{\\alpha-1} (1-\\theta)^{\\beta-1}\\\\\n&= \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)} \\theta^{n \\overline{x}_n + \\alpha-1} \\cdot (1-\\theta)^{n-n\\overline{x}_n + \\beta-1}\\end{aligned}"} />
+
+<p>which we see it takes the form of another Beta distribution, and if we match the coefficients, we would have the posterior distribution given by</p>
+
+<Formula profile="honors" display tex={"\\pi(\\theta|\\vec x) \\sim Beta(n\\overline{x}_n+\\alpha, n - n\\overline{x}_n + \\beta)."} />
+
+<p>Then under square error loss, the Bayes estimator is just the mean of the posterior distribution, given by</p>
+
+<Formula profile="honors" display tex={"\\hat{\\delta}(\\vec X)_{\\text{Bayes}} = \\E[\\pi(\\theta|\\vec x)] = \\frac{n\\overline{X}_n+\\alpha}{n+\\alpha+\\beta}."} />
+
+</details>
+</Chapter>

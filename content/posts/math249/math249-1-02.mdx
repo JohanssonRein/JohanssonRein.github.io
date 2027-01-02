@@ -1,0 +1,61 @@
+---
+title: "1.2 Fundamental theorem of algebra"
+description: "MATH 249 · Introduction to complex numbers"
+publishDate: "2026-11-28T11:00:00-08:00"
+lectureNote: true
+slug: math249-1-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/complex/#section1" title="Introduction to complex numbers" slug="math249" index="2" total="3" previous={{"title": "1.1 Basic definitions", "href": "/posts/math249-1-01/"}} next={{"title": "1.3 Topological structures of ℂ", "href": "/posts/math249-1-03/"}}>
+<Statement kind="theorem" id="theorem-1.2">
+<span slot="title">Theorem 1.2</span>
+
+<p>If <Formula profile="math249" tex={"f(z)=a_nz^n+\\cdots+a_1z+a_0"} /> is a polynomial with complex coefficients, then <Formula profile="math249" tex={"\\exists z \\in \\mathbb{C}"} /> such that <Formula profile="math249" tex={"f(z)=0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · First proof</summary>
+
+<p>If <Formula profile="math249" tex={"|z|>>0,|z|=R >1"} />, then <Formula profile="math249" tex={"|a_nz^n|=|a_n|\\cdot R^n"} />,</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}|a_{n-1}z^{n-1}+\\cdots+a_1z+a_0| &\\leq |a_{n-1}|\\cdot R^{n-1}+\\cdots+|a_1|\\cdot R+|a_0|\\\\\n&\\leq R^{n-1}\\cdot(|a_0|+|a_1|+\\cdots+|a_{n-1}|).\\end{aligned}"} />
+
+<p>Let <Formula profile="math249" tex={"z_0"} /> be a point inside the open disc <Formula profile="math249" tex={"|z|=R"} /> such that <Formula profile="math249" tex={"|f(z_0)|"} /> is minimized. By transforming <Formula profile="math249" tex={"z_0"} /> to <Formula profile="math249" tex={"0"} />, we may assume <Formula profile="math249" tex={"|f(0)|"} /> is the minimum, and <Formula profile="math249" tex={"|f(0)|=|a_0|"} />. Now suppose after transformation, the polynomial is</p>
+
+<Formula profile="math249" display tex={"f(z)=a_0+a_kz^k+\\cdots+a_nz^n=a_0+a_kz^k(1+a_{k+1}z+\\cdots+a_nz^{n-k})"} />
+
+<p>where <Formula profile="math249" tex={"a_k"} /> is the first non-zero coefficients. Choose <Formula profile="math249" tex={"z=\\left(-\\frac{a_0}{a_k} \\right)^{1/k}\\epsilon"} /> for some small <Formula profile="math249" tex={"\\epsilon>0"} />, then</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}f(z) &=a_0-a_0\\epsilon^k\\left(1+\\frac{a_{k+1}}{a_k} z+\\cdots+\\frac{a_n}{a_k} z^{n-k} \\right)\\\\\n&\\approx a_0(1-\\epsilon k),\\end{aligned}"} />
+
+<p>which implies <Formula profile="math249" tex={"|f(z)| < |f(0)|"} />, a contradiction to the minimality of <Formula profile="math249" tex={"|f(0)|"} />, unless <Formula profile="math249" tex={"a_0=0"} />. Hence in original polynomial <Formula profile="math249" tex={"f(z_0)=0"} />, which is a root.</p>
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Topological proof</summary>
+
+<p>Wlog, suppose <Formula profile="math249" tex={"f(z) = z^n+a_{n-1}z^{n-1}+\\cdots+a_1z+a_0"} />. When <Formula profile="math249" tex={"|z|"} /> is large, <Formula profile="math249" tex={"f(z)"} /> is dominated by <Formula profile="math249" tex={"z^n"} />, and</p>
+
+<Formula profile="math249" display tex={"|f(z) - z^n| = |a_{n-1} z^{n-1}+\\cdots+a_1z+a_0| < C\\cdot |z|^{n-1},"} />
+
+<p>where <Formula profile="math249" tex={"C"} /> is some constant not depending on <Formula profile="math249" tex={"z"} />. Let <Formula profile="math249" tex={"|z|=R"} /> be the circle with radius <Formula profile="math249" tex={"R"} />, then <Formula profile="math249" tex={"z^n"} /> is the circle with radius <Formula profile="math249" tex={"R^n"} /> and winding <Formula profile="math249" tex={"n"} /> times. The remaining term <Formula profile="math249" tex={"a_{n-1}z^{n-1}+\\cdots+a_0"} /> will perturbate around <Formula profile="math249" tex={"z^n=R^n"} />. When <Formula profile="math249" tex={"R=0"} />, the path is concentrated around <Formula profile="math249" tex={"a_0"} />. For some <Formula profile="math249" tex={"R"} />, the path must cross <Formula profile="math249" tex={"0"} />, indicating a root.</p>
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Using Liouville's theorem</summary>
+
+<p>We claim that any bounded differentiable function <Formula profile="math249" tex={"f:\\mathbb{C} \\to \\mathbb{C}"} /> is constant (Liouville's theorem). Suppose <Formula profile="math249" tex={"p(z) \\in \\mathbb{C}[z]"} /> is a polynomial with no roots, then let <Formula profile="math249" tex={"f(z)=\\frac{1}{p(z)}"} />, then</p>
+
+<Formula profile="math249" display tex={"\\frac{d}{dz} \\frac{1}{p(z)} = -\\frac{p'(z)}{p^2(z)},"} />
+
+<p>and by Liouville's theorem, <Formula profile="math249" tex={"f(z)"} /> is a constant, so is <Formula profile="math249" tex={"p(z)"} />.</p>
+
+</details>
+</Chapter>

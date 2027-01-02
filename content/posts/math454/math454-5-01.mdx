@@ -1,0 +1,107 @@
+---
+title: "What's Next?"
+description: "MATH 454 · What's Next?"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-5-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#closing" title="What's Next?" slug="math454" index="1" total="1" previous={{"title": "4.5 Absolutely Continuous Functions", "href": "/posts/math454-4-05/"}} next={{"title": "References", "href": "/posts/math454-6-01/"}}>
+<p>Based on what we have established so far, we would like to move a little bit forward to probability measure (a special measure we introduced with "total mass" being <Formula profile="math454" tex={"1"} />).</p>
+
+<Statement kind="definition" id="definition-5.1">
+<span slot="title">Definition 5.1</span>
+
+<p>Assume <Formula profile="math454" tex={"\\mu"} /> is a probability measure on <Formula profile="math454" tex={"(\\mathbb{R},\\mathfrak{B}(\\mathbb{R}))"} />, define a function <Formula profile="math454" tex={"F_{\\mu}"} /> by <Formula profile="math454" tex={"F_{\\mu}(x) = \\mu((-\\infty,x]), \\forall x \\in \\mathbb{R}"} />. Then we call <Formula profile="math454" tex={"F_{\\mu}"} /> to be the distribution function of <Formula profile="math454" tex={"\\mu"} />. <br/></p>
+
+<p>Furthermore, if <Formula profile="math454" tex={"X"} /> is a random variable on <Formula profile="math454" tex={"(\\Omega, \\mathcal{F}, \\mathbb{P})"} />, then</p>
+
+<Formula profile="math454" display tex={"\\mu((-\\infty,x]) = \\mathbb{P}(X \\leq x)"} />
+
+</Statement>
+
+<p>Based on the definition, we have the following properties of <Formula profile="math454" tex={"F_{\\mu}"} />:</p>
+
+<aside>
+
+<p>Properties Of A Distribution Function</p>
+
+<p>(i) <Formula profile="math454" tex={"F_{\\mu}"} /> is always increasing;<br/></p>
+
+<p>(ii) <Formula profile="math454" tex={"\\lim_{x \\to +\\infty} F_{\\mu}(x) = 1"} /> and <Formula profile="math454" tex={"\\lim_{x \\to -\\infty} F_{\\mu}(x) = 0"} />;<br/></p>
+
+<p>(iii) <Formula profile="math454" tex={"F_{\\mu}"} /> has at most countably many discontinuities and <Formula profile="math454" tex={"F_{\\mu}"} /> is <Formula profile="math454" tex={"R.C.L.L"} /> (right continuous with left hand limit);<br/></p>
+
+<p>(iv) <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"F_{\\mu}(x^+) = F_{\\mu}(x)"} /> and <Formula profile="math454" tex={"F_{\\mu}(x^-)"} /> exists;<br/></p>
+
+<p>(v) <Formula profile="math454" tex={"\\forall a,b \\in \\mathbb{R}"} /> with <Formula profile="math454" tex={"a<b"} />, <Formula profile="math454" tex={"F_{\\mu}(b) - F_{\\mu}(a) = \\mu((a,b])"} />;<br/></p>
+
+<p>(vi) The distribution function uniquely determines <Formula profile="math454" tex={"\\mu"} />;<br/></p>
+
+<p>(vii) In fact, any <Formula profile="math454" tex={"F : \\mathbb{R} \\to [0,1]"} /> that satisfies (i), (ii), (iii) is the distribution function of some probability measure.<br/></p>
+
+</aside>
+
+<Statement kind="definition" id="definition-5.2">
+<span slot="title">Definition 5.2</span>
+
+<p>Let <Formula profile="math454" tex={"\\mu"} /> be a probability measure on <Formula profile="math454" tex={"(\\mathbb{R},\\mathfrak{B}(\\mathbb{R}))"} /> with distribution function <Formula profile="math454" tex={"F_{\\mu}"} />, we say <Formula profile="math454" tex={"\\mu"} /> is absolutely continuous with Lebesgue measure, denoted by <Formula profile="math454" tex={"\\mu << m"} />, if <Formula profile="math454" tex={"F_{\\mu}"} /> is <Formula profile="math454" tex={"AC"} /> on <Formula profile="math454" tex={"\\mathbb{R}"} />, i.e <Formula profile="math454" tex={"\\exists f \\in \\mathcal{L}^1(\\mathbb{R})"} />, such that <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"\\forall x >a"} />, we have</p>
+
+<Formula profile="math454" display tex={"F_{\\mu}(x) - F_{\\mu}(a) = \\int_a^x f(t)dt."} />
+
+<p>and <Formula profile="math454" tex={"f"} /> is called the probability density function of <Formula profile="math454" tex={"\\mu"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-5.1">
+<span slot="title">Proposition 5.1</span>
+
+<p>If <Formula profile="math454" tex={"\\mu"} /> is absolutely continuous with Lebesgue measure with probability density function <Formula profile="math454" tex={"f"} />, then <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}(\\mathbb{R})"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\mu(B) = \\int_B f(t) dt."} />
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-5.1">
+<span slot="title">Corollary 5.1</span>
+
+<p>Assume <Formula profile="math454" tex={"\\mu <<m"} /> with density function <Formula profile="math454" tex={"f"} />, then if <Formula profile="math454" tex={"g : \\mathbb{R} \\to \\mathbb{R}"} /> is <Formula profile="math454" tex={"\\mathfrak{B}(\\mathbb{R})"} />-measurable, then</p>
+
+<Formula profile="math454" display tex={"\\underbrace{\\int_{\\mathbb{R}} \\vert g \\vert d \\mu}_\\text{the integral of $\\vert g \\vert$ w.r.t $\\mu$} = \\underbrace{\\int_{\\mathbb{R}} \\vert g(x) \\vert f(x) dx}_\\text{Lebesgue integral}."} />
+
+</Statement>
+
+<p>In particular, this corollary implies that <Formula profile="math454" tex={"g \\in \\mathcal{L}^1(\\mu)"} /> if and only if <Formula profile="math454" tex={"g \\cdot f \\in \\mathcal{L}^1(\\mathbb{R})"} />.<br/></p>
+
+<Statement kind="theorem" id="theorem-5.1">
+<span slot="title">Theorem 5.1</span>
+
+<p>(Radon-Nikodym)<br/></p>
+
+<p>Let <Formula profile="math454" tex={"\\mu, \\nu"} /> to be two <Formula profile="math454" tex={"\\sigma"} />-finite measure defined on <Formula profile="math454" tex={"(\\mathbb{R}, \\mathfrak{B}(\\mathbb{R}))"} />, if <Formula profile="math454" tex={"\\forall A \\in \\mathfrak{B}(\\mathbb{R})"} />, <Formula profile="math454" tex={"\\nu(A) = 0 \\implies \\mu(A) = 0"} />, i.e <Formula profile="math454" tex={"\\nu"} />-null sets are a subset of <Formula profile="math454" tex={"\\mu"} />-null sets, then <Formula profile="math454" tex={"\\mu << \\nu"} /> and hence <Formula profile="math454" tex={"\\exists f \\in \\mathcal{L}^1(\\nu)"} />, such that <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}(\\mathbb{R})"} />,</p>
+
+<Formula profile="math454" display tex={"\\mu(B) = \\int_B f d\\nu,"} />
+
+<p>we call <Formula profile="math454" tex={"f"} /> to be the Radon-Nikodym derivative of <Formula profile="math454" tex={"\\mu"} /> w.r.t <Formula profile="math454" tex={"\\nu"} />, denoted by</p>
+
+<Formula profile="math454" display tex={"f = \\frac{d \\mu}{d \\nu}."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-5.2">
+<span slot="title">Theorem 5.2</span>
+
+<p>(Lebesgue Decomposition Theorem)<br/></p>
+
+<p>Given <Formula profile="math454" tex={"\\mu"} /> to be any probability measure defined on <Formula profile="math454" tex={"(\\mathbb{R}, \\mathfrak{B}(\\mathbb{R}))"} />, <Formula profile="math454" tex={"\\mu"} /> admits a unique decomposition : <Formula profile="math454" tex={"\\mu = \\mu_a + \\mu_s"} /> where <Formula profile="math454" tex={"\\mu_a, \\mu_s"} /> are also finite measures, such that<br/></p>
+
+<p>(i) <Formula profile="math454" tex={"\\mu_a"} /> is a finite measure on <Formula profile="math454" tex={"(\\mathbb{R}, \\mathfrak{B}(\\mathbb{R}))"} /> and <Formula profile="math454" tex={"\\mu_a << m"} />;<br/></p>
+
+<p>(ii) <Formula profile="math454" tex={"\\mu_s"} /> is a finite measure on <Formula profile="math454" tex={"(\\mathbb{R}, \\mathfrak{B}(\\mathbb{R}))"} /> such that <Formula profile="math454" tex={"\\mu_s \\perp m"} />, i.e <Formula profile="math454" tex={"\\mu_s"} /> is singular to <Formula profile="math454" tex={"m"} /> : <Formula profile="math454" tex={"\\exists E \\in \\mathfrak{B}(\\mathbb{R}))"} /> such that <Formula profile="math454" tex={"m(E) = 0"} /> but <Formula profile="math454" tex={"\\mu_s(E^C) = 0"} />.</p>
+
+</Statement>
+</Chapter>

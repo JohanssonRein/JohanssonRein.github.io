@@ -1,0 +1,118 @@
+---
+title: "2.3 Energy Conservation"
+description: "MATH 475 · Wave Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-2-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#c2" title="Wave Equations" slug="pde" index="3" total="3" previous={{"title": "2.2 d'Alembert's Formula", "href": "/posts/pde-2-02/"}} next={{"title": "3.1 Basic Definitions and Properties", "href": "/posts/pde-3-01/"}}>
+<p>We go back to the 1D wave equation about a vibrating string:</p>
+
+<Formula profile="pde" display tex={"u_{tt} - c^2 u_{xx} = 0"} />
+
+<p>We first try to derive this formula physically (not via real math). Consider we have an infinity long string with two boundaries fixed, and now we apply a vibration to the string so it will move vertically.</p>
+
+<figure id="figure-2"><img src="/pde/vs.png" alt="Figure 2"/><figcaption>Figure 2. A vibrating string <em>(Source: Strauss PDE)</em></figcaption></figure>
+
+<p>At some moment, the string will look like figure 2. Let <Formula profile="pde" tex={"x"} /> to be a point on the string indicating its position, we denote <Formula profile="pde" tex={"u(x,t)"} /> as the displacement from equilibrium position at time <Formula profile="pde" tex={"t"} />. If we pick two points <Formula profile="pde" tex={"x_0<x_1"} /> close enough, and we zoom in into the string and then that part of the string will look like figure 3:</p>
+
+<figure id="figure-3"><img src="/pde/vs2.png" alt="Figure 3"/><figcaption>Figure 3. A zoomed vibrating string <em>(Source: Strauss PDE)</em></figcaption></figure>
+
+<p>We assume the string is flexible, elastic and homogeneous with density <Formula profile="pde" tex={"\\rho"} />, so at each point its tension vector is tangential to the string, and we further assume <Formula profile="pde" tex={"\\mathbf{T}"} /> does not depend on time <Formula profile="pde" tex={"t"} />. We use <Formula profile="pde" tex={"\\mathbf{T}(x_1),\\mathbf{T}(x_0)"} /> to denote the magnitude of the tension vector for the points <Formula profile="pde" tex={"x_0,x_1"} /> at time <Formula profile="pde" tex={"t"} />. At point a point <Formula profile="pde" tex={"x"} />, <Formula profile="pde" tex={"u_x"} /> can be viewed as the tangent line of the string at this point, and the small triangle in figure 2 illustrates this. Since <Formula profile="pde" tex={"\\mathbf{T}(x)"} /> is parallel to the tangent line, we can then decompose the tension vector <Formula profile="pde" tex={"\\mathbf{T}_x"} /> into two directions <Formula profile="pde" tex={"\\mathbf{T}_x"} /> and <Formula profile="pde" tex={"\\mathbf{T}_y"} />. Since we assumed the string only moves vertical, so <Formula profile="pde" tex={"\\mathbf{T}_x=0"} />. Then we have</p>
+
+<Formula profile="pde" display tex={"\\mathbf{T}_y = \\mathbf{T}(x)\\sin\\theta = \\mathbf{T}(x) \\cdot\\frac{u_x}{\\sqrt{1+u_x^2}}"} />
+
+<p>In segment <Formula profile="pde" tex={"x_0"} /> to <Formula profile="pde" tex={"x_1"} />, the net tension is simply the tension on its boundary since inside tension will cancel out, given by <Formula profile="pde" tex={"\\mathbf{T}( x)\\sin\\theta \\Big|_{x=x_0}^{x=x_1}"} />, and at each point its mass times acceleration is just <Formula profile="pde" tex={"\\rho u_{tt}"} />, then by integrating over the region, and apply Newton's law, we have</p>
+
+<Formula profile="pde" display tex={"\\frac{\\mathbf{T}(x) u_x}{\\sqrt{1+u_x^2}} \\Bigg|_{x=x_0}^{x=x_1} = \\int_{x_0}^{x_1} \\rho u_{tt} dx"} />
+
+<p>when the vibration is small, we immerse the philosophy from the holy engineers and write <Formula profile="pde" tex={"\\sqrt{1+u_x^2} = 1"} />, so we have</p>
+
+<Formula profile="pde" display tex={"\\mathbf{T}(x_1) u_{x_1} - \\mathbf{T}{(x_0)} u_{x_0} = \\int_{x_0}^{x_1} \\rho u_{tt}dx"} />
+
+<p>if we also assume <Formula profile="pde" tex={"\\mathbf{T}"} /> does not depend on <Formula profile="pde" tex={"x"} />, differentiating the term above with respect to <Formula profile="pde" tex={"x"} /> will give us</p>
+
+<Formula profile="pde" display tex={"(\\mathbf{T} u_x)_x = \\rho u_{tt}"} />
+
+<p>where we let <Formula profile="pde" tex={"c = \\sqrt{\\frac{\\mathbf{T}}{\\rho}}"} /> and hence we have</p>
+
+<Formula profile="pde" display tex={"\\boxed{u_{tt} = c^2 u_{xx}}"} />
+
+<p>as the wave equation in one dimension.<br/></p>
+
+<p>We now talk about energy conservation in wave equation. Again for simplicity we first consider one-dimensional case.</p>
+
+<Statement kind="definition" id="definition-2.2">
+<span slot="title">Definition 2.2</span>
+
+<p>Let <Formula profile="pde" tex={"u_{tt}=c^2u_{xx}"} /> be the wave equation of a vibrating string, we define the kinetic energy <Formula profile="pde" tex={"KE"} /> and potential energy <Formula profile="pde" tex={"PE"} /> of the string by the following:</p>
+
+<Formula profile="pde" display tex={"KE=\\frac{1}{2}\\rho \\int u_{t}^2 dx \\hspace{1cm} PE=\\frac{1}{2}\\mathbf{T}\\int u_x^2 dx"} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.3">
+<span slot="title">Theorem 2.3</span>
+
+<p>In wave equation the total energy <Formula profile="pde" tex={"E_{\\text{total}} = KE+PE"} /> is conserved.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We first differentiate the kinetic energy:</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\frac{d}{dt} KE = \\frac{d}{dt} \\frac{1}{2}\\rho \\int u_{t}^2dx\n=\\frac{1}{2}\\rho\\int \\frac{d}{dt} u_t^2dx\n=\\rho \\int u_t u_{tt}dx\\end{aligned}"} />
+
+<p>then we substitute <Formula profile="pde" tex={"u_{tt}"} /> with <Formula profile="pde" tex={"c^2 u_{xx}"} /> and perform an integration by part:</p>
+
+<Formula profile="pde" display tex={"\\frac{d}{dt}KE=\\rho c^2 \\int u_t u_{xx} dx= \\mathbf{T} \\Big( u_t u_x\\Big)_{x=-\\infty}^{x=\\infty} - \\mathbf{T}\\int u_{x} u_{tx} dx"} />
+
+<p>where after simplifications we have</p>
+
+<Formula profile="pde" display tex={"\\frac{d}{dt}KE = -\\mathbf{T} \\int u_x u_{tx} dx"} />
+
+<p>finally observe that</p>
+
+<Formula profile="pde" display tex={"\\frac{d}{dt} PE = \\frac{d}{dt}\\frac{1}{2}\\mathbf{T} \\int u_{x}^2 dx=\\mathbf{T} \\int u_x u_{xt} dx"} />
+
+<p>it means we have</p>
+
+<Formula profile="pde" display tex={"\\frac{d}{dt}(KE+PE)=0"} />
+
+<p>and hence the total energy is conserved.</p>
+
+</details>
+
+<Statement kind="example" id="example-2.1">
+<span slot="title">Example 2.1 | Damped String</span>
+
+<p>In a vibrating string, if there are significantly amount of air resistance, then we have the PDE</p>
+
+<Formula profile="pde" display tex={"u_{tt} - c^2 u_{xx}+ru_t=0 \\quad r>0."} />
+
+<p>Show that the total energy decreases over time.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.1</summary>
+
+<p>By definition, let <Formula profile="pde" tex={"c = \\sqrt{\\vec T/\\rho}"} />, <Formula profile="pde" tex={"KE"} /> be the kinetic energy and <Formula profile="pde" tex={"PE"} /> be the potential energy, then</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\frac{dKE}{dt} &=\\frac{d}{dt} \\frac{ \\rho}{2} \\int u_t^2 dx\\\\\n\t\t&=\\rho \\int u_t u_{tt} dx\\\\\n\t\t&=\\rho \\int u_t (c^2 u_{xx} - r u_r) dx\\\\\n\t\t&=\\vec T\\int u_t u_{xx} dx - r\\rho \\int u_t^2 dx\\\\\n\t\t&=-\\vec T\\int u_{tx} u_x dx - r\\rho \\int u_t^2 dx\\\\\n\t\t&= -\\frac{d}{dt} \\int\\frac{\\vec T}{2} u_x^2 dx - r\\rho \\int u_t^2 dx.\\end{aligned}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="pde" display tex={"\\frac{dE_{\\text{total}}}{dt} = \\frac{dKE}{dt}+\\frac{dPE}{dt} = -r\\rho \\int u_t^2 dx <0,"} />
+
+<p>which means the energy is decreasing over time.</p>
+
+</details>
+</Chapter>

@@ -1,0 +1,246 @@
+---
+title: "MATH 357 · Likelihood Ratio Tests (48–51)"
+description: "Honors Statistics at McGill University · Likelihood Ratio Tests"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+slug: math357-likelihood-tests
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="8" total="8" previous={{"title": "Point Estimation \u00b7 Further Applications", "href": "/posts/math357-estimation-applications/"}}>
+<p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
+
+<div class="exercise-jumps" role="navigation" aria-label="Jump to exercise">Exercises <a href="#exercise-48">48</a> <a href="#exercise-49">49</a> <a href="#exercise-50">50</a> <a href="#exercise-51">51</a></div>
+
+<Statement kind="exercise" id="exercise-48">
+<span slot="title">Exercise 48 | Pareto!</span>
+
+<p>A random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> has the following distribution:</p>
+
+<Formula profile="math357" display tex={"f(x) = \\begin{cases} \\displaystyle{\\frac{\\theta \\nu^\\theta}{x^{\\theta+1}}} & x\\geq \\nu \\\\ \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>where <Formula profile="math357" tex={"\\theta>0,\\nu>0"} /> are parameters.</p>
+
+<p>(i) Find the MLE for <Formula profile="math357" tex={"\\theta"} /> and <Formula profile="math357" tex={"\\nu"} />;</p>
+
+<p>(ii) Given the test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=1, \\mathcal{H}_1:\\theta \\neq 1"} /> for unknown <Formula profile="math357" tex={"\\nu"} />, find its critical region.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We first derive the joint pdf, given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x) = (\\theta \\nu^\\theta)^n \\prod_{i=1}^n \\frac{1}{x^{\\theta+1}} \\cdot \\chi\\{ x_i \\geq \\nu\\} = (\\theta \\nu^\\theta)^n \\prod_{i=1}^n \\frac{1}{x^{\\theta+1}} \\cdot \\chi\\{ x_{(1)} \\geq \\nu\\}"} />
+
+<p>Now we investigate the likelihood function. For <Formula profile="math357" tex={"\\nu"} />, we see that <Formula profile="math357" tex={"L_n(\\nu) = 0"} /> when <Formula profile="math357" tex={"\\nu \\geq X_{(1)}"} />, and when <Formula profile="math357" tex={"0<\\nu<X_{(1)}"} />, the function <Formula profile="math357" tex={"L_n(\\nu) = K \\nu^{\\theta n}"} /> is increasing. So the MLE for <Formula profile="math357" tex={"\\nu"} /> is given by <Formula profile="math357" tex={"\\hat\\nu_{MLE} = x_{(1)}"} />. For <Formula profile="math357" tex={"\\theta"} />, we investigate the log-likelihood:</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = n\\log\\theta+n\\theta\\log\\nu -\\theta\\sum_{i=1}^n \\log x_i +K"} />
+
+<p>where <Formula profile="math357" tex={"K"} /> is a constant that does not depend on <Formula profile="math357" tex={"\\theta"} />, and hence we solve</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl \\l_n(\\theta)}{\\pl \\theta} = \\frac{n}{\\theta} +n\\log\\nu - \\log \\prod_{i=1}^n x_i = 0"} />
+
+<p>we get <Formula profile="math357" tex={"\\displaystyle{\\hat\\theta = \\frac{n}{\\log \\prod x_i - n\\log x_{(1)}}}"} />, where we replaced <Formula profile="math357" tex={"\\nu"} /> by its MLE. Furthermore, we have</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\l_n(\\theta)}{\\pl \\theta^2}\\Bigg\\vert_{\\theta = \\hat\\theta} = -\\frac{n}{\\hat\\theta^2}<0"} />
+
+<p>so <Formula profile="math357" tex={"\\hat\\theta"} /> is indeed the maximum, and hence the MLE for <Formula profile="math357" tex={"\\theta"} /> is <Formula profile="math357" tex={"\\displaystyle{\\hat\\theta_{MLE} = \\frac{n}{T}}"} /> where</p>
+
+<Formula profile="math357" display tex={"T = \\log\\left[ \\frac{\\prod x_i}{x_{(1)}^n} \\right]."} />
+
+<p>(ii)</p>
+
+<p>Given <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=1"} />, so the maximum likelihood over <Formula profile="math357" tex={"\\mathcal{H}_0"} /> is <Formula profile="math357" tex={"\\hat\\theta_{MLE,\\mathcal{H}_0} = 1"} /> and <Formula profile="math357" tex={"\\hat\\nu_{MLE,\\mathcal{H_0}} = x_{(1)}"} />. Similarly for the entire sample space <Formula profile="math357" tex={"\\Theta"} />, the MLEs are the ones we obtained in (i). So by LRT, it's easy to see that</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{L_n(\\hat{\\vec\\theta}_{MLE,\\mathcal{H}_0})}{L_n(\\hat{\\vec\\theta}_{MLE,\\Theta})} = \\frac{x_{(1)}^n \\prod \\frac{1}{x_i^2} }{(\\frac{n}{T} x_{(1)}^{n/T})^n \\prod \\frac{1}{x^{n/T +1}}} = \\left( \\frac{T}{n} \\right)^n \\frac{e^{-T}}{(e^{-T})^{n/T}} = \\left( \\frac{T}{n} \\right)^n e^{-T+n}."} />
+
+<p>when <Formula profile="math357" tex={"\\hat\\lambda_n < C"} /> for some constant <Formula profile="math357" tex={"0\\leq C\\leq 1"} />, we would reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> and in favour of <Formula profile="math357" tex={"\\mathcal{H}_1"} />, and hence the critical region is given by</p>
+
+<Formula profile="math357" display tex={"\\mathcal{R}:= \\left\\{ \\left( \\frac{T}{n} \\right)^n e^{-T+n} < C, C\\in [0,1] \\right\\}"} />
+
+<p>which is equivalent to say that <Formula profile="math357" tex={"\\displaystyle{\\mathcal{R} := \\{ T < c_1 \\} \\bigcup \\{ T> c_2\\}}"} /> for some <Formula profile="math357" tex={"c_1<c_2"} />, according to the graph of the function <Formula profile="math357" tex={"f(x) = (x/n)^n e^{-x+n}"} />.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-49">
+<span slot="title">Exercise 49 | Two Exponentials!</span>
+
+<p>Consider two mutually independent random samples, where <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Exponential(\\theta)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_m \\sim Exponential(\\mu)"} />. Consider the test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\mu"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 : \\theta \\neq \\mu"} />, by using LRT, find its critical region.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>We first derive the joint pdf, given by</p>
+
+<Formula profile="math357" display tex={"f(\\vec x,\\vec y) = \\theta^n e^{-\\theta \\sum_{i=1}^n x_i} \\cdot \\mu^m e^{-\\mu \\sum_{j=1}^m y_j} = \\theta^n \\mu^m \\cdot \\exp\\left\\{ -\\theta\\sum_{i=1}^n x_i - \\mu \\sum_{j=1}^m y_j\\right\\}"} />
+
+<p>By the property of exponential distribution, it is easy to show that the MLE for <Formula profile="math357" tex={"\\theta"} /> and <Formula profile="math357" tex={"\\mu"} /> are</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_{MLE} = \\frac{n}{\\sum_{i=1}^n X_i} \\hspace{1cm} \\hat\\mu_{MLE} = \\frac{m}{\\sum_{j=1}^m Y_j}"} />
+
+<p>when <Formula profile="math357" tex={"\\theta=\\mu"} />, the likelihood function now becomes</p>
+
+<Formula profile="math357" display tex={"L_n(\\theta) = \\theta^{n+m} \\cdot\\exp\\left\\{ -\\theta \\left( \\sum_{i=1}^n X_i +\\sum_{j=1}^m Y_j \\right) \\right\\}"} />
+
+<p>and hence</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = (n+m)\\log\\theta - \\theta\\left(\\sum_{i=1}^n X_i +\\sum_{j=1}^m Y_j\\right) \\hspace{0.2cm} \\text{and} \\hspace{0.2cm} \\frac{\\pl \\l_n(\\theta)}{\\pl \\theta} = \\frac{n+m}{\\theta} - \\left(\\sum_{i=1}^n X_i +\\sum_{j=1}^n Y_j \\right)"} />
+
+<p>where we can also easily see that the MLE is given by</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_{MLE,\\theta=\\mu} = \\frac{n+m}{\\sum_{i=1}^n X_i +\\sum_{j=1}^m Y_j}"} />
+
+<p>Now, using LRT, the likelihood ratio is given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\hat\\lambda_n &= \\frac{L_n(\\hat\\theta_{MLE,\\mathcal{H}_0},\\hat\\mu_{MLE,\\mathcal{H}_0})}{L_n(\\hat\\theta_{MLE,\\Theta},\\hat\\mu_{MLE,\\Theta})}\n= \\frac{\\left( \\frac{m+n}{\\sum X_i +\\sum Y_j} \\right)^{n+m}}{\\left( \\frac{n}{\\sum X_i}\\right)^n \\left( \\frac{m}{\\sum Y_j}\\right)^m}\\end{aligned}"} />
+
+<p>Let <Formula profile="math357" tex={"\\displaystyle{T = \\frac{\\sum X_i}{\\sum X_i + \\sum Y_j}}"} />, then it is easy to see that</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{(m+n)^{m+n}}{n^n \\cdot m^m} T^n (1-T)^m."} />
+
+<p>Hence the critical region takes the form</p>
+
+<Formula profile="math357" display tex={"\\mathcal{R} = \\{ T<a\\} \\bigcup \\{ T> b\\}."} />
+
+<p>Also, we know that the rejection region takes the form (under regularity conditions)</p>
+
+<Formula profile="math357" display tex={"\\mathcal{R} := \\left\\{ -2\\log\\hat\\lambda_n \\geq \\chi_{\\alpha,d}^2 \\right\\}"} />
+
+<p>where <Formula profile="math357" tex={"\\alpha"} /> is the significance level, and here <Formula profile="math357" tex={"d =2"} /> since the parameter is now <Formula profile="math357" tex={"2"} /> dimensional.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-50">
+<span slot="title">Exercise 50 | Two Betas!</span>
+
+<p>Now, consider two mutually independent random samples, where <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Beta(\\mu,1)"} /> and <Formula profile="math357" tex={"Y_1,\\cdots,Y_m \\sim Beta(\\theta,1)"} />, where <Formula profile="math357" tex={"\\mu,\\theta \\in \\mathbb{N}"} />. Again we are interested in the test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\mu = \\theta"} /> and <Formula profile="math357" tex={"\\mathcal{H}_1 : \\mu \\neq \\theta"} />, and find its critical region.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Firstly, we derive the joint pdf, given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}f(\\vec x,\\vec y) &= \\left( \\frac{\\Gamma(\\mu+1)}{\\Gamma(\\mu)}\\right)^n \\left( \\prod_{i=1}^n x_i \\right)^{\\mu-1} \\cdot \\left( \\frac{\\Gamma(\\theta+1)}{\\Gamma(\\theta)} \\right)^m \\left( \\prod_{j=1}^m y_j \\right)^{\\theta-1}\\\\\n&= \\mu^n \\left( \\prod_{i=1}^n x_i \\right)^{\\mu-1}\\cdot \\theta^m \\left( \\prod_{j=1}^m y_j \\right)^{\\theta-1}\\end{aligned}"} />
+
+<p>where the log-likelihood function is given by</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\mu,\\theta) = n\\log\\mu +(\\mu-1) \\log\\left( \\prod_{i=1}^n x_i \\right) +m\\log\\theta +(\\theta-1)\\log\\left(\\prod_{j=1}^m y_j \\right)"} />
+
+<p>Hence, it is easy to see that the MLE for <Formula profile="math357" tex={"\\mu,\\theta"} /> are given by</p>
+
+<Formula profile="math357" display tex={"\\hat\\mu_{MLE} = -\\frac{n}{\\log \\prod x_i} \\hspace{1cm} \\hat\\theta_{MLE} = -\\frac{m}{\\log \\prod y_j}"} />
+
+<p>Now under the condition <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\mu"} />, the log-likelihood is now</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = (n+m)\\log\\theta + (\\mu-1)\\left( \\log\\prod x_i + \\log\\prod y_j \\right)"} />
+
+<p>Hence it is also easy to see that the MLE is</p>
+
+<Formula profile="math357" display tex={"\\hat\\mu_{MLE,\\mathcal{H}_0} = \\hat\\theta_{MLE,\\mathcal{H}_0} = -\\frac{n+m}{\\log\\prod x_i + \\log\\prod y_j}"} />
+
+<p>Now the LRT is defined as</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{L_n(\\hat\\mu_{MLE,\\mathcal{H}_0}, \\hat\\theta_{MLE,\\mathcal{H}_0})}{L_n(\\hat\\mu_{MLE,\\Theta},\\hat\\theta_{MLE,\\Theta})}"} />
+
+<p>Now, let <Formula profile="math357" tex={"\\hat\\mu, \\hat\\theta"} /> to denote the MLE over the entire sample space <Formula profile="math357" tex={"\\Theta"} /> and <Formula profile="math357" tex={"\\hat\\mu_0,\\hat\\theta_0"} /> denote the MLE over <Formula profile="math357" tex={"\\mathcal{H}_0"} />, we have</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\frac{\\hat\\theta_0^{m+n} (\\prod x_i )^{\\hat\\theta_0-1} (\\prod y_j)^{\\hat\\theta_0-1}}{\\hat\\mu^n \\hat\\theta^m (\\prod x_i)^{\\hat\\mu-1} (\\prod y_j)^{\\hat\\theta-1}} = \\left( \\frac{\\hat\\theta_0}{\\hat\\theta}\\right)^m\\cdot\\left(\\frac{\\hat\\theta_0}{\\hat\\mu}\\right)^n \\cdot \\left( \\prod_{i=1}^n x_i \\right)^{\\hat\\theta_0 - \\hat\\mu} \\cdot \\left( \\prod_{j=1}^m y_j \\right)^{\\hat\\theta_0 - \\hat\\theta}"} />
+
+<p>by plugging in the corresponding values, we can easily conclude that (the last two terms simplify to <Formula profile="math357" tex={"1"} />):</p>
+
+<Formula profile="math357" display tex={"\\hat\\lambda_n = \\left( \\frac{n+m}{m} \\right)^m \\cdot\\left( \\frac{n+m}{n}\\right)^n \\cdot( 1 - T)^m \\cdot T^n"} />
+
+<p>where <Formula profile="math357" tex={"\\displaystyle{T = \\frac{\\sum \\log x_i}{\\sum \\log x_i + \\sum \\log y_j}}"} />. The critical region can be obtained by solving <Formula profile="math357" tex={"\\hat\\lambda_n < C"} /> for some <Formula profile="math357" tex={"C \\in [0,1]"} />.</p>
+
+<p><strong>Remark: </strong> Now note that <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Beta(\\mu,1)"} />, hence it is easy to see that <Formula profile="math357" tex={"-\\log X_i \\sim Exponential(\\mu)"} /> which has a pdf <Formula profile="math357" tex={"\\mu e^{-\\mu x}"} />, similarly <Formula profile="math357" tex={"-\\log Y_j \\sim Exponential(\\theta)"} />. Using moment generating technique, we can also see that <Formula profile="math357" tex={"-\\sum \\log X_i \\sim Gamma(n,\\mu)"} /> and <Formula profile="math357" tex={"-\\sum \\log Y_j \\sim Gamma(m,\\theta)"} />, and <strong>Basu's Theorem</strong> tells us</p>
+
+<Formula profile="math357" display tex={"T = \\frac{\\sum \\log X_i}{\\sum \\log X_i + \\log Y_j} \\sim Beta(n,m)."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-51">
+<span slot="title">Exercise 51 | Derivative Comes Again!</span>
+
+<p>Let <Formula profile="math357" tex={"X_1,\\cdots,X_n"} /> be a random sample from a distribution with pdf <Formula profile="math357" tex={"f(x,\\theta) = \\theta x^{\\theta-1}"} /> for <Formula profile="math357" tex={"0 \\leq x \\leq 1"} />, and <Formula profile="math357" tex={"\\theta>0"} /> is the unknown parameter.</p>
+
+<p>(i) Assume we wish to test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\theta_0"} /> v.s <Formula profile="math357" tex={"\\mathcal{H}_1:\\theta=\\theta_1"} /> where <Formula profile="math357" tex={"0<\\theta_0<\\theta_1"} />, use the NP lemma, show that the rejection region of the UMP test of level <Formula profile="math357" tex={"\\alpha"} /> takes the form</p>
+
+<Formula profile="math357" display tex={"\\sum_{i=1}^n \\log X_i >k"} />
+
+<p>for some <Formula profile="math357" tex={"k"} />.</p>
+
+<p>(ii) Get an expression of the value <Formula profile="math357" tex={"k"} /> in (i), under significance level <Formula profile="math357" tex={"\\alpha"} />.</p>
+
+<p>(iii) Now, we wish to test <Formula profile="math357" tex={"\\mathcal{H}_0 : \\theta=\\theta_0"} /> v.s <Formula profile="math357" tex={"\\mathcal{H}_1:\\theta\\neq\\theta_0"} />. Obtain a test statistic and get an approximate rejection region at <Formula profile="math357" tex={"\\alpha=0.05"} />. Assume <Formula profile="math357" tex={"n"} /> is large.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>We use NP lemma to construct the ratio of the joint pdf:</p>
+
+<Formula profile="math357" display tex={"\\frac{p(\\vec x,\\theta_1)}{p(\\vec x,\\theta_0)}=\\frac{\\displaystyle{\\theta_1^n \\cdot\\prod_{i=1}^n} x_i^{\\theta_1-1}}{\\displaystyle{\\theta_0^n \\cdot \\prod_{i=1}^n x_i^{\\theta_0-1}}} =\\left( \\frac{\\theta_1}{\\theta_0}\\right)^n \\cdot \\prod_{i=1}^n x_i^{\\theta_1-\\theta_0}"} />
+
+<p>We know that the rejection region takes the form <Formula profile="math357" tex={"\\displaystyle{\\frac{p(\\vec x,\\theta_1)}{p(\\vec x,\\theta_0)}>k}"} /> for some <Formula profile="math357" tex={"k"} />. We take the logarithm of the expression above, and move the constant term to the other side of the equation, we will get</p>
+
+<Formula profile="math357" display tex={"\\sum_{i=1}^n \\log X_i > k^*"} />
+
+<p>for some constant <Formula profile="math357" tex={"k^*"} />.</p>
+
+<p>(ii)</p>
+
+<p>Note that <Formula profile="math357" tex={"\\log X_i<0"} />, so we aim to investigate the distribution of <Formula profile="math357" tex={"Y_i = -\\log X_i"} />. Note that</p>
+
+<Formula profile="math357" display tex={"P(-\\log X_i \\leq y) =  P(X_i \\geq e^{-y}) = \\int_{e^{-y}}^1 \\theta x^{\\theta-1} dx"} />
+
+<p>then the pdf of <Formula profile="math357" tex={"Y_i"} /> takes the form</p>
+
+<Formula profile="math357" display tex={"f_{Y_i}(y) = \\frac{d}{dy} \\int_{e^{-y}}^1 \\theta x^{\\theta-1}dx=-\\frac{d}{dy} \\int_1^{e^{-y}}\\theta x^{\\theta-1} dx = - \\theta (e^{-y})^{\\theta-1} \\cdot (-e^{-y}) = \\theta e^{-\\theta y}."} />
+
+<p>Hence we claim that <Formula profile="math357" tex={"Y_i = -\\log X_i \\sim Exponential(\\theta)"} />, and then we can easily see that <Formula profile="math357" tex={"-\\sum_{i=1}^n\\log X_i = \\sum_{i=1}^n Y_i \\sim Gamma(n,\\theta)"} />. So back to the rejection region in (i), we have</p>
+
+<Formula profile="math357" display tex={"P\\left( \\sum_{i=1}^n \\log X_i > k^* \\right) = P\\left( -k^* < -\\sum_{i=1}^n \\log X_i \\right) = 1-\\alpha"} />
+
+<p>Let <Formula profile="math357" tex={"Y \\sim Gamma(n,\\theta)"} />, then we know <Formula profile="math357" tex={"P(Y>-k^*) = 1-\\alpha"} />, and recall the pdf of a Gamma distribution, we solve</p>
+
+<Formula profile="math357" display tex={"\\int_{-k^*}^\\infty \\frac{\\theta^n}{\\Gamma(n)}x^{n-1}e^{-\\theta x} dx = 1-\\alpha"} />
+
+<p>where only <Formula profile="math357" tex={"-k^*"} /> is unknown, so using a Gamma table we may compute the exact numerical value based on different <Formula profile="math357" tex={"\\alpha"} />.</p>
+
+<p>(iii)</p>
+
+<p>To use the LR statistic, we first find the MLE of <Formula profile="math357" tex={"\\theta"} />: Note that</p>
+
+<Formula profile="math357" display tex={"\\l_n(\\theta) = n \\log\\theta + (\\theta-1) \\log \\prod x_i\\hspace{0.2cm},\\text{and} \\hspace{0.2cm} \\frac{\\pl \\l_n(\\theta)}{\\pl \\theta} = \\frac{n}{\\theta}+\\log \\prod x_i"} />
+
+<p>and it can easily shown that the MLE of <Formula profile="math357" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\hat\\theta_{MLE} = -\\frac{n}{\\log \\prod x_i}."} />
+
+<p>Then, we use the <Formula profile="math357" tex={"\\chi^2"} /> approximation to find the rejection region. We have the approximate</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\mathcal{R} &= \\Big\\{ \\vec x\\in \\mathcal{X} : -2\\log[\\lambda_n(\\vec X)] \\geq \\chi_{d,\\alpha}^2 \\Big\\}\\\\\n&=\\left\\{ -2\\log\\left[ \\frac{L_n(\\theta_0,\\vec x)}{L_n(\\hat\\theta_{MLE},\\vec x)} \\right] \\geq \\chi_{d,\\alpha}^2 \\right\\}\\\\\n&=\\left\\{ -2\\log\\left[ \\frac{\\theta_0^n \\prod x_i^{\\theta_0-1}}{\\hat\\theta^n \\prod x_i^{\\hat\\theta-1}}\\right] \\geq \\chi_{d,\\alpha}^2\\right\\}\\\\\n&=\\left\\{ -2\\log \\theta_0^n \\prod x_i^{\\theta_0-1} + 2\\log \\hat\\theta_n^n \\prod x_i^{\\hat\\theta-1} \\geq \\chi_{d,\\alpha}^2\\right\\}\\end{aligned}"} />
+
+<p>In this example, <Formula profile="math357" tex={"\\alpha=0.05,d=1"} />, so we find <Formula profile="math357" tex={"\\chi^2_{1,0.05} = 3.841"} />. That is, we will reject <Formula profile="math357" tex={"\\mathcal{H}_0"} /> if</p>
+
+<Formula profile="math357" display tex={"-2n \\log\\theta_0 -2(\\theta_0-1)\\log \\prod x_i+2n\\log\\hat\\theta +2(\\hat\\theta-1)\\log\\prod x_i \\geq 3.841"} />
+
+<p>where <Formula profile="math357" tex={"\\hat\\theta"} /> is the MLE of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+</details>
+
+</Chapter>

@@ -1,0 +1,126 @@
+---
+title: "3.2 Theory of Linear Systems"
+description: "MATH 325 · Systems of Linear ODEs"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+slug: math325-3-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-3" title="Systems of Linear ODEs" slug="math325" index="2" total="5" previous={{"title": "3.1 Higher order Equations and Systems", "href": "/posts/math325-3-01/"}} next={{"title": "3.3 Constant Coefficient Homogeneous Linear Systems", "href": "/posts/math325-3-03/"}}>
+<p>The existence and uniqueness theorem also applies here:<br/></p>
+
+<Statement kind="theorem" id="theorem-3.1">
+<span slot="title">Theorem 3.1</span>
+
+<p>Assume that each entry of the <Formula profile="math325" tex={"n \\times n"} /> matrix <Formula profile="math325" tex={"A(t)"} /> and the <Formula profile="math325" tex={"n"} />-dimensional vector <Formula profile="math325" tex={"r(t)"} /> are continuous on some open interval <Formula profile="math325" tex={"I \\subset \\mathbb{R}"} />, then if <Formula profile="math325" tex={"t_0 \\in I"} />, then the IVP</p>
+
+<Formula profile="math325" display tex={"\\begin{cases} y'(t) = A(t)y(t) +r(t) \\\\ \\\\ y(t_0) = y_0 \\in \\mathbb{R}^n\n\\end{cases}"} />
+
+<p>has a unique solution which is defined on <Formula profile="math325" tex={"I"} />. In order words, <Formula profile="math325" tex={"J_{\\max} = I"} />.</p>
+
+</Statement>
+
+<p>We begin the theory by studying the first order homogeneous equations, that is systems of the form</p>
+
+<Formula profile="math325" display tex={"y'(t) = A(t)y(t)"} />
+
+<p>Denote the solution set of <Formula profile="math325" tex={"y'(t) = A(t)y(t)"} /> by</p>
+
+<Formula profile="math325" display tex={"\\mathcal{S} :=\\{ y \\in C^1(I): \\text{ $y$ is a solution} \\}"} />
+
+<Statement kind="lemma" id="lemma-3.1">
+<span slot="title">Lemma 3.1</span>
+
+<p><Formula profile="math325" tex={"\\mathcal{S}"} /> is an <Formula profile="math325" tex={"n"} />-dimensional vector subspace of <Formula profile="math325" tex={"C^1(I)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math325" tex={"y_1,y_2 \\in S"} />, take <Formula profile="math325" tex={"\\alpha_1,\\alpha_2 \\in \\mathbb{R}"} />. We will show that <Formula profile="math325" tex={"\\alpha_1 y_1 + \\alpha_2 y_2 \\in \\mathcal{S}"} />. Indeed, let <Formula profile="math325" tex={"y:=\\alpha_1y_1+\\alpha_2y_2"} />, so</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}y' = \\alpha_1y_1'+\\alpha_2y_2' &= \\alpha_1A(t)y_1 + \\alpha_2A(t0y_2\\\\\n&=A(t)[\\alpha_1y_1+\\alpha_2y_2]\\\\\n&=A(t)y\\end{aligned}"} />
+
+<p>Thus <Formula profile="math325" tex={"y = \\alpha_1 y_1 + \\alpha_2 y_2 \\in \\mathcal{S}"} />, and <Formula profile="math325" tex={"\\mathcal{S}"} /> is a vector subspace. This is also known as the principle of superposition.<br/></p>
+
+<p>Now let's construct <Formula profile="math325" tex={"n"} /> linearly independent solutions which span <Formula profile="math325" tex={"\\mathcal{S}"} />. Fix <Formula profile="math325" tex={"t_0 \\in I"} />, for each <Formula profile="math325" tex={"i = 1,2,\\cdots,n"} />. Denote <Formula profile="math325" tex={"\\vec e_i"} /> to be the <Formula profile="math325" tex={"i"} />th unit vector, and denoted by <Formula profile="math325" tex={"y_i(t)"} />, the unique solution of the IVP <Formula profile="math325" tex={"\\begin{cases} y' = A(t)y\\\\ y(t_0) = \\vec e_i \\end{cases}"} />. Denote <Formula profile="math325" tex={"\\mathcal{B}:= \\{ y_1(t), y_2(t),\\cdots,y_n(t) \\}"} />, it remains to show that <Formula profile="math325" tex={"\\mathcal{S} = span(\\mathcal{B})"} />, i.e: (i) <Formula profile="math325" tex={"\\vec s = \\alpha_1y_1+\\cdots+\\alpha_ny_n, \\forall \\vec s \\in S, \\alpha_i \\in \\mathbb{R}"} />; (ii) <Formula profile="math325" tex={"y_i"} /> are linearly independent.<br/></p>
+
+<p>For (i), first it is trivial that <Formula profile="math325" tex={"span(\\mathcal{B}) \\subset \\mathcal{S}"} />, this follows from the fact of the principle of superposition. Now, consider <Formula profile="math325" tex={"\\forall z \\in \\mathcal{S}"} />, denote</p>
+
+<Formula profile="math325" display tex={"z(t_0) = \\begin{pmatrix} z_0^1 \\\\ z_0^2 \\\\ \\vdots \\\\ z_0^n \\end{pmatrix} = \\sum_{i=1}^n z_0^{i}\\vec e_i"} />
+
+<p>Define the function <Formula profile="math325" tex={"w(t) = \\sum_{i=1}^n z_0^i y_i(t) \\in \\mathcal{S}"} />. Since <Formula profile="math325" tex={"w(t_0) = \\sum_{i=1}^n z_0^i y_i(t_0) = \\sum_{i=1}^{n} z_0^i \\vec e_i = z(t_0)"} />, then by the theorem of existence and uniqueness, we have</p>
+
+<Formula profile="math325" display tex={"w(t) = z(t), \\forall t \\in I, \\sum_{i=1}^n z_0^i y_i(t) = z(t) \\in span(\\mathcal{B})."} />
+
+<p>For (ii), assume that <Formula profile="math325" tex={"c_1,\\cdots,c_n \\in \\mathbb{R}"} /> and assume that</p>
+
+<Formula profile="math325" display tex={"c_iy_1(t) + \\cdots + c_ny_n(t) = 0, \\forall t \\in I."} />
+
+<p>I particular, at <Formula profile="math325" tex={"t = t_0"} />,</p>
+
+<Formula profile="math325" display tex={"c_1y_1(t_0) + c_2y_2(t_0) + \\cdots + c_ny_n(t_0) = 0 = \\begin{pmatrix} c_1 \\\\ c_2 \\\\ \\vdots \\\\ c_n \\end{pmatrix},"} />
+
+<p>thus <Formula profile="math325" tex={"c_1 = c_2 = \\cdots = c_n = 0"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-3.1">
+<span slot="title">Definition 3.1</span>
+
+<p>A matrix valued function <Formula profile="math325" tex={"Y : I \\mapsto M_{n}(\\mathbb{R})"} /> is a matrix solution of <Formula profile="math325" tex={"y'(t) = A(t)y(t)"} /> if each of its column is a solution of <Formula profile="math325" tex={"y'(t) = A(t)y(t)"} />. In particular, a matrix solution whose columns are linearly independent is called a fundamental matrix of solution.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-3.1">
+<span slot="title">Proposition 3.1</span>
+
+<p>Let <Formula profile="math325" tex={"Y(t)"} /> be a matrix solution to <Formula profile="math325" tex={"y'(t) = A(t)y(t)"} />, then either <Formula profile="math325" tex={"\\det(Y(t)) = 0, \\forall t \\in I"} /> or <Formula profile="math325" tex={"\\det(Y(t)) \\neq 0, \\forall t \\in I"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First assume that <Formula profile="math325" tex={"t_0 \\in i"} /> such that <Formula profile="math325" tex={"\\det(Y(t_0)) = 0"} />, meaning that <Formula profile="math325" tex={"Y(t_0)"} /> is not invertible, and the columns of <Formula profile="math325" tex={"Y(t_0)"} /> are linearly independent, so we have a non-trivial linear combination <Formula profile="math325" tex={"c_1y_1(t_0) + \\cdots + c_ny_n(t_0) = 0"} /> where</p>
+
+<Formula profile="math325" display tex={"Y(t) = \n\\begin{pmatrix}\n\\vert & \\vert & & \\vert\\\\\ny_1(t) & y_2(t) & \\cdots & y_n(t) \\\\\n\\vert & \\vert & & \\vert\n\\end{pmatrix}."} />
+
+<p>Let <Formula profile="math325" tex={"\\vec c  = \\begin{pmatrix} c_1 \\\\ c_2 \\\\ \\vdots \\\\ c_n \\end{pmatrix} \\in \\mathbb{R}^n"} />, then <Formula profile="math325" tex={"Y(t_0) \\vec c = 0"} />, and we define <Formula profile="math325" tex={"y_1(t) \\equiv Y(t)\\vec c \\in \\mathcal{S}"} />. Note that <Formula profile="math325" tex={"y_1(t_0) = Y(t_0) \\vec c = 0"} />. Also <Formula profile="math325" tex={"y_2(t) \\equiv 0"} /> for all <Formula profile="math325" tex={"t \\in I"} /> also solves the IVP, <Formula profile="math325" tex={"y' = Ay"} />, <Formula profile="math325" tex={"y(t_0) = 0"} />. Then by the theorem of existence and uniqueness, <Formula profile="math325" tex={"y_1(t) = Y(t) \\vec c = y_2(t) = 0, \\forall t"} />. Thus <Formula profile="math325" tex={"\\forall t \\in I"} />, the columns of <Formula profile="math325" tex={"y(t)"} /> are linearly dependent, thus <Formula profile="math325" tex={"\\det(Y(t)) = 0"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-3.2">
+<span slot="title">Definition 3.2</span>
+
+<p>Given <Formula profile="math325" tex={"n"} /> vector functions <Formula profile="math325" tex={"y_i : I \\mapsto \\mathbb{R}^n"} />, we define their Wronskain by</p>
+
+<Formula profile="math325" display tex={"W(t) = W[y_1,y_2,\\cdots,y_n] = \\det\\begin{pmatrix}\n\\vert & \\vert & & \\vert \\\\\ny_1(t) & y_2(t) & \\cdots & y_n(t)\\\\\n\\vert & \\vert & & \\vert\n\\end{pmatrix}."} />
+
+</Statement>
+
+<p>From what we just saw, if <Formula profile="math325" tex={"y_1,\\cdots,y_n \\in S"} />, then either <Formula profile="math325" tex={"W(t) \\equiv 0, \\forall t \\in I"} /> or <Formula profile="math325" tex={"W(t) \\neq 0, \\forall t \\in I"} />.</p>
+
+<Statement kind="theorem" id="theorem-3.2">
+<span slot="title">Theorem 3.2</span>
+
+<p>(Liouville's Formula)<br/></p>
+
+<p>If <Formula profile="math325" tex={"Y(t)"} /> is a matrix solution to <Formula profile="math325" tex={"y' = Ay"} /> satisfying <Formula profile="math325" tex={"Y(t_0) = Y_0 \\in M_{n}(\\mathbb{R})"} />, then <Formula profile="math325" tex={"\\forall t \\in I"} />,</p>
+
+<Formula profile="math325" display tex={"\\det Y(t) = \\det(Y_0) \\cdot e^{\\int_{t_0}^t tr(A(s))ds}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Omitted for now.</p>
+
+</details>
+</Chapter>

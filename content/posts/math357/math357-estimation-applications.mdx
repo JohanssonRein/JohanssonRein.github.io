@@ -1,0 +1,344 @@
+---
+title: "MATH 357 · Point Estimation · Further Applications (41–47)"
+description: "Honors Statistics at McGill University · Point Estimation · Further Applications"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+slug: math357-estimation-applications
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="7" total="8" previous={{"title": "Point Estimation \u00b7 Likelihood and Moments", "href": "/posts/math357-estimation-methods/"}} next={{"title": "Likelihood Ratio Tests", "href": "/posts/math357-likelihood-tests/"}}>
+<p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>
+
+<div class="exercise-jumps" role="navigation" aria-label="Jump to exercise">Exercises <a href="#exercise-41">41</a> <a href="#exercise-42">42</a> <a href="#exercise-43">43</a> <a href="#exercise-44">44</a> <a href="#exercise-45">45</a> <a href="#exercise-46">46</a> <a href="#exercise-47">47</a></div>
+
+<Statement kind="exercise" id="exercise-41">
+<span slot="title">Exercise 41 | Sum or no?</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Bernoulli(p)"} />, then define</p>
+
+<Formula profile="math357" display tex={"h(p) = P\\left( \\sum_{i=1}^{n-1} X_i > X_n \\right),"} />
+
+<p>find the UMVUE of <Formula profile="math357" tex={"h(p)"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>First we define the estimator as the indicator function</p>
+
+<Formula profile="math357" display tex={"T(\\vec X) = \\chi\\left\\{ \\sum_{I=1}^{n} X_i > X_{n+1} \\right\\} = \\begin{cases} 1 & X_1+\\cdots+X_{n} > X_{n+1} \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>It is easy to show <Formula profile="math357" tex={"T(\\vec X)"} /> is unbiased, since</p>
+
+<Formula profile="math357" display tex={"\\E[T(\\vec X) = 1\\times P(T(\\vec X) = 1) +0\\times T(\\vec X) = 0) = h(p)."} />
+
+<p>Then from <strong>Q7</strong> we already showed that <Formula profile="math357" tex={"\\displaystyle{\\sum_{i=1}^{n} X_i}"} /> is a complete sufficient statistics of <Formula profile="math357" tex={"p"} />, then by Rao-Blackwell theorem, the UMVUE s given by</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\delta(\\vec X) &= \\E\\left[ h(p) \\Bigg| \\sum_{i=1}^n X_i = t \\right]\\\\\n&= P\\left( \\sum_{i=1}^n X_i > X_{n+1} \\bigg| \\sum_{i=1}^n X_i = t \\right)\\\\\n&= \\frac{P\\left(\\displaystyle{\\sum_{i=1}^n X_i > X_{n+1},\\sum_{i=1}^n X_i = t}\\right)}{P\\left(\\displaystyle{\\sum_{i=1}^n X_i = t}\\right)}\\\\\n&=\\frac{\\displaystyle{P\\left(\\displaystyle{\\sum_{i=1}^n X_i > X_{n+1},\\sum_{i=1}^n X_i = t}\\right)}}{\\displaystyle{\\binom{n}{t}p^t(1-p)^{n-t}}}\\end{aligned}"} />
+
+<p>We will now investigate the numerator, denote the numerator to be <Formula profile="math357" tex={"N"} /></p>
+
+<p>If <Formula profile="math357" tex={"t=0"} />, then <Formula profile="math357" tex={"N=0"} />;</p>
+
+<p>If <Formula profile="math357" tex={"t=1"} />, then</p>
+
+<Formula profile="math357" display tex={"N = \\binom{n}{1}p(1-p)^{n-1} \\times(1-p)"} />
+
+<p>If <Formula profile="math357" tex={"t \\geq 2"} />, then</p>
+
+<Formula profile="math357" display tex={"N = \\binom{n}{t} p^t(1-p)^{n-t} \\times (1-p) + \\binom{n}{t}p^t(1-p)^{n-t}\\times p"} />
+
+<p>So in all, we have</p>
+
+<Formula profile="math357" display tex={"\\delta(\\vec X) = \n\\begin{cases}\n0 & t=0\\\\\n\\\\\n\\displaystyle{\\frac{\\binom{n}{1}p(1-p)^{n-1} \\times(1-p)}{\\binom{n}{t}p^t(1-p)^{n-t}} = \\frac{\\binom{n}{1}}{\\binom{n}{t}}} & t=1\\\\\n\\\\\n\\displaystyle{\\frac{\\binom{n}{t} p^t(1-p)^{n-t} \\times (1-p) + \\binom{n}{t}p^t(1-p)^{n-t}\\times p}{\\binom{n}{t}p^t(1-p)^{n-t}}} = 1 & t\\geq 2\n\\end{cases}"} />
+
+<p>where <Formula profile="math357" tex={"\\displaystyle{t= \\sum_{i=1}^n X_i}"} />, and this is the UMVUE.</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-42">
+<span slot="title">Exercise 42 | I am not weak!</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform(0,\\theta)"} />, and the prior distribution for <Formula profile="math357" tex={"\\theta"} /> is given by</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta) = \\frac{\\alpha \\beta^\\alpha}{\\theta^{\\alpha+1}}, \\alpha,\\beta>0;\\theta>1"} />
+
+<p>Find the Bayes estimator of <Formula profile="math357" tex={"\\theta"} /> under the squared error loss.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>Recall that the posterior distribution takes the form</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta|x) = \\frac{p(x|\\theta)\\pi(\\theta)}{\\displaystyle{\\int_\\Theta p(x|\\theta)\\pi(\\theta)d\\theta}}"} />
+
+<p>where</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}p(x|\\theta)\\pi(\\theta) &= \\left(\\frac{1}{\\theta}\\right)^n \\cdot \\chi\\{ X_{(1)} >0\\} \\chi\\{ X_{(n)} <\\theta\\} \\cdot \\frac{\\alpha\\beta^\\alpha}{\\theta^{\\alpha+1}} \\cdot \\chi\\{ \\theta>1\\}\\\\\n&=\\theta^{-(n+\\alpha+1)} \\cdot \\alpha \\beta^\\alpha \\cdot \\chi\\{ \\theta > \\max\\{1, X_{(n)}\\}\\} \\cdot \\chi\\{ X_{(1)}>0\\}.\\end{aligned}"} />
+
+<p>So it follows that</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\int_{\\Theta} p(x|\\theta) \\pi(\\theta)d\\theta &= \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha+1)} \\alpha \\beta^\\alpha \\chi\\{ X_{(1)} >0\\}d\\theta \\hspace{0.2cm} \\text{where $T(\\vec X) = \\max\\{ 1, X_{(n)}\\}$}\\\\\n&= \\chi\\{ X_{(1)}>0\\} \\alpha\\beta^\\alpha \\left[ -\\frac{1}{n+\\alpha} \\theta^{-(n+\\alpha)} \\right]\\Bigg\\vert_{\\theta = T(\\vec X)}^{\\infty}\\\\\n&= \\chi\\{ X_{(1)} >0\\} \\alpha\\beta^\\alpha \\left[ \\frac{1}{n+\\alpha} (T(\\vec X))^{-(n+\\alpha)} \\right]\\end{aligned}"} />
+
+<p>so now the posterior distribution is the ratio of what we get, and we can simplify to</p>
+
+<Formula profile="math357" display tex={"\\pi(\\theta|x) = (n+\\alpha) \\cdot\\left( \\frac{1}{\\theta}\\right)^{n+\\alpha+1} \\cdot [T(\\vec X)]^{-(n+\\alpha)}; \\theta>T(\\vec X)."} />
+
+<p>Now, under the squared error loss, the Bayes estimator of <Formula profile="math357" tex={"\\theta"} /> is given by the expected value of the posterior distribution, hence</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\hat\\theta_{\\text{Bayes}} = \\E[\\pi(\\theta|x)] &= \\int_{T(\\vec X)}^\\infty \\theta \\cdot (n+\\alpha)\\cdot \\theta^{-(n+\\alpha+1)} \\cdot [T(\\vec X)]^{-(n+\\alpha)} d\\theta\\\\\n&= (n+\\alpha) \\cdot [T(\\vec X)]^{-(n+\\alpha)} \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha)} d\\theta\\\\\n&= \\frac{n+\\alpha}{-(n+\\alpha)+1} [T(\\vec X)]^{-(n+\\alpha)} [ \\theta^{-(n+\\alpha)+1}]\\Bigg\\vert_{\\theta = T(\\vec X)}^\\infty\\\\\n&= \\frac{n+\\alpha}{n+\\alpha-1}T(\\vec X).\\end{aligned}"} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-43">
+<span slot="title">Exercise 43 | Interchanging Normal!</span>
+
+<p>Consider the random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim N(\\mu,\\sigma^2)"} />. In each of the following cases, find the CRLB as well as the UMVUE for the parameter of interest. Compute the variance of the UMVUE.</p>
+
+<p>(i) Suppose now we have <Formula profile="math357" tex={"\\sigma^2=1"} />, our parameter of interest is <Formula profile="math357" tex={"\\tau(\\mu) = \\mu^2"} />.</p>
+
+<p>(ii) Suppose now we have <Formula profile="math357" tex={"\\mu=0"} />, our parameter of interest is <Formula profile="math357" tex={"\\tau(\\sigma) = \\sigma,\\sigma>1"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>First, we find the Fisher imformation <Formula profile="math357" tex={"\\mathcal{I}_1(\\mu)"} />. Note that the log-based pdf is</p>
+
+<Formula profile="math357" display tex={"\\log f(x,\\mu) = \\log \\frac{1}{\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2}} = \\log \\frac{1}{\\sqrt{2\\pi}} - \\frac{(x-\\mu)^2}{2}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\log f(x,\\mu)}{\\pl \\mu^2} = -1"} />
+
+<p>so using the property of Fisher information as well as Bartlett's identity, we claim that</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}_n(\\mu) = n \\mathcal{I}_1(\\mu) = -n \\E\\left\\{\\frac{\\pl^2 \\log f(x,\\mu)}{\\pl \\mu^2} \\right\\} = n."} />
+
+<p>Now, we have <Formula profile="math357" tex={"[\\tau'(\\mu)]^2 = 4\\mu^2"} />, so the CRLB is given by</p>
+
+<Formula profile="math357" display tex={"CRLB = \\frac{4\\mu^2}{n}."} />
+
+<p>We know that the sufficient statistic of <Formula profile="math357" tex={"\\mu"} /> is given by the sample mean, <Formula profile="math357" tex={"\\displaystyle{\\frac{1}{n}\\sum_{i=1}^n X_i = \\overline{X}_n}"} />, and thus under transformations, the sufficient statistic of <Formula profile="math357" tex={"\\mu^2"} /> is just <Formula profile="math357" tex={"T(\\vec X) = \\displaystyle{\\left(\\frac{1}{n}\\sum_{i=1}^n X_i\\right)^2} = \\overline{X}_n^2"} />. Also we know that <Formula profile="math357" tex={"T(\\vec X)"} /> is complete under the exponential family, so we would like to apply Lehmann-Scheffé theorem and aim to find an unbiased estimator which is a function of <Formula profile="math357" tex={"T(\\vec X)"} />. Note that it is easy to verify that <Formula profile="math357" tex={"\\overline{X}_n \\sim \\displaystyle{N\\left(\\mu,\\frac{1}{n} \\right)}"} />, and hence</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}\\E T(\\vec X) = \\E\\overline{X}_n^2 = Var(\\overline{X}_n) + (\\E\\overline{X}_n)^2 = \\frac{1}{n}+\\mu^2.\\end{aligned}"} />
+
+<p>So an obvious choice of the unbiased estimator of <Formula profile="math357" tex={"\\theta"} /> would be <Formula profile="math357" tex={"U(\\vec X) = \\overline{X}_n^2 - 1/n"} />. Then by Lehmann-Scheffé theorem, <Formula profile="math357" tex={"U(\\vec X)"} /> is the UMVUE of <Formula profile="math357" tex={"\\tau(\\mu) = \\mu^2"} />, since <Formula profile="math357" tex={"\\overline{X}_n^2"} /> is a complete sufficient statistic of <Formula profile="math357" tex={"\\mu^2"} />. To compute <Formula profile="math357" tex={"Var(\\overline{X}_n^2)"} />, we will use the relation between normal and chi-squared distribution. Observe that</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var\\left( \\overline{X}_n^2 \\right) &= Var\\left( \\frac{1}{n} \\left( \\frac{\\overline{X}_n - \\mu}{\\sqrt{\\frac{1}{n}}} \\right)^2 - 2\\mu \\overline{X}_n - \\mu^2 \\right)\\\\\n&= \\frac{1}{n^2}Var(\\chi_1^2) +4\\mu^2 Var(\\overline{X}_n) \\\\\n&= \\frac{2}{n^2} + \\frac{4\\mu^2}{n}.\\end{aligned}"} />
+
+<p>(ii)</p>
+
+<p>Here, the log-pdf takes the form</p>
+
+<Formula profile="math357" display tex={"\\log f(x,\\sigma) = \\log \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{x^2}{2\\sigma}} = \\log\\frac{1}{\\sqrt{2\\pi}} - \\log\\sigma - \\frac{x^2}{2\\sigma}."} />
+
+<p>So the second partial derivative is given by</p>
+
+<Formula profile="math357" display tex={"\\frac{\\pl^2 \\log f(x,\\sigma)}{\\pl \\sigma^2} = \\frac{1}{\\sigma^2}-\\frac{x^2}{\\sigma^3}"} />
+
+<p>Hence the Fisher information is given by</p>
+
+<Formula profile="math357" display tex={"\\mathcal{I}_1(\\sigma) = -\\E\\left[ \\frac{1}{\\sigma^2} - \\frac{X^2}{\\sigma^3} \\right] =- \\frac{1}{\\sigma^2} +\\frac{1}{\\sigma^3} (Var(X) + [\\E X]^2 ) = \\frac{1}{\\sigma} - \\frac{1}{\\sigma^2}, \\sigma>1."} />
+
+<p>Given that <Formula profile="math357" tex={"[\\tau(\\sigma)]' = 1"} />, we have the CRLB given by</p>
+
+<Formula profile="math357" display tex={"CRLB = \\frac{1}{n\\left( \\frac{1}{\\sigma^2} - \\frac{1}{\\sigma^2}\\right)}."} />
+
+<p>Also in this family the sufficient statistic of <Formula profile="math357" tex={"\\sigma^2"} /> is given by <Formula profile="math357" tex={"S_n^2"} />, then the sufficient statistic of <Formula profile="math357" tex={"\\sigma"} /> is just <Formula profile="math357" tex={"T(\\vec X) = \\sqrt{S_n^2}"} />. Since it is also complete under the exponential family, so we would like to use Lehmann-Scheffé and design an unbiased estimator based on <Formula profile="math357" tex={"T(\\vec X)"} />. We use the fact that</p>
+
+<Formula profile="math357" display tex={"\\frac{(n-1)S_n^2}{\\sigma^2} \\sim \\chi_{n-1}^2, \\sqrt{\\chi_n^2} \\sim \\chi_{n}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[ \\sqrt{\\frac{(n-1)S_n^2}{\\sigma^2}}  \\right] = \\E\\chi_{n-1} = \\sqrt{2}\\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})}"} />
+
+<p>Which means we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[\\sqrt{S_n^2}\\right] = \\frac{\\sqrt{2}}{\\sqrt{n-1}} \\cdot \\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})} \\cdot\\sigma,"} />
+
+<p>so an obvious unbiased estimator would be</p>
+
+<Formula profile="math357" display tex={"U(\\vec X) = \\frac{\\sqrt{n-1}}{\\sqrt{2}}\\cdot\\frac{\\Gamma(\\frac{n-1}{2})}{\\Gamma(\\frac{n}{2})}\\cdot \\sqrt{S_n^2}"} />
+
+<p>Then by Lehmann-Scheffé, <Formula profile="math357" tex={"U(\\vec X)"} /> is indeed the UMVUE of <Formula profile="math357" tex={"\\sigma"} />. Now to find the variance, note that we have</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}Var\\left(\\sqrt{S_n^2} \\right) &= \\E[S_n^2] - \\left[\\E\\left( \\sqrt{S_n^2} \\right)\\right]^2\\\\\n&=\\sigma^2 - \\left[\\frac{\\sqrt{2}}{\\sqrt{n-1}} \\cdot \\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})} \\cdot\\sigma \\right]^2\\end{aligned}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="math357" display tex={"Var(U(\\vec X)) = \\left[  \\frac{\\sqrt{n-1}}{\\sqrt{2}}\\cdot\\frac{\\Gamma(\\frac{n-1}{2})}{\\Gamma(\\frac{n}{2})}\\right]^2 \\cdot \\left\\{ \\sigma^2 - \\left[\\frac{\\sqrt{2}}{\\sqrt{n-1}} \\cdot \\frac{\\Gamma(\\frac{n}{2})}{\\Gamma(\\frac{n-1}{2})} \\cdot\\sigma \\right]^2 \\right\\}."} />
+
+</details>
+
+<Statement kind="exercise" id="exercise-44">
+<span slot="title">Exercise 44 | Transforming an Exponential!</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Exponential(\\theta)"} /> with <Formula profile="math357" tex={"\\E X_i = \\theta"} />. That is, the pdf is <Formula profile="math357" tex={"\\displaystyle{f_X(x) = \\frac{1}{\\theta}e^{-x/\\theta}}"} />.</p>
+
+<p>(i) Find the distribution of the MLE of <Formula profile="math357" tex={"\\theta"} />.</p>
+
+<p>(ii) Assume <Formula profile="math357" tex={"n=8"} />, denote <Formula profile="math357" tex={"\\hat\\theta"} /> as the MLE of <Formula profile="math357" tex={"\\theta"} />, find <Formula profile="math357" tex={"P(\\hat\\theta>2\\theta)"} />.</p>
+
+<p>(iii) Let <Formula profile="math357" tex={"\\hat{F}(x,\\theta)"} /> be the MLE of <Formula profile="math357" tex={"P(X_1 \\leq x)"} /> for given <Formula profile="math357" tex={"x"} />, find an approximate expression for <Formula profile="math357" tex={"Var[\\hat{F}(x,\\theta)]"} />.</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+<Statement kind="exercise" id="exercise-45">
+<span slot="title">Exercise 45 | Uniform but not Ordinary!</span>
+
+<p>Suppose we have a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim Uniform(0,\\theta)"} /> where <Formula profile="math357" tex={"\\theta>0"} />.</p>
+
+<p>(i) If we are interested in testing <Formula profile="math357" tex={"\\tau(\\theta) =\\theta"} />, what is a sufficient statistic?</p>
+
+<p>(ii) Suggest an unbiased estimator of <Formula profile="math357" tex={"\\theta"} />, and hence find the UMVUE of <Formula profile="math357" tex={"\\theta"} />. Furthermore, find the UMVUE of <Formula profile="math357" tex={"\\theta^r"} /> for any positive integer <Formula profile="math357" tex={"r<n"} />.</p>
+
+<p>(iii) Find the variance of the UMVUE of <Formula profile="math357" tex={"\\theta"} />. It turns out that the CRLB in this case is <Formula profile="math357" tex={"\\displaystyle{\\frac{\\theta^2}{n}}"} />. What do you see, and why?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p>It is not hard to derive the joint pdf as <Formula profile="math357" tex={"f(\\vec x,\\theta) = \\left(\\frac{1}{\\theta}\\right)^n \\cdot \\chi\\{ X_{(1)} >0 \\} \\cdot \\chi\\{ X_{(n)} < \\theta\\}"} />. So by the factorization theorem, a sufficient statistic is given by <Formula profile="math357" tex={"T(\\vec X) = X_{(n)}"} />.</p>
+
+<p>(ii)</p>
+
+<p>We suggest the unbiased estimator based on the sufficient statistics: We can find the cdf of <Formula profile="math357" tex={"X_{(n)}"} />:</p>
+
+<Formula profile="math357" display tex={"F_{X_{(n)}}(x) = P(X_{(n)} \\leq x) = \\Big[ P(X_i \\leq x) \\Big]^n = \\left[ \\int_0^x \\frac{1}{\\theta} dx \\right]^n = \\frac{x^n}{\\theta^n}."} />
+
+<p>Differentiating will yield <Formula profile="math357" tex={"f_{X_{(n)}}(x)"} />:</p>
+
+<Formula profile="math357" display tex={"f_{X_{(n)}}(x) = \\frac{d}{dx} \\frac{x^n}{\\theta^n} = \\frac{nx^{n-1}}{\\theta^n}."} />
+
+<p>Now we have</p>
+
+<Formula profile="math357" display tex={"\\E[X_{(n)}] = \\int_0^\\theta x \\frac{n x^{n-1}}{\\theta^n} dx = \\frac{n}{\\theta^n}\\int_0^\\theta x^ndx = \\frac{n}{\\theta^n} \\cdot\\frac{1}{n+1}x^{n+1}\\Bigg|_0^\\theta = \\frac{n}{n+1}\\theta."} />
+
+<p>Hence an obvious choice of unbiased estimator would be <Formula profile="math357" tex={"U(\\vec X) = \\frac{n+1}{n} X_{(n)}"} />. Also since <Formula profile="math357" tex={"X_{(n)}"} /> is a complete sufficient statistic, by Lehmann-Scheffé we know that <Formula profile="math357" tex={"U(\\vec X)"} /> is indeed the UMVUE.</p>
+
+<p>Now, we investigate the second moment:</p>
+
+<Formula profile="math357" display tex={"\\E[X_{(n)}^2] = \\int_0^\\theta x^2 \\frac{n x^{n-1}}{\\theta^n} dx = \\frac{n}{\\theta^n}\\int_0^\\theta x^{n+1}dx = \\frac{n}{\\theta^n}\\cdot \\frac{1}{n+2}x^{n+2}\\Bigg|_0^\\theta = \\frac{n}{n+2}\\theta^2."} />
+
+<p>Hence an obvious choice of unbiased estimator would be <Formula profile="math357" tex={"U_2(\\vec X) = \\frac{n+2}{n}X_{(n)}^2"} />, and again by Lehmann-Scheffé theorem, it is the UMVUE. We could generalize this idea, and we investigate the <Formula profile="math357" tex={"r"} />th moment:</p>
+
+<Formula profile="math357" display tex={"\\E[X_{(n)}^r] = \\int_0^\\theta x^r \\frac{nx^{n-1}}{\\theta^n}dx = \\frac{n}{\\theta} \\int_0^\\theta x^{n+r-1}dx = \\frac{n}{n+r}\\theta^r."} />
+
+<p>So again, we conclude the UMVUE of <Formula profile="math357" tex={"\\theta^r"} /> is <Formula profile="math357" tex={"\\frac{n+r}{n}X_{(n)}^r"} />.</p>
+
+<p>(iii)</p>
+
+<p>The variance of <Formula profile="math357" tex={"U(\\vec X)"} /> is given by</p>
+
+<Formula profile="math357" display tex={"Var(U(\\vec X)) = \\E U^2(\\vec X) - [\\E U(\\vec X)]^2 = \\frac{n}{n+2}\\theta^2 - \\left(\\frac{n}{n+1} \\right)^2\\theta^2."} />
+
+<p>The variance is smaller than CRLB, this is because the uniform family does not satisfy the regularity conditions! (The support does depend on <Formula profile="math357" tex={"\\theta"} />).</p>
+
+</details>
+
+<Statement kind="exercise" id="exercise-46">
+<span slot="title">Exercise 46 | Adding them makes perfect!</span>
+
+<p>Consider a random sample of geometric distribution, that is, <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim p(1-p)^{x-1}"} />, <Formula profile="math357" tex={"0<p<1"} />, <Formula profile="math357" tex={"x = 1,2,\\cdots"} />.</p>
+
+<p>(i) Find the method of moment estimator of <Formula profile="math357" tex={"p"} />.</p>
+
+<p>(ii) What is <Formula profile="math357" tex={"\\displaystyle{\\E\\left[\\frac{1}{\\overline{X}_n} \\right]}"} />?</p>
+
+<p>(iii) What is the UMVUE of <Formula profile="math357" tex={"p"} />?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span></summary>
+
+<p>(i)</p>
+
+<p><em>In fact we know that <Formula profile="math357" tex={"\\E X= \\frac{1}{p}"} /> from the table, but what if Khalili asks you to prove it? I will do the derivations.</em></p>
+
+<p>By definition, we have</p>
+
+<Formula profile="math357" display tex={"\\E X = \\sum_{X=1}^\\infty X p(1-p)^{X-1} = p \\Big( 1+2(1-p)+3(1-p)^2+\\cdots\\Big)"} />
+
+<Formula profile="math357" display tex={"(1-p)\\E X = p\\Big( (1-p) +2(1-p)^2+3(1-p)^3+\\cdots\\Big)"} />
+
+<p>Hence</p>
+
+<Formula profile="math357" display tex={"p\\E X = p \\Big( 1+(1-p)+(1-p)^2+\\cdots \\Big) = p \\frac{1}{1-(1-p)} = 1."} />
+
+<p>which means <Formula profile="math357" tex={"\\E X = \\frac{1}{p}"} />, and so we match <Formula profile="math357" tex={"\\displaystyle{\\overline{X}_n = \\frac{1}{p}}"} />, and we see that <Formula profile="math357" tex={"\\hat{p} = 1/\\overline{X}_n."} /></p>
+
+<p>(ii) <strong>Skip this, Khalili is so wrong on this</strong></p>
+
+<p>It is not hard to see that I am wrong, the sum should be negative binomial! By definition we have</p>
+
+<Formula profile="math357" display tex={"\\E\\left[ \\frac{1}{\\overline{X}_n} \\right] = \\sum_{x=1}^\\infty \\frac{1}{x} \\cdot p(1-p)^{x-1} = p \\sum_{x=0}^\\infty \\frac{(1-p)^x}{x+1}."} />
+
+<p>In fact, it is a well known Taylor series, and it is easy to see that</p>
+
+<Formula profile="math357" display tex={"p \\sum_{x=0}^\\infty \\frac{(1-p)^x}{x+1} = \\frac{p\\ln p}{p-1}."} />
+
+<p><strong>What are you doing Khalili? You are the one who designed this problem.</strong></p>
+
+<p>(iii)</p>
+
+<p>First, define the estimator <Formula profile="math357" tex={"T(\\vec X) = \\begin{cases} 1 & X=1 \\\\ 0 & \\text{otherwise} \\end{cases}"} />, and it is easy to see that <Formula profile="math357" tex={"T(\\vec X)"} /> is unbiased, since</p>
+
+<Formula profile="math357" display tex={"\\E[T(\\vec X)] = 1\\times P(X=1)+0 = p(1-p)^0 = p."} />
+
+<p>Also it is easy to see that a complete sufficient statistic takes the form <Formula profile="math357" tex={"\\sum_{i=1}^n X_i"} />, so we apply Rao-Blackwell theorem, the UMVUE <Formula profile="math357" tex={"U(\\vec X)"} /> of <Formula profile="math357" tex={"p"} /> takes the form</p>
+
+<Formula profile="math357" display tex={"\\begin{aligned}U(\\vec X) = \\E\\Big\\{ T(X) \\Big| \\sum_{i=1}^n X_i = t \\Big\\} &= P\\Big\\{ X_1 = 1 \\Big| \\sum_{i=1}^n X_i = t \\Big\\}\\\\\n&=\\frac{\\displaystyle{P\\Bigg\\{ X_1=1,\\sum_{i=1}^n X_i = t \\Bigg\\}}}{\\displaystyle{P\\Bigg\\{ \\sum_{i=1}^n X_i = t \\Bigg\\}}}\\\\\n&= \\frac{\\displaystyle{\\binom{t-2}{n-2}}}{\\displaystyle{\\binom{t-1}{n-1}}} = \\frac{n-1}{t-1},\\end{aligned}"} />
+
+<p>where <Formula profile="math357" tex={"t = \\sum_{i=1}^n X_i"} /> is the sufficient statistic. We can do that, because <Formula profile="math357" tex={"X_1 | \\sum X_i \\sim Uniform(1,2,\\cdots,n)"} />.</p>
+
+<aside>
+
+<p><strong>Remark: (A part specifically designed for Suelynn and Henry since they do not find the deviation to be trivial).</strong></p>
+
+<p>How do we get the quantity <Formula profile="math357" tex={"\\binom{t-1}{n-1}"} /> and the other one? Well if we look at the denominator first, it means, if we randomly assign numbers to each <Formula profile="math357" tex={"X_i"} />, what is the probability that their sum is <Formula profile="math357" tex={"t"} />? The same idea applies for the numerator, so we see that we can cancel out the denominator of the probability, hence we only work with the number of cases such that <Formula profile="math357" tex={"\\sum_{i=1}^n X_i = t"} />. Also each <Formula profile="math357" tex={"X_i"} /> is at least one, so we look the following diagram, suppose we have <Formula profile="math357" tex={"t"} /> balls, and we use bars to separate them into <Formula profile="math357" tex={"n"} /> pieces, like the description <Formula profile="math357" tex={"\\sum_{i=1}^n X_i = t"} />. (The diagram below shows a case when <Formula profile="math357" tex={"t=12,n=4"} />.</p>
+
+<Formula profile="math357" display tex={"\\bigcirc  \\bigcirc \\bigcirc \\Bigg| \\bigcirc \\bigcirc\\Bigg| \\bigcirc \\bigcirc \\bigcirc \\bigcirc\\bigcirc\\Bigg|\\bigcirc\\bigcirc"} />
+
+<p>Since each separation must be at least <Formula profile="math357" tex={"1"} />, so our bar can only be placed on the <Formula profile="math357" tex={"11"} /> gaps in the middle. Also in order to create <Formula profile="math357" tex={"4"} /> parts, we only need <Formula profile="math357" tex={"3"} /> bars. So in general it simplified to the case where we place <Formula profile="math357" tex={"n-1"} /> bars on <Formula profile="math357" tex={"t-1"} /> positions, that's why we have <Formula profile="math357" tex={"\\binom{t-1}{n-1}"} />. Then you can do the same for the numerator, where specify one piece must be <Formula profile="math357" tex={"1"} /> (<Formula profile="math357" tex={"\\sum_{i=1}^n X_i = t, X_1=1"} />), so it means we have one fixed choice, and we reduce it to <Formula profile="math357" tex={"t-1"} /> balls and <Formula profile="math357" tex={"n-1"} /> bars, and the same idea applies.</p>
+
+<p>Also here, we are saying <Formula profile="math357" tex={"X_i\\geq 1"} /> for all <Formula profile="math357" tex={"i"} />, what if I remove this restriction? What if exactly <Formula profile="math357" tex={"k"} /> of those pieces must be non-zero? In fact, this is your Q1 on MATH <Formula profile="math357" tex={"356"} /> final exam.</p>
+
+</aside>
+
+</details>
+
+<Statement kind="exercise" id="exercise-47">
+<span slot="title">Exercise 47 | I am mean, but in a different way...</span>
+
+<p>Consider a random sample <Formula profile="math357" tex={"X_1,\\cdots,X_n \\sim f(x,\\theta)"} /> where</p>
+
+<Formula profile="math357" display tex={"f(x,\\theta) = \\left( \\frac{1}{\\theta} \\right) r y^{r-1} e^{-y^r/\\theta}, \\theta>0, y>0"} />
+
+<p>for some <strong>known</strong> positive constant <Formula profile="math357" tex={"r"} />.</p>
+
+<p>(i) Derive a sufficient statistic of <Formula profile="math357" tex={"\\theta"} />;</p>
+
+<p>(ii) Is the MLE of <Formula profile="math357" tex={"\\theta"} /> indeed the UMVUE?</p>
+
+</Statement>
+
+<p><em>Practice question · No solution supplied.</em></p>
+
+</Chapter>

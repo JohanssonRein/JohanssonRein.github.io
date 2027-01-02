@@ -1,0 +1,133 @@
+---
+title: "1.1 Preliminaries"
+description: "Probability Theory I · Basics of Measure Theory · 1.1 Preliminaries"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-1-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Basics of Measure Theory" slug="measure-theory" total="10" index="1" next={{"title": "1.2 σ-algebras", "href": "/posts/probability-1-02/"}}>
+<p>We assume <Formula tex={"E"} /> is a state space (which is, a non-empty set), let <Formula tex={"\\{ A_i \\}_{i \\in \\mathcal{I}}"} /> be a collection of subsets in <Formula tex={"E"} />, then the <strong>intersection</strong> and <strong>union</strong> of those sets are defined as</p>
+
+<Formula display tex={"\\bigcup_{i \\in \\mathcal{I}} A_i := \\{ x \\in E, \\exists i: x \\in A_i \\}; \\quad \\bigcap_{i\\in\\mathcal{I}} A_i := \\{ x \\in E, \\forall A_i: x\\in A_i\\}."} />
+
+<p>The union can be understood as "<em>there exists</em>", and the intersection can be understood as "<em>for all</em>". The <strong>complement</strong> of <Formula tex={"A"} />, denote as <Formula tex={"A^C"} />, is defined by <Formula tex={"A^C := E \\setminus A"} />. The DeMorgan's law on sets states that if we have a collection of sets <Formula tex={"A_i \\in \\mathcal{C}"} />, then</p>
+
+<Formula display tex={"\\left( \\bigcup_{A \\in \\mathcal{C}} A \\right)^C = \\bigcap_{A \\in \\mathcal{C}} A^C; \\quad \\left( \\bigcap_{A \\in \\mathcal{C}} A \\right)^C = \\bigcup_{A \\in \\mathcal{C}} A^C."} />
+
+<Statement kind="definition" id="definition-1.1">
+<span slot="title">Definition 1.1</span>
+
+<p>Given a sequence <Formula tex={"\\{ x_n \\}_{n \\in \\mathbb{N}} \\subset \\mathbb{R}"} />, the <strong>limsup</strong> and <strong>liminf</strong> of that sequence are defiend by</p>
+
+<Formula display tex={"\\limsup_n x_n := \\lim_{n\\to\\infty} \\sup_{k \\geq n} x_k ; \\quad \\liminf_n x_n = \\lim_{n\\to\\infty} \\inf_{k\\geq n} x_k"} />
+
+<p>where both quantities take values in the extended real line <Formula tex={"\\overline{\\mathbb{R}}:=\\mathbb{R} \\cup \\{ -\\infty,\\infty\\}"} />.</p>
+
+</Statement>
+
+<p>Note that <Formula tex={"\\sup_{k\\geq n} x_k"} /> is decreasing as a function of <Formula tex={"n"} />, hence limsup can also be written as</p>
+
+<Formula display tex={"\\limsup_n x_n = \\inf_n \\sup_{k\\geq n} x_k."} />
+
+<p>Similarly for liminf, since <Formula tex={"\\inf_{k\\geq n} x_k"} /> is increasing as a function of <Formula tex={"n"} />, we then have</p>
+
+<Formula display tex={"\\liminf_n x_n = \\sup_n \\inf_{k\\geq n} x_k."} />
+
+<p>The limit of <Formula tex={"\\lim_n x_n"} /> exists if and only if</p>
+
+<Formula display tex={"\\limsup_n x_n = \\liminf_n x_n = \\lim_n x_n"} />
+
+<p>and is finite. The definition of limsup and liminf can be extended to sets:</p>
+
+<Statement kind="definition" id="definition-1.2">
+<span slot="title">Definition 1.2</span>
+
+<p>Let <Formula tex={"\\{A_n\\}_{n\\in\\mathbb{N}} \\subset E"} /> be a sequence of sets, then the limsup and liminf of that sequence are defined by</p>
+
+<Formula display tex={"\\limsup_n A_n = \\bigcap_n \\bigcup_{k\\geq n} A_k; \\quad \\liminf_n A_n = \\bigcup_n \\bigcap_{k\\geq n} A_k."} />
+
+</Statement>
+
+<p>We can interpret them as follow:</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"x \\in \\limsup_n A_n"} /> if and only if <Formula tex={"\\forall n \\in \\mathbb{N}"} />, <Formula tex={"\\exists k \\geq n"} />, such that <Formula tex={"x \\in A_k"} />. We say <Formula tex={"x\\in A_k"} /> <em>infinitely often</em>, commonly denote as <Formula tex={"\\{ x \\in A_k \\text{ i.o.}\\}"} />;</p>
+
+</li>
+
+<li>
+
+<p><Formula tex={"x\\in \\liminf_n A_n"} /> if and only if there <Formula tex={"\\exists n \\in \\mathbb{N}"} />, such that <Formula tex={"x \\in A_k"} /> for all <Formula tex={"k \\geq n"} />. We say <Formula tex={"x \\in A_k"} /> <em>eventually</em>.</p>
+
+</li>
+</ul>
+
+<p>Similarly, <Formula tex={"\\lim_n A_n"} /> exists if and only if</p>
+
+<Formula display tex={"\\limsup_n A_n = \\liminf_n A_n = \\lim_n A_n."} />
+
+<Statement kind="example" id="example-1.1">
+<span slot="title">Example 1.1</span>
+
+<p>Let <Formula tex={"\\{A_n\\}"} /> be defined as</p>
+
+<Formula display tex={"A_n = \\begin{cases} [0,1]\\cup\\{2\\} & \\text{ if $n=2^m$ for some $m\\in\\mathbb{N}$}\\\\\n[0,1] & \\text{otherwise}\n\\end{cases}."} />
+
+<p>Then for any <Formula tex={"N\\in\\mathbb{N}"} />, we can always find some <Formula tex={"m"} /> such that there exists <Formula tex={"n=2^m"} /> for <Formula tex={"n\\geq N"} />, we hence claim that the limsup of <Formula tex={"\\{A_n\\}"} /> is <Formula tex={"[0,1]\\cup\\{2\\}"} />, i.e., the occurrence of <Formula tex={"[0,1]\\cup\\{2\\}"} /> happens infinitely often. On the other hand, we claim the liminf is <Formula tex={"[0,1]"} />, since we cannot guarantee an <Formula tex={"N \\in \\mathbb{N}"} /> such that <Formula tex={"2 \\in A_n"} /> for all <Formula tex={"n\\geq N"} /> (the appearance of <Formula tex={"\\{2\\}"} /> gets more and more sparse as <Formula tex={"n"} /> grows). But there exists <Formula tex={"N_0"} />, such that <Formula tex={"[0,1] \\subset A_n"} /> for all <Formula tex={"n \\geq N_0"} /> (this happens eventually).</p>
+
+</Statement>
+
+<p>By using DeMorgan's law, we have</p>
+
+<Formula display tex={"\\begin{aligned}\\left( \\limsup_n A_n \\right)^C = \\left( \\bigcap_n \\bigcup_{k\\geq n} A_k \\right)^C=\\bigcup_n \\left( \\bigcup_{k\\geq n} A_k \\right)^C=\\bigcup_n \\bigcap_{k\\geq n} A_k^C := \\liminf_n A_n^C,\\end{aligned}"} />
+
+<p>and, we can play around with other notations.</p>
+
+<Statement kind="proposition" id="proposition-1.1">
+<span slot="title">Proposition 1.1</span>
+
+<p><Formula tex={"x \\in \\limsup_n A_n"} /> if and only if <Formula tex={"\\limsup_n \\mathbb{1}\\{x \\in A_n\\} = 1"} />; and <Formula tex={"x \\in \\liminf_n A_n"} /> if and only if <Formula tex={"\\liminf_n \\mathbb{1}\\{x \\in A_n \\}=1"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We first assume <Formula tex={"x \\in \\limsup_n A_n"} />, which means <Formula tex={"\\forall n"} />, <Formula tex={"x \\in \\bigcup_{k \\geq n} A_k"} />. Hence we may construct a subsequence <Formula tex={"\\{ A_{n_k} \\}_{k=1}^\\infty"} /> where <Formula tex={"n_k \\in \\mathbb{N}"} /> such that <Formula tex={"x \\in A_{n_k}, \\forall k"} />, which implies <Formula tex={"\\limsup_n \\mathbb{1}\\{x \\in A_n \\}=1"} />. The other direction follows by reversing the steps. The proof for liminf follows the same procedure.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.2">
+<span slot="title">Proposition 1.2</span>
+
+<p>We say a sequence <Formula tex={"\\{ A_n\\}_{n\\in\\mathbb{N}}"} /> is <strong>monotonically increasing</strong> if <Formula tex={"A_1 \\subset A_2 \\subset \\cdots"} />, in this case <Formula tex={"\\lim_{n} A_n"} /> exists and</p>
+
+<Formula display tex={"\\lim_n A_n = \\bigcup_n A_n."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We have that</p>
+
+<Formula display tex={"\\limsup_n A_n = \\bigcap_{n\\geq 1}\\bigcup_{k \\geq n} A_k = \\bigcap_{n\\geq 1} \\bigcup_{k\\geq 1} A_k = \\bigcup_n A_n,"} />
+
+<p>since <Formula tex={"\\{ A_n\\}"} /> is increasing. Also,</p>
+
+<Formula display tex={"\\liminf_n A_n = \\bigcup_{n\\geq 1} \\bigcap_{k\\geq n} A_k = \\bigcup_{n\\geq 1} A_n,"} />
+
+<p>since <Formula tex={"\\{ A_n\\}"} /> is increasing.</p>
+
+</details>
+
+<p>In fact by using DeMorgan's law <Formula tex={"\\bigcup A_n^C = \\big(\\bigcap A_n\\big)^C"} />, where <Formula tex={"\\{ A_n\\}"} /> is monotonically increasing, we may further conclude that if <Formula tex={"\\{ A_n\\}_{n=1}^\\infty"} /> is <strong>monotonically decreasing</strong> (meaning <Formula tex={"A_1 \\supset A_2 \\supset \\cdots"} />), then <Formula tex={"\\lim_n A_n"} /> exists and <Formula tex={"\\lim_n A_n = \\bigcap_n A_n"} />.</p>
+</Chapter>

@@ -1,0 +1,120 @@
+---
+title: "3.4 Non-Diagonalizable Matrices"
+description: "MATH 325 · Systems of Linear ODEs"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+slug: math325-3-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-3" title="Systems of Linear ODEs" slug="math325" index="4" total="5" previous={{"title": "3.3 Constant Coefficient Homogeneous Linear Systems", "href": "/posts/math325-3-03/"}} next={{"title": "3.5 Exponential of Matrices", "href": "/posts/math325-3-05/"}}>
+<p>In the case of non-diagonalizable matrices, we do not have enough eigenvalues, in this chapter we will introduce the concepts of generalized eigenvectors as well as matrix exponentials to solve this kind of problem.<br/></p>
+
+<Statement kind="definition" id="definition-3.6">
+<span slot="title">Definition 3.6</span>
+
+<p>Let <Formula profile="math325" tex={"A\\in M_n(\\mathbb{R})"} /> and <Formula profile="math325" tex={"p(\\lambda)"} /> be its characteristic polynomial. Also we let <Formula profile="math325" tex={"p(\\lambda_0)=0"} />, i.e <Formula profile="math325" tex={"\\lambda_0"} /> is an eigenvalue. The algebraic multiplicity of <Formula profile="math325" tex={"\\lambda_0"} /> is defined to be the largest integer <Formula profile="math325" tex={"m"} /> such that <Formula profile="math325" tex={"(\\lambda-\\lambda_0)^m"} /> divides <Formula profile="math325" tex={"p(\\lambda)"} />. The geometric multiplicity of <Formula profile="math325" tex={"\\lambda_0"} /> is <Formula profile="math325" tex={"\\dim(\\ker(A-\\lambda_0I))"} />.</p>
+
+</Statement>
+
+<p>Based on this definition, one can also justify if a matrix is diagonalizable or not:</p>
+
+<Statement kind="theorem" id="theorem-3.5">
+<span slot="title">Theorem 3.5</span>
+
+<p>Let <Formula profile="math325" tex={"A\\in M_n(\\mathbb{R})"} />, then <Formula profile="math325" tex={"A"} /> is diagonalizable if and only if for all eigenvalues <Formula profile="math325" tex={"\\lambda"} />, the algebraic multiplicity is equal to the geometric multiplicity.</p>
+
+</Statement>
+
+<p>Let <Formula profile="math325" tex={"A\\in M_n(\\mathbb{R})"} />, if the sum of the geometric multiplicity of all eigenvalues is less than <Formula profile="math325" tex={"n"} />, then it's easy to check that <Formula profile="math325" tex={"A"} /> is not diagonalizable.</p>
+
+<Statement kind="definition" id="definition-3.7">
+<span slot="title">Definition 3.7</span>
+
+<p>Let <Formula profile="math325" tex={"A\\in M_n(\\mathbb{R})"} />, an eigenvalue <Formula profile="math325" tex={"\\lambda"} /> with algebraic multiplicity <Formula profile="math325" tex={"m"} /> is defected if <Formula profile="math325" tex={"\\dim(\\ker(A-\\lambda I))<m"} />. We define the defect of the defected eigenvalue <Formula profile="math325" tex={"\\lambda"} /> by</p>
+
+<Formula profile="math325" display tex={"d_{\\lambda} \\equiv m - \\dim(\\ker(A-\\lambda I))."} />
+
+</Statement>
+
+<p>If we have an defected eigenvalue, we may still define a generalized version:</p>
+
+<Statement kind="definition" id="definition-3.8">
+<span slot="title">Definition 3.8</span>
+
+<p>If <Formula profile="math325" tex={"\\lambda"} /> is an eigenvalue of <Formula profile="math325" tex={"A\\in M_n(\\mathbb{R})"} /> with algebraic multiplicity <Formula profile="math325" tex={"m"} />, we say <Formula profile="math325" tex={"\\vec u"} /> is a generalized eigenvector associated to <Formula profile="math325" tex={"\\lambda"} /> if <Formula profile="math325" tex={"(A-\\lambda I)^m \\vec u = \\vec 0"} />.</p>
+
+</Statement>
+
+<p>Now, with generalized eigenvectors introduced, we have a very powerful theorem:</p>
+
+<Statement kind="theorem" id="theorem-3.6">
+<span slot="title">Theorem 3.6</span>
+
+<p>Let <Formula profile="math325" tex={"\\lambda"} /> be an eigenvalue of <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> with algebraic multiplicity <Formula profile="math325" tex={"m \\geq 1"} />, then</p>
+
+<Formula profile="math325" display tex={"\\dim(\\ker(A-\\lambda I)^m)=m"} />
+
+<p>Moreover, denoted by <Formula profile="math325" tex={"\\mathcal{G}_{\\lambda_i} = \\ker(A-\\lambda_i I)^{m_i}"} />, where <Formula profile="math325" tex={"\\lambda_1,\\cdots,\\lambda_d"} /> are eigenvalues with algebraic multiplicity <Formula profile="math325" tex={"m_1,\\cdots,m_d"} />, and <Formula profile="math325" tex={"m_1+\\cdots+m_d=n"} />. Moreover, we have</p>
+
+<Formula profile="math325" display tex={"\\mathbb{C}^n = \\mathcal{G}_{\\lambda_1} \\oplus \\cdots \\oplus \\mathcal{G}_{\\lambda_d}"} />
+
+<p>In other words, for any <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} />, it is always possible to find a basis for generalized eigenvectors. (A consequence of spectrum theorem).</p>
+
+</Statement>
+
+<p>To continue our study, we would like to investigate a bit more about the kernel operator.</p>
+
+<Statement kind="definition" id="definition-3.9">
+<span slot="title">Definition 3.9</span>
+
+<p>Let <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} />, then the kernel of <Formula profile="math325" tex={"A"} /> is defined as</p>
+
+<Formula profile="math325" display tex={"\\ker(A):=\\{ \\vec x \\in \\mathbb{R}^n | A\\vec x = \\vec 0\\}."} />
+
+</Statement>
+
+<p>Thus it is easy to check that the kernel operator is a linear operator, i.e closed under vector addition and scalar multiplication. Moreover, the kernel operator has the property that</p>
+
+<Formula profile="math325" display tex={"\\{\\vec 0\\} \\subset \\ker A \\subset \\ker A^2 \\cdots \\subset \\ker A^n"} />
+
+<p>To see this, let <Formula profile="math325" tex={"\\vec x \\in \\ker A^m"} />, then <Formula profile="math325" tex={"A^m \\vec x = \\vec 0"} />, thus <Formula profile="math325" tex={"A^{m+1}\\vec x = A(A^m \\vec x) = A\\vec 0 = \\vec 0"} />. Now we assume that <Formula profile="math325" tex={"\\lambda"} /> is a defected eigenvalue of <Formula profile="math325" tex={"A"} /> with</p>
+
+<Formula profile="math325" display tex={"\\dim(\\ker(A-\\lambda I)^m) = m"} />
+
+<p>Then for the integers <Formula profile="math325" tex={"j=1,2,\\cdots,m-1,m"} />, we may denote</p>
+
+<Formula profile="math325" display tex={"K_j := \\ker(A-\\lambda I)^j,"} />
+
+<p>by our previous construction, we already know that</p>
+
+<Formula profile="math325" display tex={"\\{ \\vec 0 \\} \\subset K_1 \\subset K_2 \\cdots \\subset K_{m-1} \\subset K_m"} />
+
+<p>and there exists <Formula profile="math325" tex={"\\vec \\omega \\in K_i / K_{i-1}"} />, so in general we have the relation</p>
+
+<Formula profile="math325" display tex={"(A-\\lambda i)\\vec u = \\vec\\omega"} />
+
+<p>for <Formula profile="math325" tex={"\\vec u \\in K_{i+1} / K_{i}"} /> and <Formula profile="math325" tex={"\\vec \\omega \\in K_i / K_{i-1}"} />, because <Formula profile="math325" tex={"(A - \\lambda I) :K_j \\to K_{j-1}"} />.</p>
+
+<p><strong>Example: </strong> Find a basis of generalized eigenvectors of the matrix <Formula profile="math325" tex={"A = \\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 0 & -2 & -1 & -1 \\\\ 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\end{pmatrix}"} />.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.2</summary>
+
+<p>We first find all eigenvalues, that is we solve</p>
+
+<Formula profile="math325" display tex={"p(\\lambda) = \\det\\begin{pmatrix} -\\lambda & 1 & 0 & 1 \\\\ 0 & -2-\\lambda & -1 & -1 \\\\ 1 & 1 & -\\lambda & 0 \\\\ 0 & 1 & 0 & 1-\\lambda \\end{pmatrix} = \\lambda^3(\\lambda+1) = 0"} />
+
+<p>where we get <Formula profile="math325" tex={"2"} /> eigenvalues, <Formula profile="math325" tex={"\\lambda_1=0"} /> with algebraic multiplicity <Formula profile="math325" tex={"3"} /> and <Formula profile="math325" tex={"\\lambda_2=-1"} /> with algebraic multiplicity <Formula profile="math325" tex={"1"} />. Let <Formula profile="math325" tex={"\\vec u_2"} />, <Formula profile="math325" tex={"\\vec u_1"} /> to be the eigenvector correspond to <Formula profile="math325" tex={"\\lambda_1,\\lambda_2"} />, we then have</p>
+
+<Formula profile="math325" display tex={"\\vec u_2 \\in \\ker\\begin{pmatrix} 1 & 1 & 0 & 1 \\\\ 0 & -1 & -1 & -1 \\\\ 1 & 1 & 1 & 0 \\\\ 0 & 1 & 0 & 2 \\end{pmatrix}  = \\vec 0"} />
+
+<p>also</p>
+
+<Formula profile="math325" display tex={"\\vec u_1 \\in \\ker\\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 0 & -2 & -1 & -1 \\\\ 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\end{pmatrix} = \\ker\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 1 & -1 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix} = Span\\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\\\1\\end{pmatrix}."} />
+
+</details>
+</Chapter>

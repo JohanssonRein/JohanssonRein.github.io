@@ -1,0 +1,537 @@
+---
+title: "1.6 Standard Borel spaces"
+description: "Probability Theory I · Basics of Measure Theory · 1.6 Standard Borel spaces"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-1-06
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Basics of Measure Theory" slug="measure-theory" total="10" index="6" previous={{"title": "1.5 Integration", "href": "/posts/probability-1-05/"}} next={{"title": "1.7 Radon-Nikodym theorem", "href": "/posts/probability-1-07/"}}>
+<p>The goal of this section is to establish some connections between an abstract measurable space <Formula tex={"(E,\\EE)"} /> and <Formula tex={"(\\R,\\B(\\R))"} />.</p>
+
+<h2 id="sec-1.6.1">1.6.1 Elementary topology</h2>
+
+<p>First, we define what a <strong>metric space</strong> is. A metric space <Formula tex={"(E,d)"} /> consists of a set <Formula tex={"E"} /> and a nonnegative function <Formula tex={"d:E\\times E \\to [0,\\infty)"} /> such that</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"d(x,y) \\geq 0"} /> for all <Formula tex={"x,y \\in E"} />, and <Formula tex={"d(x,y)=0"} /> if and only if <Formula tex={"x=y"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For all <Formula tex={"x,y\\in E"} />, <Formula tex={"d(x,y)=d(y,x)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>For all <Formula tex={"x,y,z\\in E"} />, <Formula tex={"d(x,z) \\leq d(x,y)+d(y,z)"} />.</p>
+
+</li>
+</ul>
+
+<p>The function <Formula tex={"d"} /> is called a <strong>metric</strong> on <Formula tex={"E"} />. For any subset <Formula tex={"D\\subset E"} />, <Formula tex={"D"} /> itself can also be regarded as a metric space equipped with the induced metric <Formula tex={"d_D:= d|_{D\\times D}"} />.<br/></p>
+
+<p><strong>(i) Convergence of sequences:</strong> Let <Formula tex={"(E,d)"} /> be a metric space, and define a sequence <Formula tex={"\\{x_n\\}_{n\\geq 1}\\subset E"} />.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>We say the <Formula tex={"x_n"} /> <strong>converges</strong> to <Formula tex={"x\\in E"} />, denoted by <Formula tex={"x_n\\to x"} />, if <Formula tex={"\\lim_n d(x_n,x)=0"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>We say the sequence <Formula tex={"\\{ x_n\\}"} /> is <strong>Cauchy</strong>, if for every <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"N\\in\\N"} /> such that <Formula tex={"d(x_n,x_m)<\\epsilon"} /> for all <Formula tex={"n,m\\geq N"} />.</p>
+
+</li>
+</ul>
+
+<p><strong>(ii) Density: </strong> Let <Formula tex={"(E,d)"} /> be a metric space, a subset <Formula tex={"D\\subset E"} /> is said to be <strong>dense</strong> in <Formula tex={"E"} /> if for every <Formula tex={"x\\in E"} /> and every <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"y\\in D"} /> such that <Formula tex={"d(x,y)<\\epsilon"} />. <br/></p>
+
+<p>A metric space <Formula tex={"(E,d)"} /> is said to be <strong>separable</strong> if it admits a countable dense subset.<br/></p>
+
+<p>A metric space <Formula tex={"(E,d)"} /> is said to be <strong>complete</strong> if every Cauchy sequence in <Formula tex={"E"} /> converges to some <Formula tex={"x\\in E"} />.<br/></p>
+
+<p><strong>(iii) Boundedness: </strong> Let <Formula tex={"(E,d)"} /> be a metric space, <Formula tex={"A\\subset E"} />.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"A"} /> is said to be <strong>bounded</strong> if there exists <Formula tex={"M<\\infty"} /> such that</p>
+
+<Formula display tex={"d(x,y)\\leq M,\\quad \\forall x,y\\in A;"} />
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"A"} /> is said to be <strong>totally bounded</strong> if for every <Formula tex={"\\epsilon>0"} />, there exist finitely many points <Formula tex={"x_1,\\cdots,x_m \\in E"} /> such that</p>
+
+<Formula display tex={"A\\subset \\bigcup_{i=1}^m B_d(x_i,\\epsilon)."} />
+
+</li>
+</ul>
+
+<p>Next, we define what a <strong>topology</strong> is.</p>
+
+<Statement kind="definition" id="definition-1.20">
+<span slot="title">Definition 1.20</span>
+
+<p>A topology <Formula tex={"\\mathcal{T}"} /> on a set <Formula tex={"S"} /> is a collection such that</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\varnothing \\in \\mathcal{T}, S \\in \\mathcal{T}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\mathcal{T}"} /> is closed under finite intersections;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"\\mathcal{T}"} /> is closed under arbitrary unions.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>We denote <Formula tex={"(S,\\mathcal{T})"} /> a <strong>topological</strong> space, and elements in <Formula tex={"\\mathcal{T}"} /> are called <strong>open sets</strong>. Let <Formula tex={"(E,d)"} /> be a metric space. For every <Formula tex={"x\\in E"} /> and <Formula tex={"r>0"} />, define the <strong>open ball</strong> as</p>
+
+<Formula display tex={"B_d(x,r):=\\{ y\\in E: d(x,y) < r \\}."} />
+
+<p>Similarly, we define the <strong>closed ball</strong> as</p>
+
+<Formula display tex={"\\overline{B}_d(x,r) := \\{ y\\in E: d(x,y)\\leq r\\}."} />
+
+<p>For a non-empty set <Formula tex={"A\\subset E"} />, the <strong>distance</strong> from <Formula tex={"x\\in E"} /> to <Formula tex={"A"} /> is defined as</p>
+
+<Formula display tex={"d(x,A) := \\inf_{y\\in A} d(x,y)."} />
+
+<p>A subset <Formula tex={"U\\subset E"} /> is <strong>open</strong> (with respect to <Formula tex={"d"} />) if <Formula tex={"\\forall x\\in U"} />, <Formula tex={"\\exists r>0"} /> such that <Formula tex={"B_d(x,r)\\subset U"} />. The collection of all such open sets</p>
+
+<Formula display tex={"\\tau_d:=\\{ U\\subset E: \\forall x\\in U,\\exists r>0, B_d(x,r)\\subset U\\}"} />
+
+<p>is called the <strong>topology induced by <Formula tex={"d"} /></strong>. A set <Formula tex={"C\\subset E"} /> is <strong>closed</strong>, if its complement <Formula tex={"E\\setminus C"} /> is open.<br/></p>
+
+<p>For a topological space <Formula tex={"(E,\\tau)"} /> and <Formula tex={"A\\subset E"} />, we define</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>The <strong>interior</strong> of <Formula tex={"A"} /> by <Formula tex={"\\displaystyle{A^\\circ := \\bigcup \\{ G\\subset A: \\text{ $G$ is open} \\}}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>The <strong>closure</strong> of <Formula tex={"A"} /> by <Formula tex={"\\displaystyle{\\overline{A} := \\bigcap\\{ F\\supset A: \\text{ $F$ is closed} \\}}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>The <strong>boundary</strong> of <Formula tex={"A"} /> by <Formula tex={"\\pl A := \\overline{A}\\setminus A^\\circ"} />.</p>
+
+</li>
+</ul>
+
+<aside>
+
+<p><strong>Remark.</strong> It follows immediately from definition that</p>
+
+<Formula display tex={"A^\\circ \\subset A \\subset \\overline{A}."} />
+
+</aside>
+
+<Statement kind="proposition" id="proposition-1.18">
+<span slot="title">Proposition 1.18</span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space and <Formula tex={"A\\subset E"} />, then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"x\\in\\overline{A}"} /> if and only if there exists a sequence <Formula tex={"\\{x_n\\} \\subset A"} /> such that <Formula tex={"x_n \\to x"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"A"} /> is closed if and only if every convergence sequence in <Formula tex={"A"} /> has its limit in <Formula tex={"A"} />.</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"A"} /> is dense in <Formula tex={"E"} /> if and only if <Formula tex={"\\overline{A}=E"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Exercise.</p>
+
+</details>
+
+<p><strong>(iv) Continuity:</strong> Let <Formula tex={"(E,d_E), (F,d_F)"} /> be metric spaces. A function <Formula tex={"f:E\\to F"} /> is said to be continuous at <Formula tex={"x\\in E"} /> if for every <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"\\delta>0"} />, such that</p>
+
+<Formula display tex={"d_E(x,y)<\\delta \\implies d_F(f(x),f(y))<\\epsilon."} />
+
+<p>We say that <Formula tex={"f"} /> is (pointwise) <strong>continuous</strong> if it is continuous at every <Formula tex={"x\\in E"} />.</p>
+
+<Statement kind="proposition" id="proposition-1.19">
+<span slot="title">Proposition 1.19</span>
+
+<p>Let <Formula tex={"(E,d_E), (F,d_F)"} /> be metric spaces, for a function <Formula tex={"f:E\\to F"} />, the following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"f"} /> is continuous;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For every open set <Formula tex={"U\\subset F"} />, <Formula tex={"f^{-1}(U)"} /> is open in <Formula tex={"E"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>For every closed set <Formula tex={"C\\subset F"} />, <Formula tex={"f^{-1}(C)"} /> is closed in <Formula tex={"E"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="4">
+
+<p>For every sequence <Formula tex={"x_n \\to x"} /> in <Formula tex={"E"} />, <Formula tex={"f(x_n) \\to f(x)"} /> in <Formula tex={"F"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Exercise.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.20">
+<span slot="title">Proposition 1.20</span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a complete metric space and <Formula tex={"A\\subset E"} />. Then <Formula tex={"A"} /> is complete (with induced metric <Formula tex={"d_A"} />) if and only if <Formula tex={"A"} /> is closed.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) Suppose <Formula tex={"A"} /> is complete, let <Formula tex={"x\\in\\overline{A}"} />, then there exists a sequence <Formula tex={"\\{x_n\\}\\subset A"} /> such that <Formula tex={"x_n \\to x"} />. Furthermore, <Formula tex={"\\{x_n\\}"} /> is Cauchy, so <Formula tex={"x_n \\to x \\in A"} />, hence <Formula tex={"A"} /> is closed.<br/></p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Suppose <Formula tex={"A"} /> is closed. Let <Formula tex={"\\{x_n\\}\\subset A"} /> be a Cauchy sequence. Since <Formula tex={"E"} /> is complete, <Formula tex={"x_n \\to x"} /> for some <Formula tex={"x\\in E"} />. By property of a closed set, <Formula tex={"x\\in A"} />. Hence <Formula tex={"A"} /> is complete.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-1.21">
+<span slot="title">Definition 1.21</span>
+
+<p>A topological space <Formula tex={"(E,\\tau)"} /> is said to be <strong>Hausdorff</strong> if for every pair of distinct points <Formula tex={"x,y\\in E"} />, there exists open sets <Formula tex={"U,V\\in\\tau"} /> such that</p>
+
+<Formula display tex={"x\\in U,\\quad y\\in V,\\quad U\\cap V=\\varnothing."} />
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> Every metric space <Formula tex={"(E,d)"} /> is Hausdorff under its induced topology.</p>
+
+</aside>
+
+<Statement kind="definition" id="definition-1.22">
+<span slot="title">Definition 1.22 | <strong>Compactness</strong></span>
+
+<p>Let <Formula tex={"(E,\\tau)"} /> be a topological space. A subset <Formula tex={"K\\subset E"} /> is said to be <strong>compact</strong> if every open cover of <Formula tex={"K"} /> admits a finite subcover. That is, whenever</p>
+
+<Formula display tex={"K \\subset \\bigcup_{\\alpha\\in I} G_\\alpha, \\quad G_\\alpha \\in \\tau,"} />
+
+<p>there exists a <em>finite</em> subset <Formula tex={"J\\subset I"} /> such that</p>
+
+<Formula display tex={"K\\subset \\bigcup_{\\alpha\\in J} G_\\alpha."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.14">
+<span slot="title">Theorem 1.14</span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space and <Formula tex={"K\\subset E"} />. The following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"K"} /> is compact;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"K"} /> is sequentially compact, i.e., every sequence in <Formula tex={"K"} /> admits a subsequence converging to an element of <Formula tex={"K"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"K"} /> is complete and totally bounded.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Exercise.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-1.15">
+<span slot="title">Theorem 1.15 | <strong>Heine-Borel theorem</strong></span>
+
+<p>A subset <Formula tex={"K\\subset\\R^d"} /> is compact if and only if it is closed and bounded.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.21">
+<span slot="title">Proposition 1.21</span>
+
+<p>Let <Formula tex={"(E,\\tau)"} /> be a topological space.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>Every closed subset of a compact set is compact;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>Every finite union of compact sets is compact;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>The continuous image of a compact set is compact;</p>
+
+</li>
+
+<li class="marked" data-mark="4">
+
+<p>If <Formula tex={"E"} /> is Hausdorff, every compact subset of <Formula tex={"E"} /> is closed.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="definition" id="definition-1.23">
+<span slot="title">Definition 1.23</span>
+
+<p>Let <Formula tex={"(E,\\tau)"} /> be a topological space. A collection <Formula tex={"\\mathcal{U} \\subset \\tau"} /> is called a <strong>basis</strong> for <Formula tex={"\\tau"} /> if every open set in <Formula tex={"E"} /> is a union of elements of <Formula tex={"\\mathcal{U}"} />. A topological space admitting a countable basis is said to be <strong>second countable</strong>.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.22">
+<span slot="title">Proposition 1.22</span>
+
+<p>Every separable metric space is second countable. More precisely, if <Formula tex={"D\\subset E"} /> is a countable dense subset, then</p>
+
+<Formula display tex={"\\mathcal{U} := \\{ B_d(x,r) : x\\in D, r\\in\\mathbb{Q}_{>0} \\}"} />
+
+<p>is a countable basis for <Formula tex={"\\tau_d"} />.</p>
+
+</Statement>
+
+<p>Next, we introduce Polish spaces.</p>
+
+<Statement kind="definition" id="definition-1.24">
+<span slot="title">Definition 1.24 | <strong>Polish space</strong></span>
+
+<p>A topological space <Formula tex={"(E,\\tau)"} /> is <strong>Polish</strong> if there exists a complete separable metric <Formula tex={"d"} /> on <Formula tex={"E"} /> inducing the topology <Formula tex={"\\tau"} />.</p>
+
+</Statement>
+
+<h2 id="sec-1.6.2">1.6.2 Standard Borel spaces</h2>
+
+<Statement kind="definition" id="definition-1.25">
+<span slot="title">Definition 1.25 | <strong>Borel <Formula tex={"\\sigma"} />-algebra</strong></span>
+
+<p>Let <Formula tex={"(E,\\tau)"} /> be a topological space, where <Formula tex={"\\tau"} /> denotes the collection of all open subsets of <Formula tex={"E"} />. The Borel <Formula tex={"\\sigma"} />-algebra on <Formula tex={"E"} />, denoted by <Formula tex={"\\B(E)"} />, is the <Formula tex={"\\sigma"} />-algebra generated by all open sets in <Formula tex={"E"} />. That is,</p>
+
+<Formula display tex={"\\B(E) := \\sigma(\\tau)."} />
+
+<p>Elements in <Formula tex={"\\B(E)"} /> are called <strong>Borel sets</strong>.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.23">
+<span slot="title">Proposition 1.23</span>
+
+<p>Let <Formula tex={"(E,d_E),(F,d_F)"} /> be metric spaces. If <Formula tex={"f:E\\to F"} /> is continuous, then <Formula tex={"f"} /> is <Formula tex={"\\B(E)"} /> measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is immediate since continuous functions map open sets to open sets.</p>
+
+</details>
+
+<p>If <Formula tex={"(E,d)"} /> is a separable metric space and <Formula tex={"D\\subset E"} /> is a countable dense subset, then</p>
+
+<Formula display tex={"\\B(E) = \\sigma\\{ B(x,r) : x \\in D, r \\in \\mathbb{Q}_{>0} \\}."} />
+
+<p>In particular, the Borel <Formula tex={"\\sigma"} />-algebra of every Polish space is countably generated, i.e., there exists a countable collection <Formula tex={"\\mathcal{C} \\subset \\B(E)"} /> such that <Formula tex={"\\B(E)=\\sigma(\\mathcal{C})"} />. Applying this result to <Formula tex={"(\\R,\\B(\\R))"} /> (since <Formula tex={"(\\R,\\tau)"} /> is Polish where <Formula tex={"\\tau"} /> is the collection of all open sets in <Formula tex={"\\mathbb{R}"} />), we see that the Borel <Formula tex={"\\sigma"} />-algebra can be generated by</p>
+
+<Formula display tex={"\\B(\\R) := \\sigma\\{ (a,b) : a,b\\in\\mathbb{Q}, a<b \\},"} />
+
+<p>which is a stronger result (since we do not require <Formula tex={"a,b\\in\\mathbb{R}"} />).</p>
+
+<Statement kind="proposition" id="proposition-1.24">
+<span slot="title">Proposition 1.24</span>
+
+<p>Let <Formula tex={"(E,\\EE)"} /> be a measurable space. The following are equivalent.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\EE"} /> is countably generated;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>There exists a measurable function <Formula tex={"f:E\\to[0,1]"} /> such that <Formula tex={"\\EE=\\sigma(f)"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>2 <Formula tex={"\\implies 1"} /> is obvious: since <Formula tex={"\\B([0,1])"} /> is countably generated, so is <Formula tex={"\\EE = f^{-1}(\\B([0,1]))"} />.<br/></p>
+
+<p>1 <Formula tex={"\\implies 2"} />: Let <Formula tex={"\\EE = \\sigma(A_1,\\cdots)"} /> where <Formula tex={"A_n \\in \\EE"} />, and let</p>
+
+<Formula display tex={"f(x):=\\sum_{n=1}^\\infty \\frac{2}{3^n}\\mathbb{1}_{A_n}(x),"} />
+
+<p>then for each fixed <Formula tex={"n\\in\\N"} />, the partial sum is a simple function, hence <Formula tex={"\\EE"} /> measurable, and the limit of increasing simple functions is also measurable, i.e., <Formula tex={"f\\in m\\EE"} />. Observe that</p>
+
+<Formula display tex={"0\\leq f(x)\\leq\\sum_{n=1}^\\infty \\frac{2}{3^n}=1,"} />
+
+<p>so <Formula tex={"\\sigma(f)\\subset\\EE"} />. On the other hand, for each fixed <Formula tex={"n\\in\\N"} />, we have</p>
+
+<Formula display tex={"\\sum_{k=n+1}^\\infty\\frac{2}{3^k} = \\frac{1}{3^n},"} />
+
+<p>so</p>
+
+<Formula display tex={"A_1 = \\left\\{ x\\in E: f(x)\\geq\\frac{2}{3}\\right\\} \\in\\sigma(f)."} />
+
+<p>Suppose inductively that <Formula tex={"A_1,\\cdots,A_{n-1}\\in\\sigma(f)"} />, then</p>
+
+<Formula display tex={"A_n =\\left\\{x\\in E: f(x)-\\sum_{k=1}^{n-1}\\frac{2}{3^k}\\mathbb{1}_{A_k}(x) \\geq\\frac{2}{3^n}\\right\\} \\in\\sigma(f),"} />
+
+<p>therefore <Formula tex={"\\EE\\subset\\sigma(f)"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-1.26">
+<span slot="title">Definition 1.26</span>
+
+<p>Let <Formula tex={"(E,\\EE),(F,\\F)"} /> be measurable spaces. A bijection <Formula tex={"\\phi : E\\to F"} /> is called a <strong>measurable isomorphism</strong> if both <Formula tex={"\\phi"} /> and <Formula tex={"\\phi^{-1}"} /> are measurable. In this case, we say <Formula tex={"(E,\\EE),(F,\\F)"} /> are measurably isomorphic, and write <Formula tex={"(E,\\EE) \\cong (F,\\F)"} />.</p>
+
+</Statement>
+
+<p>With all the preparations, we are ready to define a <strong>standard Borel space</strong>.</p>
+
+<Statement kind="definition" id="definition-1.27">
+<span slot="title">Definition 1.27 | <strong>Standard Borel space</strong></span>
+
+<p>A measurable space <Formula tex={"(E,\\EE)"} /> is called a standard Borel space if there exists a Polish space <Formula tex={"F"} /> such that</p>
+
+<Formula display tex={"(E,\\EE) \\cong (F,\\B(F))."} />
+
+</Statement>
+
+<p>The main theorem of this section is stated below:</p>
+
+<Statement kind="theorem" id="theorem-1.16">
+<span slot="title">Theorem 1.16 | <strong>Borel isomorphism theorem</strong></span>
+
+<p>Every standard Borel space <Formula tex={"(E,\\EE)"} /> is measurably isomorphic to a Borel subset of <Formula tex={"[0,1]"} />. In particular, if <Formula tex={"E"} /> is uncountable, then</p>
+
+<Formula display tex={"(E,\\EE) \\cong (\\R,\\B(\\R))."} />
+
+</Statement>
+
+<p>The proof of Borel isomorphism theorem requires detailed development of descriptive set theory, hence we shall omit. One consequence we want to mention is that</p>
+
+<Formula display tex={"(\\R,\\B(\\R)) \\cong (\\R^d, \\B(\\R^d)) \\cong (\\R^{\\mathbb{N}}, \\B(\\R^{\\mathbb{N}}))."} />
+
+<Statement kind="proposition" id="proposition-1.25">
+<span slot="title">Proposition 1.25</span>
+
+<p>Let <Formula tex={"(E,\\EE)"} /> be a standard Borel space, then there exists a Borel set <Formula tex={"B \\in \\B(\\R)"} /> and a measurable isomorphism <Formula tex={"\\phi : E \\to B"} /> such that for every <Formula tex={"\\EE"} /> measurable function <Formula tex={"f:E\\to\\R"} />, there exists a <Formula tex={"\\B(\\R)"} /> measurable function <Formula tex={"g:\\R\\to\\R"} /> such that <Formula tex={"f = g\\circ \\phi"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By the Borel isomorphism theorem, there exists a measurable isomorphism <Formula tex={"\\phi: E \\to B"} /> where <Formula tex={"B \\in \\B(\\R)"} />. Define</p>
+
+<Formula display tex={"g(x) :=\\begin{cases} f(\\phi^{-1}(x)) & \\text{ if $x\\in B$} \\\\ 0 & \\text{ if $x\\notin B$}\\end{cases},"} />
+
+<p>then <Formula tex={"g"} /> is <Formula tex={"\\B(\\R)"} /> measurable. For every <Formula tex={"y\\in E"} />,</p>
+
+<Formula display tex={"g(\\phi(y)) = f(\\phi^{-1}(\\phi(y))) := f(y),"} />
+
+<p>hence <Formula tex={"f = g\\circ\\phi"} />.</p>
+
+</details>
+</Chapter>

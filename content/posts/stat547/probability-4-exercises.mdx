@@ -1,0 +1,177 @@
+---
+title: "Exercises for Chapter 4"
+description: "Probability Theory I · Weak Convergence · Exercises for Chapter 4"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-4-exercises
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Weak Convergence" slug="weak-convergence" total="6" index="Exercises" previous={{"title": "4.6 Central limit theorem", "href": "/posts/probability-4-06/"}}>
+<ol>
+
+<li id="exercise-1">
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space, <Formula tex={"C_b(E)"} /> as the collection of all bounded continuous functions <Formula tex={"f:E\\to\\R"} />. Define</p>
+
+<Formula display tex={"\\Vert f\\Vert_\\infty :=\\sup_{x\\in E}|f(x)|,\\quad f\\in C_b(E)."} />
+
+<p>Prove that <Formula tex={"(C_b(E),\\Vert\\cdot\\Vert_\\infty)"} /> is a Banach space.</p>
+
+</li>
+
+<li id="exercise-2">
+
+<p>(<strong>Inner regularity of Lebesgue measure</strong>) Let <Formula tex={"\\text{Leb}"} /> denote the Lebesgue measure on <Formula tex={"(R,\\B(\\R))"} />. Prove that Leb is inner regular, i.e., for every <Formula tex={"A \\in \\B(\\R)"} />,</p>
+
+<Formula display tex={"\\text{Leb}(A) = \\sup \\{ \\text{Leb}(K) : K \\subset A, \\text{ $K$ is compact} \\}."} />
+
+<p>Hint: A set <Formula tex={"A \\in \\R"} /> is compact if and only if <Formula tex={"A"} /> is closed and bounded.</p>
+
+</li>
+
+<li id="exercise-3">
+
+<p>(<strong>Bounded Lipschitz characterisation</strong>) Let <Formula tex={"(E,d)"} /> be a metric space. A function <Formula tex={"f:E\\to\\R"} /> is said to be <strong>Lipschitz continuous</strong> if there exists <Formula tex={"L\\geq 0"} /> such that</p>
+
+<Formula display tex={"|f(x)-f(y)|\\leq Ld(x,y),\\quad \\forall x,y\\in E."} />
+
+<p>We denote by <Formula tex={"\\text{BL}(E)"} /> the collection of bounded and continuous Lipschitz functions on <Formula tex={"E"} />. Suppose <Formula tex={"\\mu_n,\\mu \\in\\mathcal{P}(E)"} />. Prove that <Formula tex={"\\mu_n\\wc\\mu"} /> if and only if</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\int_Ef\\mu_n = \\int_E f\\mu"} />
+
+<p>for every <Formula tex={"f\\in\\text{BL}(E)"} />.</p>
+
+<p>Hint: For "if", let <Formula tex={"F\\subset E"} /> be a closed set, consider the function <Formula tex={"f_n(x):=(1-n d(x,F))^+"} /> and study its limit.</p>
+
+</li>
+
+<li id="exercise-4">
+
+<p>(<strong>Semicontinuity</strong>) Let <Formula tex={"(E,d)"} /> be a metric space, a function <Formula tex={"f:E\\to\\R"} /> is said to be</p>
+
+<ul>
+
+<li>
+
+<p><strong>Lower semicontinuous</strong> if for every <Formula tex={"a\\in\\R"} />, the set <Formula tex={"\\{x\\in E: f(x)>a\\}"} /> is open;</p>
+
+</li>
+
+<li>
+
+<p><strong>Upper semicontinuous</strong> if for every <Formula tex={"a\\in\\R"} />, the set <Formula tex={"\\{x\\in E: f(x)<a\\}"} /> is open.</p>
+
+</li>
+</ul>
+
+<p>Note that <Formula tex={"f"} /> is continuous if and only if it is both lower and upper semicontinuous. Suppose <Formula tex={"\\mu_n,\\mu \\in\\mathcal{P}(E)"} />.</p>
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p>Suppose <Formula tex={"\\mu_n \\wc \\mu"} />, and <Formula tex={"f"} /> is lower semicontinuous and bounded from below. Prove that</p>
+
+<Formula display tex={"\\mu(f)\\leq\\liminf_{n\\to\\infty} \\mu_n(f)."} />
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p>Suppose <Formula tex={"\\mu_n\\wc\\mu"} />, and <Formula tex={"f"} /> is upper semicontinuous and bounded from above. Prove that</p>
+
+<Formula display tex={"\\mu(f)\\geq\\limsup_{n\\to\\infty} \\mu_n(f)."} />
+
+</li>
+
+<li class="marked" data-mark="iii">
+
+<p>Suppose <Formula tex={"\\mu_n,\\mu \\in\\mathcal{P}(\\R^d)"} />, and <Formula tex={"\\mu_n\\wc \\mu"} />. Deduce that for every <Formula tex={"p>0"} />,</p>
+
+<Formula display tex={"\\int_{\\R^d} \\Vert x\\Vert^p \\mu(dx) \\leq\\liminf_{\\R^d} \\Vert x\\Vert^p \\mu_n(dx)."} />
+
+</li>
+</ul>
+
+</li>
+
+<li id="exercise-5">
+
+<p>Let <Formula tex={"X_n,X"} /> be real valued random variables. Suppose <Formula tex={"X_n\\overset{d}{\\to} X"} />, and <Formula tex={"\\{X_n\\}_{n\\geq 1}"} /> is uniformly integrable.</p>
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p>Prove that <Formula tex={"X \\in L^1"} />.</p>
+
+<p>Hint: Consider the function <Formula tex={"f(x)=|x|\\wedge M"} />.</p>
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p>Prove that <Formula tex={"\\displaystyle{\\lim_{n\\to\\infty} \\E[X_n] = \\E[X]}."} /></p>
+
+<p>Hint: Consider the function <Formula tex={"g(x) = (-M)\\lor(x\\wedge M)"} />.</p>
+
+</li>
+</ul>
+
+</li>
+
+<li id="exercise-6">
+
+<p>(<strong>A simplfied Prokhorov's theorem</strong>) Let <Formula tex={"\\{\\mu_n\\}_{n\\geq 1}"} /> be a sequence of uniformly tight probability measures on <Formula tex={"(\\R,\\B(\\R))"} />. Prove that there exists a subsequence <Formula tex={"\\{\\mu_{n_k}\\}\\subset\\{\\mu_n\\}"} /> and a measure <Formula tex={"\\mu\\in\\mathcal{P}(\\R)"} /> such that <Formula tex={"\\mu_{n_k} \\wc\\mu"} />.</p>
+
+<p>Hint: Let <Formula tex={"F_n"} /> denote the cumulative distribution function of <Formula tex={"\\mu_n"} />. Use Helly's selection theorem (Theorem <a href="/posts/probability-4-02/#theorem-4.7">4.7</a>) to show there exists a subsequence <Formula tex={"\\{ F_{n_k}\\}"} /> and <Formula tex={"F"} /> such that <Formula tex={"F_{n_k} \\to F"} />. Conclude the proof by arguing <Formula tex={"F"} /> is also a cumulative distribution function.</p>
+
+</li>
+
+<li id="exercise-7">
+
+<p>Let <Formula tex={"X"} /> be a real valued random variable, <Formula tex={"\\phi_X"} /> the characteristic function of <Formula tex={"X"} />. Prove that for all <Formula tex={"u>0"} />,</p>
+
+<Formula display tex={"\\P\\left( |X|\\geq\\frac{2}{u}\\right) \\leq\\frac{1}{u}\\int_{[-u,u]} (1-\\phi_X(\\xi))d\\xi."} />
+
+<p>Hint: <Formula tex={"\\displaystyle{\\int_{[-u,u]} e^{i\\xi x}d\\xi = \\frac{2\\sin(ux)}{x}}"} />.</p>
+
+</li>
+
+<li id="exercise-8">
+
+<p>(<strong>Characteristic functions for tightness</strong>) Let <Formula tex={"\\{\\mu_n\\}_{n\\geq 1}"} /> be a sequence of probability measures on <Formula tex={"(\\R,\\B(\\R))"} />, denote <Formula tex={"\\phi_n"} /> to be the characteristic function of <Formula tex={"\\mu_n"} />. Suppose there exists a function <Formula tex={"g:\\R\\to\\mathbb{C}"} />, continuous at <Formula tex={"0"} />, such that</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty}\\phi_n(t)=g(t), \\quad \\text{ if $|t|\\leq t_0$}"} />
+
+<p>for some <Formula tex={"t_0>0"} />. Prove that <Formula tex={"\\{\\mu_n\\}"} /> is uniformly tight.</p>
+
+</li>
+
+<li id="exercise-9">
+
+<p>(<strong>Lyapunov condition</strong>) A sequence of array of <Formula tex={"L^2(\\P)"} /> random variables <Formula tex={"(X_{n,l})"} /> is said to satisfy the Lyapunov condition if for every <Formula tex={"\\epsilon>0"} />, there exists a <Formula tex={"\\delta>0"} /> such that</p>
+
+<Formula display tex={"\\frac{1}{\\Var(S_n)^{1+(\\delta/2)}}\\sum_{l=1}^{k_n} \\E\\big|X_{n,l}\\big|^{2+\\delta} \\to 0"} />
+
+<p>as <Formula tex={"n\\to\\infty"} />. Prove that, if <Formula tex={"(X_{n,l})"} /> satisfies the Lyapunov condition, <Formula tex={"(X_{n,l})"} /> also satisfies the Lindeberg condition.</p>
+
+</li>
+
+<li id="exercise-10">
+
+<p>Let <Formula tex={"\\{X_n\\}_{n\\geq 1}"} /> be i.i.d real valued random variables such that <Formula tex={"\\E[X_1]=0"} />, <Formula tex={"\\Var(X_1)=\\sigma^2\\in(0,\\infty)"} />. Let <Formula tex={"S_n=\\sum_{i=1}^n X_i"} />. Prove that</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} \\frac{S_n}{\\sqrt{n}} = \\infty\\quad \\text{ a.s.},"} />
+
+<p>and consequently</p>
+
+<Formula display tex={"\\liminf_{n\\to\\infty} \\frac{S_n}{\\sqrt{n}}=-\\infty \\quad\\text{ a.s.}"} />
+
+</li>
+</ol>
+</Chapter>

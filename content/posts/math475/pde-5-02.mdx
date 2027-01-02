@@ -1,0 +1,81 @@
+---
+title: "5.2 Green's Identities"
+description: "MATH 475 · Laplace Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-5-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#laplace" title="Laplace Equations" slug="pde" index="2" total="4" previous={{"title": "5.1 Properties of Harmonic Functions", "href": "/posts/pde-5-01/"}} next={{"title": "5.3 Green's Functions", "href": "/posts/pde-5-03/"}}>
+<p>Some remarks on calculus:</p>
+
+<Statement kind="theorem" id="theorem-5.2">
+<span slot="title">Theorem 5.2 | Divergence Theorem</span>
+
+<p>Let <Formula profile="pde" tex={"\\vec F"} /> be a smooth vector field on a bounded domain <Formula profile="pde" tex={"\\Omega"} /> with outer normal <Formula profile="pde" tex={"\\vec n"} />, then</p>
+
+<Formula profile="pde" display tex={"\\iiint_{\\Omega} \\nabla \\cdot\\vec F dV = \\iint_{\\pl \\Omega} \\vec F \\cdot \\vec n dS"} />
+
+</Statement>
+
+<p><strong>Pointwise Divergence Theorem:</strong> Given a smooth function <Formula profile="pde" tex={"f(x)"} /> on a bounded domain <Formula profile="pde" tex={"\\Omega \\subset \\mathbb{R}^3"} />, then</p>
+
+<Formula profile="pde" display tex={"\\iiint_{\\Omega} f_{x_i}(x) dx = \\iint_{\\pl \\Omega} f_{n_i} dS"} />
+
+<p>where <Formula profile="pde" tex={"n_i"} /> is the <Formula profile="pde" tex={"i"} />-th component of the outer unit normal <Formula profile="pde" tex={"\\vec n"} />.<br/></p>
+
+<Statement kind="theorem" id="theorem-5.3">
+<span slot="title">Theorem 5.3 | Integration by Parts</span>
+
+<Formula profile="pde" display tex={"\\iint_{\\Omega} \\vec u \\cdot \\nabla v dx = -\\iiint (\\nabla \\cdot \\vec u ) v dx + \\iint_{\\pl \\Omega} (v \\vec u) \\cdot \\vec n dS"} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-5.4">
+<span slot="title">Theorem 5.4 | Green's Identities</span>
+
+<Formula profile="pde" display tex={"\\iiint_{\\Omega} v \\Delta u = \\iint_{\\pl \\Omega} v \\frac{\\pl u}{\\pl \\vec n} - \\iiint_{\\Omega} \\nabla u \\cdot \\nabla v"} />
+
+<Formula profile="pde" display tex={"\\iiint_{\\Omega} (v\\Delta u - u \\Delta v) = \\iint_{\\pl \\Omega} v \\frac{\\pl u}{\\pl \\vec n} - u \\frac{\\pl v}{\\pl \\vec n}"} />
+
+</Statement>
+
+<p>In <Formula profile="pde" tex={"\\mathbb{R}^3"} />, we can derive the representation formula from Green's identity. The idea is that any harmonic function can be written as an intergal over the boundary.</p>
+
+<Statement kind="theorem" id="theorem-5.5">
+<span slot="title">Theorem 5.5 | Representation Formula</span>
+
+<p>Let <Formula profile="pde" tex={"u"} /> be harmonic in <Formula profile="pde" tex={"D \\subset \\mathbb{R}^3"} />, then for all <Formula profile="pde" tex={"\\vec x_0 \\in D"} />,</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\iint_{\\pl D} \\left[ -u(x) \\frac{\\pl}{\\pl \\vec n} \\frac{1}{|\\vec x-\\vec x_0|} + \\frac{1}{|\\vec x-\\vec x_0|} \\frac{\\pl u}{\\pl \\vec n} \\right] \\frac{dS}{4\\pi}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"v(x) = -\\frac{1}{4\\pi} \\frac{1}{|\\vec x-\\vec x_0|}"} />, then we know <Formula profile="pde" tex={"v(\\vec x)"} /> is the fundamental solution of the harmonic equation in <Formula profile="pde" tex={"\\mathbb{R}^3"} /> hence <Formula profile="pde" tex={"\\Delta v = 0"} />, combine with <Formula profile="pde" tex={"\\Delta u = 0"} /> we use Green's second identity to get</p>
+
+<Formula profile="pde" display tex={"\\iint_{\\pl D} \\left[  -u(\\vec x) \\frac{\\pl}{\\pl \\vec n} \\frac{1}{|\\vec x-\\vec x_0|} + \\frac{1}{|\\vec x-\\vec x_0|} \\frac{\\pl u}{\\pl \\vec n}\\right] \\frac{dS}{4\\pi} = 0."} />
+
+<p>For simplicity, let <Formula profile="pde" tex={"\\vec x_0 = \\vec 0"} /> be the origin, again we consider a <Formula profile="pde" tex={"\\epsilon"} />-ball centered around <Formula profile="pde" tex={"\\vec x_0"} />, and let <Formula profile="pde" tex={"r = |\\vec x|"} />, <Formula profile="pde" tex={"v(\\vec x) = -1/(4\\pi r)"} />, then have</p>
+
+<Formula profile="pde" display tex={"\\iint_{\\pl D} \\left[ u \\frac{\\pl}{\\pl \\vec n}\\frac{1}{r} - \\frac{\\pl u}{\\pl \\vec n} \\frac{1}{r} \\right] dS = \\iint_{\\pl B(x_0,\\epsilon)} \\left[u \\frac{\\pl}{\\pl r} \\frac{1}{r} - \\frac{\\pl u}{\\pl r} \\frac{1}{r} \\right] dS,"} />
+
+<p>since <Formula profile="pde" tex={"\\pl/\\pl n = -\\pl / \\pl r"} /> on the boundary of the <Formula profile="pde" tex={"\\epsilon"} />-ball. Then it can be computed using the same idea as the previous theorems.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-5.5">
+<span slot="title">Proposition 5.5 | Representation Formula in 2D</span>
+
+<p>Suppose <Formula profile="pde" tex={"u"} /> is harmonic in <Formula profile="pde" tex={"D \\subset \\mathbb{R}^2"} />, then for all <Formula profile="pde" tex={"\\vec x_0 \\in D"} />,</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\frac{1}{2\\pi} \\int_{\\pl D} \\left[ u(\\vec x) \\frac{\\pl}{\\pl n} \\log|\\vec x-\\vec x_0| - \\frac{\\pl u}{\\pl n} \\log|\\vec x-\\vec x_0| \\right] dS"} />
+
+</Statement>
+</Chapter>

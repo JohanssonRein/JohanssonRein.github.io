@@ -1,0 +1,228 @@
+---
+title: "Series Tests and Power Series"
+description: "First-year calculus · Series Tests and Power Series"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+slug: calculus-series
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Calculus" home="/notes/calculus/" slug="calculus" index="3" total="4" previous={{"title": "Partial Fraction Decomposition", "href": "/posts/calculus-fractions/"}} next={{"title": "MATH 141 Practice Final", "href": "/posts/calculus-final/"}}>
+<ul class="contents">
+<li><a href="#topic-1">1. Limit Test</a></li>
+<li><a href="#topic-2">2. Integral Test</a></li>
+<li><a href="#topic-3">3. Comparison Test</a></li>
+<li><a href="#topic-4">4. Alternating Series Test</a></li>
+<li><a href="#topic-5">5. Ratio Test and Root Test</a></li>
+<li><a href="#topic-6">6. Strategy for Testing Series</a></li>
+<li><a href="#topic-7">7. Power Series, Radius of Convergence and Interval of Convergence</a></li>
+</ul>
+
+<h2 id="topic-1">1. Limit Test</h2>
+
+<Statement kind="theorem" id="theorem-1">
+<span slot="title">Theorem 1</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n)"} /> be an infinite series, if <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n = 1}^{\\infty} a_n}"} /> converges, then <Formula profile="calculus" tex={"\\displaystyle{\\lim_{n \\rightarrow \\infty} a_n= 0}"} />.</p>
+
+</Statement>
+
+<p><strong>It is important to know that the reverse is not true.</strong></p>
+
+<Statement kind="theorem" id="theorem-2">
+<span slot="title">Theorem 2</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n)"} /> be an infinite series, if <Formula profile="calculus" tex={"\\displaystyle{\\lim_{n \\rightarrow \\infty} a_n \\neq 0}"} /> or doesn't exist, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} a_n}"} /> diverges.</p>
+
+</Statement>
+
+<p><strong>Exercises :</strong></p>
+
+<p>Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}\\frac{n^2}{5n^2 + 4}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} (\\frac{1}{\\sqrt{n}} - \\frac{1}{\\sqrt{n+1}})}"} /></p>
+
+<p>3. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=2}^{\\infty} \\frac{1}{n^3 - n}}"} /></p>
+
+<h2 id="topic-2">2. Integral Test</h2>
+
+<Statement kind="theorem" id="theorem-3">
+<span slot="title">Theorem 3</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n)"} /> be an infinite series, and <Formula profile="calculus" tex={"f(x)"} /> is a continuous function defined on <Formula profile="calculus" tex={"(0,\\infty)"} />. If for all positive integer <Formula profile="calculus" tex={"n"} />, we have <Formula profile="calculus" tex={"a_n = f(n)"} />, then by integral test, we say <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n = 1}^{\\infty} a_n}"} /> converges if the followings hold:</p>
+
+</Statement>
+
+<p><strong>1. <Formula profile="calculus" tex={"f(x) \\geq 0"} /> for all <Formula profile="calculus" tex={"n \\geq 1."} /></strong></p>
+
+<p><strong>2. <Formula profile="calculus" tex={"f(x)"} /> is decreasing on <Formula profile="calculus" tex={"(a,\\infty)"} /> for some <Formula profile="calculus" tex={"a \\geq 1"} />, and <Formula profile="calculus" tex={"\\lim_{n \\rightarrow \\infty}\nf(x) = 0"} />.</strong></p>
+
+<p><strong>3. <Formula profile="calculus" tex={"\\displaystyle{\\int_1^{\\infty} f(x) dx}"} /> converges.</strong></p>
+
+<p><strong>Exercises :</strong> Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{1}{n^2 + 1}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{\\ln (n)}{n}}"} /></p>
+
+<p>3. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} ne^{-n^2}}"} /></p>
+
+<p>4. Find the values of <Formula profile="calculus" tex={"p"} />, such that the series <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} n(1+n^2)^p}"} /> is convergent.</p>
+
+<h2 id="topic-3">3. Comparison Test</h2>
+
+<Statement kind="theorem" id="theorem-4">
+<span slot="title">Theorem 4</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n), (b_n)"} /> be <strong>positive</strong>, infinite series with the property that <Formula profile="calculus" tex={"a_n \\leq b_n"} />, then</p>
+
+<p>If <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} b_n}"} /> is convergent, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} a_n}"} /> is convergent.</p>
+
+<p>If <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} a_n}"} /> is divergent, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} b_n}"} /> is divergent.</p>
+
+</Statement>
+
+<p><strong>Exercises</strong> : Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{5}{2n^2 + 4n + 3}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{\\ln (n)}{n}}"} /></p>
+
+<Statement kind="theorem" id="theorem-5">
+<span slot="title">Theorem 5</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n), (b_n)"} /> be <strong>positive</strong>, infinite series, if <Formula profile="calculus" tex={"\\displaystyle{\\lim_{n \\rightarrow \\infty}\\frac{a_n}{b_n}}"} /> exists, then both <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} a_n}"} /> and <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} b_n}"} /> converges or diverges.</p>
+
+</Statement>
+
+<p><strong>Exercises :</strong> Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{1}{2^n - 3}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\sin(\\frac{1}{n^2})}"} /></p>
+
+<h2 id="topic-4">4. Alternating Series Test</h2>
+
+<Statement kind="theorem" id="theorem-6">
+<span slot="title">Theorem 6</span>
+
+<p>Let <Formula profile="calculus" tex={"(b_n)"} /> be an infinite series where <Formula profile="calculus" tex={"b_n \\geq 0"} /> for all <Formula profile="calculus" tex={"n"} />, if <Formula profile="calculus" tex={"b_{n+1} \\leq b_n"} /> and <Formula profile="calculus" tex={"\\lim_{n \\rightarrow \\infty} b_n = 0"} />, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{i=1}^{\\infty} (-1)^{n} b_n}"} /> and <Formula profile="calculus" tex={"\\displaystyle{\\sum_{i=1}^{\\infty} (-1)^{n+1} b_n}"} /> converge.</p>
+
+</Statement>
+
+<p><strong>Exercises :</strong> Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}(-1)^n \\frac{1}{n}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}(-1)^{n+1} \\frac{n^2}{n^3+1}}"} /></p>
+
+<p><strong>Definition :</strong></p>
+
+<p>Let <Formula profile="calculus" tex={"(a_n)"} /> be an infinite series, the sum <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} a_n}"} /> is called <strong>absolutely convergent</strong> if <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\vert a_n \\vert}"} /> converges. Series that converge but not absolutely converge are called <strong>conditionally convergent</strong>.</p>
+
+<p><strong>Exercise :</strong> Test the sum <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{\\cos(n)}{n^2}}"} />.</p>
+
+<h2 id="topic-5">5. Ratio Test and Root Test</h2>
+
+<Statement kind="theorem" id="theorem-7">
+<span slot="title">Theorem 7</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n)"} /> be an infinite series, define <Formula profile="calculus" tex={"L = \\displaystyle{\\lim_{n \\rightarrow \\infty} \\Big| \n\\frac{a_{n+1}}{a_n} \\Big|}"} />, then:</p>
+
+<p><strong>(1)</strong> If <Formula profile="calculus" tex={"L < 1"} />, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n = 1}^{\\infty} a_n}"} /> is <strong>absolutely convergent</strong>.</p>
+
+<p><strong>(2)</strong> If <Formula profile="calculus" tex={"L > 1"} />, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n = 1}^{\\infty} a_n}"} /> is <strong>divergent</strong>.</p>
+
+<p><strong>(3)</strong> If <Formula profile="calculus" tex={"L=1"} />, then the ratio test is <strong>inconclusive</strong></p>
+
+</Statement>
+
+<p><strong>Exercises :</strong> Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}\\frac{(-10)^n}{4^{2n+1}(n+1)}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}\\frac{n^n}{n!}}"} /></p>
+
+<Statement kind="theorem" id="theorem-8">
+<span slot="title">Theorem 8</span>
+
+<p>Let <Formula profile="calculus" tex={"(a_n)"} /> be an infinite series, define <Formula profile="calculus" tex={"L = \\displaystyle{\\lim_{n \\rightarrow \\infty} \\sqrt[n]{\\vert a_n \\vert}}"} />, then:</p>
+
+<p><strong>(1)</strong> If <Formula profile="calculus" tex={"L < 1"} />, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n = 1}^{\\infty} a_n}"} /> is <strong>absolutely convergent</strong>.</p>
+
+<p><strong>(2)</strong> If <Formula profile="calculus" tex={"L > 1"} />, then <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n = 1}^{\\infty} a_n}"} /> is <strong>divergent</strong>.</p>
+
+<p><strong>(3)</strong> If <Formula profile="calculus" tex={"L=1"} />, then the root test is <strong>inconclusive</strong></p>
+
+</Statement>
+
+<p><strong>Exercises :</strong> Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}\\frac{n^{n+1}}{3^{2n+1}}}"} /></p>
+
+<p>More series tests like Dirichlet's test, Abel's test, Weierstrass M-test, are beyond the slope of this course and hence will not be introduced. You can look it up if you are interested.</p>
+
+<h2 id="topic-6">6. Strategy for Testing Series</h2>
+
+<p><strong>(1)</strong> If <Formula profile="calculus" tex={"(a_n)"} /> is of the form <Formula profile="calculus" tex={"\\displaystyle{ \\frac{1}{n^p}}"} />, then, we should know that <Formula profile="calculus" tex={"\\displaystyle{\\sum a_n}"} /> converges for <Formula profile="calculus" tex={"p>1"} /> and diverges for <Formula profile="calculus" tex={"p \\leq 1"} />, also if <Formula profile="calculus" tex={"(a_n)"} /> is a geometric series, then we can use the formula to find its sum.</p>
+
+<p><strong>(2)</strong> If <Formula profile="calculus" tex={"(a_n)"} /> has a form which is similar to <Formula profile="calculus" tex={"p"} />-series or geometric series, then we can try to use comparison test.</p>
+
+<p><strong>(3)</strong> If <Formula profile="calculus" tex={"\\lim_{n \\rightarrow \\infty} a_n \\neq 0"} />, then <Formula profile="calculus" tex={"(a_n)"} /> is divergent.</p>
+
+<p><strong>(4)</strong> If <Formula profile="calculus" tex={"(a_n) = (-1)^n b_n"} />, then we shall apply alternating series test.</p>
+
+<p><strong>(5)</strong> If inside <Formula profile="calculus" tex={"(a_n)"} /> there are terms like <Formula profile="calculus" tex={"n!"} />, or some products related to <Formula profile="calculus" tex={"n"} />, then we shall consider ratio test.</p>
+
+<p><strong>(6)</strong> If <Formula profile="calculus" tex={"a_n = (b_n)^n"} />. then we shall consider root test.</p>
+
+<p><strong>(7)</strong> If <Formula profile="calculus" tex={"a_n = f(n)"} /> for some positive elementary function <Formula profile="calculus" tex={"f(x)"} />, if it is easy to integrate <Formula profile="calculus" tex={"f(x)"} />, we shall consider integral test.</p>
+
+<p><strong>Exercises :</strong> Justify if the following series converge or diverge.</p>
+
+<p>1. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty}\\frac{\\sqrt{n^3+1}}{3n^3 + 4n^2 + 2}}"} /></p>
+
+<p>2. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=0}^{\\infty} (-1)^n\\frac{\\pi^{2n}}{(2n)!}}"} /></p>
+
+<p>3. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{n \\ln (n)}{(1+n)^3}}"} /></p>
+
+<p>4. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{\\sin(2n)} {1+2^n}}"} /></p>
+
+<p>5. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{e^{1/n}}{n^2}}"} /></p>
+
+<p>6. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{1}{n + n \\cos^n (n) }}"} /></p>
+
+<p>7. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{1} {\\tan(n)}}"} /></p>
+
+<p>8. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{5^n}{3^n+4^n}}"} /></p>
+
+<p>9. <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} \\frac{1}{(n+1)\\sqrt{n^2 + 1}}}"} /></p>
+
+<h2 id="topic-7">7. Power Series, Radius of Convergence and Interval of Convergence</h2>
+
+<Statement kind="theorem" id="theorem-9">
+<span slot="title">Theorem 9</span>
+
+<p>For any given power series <Formula profile="calculus" tex={"a_n = \\displaystyle{\\sum_{n=0}^{\\infty} c_n(x-a)^n}"} />, there are only three possibilities:</p>
+
+<p><strong>(1)</strong> The series converges only when <Formula profile="calculus" tex={"x=a"} />;</p>
+
+<p><strong>(2)</strong> The series converges for all <Formula profile="calculus" tex={"x"} />;</p>
+
+<p><strong>(3)</strong> There exists a positive number <Formula profile="calculus" tex={"R"} /> such that the series converges if <Formula profile="calculus" tex={"\\vert x - a \\vert < R"} /> and diverges if <Formula profile="calculus" tex={"\\vert x - a \\vert > R"} />. In this case, <Formula profile="calculus" tex={"R"} /> is called the <strong>radius of convergence</strong>. The interval of convergence is one of <Formula profile="calculus" tex={"(a-R,a+R);(a-R,a+R];[a-R,a+R);[a-R,a+R]"} />, depending on the convergence of boundary points.</p>
+
+</Statement>
+
+<p><strong>Exercises :</strong></p>
+
+<p>1. For what values of <Formula profile="calculus" tex={"x"} /> is the series <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=0}^{\\infty} n!x^n}"} /> convergent?</p>
+
+<p>2. For what values of <Formula profile="calculus" tex={"x"} /> is the series <Formula profile="calculus" tex={"\\displaystyle{J_0(x) = \\sum_{n=0}^{\\infty} \n\\frac{(-1)^n x^{2n}}{2^{2n}(n!)^2}}"} /> convergent?</p>
+
+<p>3. Find the radius of convergence and the interval of convergence of the series <Formula profile="calculus" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} (-1)^n\\frac{x^n}{\\sqrt[3]{n}}}"} /></p>
+</Chapter>

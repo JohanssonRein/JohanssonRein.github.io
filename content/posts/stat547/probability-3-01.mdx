@@ -1,0 +1,127 @@
+---
+title: "3.1 LLN for L² bounded random variables"
+description: "Probability Theory I · Law of Large Numbers · 3.1 LLN for L² bounded random variables"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-3-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Law of Large Numbers" slug="law-of-large-numbers" total="3" index="1" next={{"title": "3.2 Weak LLN for independent random variables", "href": "/posts/probability-3-02/"}}>
+<p>Let <Formula tex={"(\\Omega,\\H,\\P)"} /> be a probability space, <Formula tex={"\\{ X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables. We assume random variables are real-valued: <Formula tex={"X_n : \\Omega \\to \\mathbb{R}"} /> for all <Formula tex={"n"} />. From now on, define</p>
+
+<Formula display tex={"S_n := \\sum_{i=1}^n X_i."} />
+
+<Statement kind="definition" id="definition-3.1">
+<span slot="title">Definition 3.1</span>
+
+<p>Assuming <Formula tex={"\\E[X_n]"} /> exists, we say that <strong>law of large numbers</strong> (LLN) holds for <Formula tex={"X_n"} /> if</p>
+
+<Formula display tex={"\\frac{S_n - \\E[S_n]}{n} \\to 0."} />
+
+<ul>
+
+<li>
+
+<p>If the convergence is in probability, we say <Formula tex={"\\{X_n\\}"} /> satisfies the <strong>weak law of large numbers</strong> (WLLN);</p>
+
+</li>
+
+<li>
+
+<p>If the convergence is almost surely, we say <Formula tex={"\\{ X_n\\}"} /> satisfies the <strong>strong law of large numbers</strong> (SLLN).</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>The first type of LLN is established on <Formula tex={"L^2"} /> bounded sequence of random variables, i.e., <Formula tex={"\\sup_n \\E[X_n^2]<\\infty"} />.</p>
+
+<Statement kind="theorem" id="theorem-3.1">
+<span slot="title">Theorem 3.1 | <strong>Chebychev's WLLN 1</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables on <Formula tex={"(\\Omega,\\H,\\P)"} /> such that <Formula tex={"\\{X_n\\}"} /> is bounded in <Formula tex={"L^2"} />, and <Formula tex={"\\{X_n\\}"} /> is <strong>uncorrelated</strong>, i.e., <Formula tex={"\\Cov(X_i,X_j) = \\E[X_iX_j]-\\E[X_i]\\E[X_j]=0"} /> for all <Formula tex={"i\\neq j"} />. Then WLLN holds for <Formula tex={"\\{ X_n\\}"} />:</p>
+
+<Formula display tex={"\\frac{S_n - \\E[S_n]}{n} \\overset{\\P}{\\to} 0."} />
+
+</Statement>
+
+<p><strong>Remark.</strong> Note that we do not require independent and identically distributed (i.i.d) condition commonly seen. All we need is bounded in <Formula tex={"L^2"} /> and uncorrelated. This result naturally extends to bounded and i.i.d random variables.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Without loss of generality, assume <Formula tex={"\\E[X_n]=0"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. Otherwise replace <Formula tex={"X_n"} /> by <Formula tex={"Y_n:=X_n-\\E[X_n]"} />. Using uncorrelated property, <Formula tex={"\\E[X_iX_j]=0,\\forall i\\neq j"} />. Hence</p>
+
+<Formula display tex={"\\E[S_n^2] = \\E\\left[ \\left( \\sum_{i=1}^n X_i \\right)^2 \\right] = \\sum_{i=1}^n \\E[X_i^2] \\leq n\\cdot\\sup_n \\E[X_n^2]<\\infty,"} />
+
+<p>whereas by Markov inequality, for alll <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\P\\left( \\left| \\frac{S_n}{n} \\right| >\\epsilon\\right) \\leq \\frac{\\E[S_n^2]}{n^2\\epsilon^2} \\leq \\frac{\\sup_n \\E[X_n^2]}{n\\epsilon^2}\\to0"} />
+
+<p>as <Formula tex={"n\\to\\infty"} />. Meaning we have <Formula tex={"S_n/n \\overset{\\P}{\\to} 0"} /> in probability, concluding the proof, because note that we assume <Formula tex={"\\E[X_n]=0"} /> so we in fact have <Formula tex={"(S_n-\\E[X_n])/n \\overset{\\P}{\\to} 0"} />.</p>
+
+</details>
+
+<p>In fact under the <Formula tex={"L^2"} /> boundedness and uncorrelated conditions we can establish the strong law of large numbers.</p>
+
+<Statement kind="theorem" id="theorem-3.2">
+<span slot="title">Theorem 3.2 | <strong>Raychman's SLLN 1</strong></span>
+
+<p>Under the same assumptions as Chebychev's WLLN 1 (Theorem <a href="/posts/probability-3-01/#theorem-3.1">3.1</a>), that is, <Formula tex={"\\{X_n\\}"} /> is bounded <Formula tex={"L^2"} /> and uncorrelated. Then SLLN holds for <Formula tex={"\\{X_n\\}"} />:</p>
+
+<Formula display tex={"\\frac{S_n - \\E[S_n]}{n} \\overset{a.s}{\\to} 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Using the same technique as in Chebychev's WLLN 1, assume <Formula tex={"\\E[X_n]=0"} /> for all <Formula tex={"n \\in\\mathbb{N}"} />. From the previous proof, we know that <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\P\\left( \\left| \\frac{S_n}{n} \\right| >\\epsilon \\right) \\leq \\frac{A}{\\epsilon^2 n}"} />
+
+<p>where <Formula tex={"A = \\sup_n \\E[X_n]"} />. Hence let a subsequence of <Formula tex={"\\{ X_n \\}"} /> be <Formula tex={"\\{ X_1,X_4,X_9,\\cdots \\} := \\{X_{n^2}, n\\in\\mathbb{N}\\}"} />, then</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\P\\left( \\left| \\frac{S_{n^2}}{n^2} \\right| >\\epsilon \\right) \\leq \\sum_{n=1}^\\infty\\frac{A}{\\epsilon^2 n^2}<\\infty."} />
+
+<p>Hence by Borel-Cantelli lemma (BC 1),</p>
+
+<span id="eq-3.1"><Formula display tex={"\\P\\left( \\left| \\frac{S_{n^2}}{n^2} \\right| > \\epsilon \\text{ i.o}\\right) = 0, \\tag{3.1}"} /></span>
+
+<p>meaning <Formula tex={"S_{n^2}/{n^2} = 0"} /> almost surely. Now for <Formula tex={"n\\geq 1"} />, let</p>
+
+<Formula display tex={"D_n := \\max_{n^2 \\leq k \\leq (n+1)^2} |S_k - S_{n^2}|,"} />
+
+<p>then</p>
+
+<Formula display tex={"\\begin{aligned}\\E[D_n^2] &= \\E\\Big[ \\max_{n^2\\leq k\\leq (n+1)^2} |S_k - S_{n^2} |^2 \\Big]\\\\\n&\\leq \\sum_{k=n^2}^{(n+1)^2} \\E\\Big[|S_k - S_{n^2} |^2\\Big]\\\\\n&\\leq \\sum_{k=n^2}^{(n+1)^2} \\left( \\sum_{j=n^2}^k \\E[X_j^2]\\right)\\\\\n&\\leq A \\cdot \\mathcal{O}(n^2)\\leq Cn^2\\end{aligned}"} />
+
+<p>for some constant <Formula tex={"C\\in\\mathbb{R}"} />. Using Markov inequality again</p>
+
+<Formula display tex={"\\P\\left( \\frac{D_n}{n^2} > \\epsilon \\right) \\leq \\frac{\\E[D_n^2]}{\\epsilon^2 n^4} \\leq \\frac{C}{\\epsilon^2 n^2}."} />
+
+<p>Therefore by Borel-Cantelli lemma (BC 1),</p>
+
+<span id="eq-3.2"><Formula display tex={"\\P\\left( \\frac{D_n}{n^2} > \\epsilon \\text{ i.o} \\right) = 0 \\implies \\frac{D_n}{n^2} \\overset{a.s}{\\to} 0. \\tag{3.2}"} /></span>
+
+<p>Observe that in Equation (<a href="/posts/probability-3-01/#eq-3.1">3.1</a>) and (<a href="/posts/probability-3-01/#eq-3.2">3.2</a>), we have that</p>
+
+<Formula display tex={"E_1:= \\left\\{ \\omega \\in \\Omega: \\lim_{n\\to\\infty} \\frac{S_{n^2}(\\omega)}{n^2} = 0 \\right\\}; \\quad E_2 := \\left\\{ \\omega \\in \\Omega: \\lim_{n\\to\\infty} \\frac{D_n(\\omega)}{n^2} = 0\\right\\}"} />
+
+<p>where <Formula tex={"\\P(E_1)=\\P(E_2)=1"} />, hence <Formula tex={"\\P(E_1\\cap E_2)=1"} />. Now let</p>
+
+<Formula display tex={"E := \\left\\{ \\omega \\in \\Omega : \\lim_{n\\to\\infty} \\frac{S_n}{n} = 0\\right\\}"} />
+
+<p>and it suffices to show <Formula tex={"\\P(E)=1"} />. For all <Formula tex={"k\\geq 1"} />, there exists a unique <Formula tex={"n_k"} /> such that <Formula tex={"n_k^2 \\leq k \\leq (n_k+1)^2"} />, and <Formula tex={"n_k \\to \\infty"} /> as <Formula tex={"k\\to\\infty"} />, and for all <Formula tex={"\\omega \\in E_1\\cap E_2"} />,</p>
+
+<Formula display tex={"\\begin{aligned}0\\leq\\left| \\frac{S_k(\\omega)}{k} \\right| &\\leq \\frac{|S_k(\\omega)- S_{n_{k^2}}(\\omega)|}{n_k^2} + \\frac{|S_{n_{k^2}}(\\omega)|}{n_k^2}\n\\leq \\frac{D_{n_k}(\\omega)}{n_k^2} + \\frac{S_{n_{k^2}}(\\omega)}{n_k^2} \\to 0\\end{aligned}"} />
+
+<p>as <Formula tex={"k\\to\\infty"} />. Hence the squeeze theorem implies that <Formula tex={"\\lim_k S_k(\\omega)/k = 0"} /> for all <Formula tex={"\\omega \\in E_1\\cap E_2 \\subset E"} />. Using monotoncity of probability, <Formula tex={"1:=\\P(E_1\\cap E_2) \\leq \\P(E):=1"} />.</p>
+
+</details>
+</Chapter>

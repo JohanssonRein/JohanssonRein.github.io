@@ -1,0 +1,142 @@
+---
+title: "2.2 Separable Equations"
+description: "MATH 325 · First Order Scalar Equations"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+slug: math325-2-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-2" title="First Order Scalar Equations" slug="math325" index="2" total="3" previous={{"title": "2.1 First Order Linear Equations", "href": "/posts/math325-2-01/"}} next={{"title": "2.3 Exact Equations", "href": "/posts/math325-2-03/"}}>
+<Statement kind="definition" id="definition-2.1">
+<span slot="title">Definition 2.1</span>
+
+<p>A first order scalar ODE of the form</p>
+
+<Formula profile="math325" display tex={"\\frac{dy}{dx} = f(x,y)"} />
+
+<p>is called separable, if we can write <Formula profile="math325" tex={"f(x,y) = f_1(x) \\cdot f_2(y)"} />.<br/></p>
+
+</Statement>
+
+<p>Here are some examples:<br/></p>
+
+<p>① <Formula profile="math325" tex={"\\displaystyle{\\frac{dy}{dx} = e^{xy}}"} /> is not separable;<br/></p>
+
+<p>② <Formula profile="math325" tex={"\\displaystyle{\\frac{dy}{dx} = e^{x+y}}"} /> is separable;<br/></p>
+
+<p>③ <Formula profile="math325" tex={"\\displaystyle{\\frac{dy}{dx} = \\frac{x^4}{\\sin(y)}}"} /> is not separable;<br/></p>
+
+<p>④ <Formula profile="math325" tex={"\\displaystyle{\\frac{dy}{dx} = x^2+y^2}"} /> is not separable.<br/></p>
+
+<p>We assume <Formula profile="math325" tex={"f_2(y) \\neq 0"} />, then we have the form</p>
+
+<Formula profile="math325" display tex={"-f_1(x) + \\frac{1}{f_2(y)} \\cdot \\frac{dy}{dx} = 0,"} />
+
+<p>by making substitutions, we have</p>
+
+<Formula profile="math325" display tex={"M(x) + N(y) \\frac{dy}{dx} = 0 \\hspace{1cm} (*)"} />
+
+<p>We assume that <Formula profile="math325" tex={"H_1(x),H_2(y)"} /> are anti-derivatives of <Formula profile="math325" tex={"M,N"} />, then <Formula profile="math325" tex={"H_1'(x) = M(x), H_2'(x) = N(x)"} />, so equation <Formula profile="math325" tex={"(*)"} /> becomes</p>
+
+<Formula profile="math325" display tex={"H_1'(x) + H_2'(y) \\frac{dy}{dx} = 0 \\hspace{1cm} (**)"} />
+
+<p>Think of <Formula profile="math325" tex={"y"} /> as a function of <Formula profile="math325" tex={"x"} />, then by chain rule,</p>
+
+<Formula profile="math325" display tex={"H_2'(y) \\frac{dy}{dx} = \\frac{d}{dx}H_2(y(x)),"} />
+
+<p>now equation <Formula profile="math325" tex={"(**)"} /> becomes</p>
+
+<Formula profile="math325" display tex={"\\frac{d}{dx} \\left[ H_1(x) +H_2(y(x)) \\right] = 0,"} />
+
+<p>meaning that <Formula profile="math325" tex={"H_1(x) + H_2(y) = C"} /> where <Formula profile="math325" tex={"C \\in \\mathbb{R}"} />. <br/></p>
+
+<p>So now we let <Formula profile="math325" tex={"\\displaystyle{H_1(x) = \\int M(x)dx, H_2(y) = \\int N(y)dy = \\int \\frac{1}{f_2(y)}dy}"} />, we now have a general solution of the form</p>
+
+<aside>
+
+<Formula profile="math325" display tex={"\\int \\frac{dy}{f_2(y)} dy = \\int f_1(x)dx + C"} />
+
+<p>where <Formula profile="math325" tex={"c \\in \\mathbb{R}"} /> is a constant.</p>
+
+</aside>
+
+<p><strong>Example 1:</strong> Solve the ODE</p>
+
+<Formula profile="math325" display tex={"\\frac{dy}{dx} = \\frac{x^2}{1-y^2}, \\hspace{0.5cm} y \\neq  \\pm1."} />
+
+<p>We know that this ODE is separable, so its general solution is given by</p>
+
+<Formula profile="math325" display tex={"\\int (1-y^2) dy = \\int x^2 dx + C,"} />
+
+<p>thus</p>
+
+<Formula profile="math325" display tex={"y - \\frac{1}{3}y^3 = \\frac{1}{3}x^3 + C."} />
+
+<p>We may have noticed that this is not a “strict" function, <Formula profile="math325" tex={"y"} /> is implicitly given. But we can see that the graph is the level curve of the multi-variable function <Formula profile="math325" tex={"f(x,y) = \\displaystyle{\\frac{1}{3}y^3 = \\frac{1}{3}x^3 + C}"} />, as the figure below shows.</p>
+
+<figure id="figure-2"><img src="/math325/Screen%20Shot%202025-01-25%20at%2010.30.20%20AM.png" alt="Figure 2"/><figcaption>Figure 2. The graph of <Formula profile="math325" tex={"y = \\frac{1}{3}y^3 = \\frac{1}{3}x^3 + C"} />, each <Formula profile="math325" tex={"C"} /> represents a level curve of the function <Formula profile="math325" tex={"f(x,y) = y - \\frac{1}{3}y^3 - \\frac{1}{3}x^3"} /> where <Formula profile="math325" tex={"f(x,y) = C"} />.</figcaption></figure>
+
+<p>The level curve of the can be defined by <Formula profile="math325" tex={"\\psi(x,y) = C"} />, and we denote</p>
+
+<Formula profile="math325" display tex={"\\Gamma_{x_0,y_0} = \\{ (x,y) \\Big\\vert \\psi(x,y) = \\psi(x_0,y_0) = C \\}"} />
+
+<p>to be the level curve of height <Formula profile="math325" tex={"C = \\psi(x_0,y_0)"} /> containing the point <Formula profile="math325" tex={"(x_0,y_0)"} />.<br/></p>
+
+<p><strong>Example 2:</strong> Solve the IVP</p>
+
+<Formula profile="math325" display tex={"\\begin{cases} \\displaystyle{\\frac{dy}{dx}} = \\frac{3x^2+4x+2}{2(y-1)} \\\\ \\\\ y(0) = -1 \\end{cases}"} />
+
+<p>This ODE is separable, so we have a general solution of the form</p>
+
+<Formula profile="math325" display tex={"\\int 2(y-1)dy = \\int (3x^2+4x+2)dx+C,"} />
+
+<p>where the general solution is given by</p>
+
+<Formula profile="math325" display tex={"y^2 - 2y = x^3+2x^2+2x+C"} />
+
+<p>where <Formula profile="math325" tex={"C"} /> is a constant. To determine <Formula profile="math325" tex={"C"} />, we substitute the condition that <Formula profile="math325" tex={"x = 0, y = -1"} /> into the equation, and we get <Formula profile="math325" tex={"C = 3"} />. Now in order to solve the equation explicitly, we need to solve <Formula profile="math325" tex={"y"} /> in terms of <Formula profile="math325" tex={"x"} />, which in this case we have</p>
+
+<Formula profile="math325" display tex={"y = 1 \\pm \\sqrt{x^3+2x^2+2x+4}."} />
+
+<p>Since the initial condition states that <Formula profile="math325" tex={"y(0) = -1"} />, so this will correspond to the equation with minus sign above, i.e</p>
+
+<Formula profile="math325" display tex={"y(x) = 1 - \\sqrt{x^3+2x^2+2x+4}."} />
+
+<figure id="figure-3"><img src="/math325/Screen%20Shot%202025-01-25%20at%2010.53.24%20AM.png" alt="Figure 3"/><figcaption>Figure 3. The solution satisfying <Formula profile="math325" tex={"y(0) = -1"} /> is shown in green.</figcaption></figure>
+
+<p><strong>Example 3:</strong> Solve the ODE <Formula profile="math325" tex={"\\displaystyle{\\frac{dy}{dx} = -\\frac{x}{y}}"} />.<br/></p>
+
+<p>This ODE is clearly separable, its general solution has the form</p>
+
+<Formula profile="math325" display tex={"\\int y dy = -\\int x dx + C,"} />
+
+<p>thus we have <Formula profile="math325" tex={"y^2 = -x^2 + C'"} />.<br/></p>
+
+<p>The level curves of the potential <Formula profile="math325" tex={"\\psi(x,y)"} />, which are sometimes called the integral curve, are in this case given by circles centered at <Formula profile="math325" tex={"(0,0)"} />, and <Formula profile="math325" tex={"\\Gamma(x_0,y_0) := \\{ (x,y) \\Big\\vert \\psi(x,y) = \\psi(x_0,y_0) \\}"} /> is the integral curve that contains the point <Formula profile="math325" tex={"(x_0,y_0)"} />. If the initial condition is given by <Formula profile="math325" tex={"y(x_0) = y_0"} />, then the unique solution to the IVP is contained in <Formula profile="math325" tex={"\\Gamma(x_0,y_0)"} />.<br/></p>
+
+<p><strong>Example 4: (Logistic Equation)</strong><br/></p>
+
+<p>Suppose we have a population model with its population <Formula profile="math325" tex={"N"} /> given by</p>
+
+<Formula profile="math325" display tex={"\\frac{dN}{dt} = r\\left(1-\\frac{N}{k}\\right)\\cdot N"} />
+
+<p>with initial condition <Formula profile="math325" tex={"N(0) = N_0"} />, where <Formula profile="math325" tex={"r"} /> is the growth rate initially for small population, <Formula profile="math325" tex={"K"} /> is the carrying capacity, <Formula profile="math325" tex={"N_0"} /> is the initial population. This ODE is separable, so we have</p>
+
+<Formula profile="math325" display tex={"\\int \\frac{1}{N(\\frac{N}{k} -1)}dN = -\\int r dt + C,"} />
+
+<p>so we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\int \\frac{k}{N(N-k)}dn &= -rt+C\\\\\n\\implies \\int \\left(\\frac{1}{N-k} - \\frac{1}{N} \\right)dN &= -rt+C\\\\\n\\implies \\ln \\Bigg\\vert \\frac{N-k}{N} \\Bigg\\vert &= -rt+C\\\\\n\\implies \\frac{N-k}{N} &= C_0e^{-rt}.\\end{aligned}"} />
+
+<p>With initial condition <Formula profile="math325" tex={"N(0) = N_0"} />, we may solve the ODE, its solution is given by</p>
+
+<Formula profile="math325" display tex={"N(t) = \\frac{KN_0}{N_0 + (k-N_0)e^{-rt} }"} />
+
+<p>Now, for different initial condition <Formula profile="math325" tex={"N_0"} />, the graph of <Formula profile="math325" tex={"N(t)"} /> would also behave differently.<br/></p>
+
+<figure id="figure-4"><img src="/math325/Screen%20Shot%202025-01-31%20at%2010.46.44%20AM.png" alt="Figure 4"/><figcaption>Figure 4. We fix <Formula profile="math325" tex={"r=3,K=1"} />, and we have solutions of the ODE with initial value <Formula profile="math325" tex={"N_0"} />.</figcaption></figure>
+</Chapter>

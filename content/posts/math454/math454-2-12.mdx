@@ -1,0 +1,199 @@
+---
+title: "2.12 Convergence and Uniform Integrability"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-12
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="12" total="12" previous={{"title": "2.11 ℒᵖ Space", "href": "/posts/math454-2-11/"}} next={{"title": "3.1 Product σ-Algebra", "href": "/posts/math454-3-01/"}}>
+<p>Recall the convergence theorems we studied earlier, suppose <Formula profile="math454" tex={"\\{ f_n \\}, f"} /> are all measurable and finite valued a.e functions, then:</p>
+
+<p>① <Formula profile="math454" tex={"f_n \\to f"} /> in measure <Formula profile="math454" tex={"\\implies"} /> There exists a subsequence <Formula profile="math454" tex={"\\{ n_k \\}"} /> such that <Formula profile="math454" tex={"f_{n_k} \\to f"} /> a.e<br/></p>
+
+<p>② <Formula profile="math454" tex={"f_n \\to f"} /> a.e on <Formula profile="math454" tex={"A"} /> with <Formula profile="math454" tex={"m(A) < +\\infty"} /> <Formula profile="math454" tex={"\\implies"} /> <Formula profile="math454" tex={"f_n \\to f"} /> in measure on <Formula profile="math454" tex={"A"} />.<br/></p>
+
+<p>So what about <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R}), 1\\leq p < +\\infty"} />?</p>
+
+<Statement kind="theorem" id="theorem-2.25">
+<span slot="title">Theorem 2.25</span>
+
+<p>If <Formula profile="math454" tex={"\\{ f_n \\}, f \\subset \\mathcal{L}^p(\\mathbb{R}), 1\\leq p<+\\infty"} />, and <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />, then <Formula profile="math454" tex={"f_n \\to f"} /> in measure.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Choose <Formula profile="math454" tex={"\\forall \\delta > 0"} />, <Formula profile="math454" tex={"m(\\{ \\vert f_n - f \\vert > \\delta \\}) = \\displaystyle{\\int_{\\{\\vert f_n - f \\vert > \\delta\\}} 1 dx}"} />. Thus by monotoncity we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{\\{ \\vert f_n - f \\vert > \\delta \\}} 1 dx & \\leq \\int_{\\{ \\vert f_n - f \\vert > \\delta \\}} \\frac{\\vert f_n - f \\vert^p}{\\delta^p}dx\\\\\n\\\\\n&\\leq \\frac{1}{\\delta^p}\\int_{\\mathbb{R}} \\vert f_n - f \\vert^p dx = \\frac{1}{\\delta^p} \\Vert f_n - f \\Vert^p_p \\to 0, \\text{as $n \\to \\infty$}.\\end{aligned}"} />
+
+</details>
+
+<p><strong>Remarks:</strong></p>
+
+<p>① In general, convergence in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} /> does not imply that convergence a.e<br/></p>
+
+<p>② When do we have that convergence a.e implies convergence in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />? The answer is no in general, unless one of the integral convergence theorem applies.<br/></p>
+
+<p>③ When do we have convergence in measure applies convergence in <Formula profile="math454" tex={"\\mathcal{L}^p(\\mathbb{R})"} />? The answer is still no in general, unless one of the integral convergence theorem applies.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.26">
+<span slot="title">Theorem 2.26</span>
+
+<p>(mMON)</p>
+
+<p>Let <Formula profile="math454" tex={"\\{ f_n \\}, f"} /> be measurable and non-negative functions, and <Formula profile="math454" tex={"\\{ f_n \\}"} /> is increasing, also <Formula profile="math454" tex={"f_n \\to f"} /> in measure, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"f_n \\to f"} /> in measure implies <Formula profile="math454" tex={"f_{n_k} \\to f"} /> a.e along a chosen subsequence <Formula profile="math454" tex={"\\{ n_k \\}"} />. Now assume <Formula profile="math454" tex={"mMON"} /> fails, then <Formula profile="math454" tex={"\\exists"} /> a subsequence <Formula profile="math454" tex={"\\{ n_l \\}"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f_{n_l} \\nRightarrow \\int_{\\mathbb{R}} f"} />
+
+<p>However along <Formula profile="math454" tex={"f_{n_l}"} /> we have convergence in measure, then there exists a sub-sub sequence <Formula profile="math454" tex={"\\{ n_{l_p} \\}"} /> such that <Formula profile="math454" tex={"f_{n_{l_p}} \\to f"} /> a.e, thus</p>
+
+<Formula profile="math454" display tex={"\\lim_{p \\to \\infty} \\int_{\\mathbb{R}} f_{n_{l_p}} = \\int_{\\mathbb{R}} f"} />
+
+<p>which is a contradiction.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.27">
+<span slot="title">Theorem 2.27</span>
+
+<p>Let <Formula profile="math454" tex={"\\{ f_n \\}, f"} /> be measurable, <Formula profile="math454" tex={"f_n \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"f_n \\to f"} /> in measure. If <Formula profile="math454" tex={"\\exists g \\in \\mathcal{L}^1(\\mathbb{R})"} /> such that <Formula profile="math454" tex={"\\vert f_n \\vert \\leq \\vert g \\vert"} /> for all <Formula profile="math454" tex={"n\\geq 1"} />, then <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^1(\\mathbb{R})"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>:)</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.31">
+<span slot="title">Proposition 2.31</span>
+
+<p>Given <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> with <Formula profile="math454" tex={"m(A)<+\\infty"} />, then <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(A)"} /> if and only if</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{A \\cap \\{ \\vert f \\vert > n \\} } \\vert f\\vert = 0"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"(\\Longrightarrow)"} /> : Trivial;<br/></p>
+
+<p><Formula profile="math454" tex={"(\\Longleftarrow)"} /> : Choose a <Formula profile="math454" tex={"N"} /> large enough such that <Formula profile="math454" tex={"\\displaystyle{\\int_{A \\cap \\{ \\vert f \\vert > N \\}} \\vert f \\vert \\leq 1}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_A \\vert f \\vert &= \\int_{A \\cap\\{ \\vert f \\vert \\leq N\\} } \\vert f \\vert + \\int_{A \\cap \\{ \\vert f \\vert > N \\} }\\vert f \\vert \\\\\n&\\leq M\\cdot m(A) + 1 < +\\infty.\\end{aligned}"} />
+
+</details>
+
+<Statement kind="definition" id="definition-2.14">
+<span slot="title">Definition 2.14</span>
+
+<p>Given a sequence <Formula profile="math454" tex={"\\{ f_n \\}"} /> measurable and <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />, then say that <Formula profile="math454" tex={"\\{ f_n \\}"} /> is uniformly integrable on <Formula profile="math454" tex={"A"} /> if</p>
+
+<Formula profile="math454" display tex={"\\lim_{M \\to \\infty} \\sup_{n \\geq 1} \\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f_n \\vert = 0"} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.32">
+<span slot="title">Proposition 2.32</span>
+
+<p>Let <Formula profile="math454" tex={"\\{ f_n \\}"} /> be measurable and <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />, then<br/></p>
+
+<p>① If <Formula profile="math454" tex={"m(A) <+\\infty"} />, and <Formula profile="math454" tex={"\\{ f_n \\}"} /> is uniformly integrable on <Formula profile="math454" tex={"A"} />, then <Formula profile="math454" tex={"\\{ f_n \\}"} /> is bounded on <Formula profile="math454" tex={"\\mathcal{L}^1(A)"} />, i.e</p>
+
+<Formula profile="math454" display tex={"\\sup_{n \\geq 1}  \\int_A \\vert f_n \\vert < +\\infty."} />
+
+<p>② If <Formula profile="math454" tex={"\\{ f_n \\}"} /> is bounded in <Formula profile="math454" tex={"\\mathcal{L}^p(A)"} /> for all <Formula profile="math454" tex={"1< p <+\\infty"} />, then <Formula profile="math454" tex={"\\{ f_n \\}"} /> is uniformly integrable on <Formula profile="math454" tex={"A"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>① :</p>
+
+<p>Choose <Formula profile="math454" tex={"M"} /> to be large enough such that</p>
+
+<Formula profile="math454" display tex={"\\sup_{n \\geq 1} \\int_{A \\cap \\{ \\vert f_n \\vert >M\\} } \\vert f_n \\vert < 1"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\sup_{n \\geq 1} \\int_A \\vert f_n \\vert &= \\sup_{n \\geq 1}  \\int_{A \\cap \\{ \\vert f_n \\vert \\leq M \\} } \\vert f_n \\vert + \\sup_{n \\geq 1} \\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f_n \\vert \\\\\n& \\leq M \\cdot m(A) + 1 < +\\infty.\\end{aligned}"} />
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>②:</p>
+
+<p>For any <Formula profile="math454" tex={"M > 0"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f_n \\vert &\\leq \\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f_n \\vert \\cdot \\frac{\\vert f_n \\vert^{p-1}}{M^{p-1}} \\\\\n\\\\\n&\\leq \\frac{1}{M^{p-1}} \\int_A \\vert f_n \\vert^p.\\end{aligned}"} />
+
+<p>Since <Formula profile="math454" tex={"\\{ f_n \\}"} /> is bounded in <Formula profile="math454" tex={"\\mathcal{L}^p(A)"} />, then</p>
+
+<Formula profile="math454" display tex={"\\lim_{M \\to \\infty} \\frac{1}{M^p} \\sup_{n \\geq 1} \\int_A \\vert f_n \\vert^p = 0."} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.33">
+<span slot="title">Proposition 2.33</span>
+
+<p>Given <Formula profile="math454" tex={"\\{ f_n \\}"} /> measurable, <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(A) <+\\infty"} />, <Formula profile="math454" tex={"TFAE"} />:<br/></p>
+
+<p>① <Formula profile="math454" tex={"f_n \\in \\mathcal{L}^1(A), \\forall n \\geq 1"} /> and <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^1(A)"} />.<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\{ f_n \\}"} /> is uniformly integrable on <Formula profile="math454" tex={"A"} /> and <Formula profile="math454" tex={"f_n \\to f"} /> in measure on <Formula profile="math454" tex={"A"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>① implies ② :</p>
+
+<p>Assume <Formula profile="math454" tex={"f_n \\to f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^1(A)"} />, thus <Formula profile="math454" tex={"\\displaystyle{\\int_A \\vert f_n \\vert \\to \\int_A \\vert f \\vert}"} />, so <Formula profile="math454" tex={"\\{ f_n \\}"} /> is bounded in <Formula profile="math454" tex={"\\mathcal{L}^1(A)"} /> and <Formula profile="math454" tex={"\\forall M >0"} />, then we have</p>
+
+<Formula profile="math454" display tex={"\\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f_n \\vert \\leq \\underbrace{\\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f_n - f \\vert}_\\text{$\\leq \\int_A \\vert f_n - f \\vert \\to 0$, } + \\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f \\vert,"} />
+
+<p>and furthermore</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{A \\cap \\{ \\vert f_n \\vert > M \\} } \\vert f \\vert &= \\int_{A \\cap \\{ \\vert f_n \\vert > M \\} \\cap \\{ \\vert f \\vert \\leq \\sqrt{M} \\} } \\vert f \\vert + \\int_{A \\cap\\{ \\vert f_n \\vert > M \\} \\cap \\{ \\vert f \\vert > \\sqrt{M} \\} } \\vert f \\vert \\\\\n& \\leq \\sqrt{M} \\cdot m ( A \\cap \\{ \\vert f_n \\vert > M \\} ) + \\int_{A \\cap \\{ \\vert f \\vert > \\sqrt{M} \\} } \\vert f \\vert \\\\\n& \\leq \\left( \\sqrt{M} \\frac{\\sup_n \\int_A \\vert f_n \\vert}{M} + \\int_{A \\cap \\{ \\vert f \\vert > \\sqrt{M} \\} } \\vert f \\vert \\right) \\longrightarrow 0, \\text{as $M \\to\\infty$}.\\end{aligned}"} />
+
+<p>So we see that <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, choose <Formula profile="math454" tex={"N"} /> large enough, such that <Formula profile="math454" tex={"\\forall n \\geq N"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_A \\vert f_n - f \\vert \\leq \\frac{\\epsilon}{3},"} />
+
+<p>then choose <Formula profile="math454" tex={"M"} /> large enough as well, such that <Formula profile="math454" tex={"\\displaystyle{\\int_{A \\cap \\{ \\vert f \\vert > \\sqrt{M} \\}} \\vert f \\vert < \\frac{\\epsilon}{3}}"} /> and <Formula profile="math454" tex={"\\displaystyle{\\frac{\\sup_n \\int_A \\vert f_n \\vert}{\\sqrt{M}} < \\frac{\\epsilon}{3}}"} />, so</p>
+
+<Formula profile="math454" display tex={"\\sup_{n \\geq N} \\int_{A \\cap \\{ \\vert f_n \\vert > M\\} } \\vert f_n \\vert \\leq \\epsilon."} />
+
+<p>By making <Formula profile="math454" tex={"M"} /> even larger if necessary, such that we have</p>
+
+<Formula profile="math454" display tex={"\\int_{A \\cap \\{ \\vert f_k \\vert > M \\} } \\vert f_n \\vert < \\epsilon, \\forall k = 1,2,\\cdots,N-1."} />
+
+<p>② implies ①:</p>
+
+<p>:)</p>
+
+</details>
+</Chapter>

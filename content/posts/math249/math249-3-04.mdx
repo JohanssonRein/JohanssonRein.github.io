@@ -1,0 +1,38 @@
+---
+title: "3.4 Cauchy's Integral Formula"
+description: "MATH 249 · Complex integrals"
+publishDate: "2026-11-28T11:00:00-08:00"
+lectureNote: true
+slug: math249-3-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/complex/#section3" title="Complex integrals" slug="math249" index="4" total="4" previous={{"title": "3.3 An application to Cauchy's theorem: The Fourier transform", "href": "/posts/math249-3-03/"}}>
+<Statement kind="theorem" id="theorem-3.6">
+<span slot="title">Theorem 3.6</span>
+
+<p>Let <Formula profile="math249" tex={"f(z)"} /> be holomorphic at <Formula profile="math249" tex={"z_0 \\in \\Omega"} />, let <Formula profile="math249" tex={"C_r"} /> be the circle of radius <Formula profile="math249" tex={"r"} /> centered at <Formula profile="math249" tex={"z_0"} />, assume <Formula profile="math249" tex={"D_r(z_0) \\subset \\Omega"} />, then</p>
+
+<span id="eq-3.1"><Formula profile="math249" display tex={"\\oint_{C_r} \\frac{f(z)}{z-z_0} dz = 2\\pi i f(z_0).\\tag{3.1}"} /></span>
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-3.3">
+<span slot="title">Corollary 3.3</span>
+
+<p>The integral defined in (<a href="/posts/math249-3-04/#eq-3.1">3.1</a>) is independent of <Formula profile="math249" tex={"r"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Choose two circles <Formula profile="math249" tex={"C_{r_1}, C_{r_2}"} />, and we construct the following contour:</p>
+
+<figure id="figure-3"><img src="/math249/cauchyintegral.jpeg" alt="Figure 3"/><figcaption>Figure 3. Two circular paths joined by a narrow cut in the proof of Cauchy’s integral formula.</figcaption></figure>
+
+</details>
+</Chapter>

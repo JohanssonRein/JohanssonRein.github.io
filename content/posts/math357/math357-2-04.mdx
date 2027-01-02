@@ -1,0 +1,192 @@
+---
+title: "2.4 UMVUE: Rao-Blackwell and Lehmann-Scheffe"
+description: "MATH 357 · Theory of Point Estimation"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+slug: math357-2-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/stats/#chapter-2" title="Theory of Point Estimation" slug="math357" index="4" total="4" previous={{"title": "2.3 Sufficiency", "href": "/posts/math357-2-03/"}} next={{"title": "3.1 Methods of Moments", "href": "/posts/math357-3-01/"}}>
+<p>In this section we propose two more methods to compute the UMVUE.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.5">
+<span slot="title">Theorem 2.5</span>
+
+<p>(Rao-Blackwell) Let <Formula profile="honors" tex={"U(\\vec X)"} /> be an unbiased estimator of <Formula profile="honors" tex={"\\tau(\\theta)"} /> if exists, let <Formula profile="honors" tex={"T(\\vec X)"} /> be a sufficient statistic of the parameter family, set</p>
+
+<Formula profile="honors" display tex={"\\delta(t) = \\E\\{ U(\\vec X) | T(\\vec X) = t\\}"} />
+
+<p>then we claim that:<br/></p>
+
+<p>(i) <Formula profile="honors" tex={"\\delta(T(\\vec X))"} /> is a statistic, also an unbiased estimator of <Formula profile="honors" tex={"\\tau(\\theta)"} />;<br/></p>
+
+<p>(ii) <Formula profile="honors" tex={"\\Var\\{ \\delta(T(\\vec X)) \\leq \\Var(U(\\vec X))\\}"} />.<br/></p>
+
+<p>Furthermore, if <Formula profile="honors" tex={"T(\\vec X)"} /> is complete, then the resulting <Formula profile="honors" tex={"\\delta(T(\\vec X))"} /> is the UMVUE of the parameter family.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Firstly since <Formula profile="honors" tex={"T(\\vec X)"} /> is sufficient, so it is easy to verify <Formula profile="honors" tex={"\\E\\{ U(\\vec X | \\vec T(\\vec X))\\}"} /> does not depend on <Formula profile="honors" tex={"\\theta"} /> and is hence a statistic, then</p>
+
+<Formula profile="honors" display tex={"\\E\\{ \\delta(\\vec X)\\} = \\E\\{\\E\\{U(\\vec X|T(\\vec X))\\}\\} = \\E\\{ U(\\vec X)\\} = \\tau(\\theta)"} />
+
+<p>which means <Formula profile="honors" tex={"\\delta(\\vec X)"} /> is unbiased. Finally</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\Var\\{ U(\\vec X)\\} &= \\Var\\{ \\E\\{ U(\\vec X) | T(\\vec X)\\}\\} + \\E\\{\\Var\\{ U(\\vec X) | T(\\vec X)\\}\\}\\\\\n&= \\Var\\{ \\delta(T(\\vec X))\\} + \\E\\{ \\Var(U(\\vec X| T(\\vec X)))\\}\\\\\n& \\geq \\Var\\{ \\delta(T(\\vec X))\\}.\\end{aligned}"} />
+
+</details>
+
+<p>Rao-Blackwell theorem says that, by conditioning ant unbiased estimator on a sufficient statistic will result in a uniform improvement in terms of variance, and if we condition on a complete sufficient statistic, we would result in UMVUE.<br/></p>
+
+<p><strong>Example:</strong> Consider a random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} Bernoulli(p)"} />, <Formula profile="honors" tex={"0<p<1"} />. For <Formula profile="honors" tex={"n \\geq 4"} />, find the UMVUE of <Formula profile="honors" tex={"\\tau(p) = p^4"} />.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.10</summary>
+
+<p>Firstly, since <Formula profile="honors" tex={"\\E X_i = p"} />, so <Formula profile="honors" tex={"T^*(\\vec X) = X_i"} /> is simply an unbiased estimator of <Formula profile="honors" tex={"p"} />, and by independence, we can easily see that <Formula profile="honors" tex={"X_1X_2X_3X_4"} /> is an unbiased estimator for <Formula profile="honors" tex={"p^4"} />. Now since the joint pdf of the random sample is given by</p>
+
+<Formula profile="honors" display tex={"f(\\vec x,p) = p^{n\\overline{x}_n}(1-p)^{n-n\\overline{x}_n} = \\left( \\frac{p}{1-p} \\right)^{n\\overline{x}_n} \\cdot(1-p)^n"} />
+
+<p>so by Neyman-Fisher theorem, <Formula profile="honors" tex={"T(\\vec X)"} /> is a sufficient statistics, and furthermore it is complete (because it belongs to exponential family and we have established some properties before). So by Rao-Blackwell theorem, the UMVUE for <Formula profile="honors" tex={"p^4"} /> is given by</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\delta(\\vec X) &= \\E\\left[ X_1X_2X_3X_4 \\Bigg| \\sum_{i=1}^n X_i = t \\right]\\\\\n&=1\\times \\P\\left( X_1X_2X_3X_4 = 1 \\Bigg| \\sum_{i=1}^n X_i = t \\right) + 0 \\times \\P\\left( X_1X_2X_3X_4 = 0 \\Bigg| \\sum_{i=1}^n X_i = t \\right)\\\\\n&=\\frac{\\displaystyle{\\P\\left( X_1X_2X_3X_4 = 1 , \\sum_{i=1}^n X_i = t \\right)}}{\\displaystyle{\\P\\left(\\sum_{i=1}^n X_i = t \\right)}}\\\\\n&=\\frac{\\displaystyle{p^4 \\cdot \\binom{n-4}{t-4}p^{t-4}(1-p)^{n-t}}}{\\displaystyle{\\binom{n}{t}p^t(1-p)^{n-t}}}\\\\\n&=\\frac{\\displaystyle{\\binom{n-4}{t-4}}}{\\displaystyle{\\binom{n}{t}}}\\end{aligned}"} />
+
+<p>where <Formula profile="honors" tex={"\\displaystyle{t = \\sum_{i=1}^n X_i}"} />. This is the UMVUE of <Formula profile="honors" tex={"\\tau(\\theta) = p^4"} />.<br/></p>
+
+</details>
+
+<p><strong>Remark: </strong> <em>It is completely doable if I make <Formula profile="honors" tex={"\\tau(\\theta) = p^{2025}"} />!</em><br/></p>
+
+<p><strong>Example: (Hard)</strong> Consider a random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} Bernoulli(p)"} />, then define</p>
+
+<Formula profile="honors" display tex={"h(p) = \\P\\left( \\sum_{i=1}^{n-1} X_i > X_n \\right),"} />
+
+<p>find the UMVUE of <Formula profile="honors" tex={"h(p)"} />.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.11</summary>
+
+<p>First we define the estimator as the indicator function</p>
+
+<Formula profile="honors" display tex={"T(\\vec X) = \\mathbf{1}\\left\\{ \\sum_{I=1}^{n} X_i > X_{n+1} \\right\\} = \\begin{cases} 1 & X_1+\\cdots+X_{n} > X_{n+1} \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>It is easy to show <Formula profile="honors" tex={"T(\\vec X)"} /> is unbiased, since</p>
+
+<Formula profile="honors" display tex={"\\E[T(\\vec X)] = 1\\times \\P(T(\\vec X) = 1) +0\\times \\P(T(\\vec X) = 0)) = h(p)."} />
+
+<p>Then from the previous example we already showed that <Formula profile="honors" tex={"\\displaystyle{\\sum_{i=1}^{n} X_i}"} /> is a complete sufficient statistics of <Formula profile="honors" tex={"p"} />, then by Rao-Blackwell theorem, the UMVUE s given by</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\delta(\\vec X) &= \\E\\left[ h(p) \\Bigg| \\sum_{i=1}^n X_i = t \\right]\\\\\n&= \\P\\left( \\sum_{i=1}^n X_i > X_{n+1} \\bigg| \\sum_{i=1}^n X_i = t \\right)\\\\\n&= \\frac{\\P\\left(\\displaystyle{\\sum_{i=1}^n X_i > X_{n+1},\\sum_{i=1}^n X_i = t}\\right)}{\\P\\left(\\displaystyle{\\sum_{i=1}^n X_i = t}\\right)}\\\\\n&=\\frac{\\displaystyle{\\P\\left(\\displaystyle{\\sum_{i=1}^n X_i > X_{n+1},\\sum_{i=1}^n X_i = t}\\right)}}{\\displaystyle{\\binom{n}{t}p^t(1-p)^{n-t}}}\\end{aligned}"} />
+
+<p>We will now investigate the numerator, denote the numerator to be <Formula profile="honors" tex={"N"} /><br/></p>
+
+<p>If <Formula profile="honors" tex={"t=0"} />, then <Formula profile="honors" tex={"N=0"} />;<br/></p>
+
+<p>If <Formula profile="honors" tex={"t=1"} />, then</p>
+
+<Formula profile="honors" display tex={"N = \\binom{n}{1}p(1-p)^{n-1} \\times(1-p)"} />
+
+<p>If <Formula profile="honors" tex={"t \\geq 2"} />, then</p>
+
+<Formula profile="honors" display tex={"N = \\binom{n}{t} p^t(1-p)^{n-t} \\times (1-p) + \\binom{n}{t}p^t(1-p)^{n-t}\\times p"} />
+
+<p>So in all, we have</p>
+
+<Formula profile="honors" display tex={"\\delta(\\vec X) = \n\\begin{cases}\n0 & t=0\\\\\n\\\\\n\\displaystyle{\\frac{\\binom{n}{1}p(1-p)^{n-1} \\times(1-p)}{\\binom{n}{t}p^t(1-p)^{n-t}} = \\frac{\\binom{n}{1}}{\\binom{n}{t}}} & t=1\\\\\n\\\\\n\\displaystyle{\\frac{\\binom{n}{t} p^t(1-p)^{n-t} \\times (1-p) + \\binom{n}{t}p^t(1-p)^{n-t}\\times p}{\\binom{n}{t}p^t(1-p)^{n-t}}} = 1 & t\\geq 2\n\\end{cases}"} />
+
+<p>where <Formula profile="honors" tex={"\\displaystyle{t= \\sum_{i=1}^n X_i}"} />, and this is the UMVUE.<br/></p>
+
+<p>Another way to find UMVUE is proposed as follows:</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.6">
+<span slot="title">Theorem 2.6</span>
+
+<p>(Lehmann-Scheffe) Let <Formula profile="honors" tex={"U(\\vec X)"} /> be an unbiased estimator of the parameter family, if <Formula profile="honors" tex={"U(\\vec X)  = g(T(\\vec X))"} /> for some measurable function <Formula profile="honors" tex={"g"} /> and a complete sufficient statistic <Formula profile="honors" tex={"T(\\vec X)"} />, then <Formula profile="honors" tex={"U(\\vec X)"} /> is the UMVUE of the parameter family.</p>
+
+</Statement>
+
+<p>That is, as long as we could write the unbiased estimator as a function of complete sufficient statistic, then the unbiased estimator is the UMVUE.<br/></p>
+
+<p><strong>Example:</strong> Again let's consider the Bernoulli random sample, we have shown that <Formula profile="honors" tex={"\\displaystyle{T(\\vec X) = \\sum_{i=1}^n X_i}"} /> is a complete and sufficient statistic, also we have</p>
+
+<Formula profile="honors" display tex={"\\E\\left[ \\frac{X_1+\\cdots+X_n}{n} \\right] = p"} />
+
+<p>which is unbiased. Note that inside the expected value is a function of the complete and sufficient statistic, so by using Lehmann-Scheffe directly, the UMVUE of <Formula profile="honors" tex={"p"} /> is just <Formula profile="honors" tex={"\\displaystyle{U(\\vec X) = \\frac{1}{n} \\sum_{i=1}^n X_i }"} />.<br/></p>
+
+<p><strong>Example:</strong> Again onsider the random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} Bernoulli(\\theta)"} />, find the UMVUE of <Formula profile="honors" tex={"\\tau(\\theta) = \\theta(1-\\theta)"} />.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.12</summary>
+
+<p>By the properties of Bernoulli random variables, we know that <Formula profile="honors" tex={"\\Var(X_i) = \\theta(1-\\theta)"} />. Furthermore it can be estimated by the sample variance (unbiased):</p>
+
+<Formula profile="honors" display tex={"S_n^2 = \\frac{1}{n-1} \\sum_{i=1}^n (X_i - \\overline{X}_n)^2"} />
+
+<p>we may simplify the sample variance:</p>
+
+<Formula profile="honors" display tex={"S_n^2 = \\frac{1}{n-1} \\left( \\sum_{i=1}^n X_i^2 + n \\overline{X}_n^2 \\right) = \\frac{1}{n-1} \\left( \\sum_{I=1}^n X_i + n \\left( \\frac{X_1+\\cdots+X_n}{n} \\right)^2 \\right)"} />
+
+<p>and this is because <Formula profile="honors" tex={"X_i"} /> takes only <Formula profile="honors" tex={"0,1"} />. Also we have shown that in a Bernoulli random sample, <Formula profile="honors" tex={"\\displaystyle{T(\\vec X) = \\sum_{i=1}^n X_i}"} /> is a complete sufficient statistic, then by Lehmann-Scheffe, the sample variance is the UMVUE of <Formula profile="honors" tex={"\\theta(1-\\theta)"} />, and by some computation, we have</p>
+
+<Formula profile="honors" display tex={"U(\\vec X) = \\frac{n}{n-1} \\overline{X}_n (1-\\overline{X}_n)"} />
+
+<p>as the UMVUE of <Formula profile="honors" tex={"\\theta(1-\\theta)"} />.<br/></p>
+
+</details>
+
+<Statement kind="definition" id="definition-2.8">
+<span slot="title">Definition 2.8</span>
+
+<p>An estimator <Formula profile="honors" tex={"\\delta(\\vec X)"} /> is called an unbiased estimator of zero of <Formula profile="honors" tex={"\\E\\{ \\delta(\\vec X)\\} = 0"} />.</p>
+
+</Statement>
+
+<p>Here we propose a theorem that can be used to investigate the existence of a UMVUE or to determine that an estimator is not a UMVUE:</p>
+
+<Statement kind="theorem" id="theorem-2.7">
+<span slot="title">Theorem 2.7</span>
+
+<p>An unbiased estimator <Formula profile="honors" tex={"U(\\vec X)"} /> of <Formula profile="honors" tex={"\\tau(\\theta)"} /> is the UMVUE if and only if <Formula profile="honors" tex={"U(\\vec X)"} /> is uncorrelated with all unbiased estimators <Formula profile="honors" tex={"\\delta(\\vec X)"} /> of zero. That is,</p>
+
+<Formula profile="honors" display tex={"\\Cov\\left( U(\\vec X) , \\delta(\\vec X) \\right) = 0."} />
+
+</Statement>
+
+<p><strong>Example:</strong> Let <Formula profile="honors" tex={"\\displaystyle{X\\sim Uniform\\left( \\theta-\\frac{1}{2},\\theta+\\frac{1}{2}\\right)}, \\theta\\in\\mathbb{R}"} />. Then show that if <Formula profile="honors" tex={"\\tau(\\theta)"} /> is not a constant function then the UMVUE of <Formula profile="honors" tex={"\\tau(\\theta)"} /> doesn't exist.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.13</summary>
+
+<p>Assume <Formula profile="honors" tex={"\\delta(X)"} /> is an unbiased estimator of zero, hence <Formula profile="honors" tex={"\\E[\\delta(X)] = 0"} />. So we have</p>
+
+<Formula profile="honors" display tex={"\\int_{\\theta-1/2}^{\\theta+1/2} \\delta(X) = 0"} />
+
+<p>and by Fundamental Theorem of Calculus we have we have</p>
+
+<Formula profile="honors" display tex={"\\delta\\left(\\theta+\\frac{1}{2}\\right) -\\delta\\left( \\theta-\\frac{1}{2}\\right) = \\frac{d}{d\\theta} \\int_{\\theta-1/2}^{\\theta+1/2} \\delta(X) = 0"} />
+
+<p>Hence we have <Formula profile="honors" tex={"\\delta(x) = \\delta(x+1)"} />. Now let <Formula profile="honors" tex={"U(X)"} /> be the UMVUE of <Formula profile="honors" tex={"\\tau(\\theta)"} />, then it is easy to see that <Formula profile="honors" tex={"U(X)\\delta(X)"} /> is also an unbiased estimator of zero, and by the previous theorem, we have</p>
+
+<Formula profile="honors" display tex={"\\Cov(U(X),\\delta(X)) = \\E\\{ U(X)\\delta(X)\\} = 0"} />
+
+<p>So now we actually have <Formula profile="honors" tex={"U(x)\\delta(x) = U(x+1)\\delta(x+1)"} />. Hence <Formula profile="honors" tex={"U(x) = U(x+1)"} />, and by definition,</p>
+
+<Formula profile="honors" display tex={"\\E[U(X)] = \\int_{\\theta-1/2}^{\\theta+1/2} U(X) dx = \\tau(\\theta)"} />
+
+<p>and we use Fundamental Theorem of calculus to get</p>
+
+<Formula profile="honors" display tex={"U\\left(\\theta+\\frac{1}{2}\\right) - U\\left( \\theta-\\frac{1}{2} \\right) = \\tau'(\\theta)"} />
+
+<p>and we know that <Formula profile="honors" tex={"\\tau'(\\theta) = 0"} />, meaning <Formula profile="honors" tex={"\\tau(\\theta) = C"} /> where it is a constant! So there is no UMVUE of <Formula profile="honors" tex={"\\tau(\\theta)"} /> for any non-constant function <Formula profile="honors" tex={"\\tau(\\theta)"} />.<br/></p>
+
+</details>
+</Chapter>

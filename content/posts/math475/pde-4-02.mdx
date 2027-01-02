@@ -1,0 +1,199 @@
+---
+title: "4.2 Fundamental Solutions"
+description: "MATH 475 · Heat Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-4-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#heat" title="Heat Equations" slug="pde" index="2" total="2" previous={{"title": "4.1 Simple Diffusion Equations", "href": "/posts/pde-4-01/"}} next={{"title": "5.1 Properties of Harmonic Functions", "href": "/posts/pde-5-01/"}}>
+<p>In this section we will solve the heat equation on the real line <Formula profile="pde" tex={"\\mathbb{R}"} />, that is, <Formula profile="pde" tex={"x \\in \\mathbb{R}, t \\in [0,\\infty)"} />:</p>
+
+<span id="eq-4.6"><Formula profile="pde" display tex={"\\begin{cases} u_t - ku_{xx} = 0 \\\\ u(x,0)=\\phi(x) \\end{cases}\n\\tag{4.6}"} /></span>
+
+<p>To solve (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>), we will first introduce some invariant properties:<br/></p>
+
+<p>(i) (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>) satisfies linearity. if <Formula profile="pde" tex={"u,v"} /> both solves (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>), then so is <Formula profile="pde" tex={"cu+dv"} /> for any scalar <Formula profile="pde" tex={"c,d\\in\\mathbb{R}"} />;<br/></p>
+
+<p>(ii) (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>) is invariant under translation. If <Formula profile="pde" tex={"u(x,t)"} /> is a solution, then for a fixed <Formula profile="pde" tex={"y"} />, <Formula profile="pde" tex={"u(x-y,t)"} /> is also a solution;<br/></p>
+
+<p>(iii) If <Formula profile="pde" tex={"u(x,t)"} /> solves (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>), then any of its derivatives (<Formula profile="pde" tex={"u_x, u_t, u_{xx}"} />, etc.) also solves (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>);<br/></p>
+
+<p>(iv) Suppose <Formula profile="pde" tex={"u(x,t)"} /> solves (<a href="/posts/pde-4-02/#eq-4.6">4.6</a>), then so is <Formula profile="pde" tex={"u(\\lambda x, \\lambda^2 t)"} /> for any <Formula profile="pde" tex={"\\lambda \\in \\mathbb{R}"} />.<br/></p>
+
+<p>(v) An integral solution is again a solution. If <Formula profile="pde" tex={"S(x,t)"} /> is a solution then so is <Formula profile="pde" tex={"S(x-y,t)"} /> and so is</p>
+
+<Formula profile="pde" display tex={"v(x,t) = \\int_{-\\infty}^\\infty S(x-y,t) g(y) dy"} />
+
+<p>for any function <Formula profile="pde" tex={"g(y)"} />.</p>
+
+<Statement kind="theorem" id="theorem-4.5">
+<span slot="title">Theorem 4.5 | Fundamental Solution</span>
+
+<p>The function</p>
+
+<Formula profile="pde" display tex={"\\Phi(x,t) = \\frac{1}{\\sqrt{4\\pi k t}} e^{-\\frac{x^2}{4kt}}"} />
+
+<p>is the fundamental solution to heat equation <Formula profile="pde" tex={"u_t = k u_{xx}"} /> when <Formula profile="pde" tex={"(x,t) \\in \\mathbb{R} \\times \\mathbb{R}^+"} />, the solution given by the boundary condition <Formula profile="pde" tex={"u_t = k u_{xx} , u(x,0) = \\phi(x)"} /> is then</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\int_{-\\infty}^\\infty \\Phi(x-y,t)\\phi(y)dy =\\frac{1}{\\sqrt{4\\pi k t}} \\int_{-\\infty}^\\infty e^{-\\frac{(x-y)^2}{4kt}} \\cdot \\phi(y)dy"} />
+
+</Statement>
+
+<Statement kind="example" id="example-4.1">
+<span slot="title">Example 4.1</span>
+
+<p>Find the solution <Formula profile="pde" tex={"u(x,t)"} /> to the heat equation <Formula profile="pde" tex={"u_t = k u_{xx}"} /> with boundary conditions <Formula profile="pde" tex={"\\phi(x) = 1, \\forall |x|<l"} /> and <Formula profile="pde" tex={"\\phi(x)=0"} /> otherwise.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 4.1</summary>
+
+<p>We plug in the formula and we have</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{\\sqrt{4\\pi k t}} \\int_{-\\infty}^\\infty e^{-\\frac{(x-y)^2}{4kt}} \\cdot \\mathbf{1}_{|y| < l} dy = \\frac{1}{\\sqrt{4\\pi k t}} \\int_{-l}^l e^{-\\frac{(x-y)^2}{4kt}} dy"} />
+
+<p>let <Formula profile="pde" tex={"u = \\frac{x-y}{\\sqrt{4kt}}"} />, then <Formula profile="pde" tex={"du = -\\frac{1}{\\sqrt{4kt}} dy"} /> hence</p>
+
+<Formula profile="pde" display tex={"\\frac{1}{\\sqrt{4\\pi k t}} \\int_{-l}^l e^{-\\frac{(x-y)^2}{4kt}} dy = \\frac{1}{\\sqrt{4\\pi k t}} \\int_{-\\frac{x-l}{\\sqrt{4kt}}}^{\\frac{x+l}{\\sqrt{4kt}}} -(\\sqrt{4kt}) e^{-u^2}du"} />
+
+<p>Hence we have</p>
+
+<Formula profile="pde" display tex={"u(x,t) = -\\frac{1}{\\sqrt{\\pi}}  \\int_{-\\frac{x-l}{\\sqrt{4kt}}}^{\\frac{x+l}{\\sqrt{4kt}}}  e^{-u^2} du = -\\frac{1}{2}erf\\left( \\frac{x-l}{\\sqrt{4kt}} \\right) + \\frac{1}{2} erf \\left( \\frac{x+l}{\\sqrt{4kt}} \\right)."} />
+
+<p>where we define</p>
+
+<Formula profile="pde" display tex={"erf(x) = \\frac{2}{\\sqrt{\\pi}} \\int_0^x e^{-p^2} dp."} />
+
+</details>
+
+<Statement kind="example" id="example-4.2">
+<span slot="title">Example 4.2</span>
+
+<p>Find the solution <Formula profile="pde" tex={"u(x,t)"} /> to the heat equation <Formula profile="pde" tex={"u_t = ku_{xx}"} /> with boundary condition <Formula profile="pde" tex={"\\phi(x)=1, x>0"} />, <Formula profile="pde" tex={"\\phi(x)=3,x<0"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 4.2</summary>
+
+<p>We have that</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{\\sqrt{4\\pi kt}} \\int_0^\\infty e^{-\\frac{(x-y)^2}{4kt}}dy + \\frac{3}{\\sqrt{4\\pi k t}} \\int_{-\\infty}^0 e^{-\\frac{(x-y)^2}{4kt}}dy"} />
+
+<p>where we do a similar change of variable and let <Formula profile="pde" tex={"u = \\frac{x-y}{\\sqrt{4kt}}"} />, so we have</p>
+
+<Formula profile="pde" display tex={"du = -\\frac{1}{\\sqrt{4kt}} dy"} />
+
+<p>and hence we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}u(x,t) &= -\\frac{1}{\\sqrt{\\pi}} \\int_{\\frac{x}{\\sqrt{4kt}}}^{-\\infty} e^{-u^2} du - \\frac{3}{\\sqrt{\\pi}} \\int_{\\infty}^{\\frac{x}{\\sqrt{4kt}}} e^{-u^2} du\\tag{4.7}\\\\\n&=\\frac{1}{\\sqrt{\\pi}} \\int_{-\\infty}^\\infty e^{-u^2} du + \\frac{2}{\\sqrt{\\pi}} \\int_{\\frac{x}{\\sqrt{4kt}}}^\\infty e^{-u^2} du\\tag{4.8}\\\\\n&=1 + \\frac{2}{\\sqrt{\\pi}} \\int_{0}^\\infty e^{-u^2} du - \\frac{2}{\\sqrt{\\pi}} \\int_0^{\\frac{x}{\\sqrt{4kt}}} e^{-u^2} du\\tag{4.9}\\\\&= 2- erf\\left( \\frac{x}{\\sqrt{4kt}} \\right).\\tag{4.10}\\end{align}"} />
+
+<p>where we defined</p>
+
+<Formula profile="pde" display tex={"erf(x) =\\frac{2}{\\sqrt{\\pi}} \\int_0^x e^{-p^2} dp."} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.2">
+<span slot="title">Proposition 4.2</span>
+
+<p>Any piecewise constant initial conditions on intervals can be written as a linear combinations of step functions, for example:</p>
+
+<Formula profile="pde" display tex={"\\mathbf{1}_{(a,b)} = H(x-a) - H(x-b),"} />
+
+<p>with this as the initial condition, the solution to the hear equation is given by</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{2} \\left[ erf\\left( \\frac{x-a}{\\sqrt{4 k t}} \\right) - erf \\left( \\frac{x-b}{\\sqrt{4kt}} \\right)\\right]"} />
+
+</Statement>
+
+<p>We next study some properties of the solution formula</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{\\sqrt{4\\pi kt}} \\int_{-\\infty}^\\infty e^{-\\frac{(x-y)^2}{4kt}} \\phi(y) dy"} />
+
+<Statement kind="proposition" id="proposition-4.3">
+<span slot="title">Proposition 4.3</span>
+
+<p>The fundamental solution <Formula profile="pde" tex={"\\Phi(x,t)"} /> satisfies</p>
+
+<Formula profile="pde" display tex={"\\int_{_\\infty}^\\infty \\Phi(x,t) dx = 1."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The result is obvious using change of variables.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.4">
+<span slot="title">Proposition 4.4 | Maximum Principle</span>
+
+<p>For the heat equation with boundary condition <Formula profile="pde" tex={"u_t = ku_{xx}"} /> and <Formula profile="pde" tex={"u(x,0) = \\phi(x)"} />, if there exists a constant <Formula profile="pde" tex={"B"} /> such that <Formula profile="pde" tex={"|\\phi(x)| \\leq B"} /> for all <Formula profile="pde" tex={"x \\in \\mathbb{R}"} />, then <Formula profile="pde" tex={"|u(x,t)| \\leq B"} /> for all <Formula profile="pde" tex={"(x,t) \\in \\mathbb{R} \\times \\mathbb{R}^+"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We have</p>
+
+<Formula profile="pde" display tex={"|u(x,t)| \\leq \\int_{-\\infty}^\\infty \\Phi(x-y,t) \\cdot | \\phi(y)| dy \\leq B \\int_{-\\infty}^\\infty \\Phi(x-y,t) dy = B."} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.5">
+<span slot="title">Proposition 4.5 | Decay</span>
+
+<p>Suppose <Formula profile="pde" tex={"\\displaystyle{C := \\int_{-\\infty}^\\infty |\\phi(y)|dy < \\infty}"} />, then <Formula profile="pde" tex={"\\lim_{t \\to \\infty} | u(x,t)| = 0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that for all <Formula profile="pde" tex={"t>0"} /> and <Formula profile="pde" tex={"x,y"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}|u(x,t)| &\\leq \\frac{1}{\\sqrt{4\\pi k t}} \\int_{-\\infty}^\\infty e^{-\\frac{(x-y)^2}{4kt}} |\\phi(y)| dy\\\\\n\t\t&\\leq \\frac{1}{\\sqrt{4\\pi k t}} \\int_{-\\infty}^\\infty |\\phi(y)| dy \\\\\n\t\t&=\\frac{C}{\\sqrt{4\\pi k t}}.\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.6">
+<span slot="title">Theorem 4.6</span>
+
+<p>Let <Formula profile="pde" tex={"\\phi"} /> be a bounded, continuous and integrable function on <Formula profile="pde" tex={"\\mathbb{R}"} />, define</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{1}{\\sqrt{4\\pi k t}} \\int_{-\\infty}^\\infty e^{-\\frac{(x-y)^2}{4k t}} \\phi(y) dy"} />
+
+<p>then <Formula profile="pde" tex={"u(x,t) \\in C^\\infty"} />, and <Formula profile="pde" tex={"\\lim_{t \\to 0} u(x,t) = \\phi(x)"} />. Furthermore, <Formula profile="pde" tex={"u(x,t)"} /> solves the heat equation <Formula profile="pde" tex={"u_t = k u_{xx}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We will only proof the convergence here. Note that</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\Bigg| \\int_{-\\infty}^\\infty \\Phi(x-y,t) \\phi(y) dy - \\phi(x) \\Bigg| &\\leq \\int_{-\\infty}^\\infty \\Phi(x-y,t) \\cdot | g(y) - g(x) | dy\\end{aligned}"} />
+
+<p>Since <Formula profile="pde" tex={"\\phi"} /> is continuous and bounded, so <Formula profile="pde" tex={"\\exists B"} /> such that <Formula profile="pde" tex={"|\\phi(x)| \\leq B"} />, also <Formula profile="pde" tex={"\\forall \\epsilon>0"} />, <Formula profile="pde" tex={"\\exists \\epsilon"} /> such that <Formula profile="pde" tex={"|y-x| < \\delta"} /> implies <Formula profile="pde" tex={"|\\phi(y) - \\phi(x)| < \\epsilon"} />. Hence we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\int_{-\\infty}^\\infty \\Phi(x-y,t) \\cdot &|\\phi(y) - \\phi(x)| dy = \\int_{|y-x| < \\delta} \\Phi(x-y,t) \\cdot |\\phi(y) - \\phi(x)| dy\\notag\\\\ +& \\int_{|y-x|\\geq \\delta} \\Phi(x-y,t) \\cdot | \\phi(y) - \\phi(x)| dy\\\\\n\t\t&\\leq \\epsilon  \\int_{|y-x|<\\delta} \\Phi(x-y,t) dy + \\int_{|y-x| \\geq \\delta} \\Phi(x-y,t) \\cdot | \\phi(y) - \\phi(x)| dy\\\\\n\t\t&\\leq \\epsilon +\\frac{1}{\\sqrt{4\\pi k t}} \\int_{|y-x| \\geq \\delta} e^{-\\frac{(x-y)^2}{4kt}} \\cdot | \\phi(y) - \\phi(x) | dy\\\\\n\t\t&\\leq \\epsilon + \\frac{2B}{\\sqrt{4\\pi k t}} \\int_{|y-x|\\geq \\delta} e^{-\\frac{(x-y)^2}{4kt}} dy\\\\\n\t\t&=\\epsilon - \\frac{2}{\\sqrt{\\pi}} \\int_{|u| \\geq \\frac{\\delta}{\\sqrt{4kt}}} e^{-u^2} du.\\\\\\end{aligned}"} />
+
+<p>Note that since</p>
+
+<Formula profile="pde" display tex={"\\lim_{t \\to 0} \\frac{2}{\\sqrt{\\pi}} \\int_{|u| \\geq \\frac{\\delta}{\\sqrt{4kt}}}^\\infty e^{-u^2} du = 0"} />
+
+<p>we then have</p>
+
+<Formula profile="pde" display tex={"\\Bigg| \\int_{-\\infty}^\\infty \\Phi(x-y,t) \\phi(y) dy - \\phi(x) \\Bigg| < \\epsilon."} />
+
+</details>
+</Chapter>

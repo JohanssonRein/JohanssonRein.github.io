@@ -1,0 +1,223 @@
+---
+title: "1.4 Construction of Lebesgue Measure on ℝ"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="4" total="11" previous={{"title": "1.3 Measures", "href": "/posts/math454-1-03/"}} next={{"title": "1.5 Defining Measurable Sets", "href": "/posts/math454-1-05/"}}>
+<p>Now, we want a measure on the real line <Formula profile="math454" tex={"\\mathbb{R}"} /> such that:<br/></p>
+
+<p>① It assigns to an interval the length of that interval;<br/></p>
+
+<p>② It is translation invariant (i.e <Formula profile="math454" tex={"A, A+x"} /> has the same measure).<br/></p>
+
+<p>We begin with the definition of an <em>outer measure</em>:<br/></p>
+
+<Statement kind="definition" id="definition-1.6">
+<span slot="title">Definition 1.6</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\subset \\mathbb{R}"} />, define a set function</p>
+
+<Formula profile="math454" display tex={"m^*(A) = \\inf \\left\\{ \\sum_{n=1}^{\\infty} l(I_n) : A \\subset \\bigcup_{n=1}^{\\infty} I_n \\right\\}"} />
+
+<p>where <Formula profile="math454" tex={"I_n"} />'s are open intervals. Then <Formula profile="math454" tex={"m^*"} /> is called an <em>outer measure</em> on <Formula profile="math454" tex={"\\mathbb{R}"} /> (The Lebesgue Outer Measure), <Formula profile="math454" tex={"l(I_n)"} /> represents the length of that interval.<br/></p>
+
+</Statement>
+
+<p>Based on the definition, we have the following properties:<br/></p>
+
+<Statement kind="proposition" id="proposition-1.10">
+<span slot="title">Proposition 1.10</span>
+
+<p>① <Formula profile="math454" tex={"\\forall A \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"m^*(A) \\geq 0"} /> and we define <Formula profile="math454" tex={"m^*(\\varnothing) = 0"} />; <br/></p>
+
+<p>② (Monotoncity) If <Formula profile="math454" tex={"A,B \\subset \\mathbb{R}"} /> and <Formula profile="math454" tex={"A \\subset B"} />, then <Formula profile="math454" tex={"m^*(A) \\leq m^*(B)"} />;<br/></p>
+
+<p>③ (Countable Subadditivity) If <Formula profile="math454" tex={"\\lbrace A_n , n \\geq 1\\rbrace"} /> is a sequence of subsets of <Formula profile="math454" tex={"\\mathbb{R}"} />, then</p>
+
+<Formula profile="math454" display tex={"m^* \\left( \\bigcup_{n=1}^{\\infty} A_n \\right) \\leq \n\\sum_{n=1}^{\\infty} m^*(A_n)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>If <Formula profile="math454" tex={"m^*(A) = +\\infty"} />, then ③ holds trivially, therefore we may assume that <Formula profile="math454" tex={"m^*(A_n)"} /> is finite for every <Formula profile="math454" tex={"n"} />.<br/></p>
+
+<p>For each <Formula profile="math454" tex={"n \\geq 1"} />, <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, one can choose a sequence of open intervals <Formula profile="math454" tex={"\\lbrace I_{ni}, i \\geq 1 \\rbrace"} /> such that</p>
+
+<Formula profile="math454" display tex={"A_n \\subset \\bigcup_{i=1}^{\\infty} I_{ni} \\hspace{0.2cm}\n\\text{and} \\hspace{0.2cm} \\sum_{i=1}^{\\infty} l(I_{ni}) \\leq m^*(A_n) + \\frac{\\epsilon}{2^n}"} />
+
+<p>therefore</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{n=1}^{\\infty} A_n \\subset \\bigcup_{n=1}^{\\infty} \\bigcup_{i=1}^{\\infty} I_{ni}"} />
+
+<p>thus by definition</p>
+
+<Formula profile="math454" display tex={"m^*\\left( \\bigcup_{n=1}^{\\infty} A_n \\right) \\leq\n\\sum_{n,i} l(I_{ni}) = \\sum_{n=1}^{\\infty} \\sum_{i=1}^{\\infty} l(I_{ni})"} />
+
+<p>since</p>
+
+<Formula profile="math454" display tex={"\\sum_{n=1}^{\\infty} \\sum_{i=1}^{\\infty} l(I_{ni}) \\leq \\sum_{n=1}^{\\infty} \\left( m^*(A_n) + \\frac{\\epsilon}{2^n} \\right) = \\sum_{n=1}^{\\infty} m^*(A_n) + \\epsilon"} />
+
+<p>which is</p>
+
+<Formula profile="math454" display tex={"m^* \\left( \\bigcup_{n=1}^{\\infty} A_n \\right) \\leq \\sum_{n=1}^{\\infty} m^*(A_n) + \\epsilon"} />
+
+<p>Knowing that <Formula profile="math454" tex={"\\epsilon"} /> is arbitrarily small, thus</p>
+
+<Formula profile="math454" display tex={"m^* \\left( \\bigcup_{n=1}^{\\infty} A_n \\right) \\leq \\sum_{n=1}^{\\infty} m^*(A_n)"} />
+
+</details>
+
+<p>Remark: In fact, any set function on <Formula profile="math454" tex={"2^{\\mathbb{R}}"} /> that satisfies properties ①,②,③ is called an <strong>outer measure</strong>.<br/></p>
+
+<p>More properties follow:<br/></p>
+
+<Statement kind="proposition" id="proposition-1.11">
+<span slot="title">Proposition 1.11</span>
+
+<p>If <Formula profile="math454" tex={"I \\subset \\mathbb{R}"} /> is an interval, then <Formula profile="math454" tex={"m^*(I) = l(I)"} />;<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First, we consider <Formula profile="math454" tex={"I = [a,b]"} /> for some <Formula profile="math454" tex={"a,b \\in \\mathbb{R}, a<b"} />. Then, <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, we construct</p>
+
+<Formula profile="math454" display tex={"I_1 = (a - \\epsilon, b+ \\epsilon)"} />
+
+<p>clearly <Formula profile="math454" tex={"I \\subset I_1"} />, thus</p>
+
+<Formula profile="math454" display tex={"m^*(I) \\leq m^*(I_1) \\leq l(I_1) = (b-a) + 2\\epsilon"} />
+
+<p>Since <Formula profile="math454" tex={"\\epsilon"} /> is arbitrarily small, so</p>
+
+<Formula profile="math454" display tex={"m^*(I) \\leq (b-a) = l(I)"} />
+
+<p>Now, we need to show that <Formula profile="math454" tex={"m^*(I) \\geq l(I)"} />, which is sufficient to show that <Formula profile="math454" tex={"\\forall \\lbrace I_n, n \\geq 1 \\rbrace"} /> open and covering <Formula profile="math454" tex={"I"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\sum_{n=1}^{\\infty} l(I_n) \\geq l(I)"} />
+
+<p>Let <Formula profile="math454" tex={"\\lbrace I_n, n \\geq 1 \\rbrace"} /> be such a covering, since <Formula profile="math454" tex={"I = [a,b]"} /> is compact, thus <Formula profile="math454" tex={"I"} /> can be covered by finitely many <Formula profile="math454" tex={"I_n"} />'s. We can extract a finite collection <Formula profile="math454" tex={"I_1, I_2, \\cdots, I_N"} /> with <Formula profile="math454" tex={"I_n = (a_n,b_n)"} />, such that <Formula profile="math454" tex={"a_1 < a ; b_N > b"} /> and <Formula profile="math454" tex={"a_n < b_{n-1}"} /> for every <Formula profile="math454" tex={"n \\geq 2"} />. Then</p>
+
+<Formula profile="math454" display tex={"\\sum_{n=1}^{\\infty} l(I_n) \\geq \\sum_{i=1}^N l(I_n) = b_1 - a_1 + \\sum_{n=2}^N (b_n - a_n) \\geq b_1 - a_1 + \\sum_{n=2}^N (b_n - b_{n-1}) = b_N - a_1 \\geq b - a = l(I)"} />
+
+<p>Now assume <Formula profile="math454" tex={"I"} /> is a finite integral with end points <Formula profile="math454" tex={"a,b, a<b"} />. Let <Formula profile="math454" tex={"\\epsilon >0"} />, then</p>
+
+<Formula profile="math454" display tex={"[a + \\epsilon, b - \\epsilon]\\subset[a-\\epsilon,b+\\epsilon], \\left( \\epsilon < \\frac{b-a}{2} \\right)"} />
+
+<p>By monotoncity, we have</p>
+
+<Formula profile="math454" display tex={"b-a-2\\epsilon \\leq m^*(I) \\leq b-a + 2\\epsilon"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"m^*(I) = b-a = l(I)"} />
+
+<p>Finally, consider <Formula profile="math454" tex={"I"} /> to be an infinite integral, thus <Formula profile="math454" tex={"\\forall M >0"} />, there exists a closed finite interval <Formula profile="math454" tex={"I_M"} /> such that <Formula profile="math454" tex={"I_M \\subset I"} /> and <Formula profile="math454" tex={"l(M) \\leq M"} />, which means</p>
+
+<Formula profile="math454" display tex={"m^*(I) \\geq m^*(I_M) \\leq M"} />
+
+<p>since <Formula profile="math454" tex={"M"} /> is arbitrarily large, thus <Formula profile="math454" tex={"m^*(I) = +\\infty"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.12">
+<span slot="title">Proposition 1.12</span>
+
+<p><Formula profile="math454" tex={"m^*"} /> is translation invariant, i.e <Formula profile="math454" tex={"\\forall A \\subset \\mathbb{R}, x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"m^*(A) = m^*(A+x)"} />;</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.13">
+<span slot="title">Proposition 1.13</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"m^*(A) := \\inf \\left\\{ m^*(B), B \\subset \\mathbb{R}, A \\subset B \\right\\}"} /> where <Formula profile="math454" tex={"B"} /> is open.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall B"} /> open with <Formula profile="math454" tex={"A \\subset B"} />, by monotoncity we have <Formula profile="math454" tex={"m^*(A) \\leq m^*(B)"} />. <Formula profile="math454" tex={"W.L.O.G"} />, assume <Formula profile="math454" tex={"m^*(A) < +\\infty"} />, that means <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, there exists open intervals <Formula profile="math454" tex={"\\lbrace I_n, n \\geq 1 \\rbrace"} /> such that</p>
+
+<Formula profile="math454" display tex={"A \\subset \\bigcup_{n=1}^{\\infty} I_n \\hspace{0.2cm} \\text{and} \\hspace{0.2cm} m^*(A) + \\epsilon \\geq \\sum_{n=1}^{\\infty} l(I_n)"} />
+
+<p>Now set <Formula profile="math454" tex={"B = \\bigcup_{n=1}^{\\infty} I_n"} /> thus we have</p>
+
+<Formula profile="math454" display tex={"m^*(B) = m^*\\left( \\bigcup_{n=1}^{\\infty} I_n \\right) \\leq \\sum_{n=1}^{\\infty} m^*(I_n) = \\sum_{n=1}^{\\infty} l(I_n) \\leq m^*(A) + \\epsilon"} />
+
+<p>since <Formula profile="math454" tex={"\\epsilon"} /> is arbitrarily small, thus we have <Formula profile="math454" tex={"m^*(A) := \\inf \\left\\{ m^*(B), B \\subset \\mathbb{R}, A \\subset B \\right\\}"} /> where <Formula profile="math454" tex={"B"} /> is open.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.14">
+<span slot="title">Proposition 1.14</span>
+
+<p>If <Formula profile="math454" tex={"A = A_1 \\bigcup A_2 \\subset \\mathbb{R}"} /> with <Formula profile="math454" tex={"d(A_1,A_2) >0"} />, then <Formula profile="math454" tex={"m^*(A) = m^*(A_1) + m^*(A_2)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By definition, it holds trivially that <Formula profile="math454" tex={"m^*(A) \\leq m^*(A_1) + m^*(A_2)"} />, we remain to show that <Formula profile="math454" tex={"m^*(A) \\geq m^*(A_1) + m^*(A_2)"} />. We may also assume that <Formula profile="math454" tex={"m^*(A) \\leq \\infty"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, <Formula profile="math454" tex={"\\exists"} /> a sequence of open intervals <Formula profile="math454" tex={"I_n"} /> such that <Formula profile="math454" tex={"A \\subset \\bigcup_{n=1}^{\\infty} I_n"} /> and</p>
+
+<Formula profile="math454" display tex={"\\sum_{n=1}^{\\infty} l(I_n) \\leq m^*(A) + \\epsilon"} />
+
+<p>also, it is possible to further rewrite each <Formula profile="math454" tex={"I_n"} /> as <Formula profile="math454" tex={"I_n \\subset \\bigcup_{i=1}^{\\infty} I_{ni}"} /> where <Formula profile="math454" tex={"I_{ni}"} /> are open, <Formula profile="math454" tex={"n \\geq 1"} /> and <Formula profile="math454" tex={"l(I_{ni}) < d(A_1,A_2)"} />, also</p>
+
+<Formula profile="math454" display tex={"\\sum_{i=1}^{\\infty} l(I_{ni}) \\leq l(I_n) + \\epsilon"} />
+
+<p>Now rename <Formula profile="math454" tex={"I_{ni}"} /> as <Formula profile="math454" tex={"J_m"} />, since <Formula profile="math454" tex={"l(J_m) < d(A_1,A_2)"} />, which means <Formula profile="math454" tex={"J_m"} /> can intersect at most one of <Formula profile="math454" tex={"A_1,A_2"} />, then define <Formula profile="math454" tex={"p = \\lbrace 1, 2 \\rbrace"} />, set</p>
+
+<Formula profile="math454" display tex={"M_p = \\lbrace m : J_m \\bigcap A_p \\neq \\varnothing \\rbrace"} />
+
+<p>then <Formula profile="math454" tex={"\\lbrace J_m : m \\in M_p \\rbrace"} /> is an open interval covering of <Formula profile="math454" tex={"A_p"} />. We now know that</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m^*(A_1) + m^*(A_2) \\leq \\sum_{m \\in M_1} l(J_m) + \\sum_{m \\in M_2} l(J_m) &\\leq \\sum_{m=1}^{\\infty} J_m \\\\\n& = \\sum_{n} \\sum_{i} l(I_{ni})\\\\\n& \\leq \\sum_{n} \\left( l(I_n) + \\frac{\\epsilon}{2^n} \\right) \\\\\n&= m^*(A) + 2\\epsilon\\end{aligned}"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.15">
+<span slot="title">Proposition 1.15</span>
+
+<p>If <Formula profile="math454" tex={"A = \\bigcup_{r=1}^{\\infty} J_r"} /> where <Formula profile="math454" tex={"J_r"} />'s are almost disjoint intervals, i.e they at most intersect at boundary points. Then</p>
+
+<Formula profile="math454" display tex={"m^*(A) = \\sum_{k=1}^{\\infty} l(J_k)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>If <Formula profile="math454" tex={"l(J_k) = \\infty"} /> for some <Formula profile="math454" tex={"k \\geq 1"} />, then since <Formula profile="math454" tex={"J_k \\subset A"} />, it implies that <Formula profile="math454" tex={"m^*(A) = \\infty"} />, in this case the desired relation holds trivially. Thus we may assume that <Formula profile="math454" tex={"l(J_k) < \\infty"} /> for all <Formula profile="math454" tex={"k \\geq 1"} />. Fix an arbitrary <Formula profile="math454" tex={"\\epsilon >0"} />, for all <Formula profile="math454" tex={"k \\geq 1"} />, choose an open interval <Formula profile="math454" tex={"I_k \\subset J_k"} /> such that</p>
+
+<Formula profile="math454" display tex={"l(J_k) \\leq l(I_k) + \\frac{\\epsilon}{2^k}"} />
+
+<p>Furthermore, for any fixed integer <Formula profile="math454" tex={"n"} />, we can make the choice of <Formula profile="math454" tex={"I_1,I_2,\\cdots, I_n"} /> such that they are disjoint with positive distance from one another, thus</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{k=1}^{n} I_k \\subset \\bigcup_{k=1}^{n} J_n \\subset A"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"m^*(A) \\geq m^* \\left( \\bigcup_{k=1}^n I_k \\right) = \\sum_{k=1}^{n} l(I_k) \\geq \\sum_{k=1}^n \\left( l(J_k) - \\frac{\\epsilon}{2^k} \\right) \\geq \\sum_{k=1}^n l(J_k) - \\epsilon"} />
+
+<p>Since <Formula profile="math454" tex={"\\epsilon"} /> is arbitrarily small, <Formula profile="math454" tex={"n"} /> is arbitrarily large, in fact</p>
+
+<Formula profile="math454" display tex={"m^*(A) \\geq \\sum_{k=1}^{\\infty} l(J_k)"} />
+
+<p>Also by definition, <Formula profile="math454" tex={"m^*(A) \\leq \\sum_{k=1}^{\\infty} l(J_k)"} /> holds trivially.</p>
+
+</details>
+</Chapter>

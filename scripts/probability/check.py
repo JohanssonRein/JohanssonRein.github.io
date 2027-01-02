@@ -7,7 +7,7 @@ def read(path):
 index='/notes/probability2/'
 docs={index:read(root/'dist/notes/probability2/index.html')}
 total=refs=0
-for path in sorted((root/'content/posts').glob('probability-[1-6]-*.mdx')):
+for path in sorted((root/'content/posts/stat547').glob('probability-[1-6]-*.mdx')):
     url='/posts/'+path.stem+'/'
     assert url in docs[index]
     doc=read(root/'dist'/url.strip('/')/'index.html')

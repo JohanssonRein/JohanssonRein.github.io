@@ -1,0 +1,119 @@
+---
+title: "3.1 Product σ-Algebra"
+description: "MATH 454 · Product Spaces"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-3-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-3" title="Product Spaces" slug="math454" index="1" total="3" previous={{"title": "2.12 Convergence and Uniform Integrability", "href": "/posts/math454-2-12/"}} next={{"title": "3.2 Product Measure", "href": "/posts/math454-3-02/"}}>
+<p>In this whole chapter, we will only demonstrate the construction of product space with <Formula profile="math454" tex={"\\mathbb{R}^2"} />, but the same construction can be generalized to <Formula profile="math454" tex={"\\mathbb{R}^d"} />.<br/></p>
+
+<Statement kind="definition" id="definition-3.1">
+<span slot="title">Definition 3.1</span>
+
+<p>Consider <Formula profile="math454" tex={"\\mathbb{R}^2"} />, a product space, <Formula profile="math454" tex={"\\mathbb{R}^2 = \\mathbb{R} \\times \\mathbb{R}"} /> with elements <Formula profile="math454" tex={"(x,y)"} />, the product <Formula profile="math454" tex={"\\sigma"} />-algebra of subsets of <Formula profile="math454" tex={"\\mathbb{R}^2"} />, denoted by <Formula profile="math454" tex={"\\mathcal{M}^2"} />, is defined as</p>
+
+<Formula profile="math454" display tex={"\\mathcal{M}^2 := \\sigma ( \\{ A \\times B : A,B \\in \\mathcal{M} \\})"} />
+
+<p>We call <Formula profile="math454" tex={"A \\times B"} /> is a product set</p>
+
+<Formula profile="math454" display tex={"A \\times B := \\{ (x,y) : x \\in A, y \\in B \\}"} />
+
+</Statement>
+
+<p><Formula profile="math454" tex={"\\mathcal{M}^2"} /> contains all the rectangles <Formula profile="math454" tex={"I_1 \\times I_2"} /> where <Formula profile="math454" tex={"I_1, I_2"} /> are intervals, also it contains all the singletons, all the open sets and closed sets, or we can say</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}(\\mathbb{R}^2) := \\sigma(\\{ \\text{open sets in $\\mathbb{R}^2$} \\})"} />
+
+<Statement kind="definition" id="definition-3.2">
+<span slot="title">Definition 3.2</span>
+
+<p>Given <Formula profile="math454" tex={"E \\subset \\mathbb{R}^2"} />, we define:<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"E_x := \\{ y \\in \\mathbb{R} : (x,y) \\in E \\}"} />, is called the slice of <Formula profile="math454" tex={"E"} /> at <Formula profile="math454" tex={"x"} />;</p>
+
+<p>② <Formula profile="math454" tex={"\\forall y \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"E^y := \\{ x \\in \\mathbb{R} : (x,y) \\in E \\}"} />, is called the slice of <Formula profile="math454" tex={"E"} /> at <Formula profile="math454" tex={"y"} />.</p>
+
+</Statement>
+
+<figure id="figure-4"><img src="/math454/IMG_84E9EB44DF7F-1.jpeg" alt="Figure 4"/><figcaption>Figure 4. A geometric view of <Formula profile="math454" tex={"E_x"} /> and <Formula profile="math454" tex={"E^y"} /></figcaption></figure>
+
+<Statement kind="proposition" id="proposition-3.1">
+<span slot="title">Proposition 3.1</span>
+
+<p>If <Formula profile="math454" tex={"E \\in \\mathcal{M}^2"} />, then <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}, E_x \\in \\mathcal{M}, \\forall y \\in \\mathbb{R}, E^y \\in \\mathcal{M}"} />.</p>
+
+</Statement>
+
+<p>In words, product measurability implies marginal measurability.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Define <Formula profile="math454" tex={"\\mathcal{A} = \\{ E \\subset \\mathbb{R}^2 : E_x \\in \\mathcal{M}, \\forall x \\in \\mathbb{R} \\}"} />, then we have:</p>
+
+<p>① <Formula profile="math454" tex={"\\mathbb{R}^2 \\in \\mathcal{A}"} />, since <Formula profile="math454" tex={"\\mathbb{R}^2_x = \\mathbb{R} \\in \\mathcal{M}, \\forall x"} />;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"E \\in A"} />, then <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}, (E^C)_x := \\{ y : (x,y) \\in E \\} = (E_x)^C \\in \\mathcal{M}"} />;</p>
+
+<p>③ Suppose a sequence <Formula profile="math454" tex={"\\{ E_n \\} \\subset \\mathcal{A}"} />, then <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"\\left( \\bigcup_{n=1}^{+\\infty} E \\right)_x = \\{ y : (a,y) \\in E_n \\hspace{0.2cm} \\text{for some $n$} \\hspace{0.2cm} \\} = \\bigcup_{n=1}^{+\\infty} (E_n)_x \\in \\mathcal{M}"} />.<br/></p>
+
+<p>So we claim that <Formula profile="math454" tex={"\\mathcal{A}"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra of subsets of <Formula profile="math454" tex={"\\mathbb{R}"} />. So <Formula profile="math454" tex={"\\forall A,B \\in \\mathcal{M}"} />, we have</p>
+
+<Formula profile="math454" display tex={"(A \\times B)_x := \\begin{cases} B : x \\in A \\\\ \\varnothing : \\text{otherwise} \\end{cases} \\in \\mathcal{M} \\implies A \\times B \\in \\mathcal{A} \\implies \\mathcal{M}^2 \\subset \\mathcal{A}"} />
+
+<p>Therefore, <Formula profile="math454" tex={"\\forall E \\in \\mathcal{M}^2"} />, we have <Formula profile="math454" tex={"E_x \\in \\mathcal{M}"} /> for all <Formula profile="math454" tex={"x"} />. Same statement can be drawn on <Formula profile="math454" tex={"E^y"} /> using the method above.<br/></p>
+
+</details>
+
+<p>In fact, there exists <Formula profile="math454" tex={"E \\subset \\mathbb{R}^2"} /> such that <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"E_x \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"\\forall y \\in \\mathcal{M}, E^y \\in \\mathcal{M}"} /> but <Formula profile="math454" tex={"E \\notin \\mathcal{M}^2"} />. This construction is done by Sierpiński.<br/></p>
+
+<Statement kind="definition" id="definition-3.3">
+<span slot="title">Definition 3.3</span>
+
+<p>Assume <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\overline{\\mathbb{R}}"} /> is a function, then <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f_x : \\mathbb{R} \\to \\overline{\\mathbb{R}}"} /> s.t <Formula profile="math454" tex={"f_x(y) = f(x,y), \\forall y"} /> (the slice of <Formula profile="math454" tex={"f"} /> at <Formula profile="math454" tex={"x"} />, and likewise <Formula profile="math454" tex={"f^y : \\mathbb{R} \\to \\overline{\\mathbb{R}} : f^y(x) = f(x,y) \\forall x"} /> (the slice of <Formula profile="math454" tex={"f"} /> at <Formula profile="math454" tex={"y"} />).</p>
+
+</Statement>
+
+<figure id="figure-5"><img src="/math454/IMG_301768AC1764-1.jpeg" alt="Figure 5"/><figcaption>Figure 5. A geometric view of <Formula profile="math454" tex={"f_x"} /> and <Formula profile="math454" tex={"f^y"} /></figcaption></figure>
+
+<Statement kind="definition" id="definition-3.4">
+<span slot="title">Definition 3.4</span>
+
+<p>A function <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\overline{\\mathbb{R}}"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} />-measurable, if <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}, f^{-1}([-\\infty,a)) \\in \\mathcal{M}^2"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-3.2">
+<span slot="title">Proposition 3.2</span>
+
+<p><Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\mathbb{R}^2"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable, then <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f_x : \\mathbb{R} \\to \\overline{\\mathbb{R}}"} /> is <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable and <Formula profile="math454" tex={"\\forall y \\in \\mathbb{R}"} /> : <Formula profile="math454" tex={"f^y: \\mathbb{R} \\to \\overline{\\mathbb{R}}"} /> is <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We first note that <Formula profile="math454" tex={"\\forall B \\subset \\mathbb{R}^2"} />, we have</p>
+
+<Formula profile="math454" display tex={"(f^{-1}(B))_x = f_x^{-1}(B), \\forall x \\in \\mathbb{R} \\hspace{0.3cm} \\text{and} \\hspace{0.3cm} (f^{-1}(B))^y = (f^y)^{-1}(B), \\forall y \\in \\mathbb{R}"} />
+
+<p>Thus <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}_x([-\\infty,a)) = (f^{-1}([-\\infty,a))_x \\in \\mathcal{M}"} />, and same for <Formula profile="math454" tex={"y"} />.</p>
+
+</details>
+
+<p><strong>Remarks:</strong><br/></p>
+
+<p>① : If <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\mathbb{R}"} /> is continuous, then <Formula profile="math454" tex={"f"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable;<br/></p>
+
+<p>② : If <Formula profile="math454" tex={"f = \\mathbf{1}_E"} /> for some <Formula profile="math454" tex={"E \\subset \\mathbb{R}^2"} />, then <Formula profile="math454" tex={"f"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable if and only if <Formula profile="math454" tex={"E \\in \\mathcal{M}^2"} />;<br/></p>
+
+<p>③ <Formula profile="math454" tex={"f_x"} /> is <Formula profile="math454" tex={"\\mathcal{M}"} />-measurable for all <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> <strong>DOES NOT</strong> generally imply <Formula profile="math454" tex={"f"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable;<br/></p>
+
+<p>④ If <Formula profile="math454" tex={"f(x,y) = h(x)g(y)"} /> for some non-trivial functions <Formula profile="math454" tex={"h,g : \\mathbb{R} \\to \\overline{\\mathbb{R}}"} />, then <Formula profile="math454" tex={"f"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable if and only if <Formula profile="math454" tex={"h,g"} /> are both <Formula profile="math454" tex={"\\mathcal{M}"} />-measurable.<br/></p>
+</Chapter>

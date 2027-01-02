@@ -1,0 +1,153 @@
+---
+title: "3.3 Fubini-Tonelli Theorem"
+description: "MATH 454 · Product Spaces"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-3-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-3" title="Product Spaces" slug="math454" index="3" total="3" previous={{"title": "3.2 Product Measure", "href": "/posts/math454-3-02/"}} next={{"title": "4.1 Hardy-Littlewoood (HL) maximal function", "href": "/posts/math454-4-01/"}}>
+<Statement kind="definition" id="definition-3.7">
+<span slot="title">Definition 3.7</span>
+
+<p>Let <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\overline{\\mathbb{R}}"} /> be <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable and non-negative, then we define</p>
+
+<Formula profile="math454" display tex={"I_f^1(x) := \\int_{\\mathbb{R}} f(x,y) dy = \\int_{\\mathbb{R}} f_x(y) dy, \\forall x \\in \\mathbb{R}"} />
+
+<Formula profile="math454" display tex={"I_f^2(y) := \\int_{\\mathbb{R}} f(x,y) dx = \\int_{\\mathbb{R}} f^y(x) dx, \\forall y \\in \\mathbb{R}"} />
+
+</Statement>
+
+<p>Given <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to [0,+\\infty]"} /> to be <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable and non-negative, the integral of <Formula profile="math454" tex={"f"} /> with respect to <Formula profile="math454" tex={"m"} />, the Lebesgue measure on <Formula profile="math454" tex={"\\mathbb{R}^2"} /> is denoted by</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} f(x,y) dxdy = \\int_{\\mathbb{R}^2} f"} />
+
+<Statement kind="theorem" id="theorem-3.2">
+<span slot="title">Theorem 3.2</span>
+
+<p>(Tonelli's Theorem)<br/></p>
+
+<p>Let <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to [0,+\\infty]"} /> be <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable and non-negative, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} f(x,y)  = \\int_{\\mathbb{R}} \\left( \\int_{\\mathbb{R}} f(x,y) dy \\right) dx = \\int_{\\mathbb{R}} \\left( \\int_{\\mathbb{R}} f(x,y) dx \\right) dy"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula profile="math454" tex={"f"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable and non-negative, then there exists a sequence of simple functions <Formula profile="math454" tex={"\\{ \\phi_n \\}"} /> such that <Formula profile="math454" tex={"\\{ \\phi_n \\}"} /> is increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n = f"} /> and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} f = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}^2} \\phi_n"} />
+
+<p>where we denote</p>
+
+<Formula profile="math454" display tex={"\\phi_n = \\sum_{k=0}^{n2^n} \\frac{k}{2^n} \\mathbf{1}_{A_{n,k}} \\hspace{0.2cm} A_{n,k} := \\left\\{ (x,y) \\in [-n,n]^2 : \\frac{k}{2^n} \\leq f(x,y) < \\frac{k+1}{2^n} \\right\\} \\in \\mathcal{M}^2"} />
+
+<p>and thus</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} f(x,y) dxdy = \\lim_{n \\to \\infty} \\sum_{k=0}^{n2^n} \\frac{k}{2^n} m(A_{n,k}) \\hspace{2cm} (*)"} />
+
+<p>Now <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}I_f^1(x) = \\int_{\\mathbb{R}} f(x,y) dy &= \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n(x,y) dy \\\\\n& = \\lim_{n \\to \\infty} \\sum_{k=0}^{n2^n} \\frac{k}{2^n} \\underbrace{I^1_{A_{n,k}} (x)}_\\text{$m((A_{n,k})_x)$} \\\\\n&= \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\underbrace{\\sum_{k=0}^{n2^n} \\frac{k}{2^n} I^1_{A_{n,k}} (x) dx}_\\text{$I^1_{\\phi_n} (x)$}\\\\\n&=\\lim_{n \\to \\infty} \\sum_{k=0}\\frac{k}{2^n} \\int_{\\mathbb{R}} I^1_{A_{n,k}}(x) dx \\hspace{1cm} (**)\\end{aligned}"} />
+
+<p>Now likewise,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_f^2(y) dy = \\lim_{n \\to \\infty} \\sum_{k=0}^{n2^n} \\int_{\\mathbb{R}} I_{A_{n,k}}^2(y) dy \\hspace{2cm} (***)"} />
+
+<p>Now compare <Formula profile="math454" tex={"(*),(**),(***)"} />, and by definition of <Formula profile="math454" tex={"m"} /> on <Formula profile="math454" tex={"\\mathbb{R}^2"} />,</p>
+
+<Formula profile="math454" display tex={"m(A_{n,k}) = \\int_{\\mathbb{R}} I^1_{A_{n,k}}(x)dx = \\int_{\\mathbb{R}} I_{A_{n,k}}^2(y) dy"} />
+
+<p>and thus it implies</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} f(x,y)dxdy = \\int_{\\mathbb{R}} I^1_f(x) dx = \\int_{\\mathbb{R}} I_f^2(y) dy"} />
+
+</details>
+
+<Statement kind="definition" id="definition-3.8">
+<span slot="title">Definition 3.8</span>
+
+<p>Given <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\overline{\\mathbb{R}}"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable, we say <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R}^2)"} />, if</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} \\vert f(x,y) \\vert dxdy < +\\infty"} />
+
+</Statement>
+
+<p>Also we know that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} f(x,y) dxdy = \\int_{\\mathbb{R}^2} f^+(x,y)dxdy - \\int_{\\mathbb{R}^2} f^-(x,y)dxdy"} />
+
+<p>Assume <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R}^2"} />, thus by Tonelli's Theorem, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} \\vert f(x,y) \\vert dxdy = \\int_{\\mathbb{R}} \\left[ \\underbrace{\\int_{\\mathbb{R}} \\vert f(x,y) \\vert dx}_\\text{$I^1_{\\vert f \\vert} \\in \\mathcal{L}^1(\\mathbb{R}$}  \\right] dy = \\int_{\\mathbb{R}} \\left[ \\underbrace{\\int_{\\mathbb{R}} \\vert f(x,y) \\vert dy}_\\text{$I^2_{\\vert f \\vert} \\in \\mathcal{L}^1(\\mathbb{R}$}  \\right] dx"} />
+
+<Statement kind="theorem" id="theorem-3.3">
+<span slot="title">Theorem 3.3</span>
+
+<p>(Fubini's Theorem)<br/></p>
+
+<p>If <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\overline{\\mathbb{R}}"} /> is <Formula profile="math454" tex={"\\mathcal{M}^2"} /> measurable and <Formula profile="math454" tex={"f"} /> is integrable, then:<br/></p>
+
+<p>① <Formula profile="math454" tex={"I_f^1 , I_f^2 \\in \\mathcal{L}^1(\\mathbb{R})"} />;<br/></p>
+
+<p>② <Formula profile="math454" tex={"I_f^1(x)"} /> is finite-valued for a.e <Formula profile="math454" tex={"x"} />, and <Formula profile="math454" tex={"f_x \\in \\mathcal{L}^1(\\mathbb{R})"} /> for a.e <Formula profile="math454" tex={"x"} /> ; <Formula profile="math454" tex={"I_f^2(y)"} /> is finite valued for a.e <Formula profile="math454" tex={"y"} /> and <Formula profile="math454" tex={"f_y \\in \\mathcal{L}^1(\\mathbb{R})"} /> for a.e <Formula profile="math454" tex={"y"} />;<br/></p>
+
+<p>③ We have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}^2} dxdy = \\int_{\\mathbb{R}} I_f^1(x)dx = \\int_{\\mathbb{R}} I^2_f(y) dy"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume that <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R}^2)"} />, then</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{\\mathcal{R}^2} \\vert I^1_f(x) \\vert dx & \\leq \\int_{\\mathbb{R}} \\left( \\int_{\\mathbb{R}} \\vert f(x,y) \\vert dy \\right)dx \\\\\n&= \\int_{\\mathbb{R}} \\vert f(x,y) \\vert dxdy < +\\infty\\end{aligned}"} />
+
+<p>thus <Formula profile="math454" tex={"I^1_f \\in \\mathcal{L}^1(\\mathbb{R})"} /> and likewise, <Formula profile="math454" tex={"I_f^2 \\in \\mathcal{L}^1(\\mathbb{R})"} />. Thus (ii) is trivial given the fact on (i). As for (iii), write <Formula profile="math454" tex={"f = f^+ - f^-"} />, and <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R}) \\implies f^+, f^- \\in \\mathcal{L}^1(\\mathbb{R})"} />, thus <Formula profile="math454" tex={"f^+,f^-"} /> are finite valued a.e, then according to Tonelli's Theorem,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I^1_{f^+}(x) dx = \\int_{\\mathbb{R}} I^2_{f^+} (y) dy = \\int_{\\mathbb{R}^2} f^+(x,y) dxdy < +\\infty\n\\hspace{1cm} (*)"} />
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_{f^-}^1(x) dx = \\int_{\\mathbb{R}} I^2_{f^-}(y) dy = \\int_{\\mathbb{R}^2} f^-(x,y) dxdy < +\\infty\n\\hspace{1cm} (**)"} />
+
+<p>Thus <Formula profile="math454" tex={"I^1_{f^+}, I^1_{f^-}, I^2_{f^+}, I^2_{f^-} \\in \\mathcal{L}^1(\\mathbb{R})"} /> and hence are finite valued a.e, thus by linearity,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I^1_{f^+} (x) - \\int_{\\mathbb{R}} I^1_{f^-}(x) dx = \\int_{\\mathbb{R}} \\left( I^1_{f^+} (x) - I_{f^-}^1(x) \\right) dx"} />
+
+<p>for a.e <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f^+_x \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"f^-_x(x) \\in \\mathcal{L}^1(\\mathbb{R})"} />, by linearity,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}I^1_{f^+} (x) - I^1_{f^-}(x) &= \\int_{\\mathbb{R}} f_x^+(y) dy - \\int_{\\mathbb{R}} f_x^-(y) dy \\\\\n&= \\int_{\\mathbb{R}} \\left(\\underbrace{ f_x^+(y) - f^-_x(y)}_\\text{$f_x$} \\right)dy\\end{aligned}"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I^1_{f^+}(x) dx - \\int_{\\mathbb{R}} I^1_{f^-} (x) dx = \\int_{\\mathbb{R}} I^1_f(x) dx"} />
+
+<p>Likewise we also have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I^2_{f^+}(y) dy - \\int_{\\mathbb{R}} I^2_{f^-} (y) dy = \\int_{\\mathbb{R}} I^2_f(y) dy"} />
+
+<p>Now taking <Formula profile="math454" tex={"(*) - (**)"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} I_f^1(x) dx - \\int_{\\mathbb{R}} I^2_f(y) dy = \\int_{\\mathbb{R}^2} (f^+ - f^-) = \\int_{\\mathbb{R}^2} f"} />
+
+</details>
+
+<p><strong>Remarks:</strong><br/></p>
+
+<p>① In general <Formula profile="math454" tex={"I^1_f, I^2_f \\in \\mathcal{L}^1(\\mathbb{R})"} /> <strong>DO NOT</strong> imply <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />. For example, construct</p>
+
+<Formula profile="math454" display tex={"f(x,y) = \\begin{cases} 1, x<y<x+1 \\\\ -1, x-1<y<x \\\\ 0 , \\text{otherwise} \\end{cases}"} />
+
+<p>then <Formula profile="math454" tex={"I^1_f(x) = I^2_f(y) = 0"} />, but <Formula profile="math454" tex={"f \\notin \\mathcal{L}^1(\\mathbb{R}^2)"} />;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"f : \\mathbb{R}^2 \\to \\overline{\\mathbb{R}}"} /> is <Formula profile="math454" tex={"\\overline{\\mathcal{M}^2}"} /> measurable, then Fubini and Tonelli's Theorem still apply;<br/></p>
+
+<p>③ The construction can also be extended to <Formula profile="math454" tex={"\\mathbb{R}^d"} />, <Formula profile="math454" tex={"d \\geq 3"} />.</p>
+</Chapter>

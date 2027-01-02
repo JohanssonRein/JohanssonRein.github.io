@@ -1,0 +1,206 @@
+---
+title: "4.1 Asymptotic Properties and Inference"
+description: "MATH 533 · Asymptotic Properties and Inference"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+slug: math533-4-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c4" title="Asymptotic Properties and Inference" slug="math533" index="1" total="1" previous={{"title": "3.3 Confidence Interval for Predictions", "href": "/posts/math533-3-03/"}} next={{"title": "5.1 Analysis of Variance", "href": "/posts/math533-5-01/"}}>
+<p>In the previous chapter, we discussed the inference for Gaussian linear model, under the assumption that <Formula profile="math533" tex={"\\E[y|\\vec x] = \\vec x^\\top \\vec\\beta"} /> and <Formula profile="math533" tex={"\\vec\\epsilon \\sim \\mathcal{N}(0,\\sigma^2)"} />. In this chapter, we want to know the same results as in the previous chapter, but we do not assume a Gaussian linear model. The main idea to allow such statements is to use the poewe of asymptotics.</p>
+
+<Statement kind="proposition" id="proposition-4.1">
+<span slot="title">Proposition 4.1</span>
+
+<p>Assume that (H1) <Formula profile="math533" tex={"\\E[y^2]<\\infty"} />; (H2) <Formula profile="math533" tex={"\\E[||\\vec x||_2^2] < \\infty"} />; (H3) <Formula profile="math533" tex={"\\E[\\vec x \\vec x^\\top]"} /> is positive definite. Then the followings hold:</p>
+
+<Formula profile="math533" display tex={"\\frac{1}{n} \\sum_{i\\in[n]} \\vec x_i \\vec x_i^\\top \\overset{\\P}{\\to} \\E\\Big[ \\vec x \\vec x^\\top \\Big]"} />
+
+<Formula profile="math533" display tex={"\\frac{1}{n} \\sum_{i \\in [n]} \\vec x_i y_i \\overset{\\P}{\\to} \\E[\\vec x y]"} />
+
+<Formula profile="math533" display tex={"\\frac{1}{n} \\sum_{i \\in [n]} \\vec x_i e_i \\overset{\\P}{\\to} \\E[\\vec x e]"} />
+
+</Statement>
+
+<p>The results follows directly from the law of large numbers and independence.</p>
+
+<Statement kind="theorem" id="theorem-4.1">
+<span slot="title">Theorem 4.1 | Convergence of OLS estimator</span>
+
+<p>Let <Formula profile="math533" tex={"\\{ \\hat{\\vec\\beta}\\}_{n \\in \\mathbb{N}}"} /> be a sequence of OLS estimators, then under (H1),(H2),(H3), we have</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta}_n \\overset{\\P}{\\to} \\vec\\beta := \\E[\\vec x \\vec x^\\top ]^{-1} \\cdot \\E[\\vec x y ]."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We know that</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta}:= (\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\vec y := \\left( \\frac{1}{n} \\sum_{i \\in [n]} \\vec x_i \\vec x_i^\\top \\right)^{-1} \\cdot \\left( \\frac{1}{n} \\sum_{i\\in [n]} \\vec x_i y \\right)"} />
+
+<p>by using continuous mapping theorem and the previous proposition, we will have the desired result.</p>
+
+</details>
+
+<p>Note that we don't even require a linear model! If the model is indeed truly linear, then</p>
+
+<Formula profile="math533" display tex={"\\hat{m}_n(\\vec x) := \\vec x^\\top \\hat{\\vec\\beta}_n \\overset{\\P}{\\to} \\vec x^\\top \\vec\\beta = m(\\vec x),"} />
+
+<p>otherwise, we have the decomposition</p>
+
+<Formula profile="math533" display tex={"m(\\vec x) = \\underbrace{\\vec x^\\top \\vec\\beta}_\\text{$I(\\vec x)$} + \\underbrace{m(\\vec x) - \\vec x^\\top \\vec\\beta}_\\text{$\\eta(\\vec x)$}"} />
+
+<p>and we have</p>
+
+<Formula profile="math533" display tex={"\\hat{m}_n(\\vec x) := \\vec x^\\top \\hat{\\vec\\beta} \\overset{\\P}{\\to} \\vec x^\\top \\vec\\beta := I(\\vec x)"} />
+
+<p>where <Formula profile="math533" tex={"I(\\vec x)"} /> is the closest linear function of <Formula profile="math533" tex={"\\vec x"} /> to <Formula profile="math533" tex={"y"} /> (or <Formula profile="math533" tex={"m"} />) and <Formula profile="math533" tex={"\\eta"} /> represents non-linearity.</p>
+
+<Statement kind="theorem" id="theorem-4.2">
+<span slot="title">Theorem 4.2</span>
+
+<p>Let <Formula profile="math533" tex={"\\{ \\hat{\\vec\\beta} \\}_{n \\in \\mathbb{N}}"} /> be a sequenceof OLS estimators, assume an homoskedastic linear model and (H1),(H2),(H3), we have</p>
+
+<Formula profile="math533" display tex={"\\sqrt{n}\\Big( \\hat{\\vec\\beta}_n - \\vec\\beta \\Big) \\overset{d}{\\to} \\mathcal{N}\\Big( \\vec 0_p , \\sigma^2 \\E\\Big[ \\vec x \\vec x^\\top \\Big]^{-1} \\Big)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>It can be shown that</p>
+
+<Formula profile="math533" display tex={"\\sqrt{n}(\\hat{\\vec\\beta}_n - \\vec\\beta) = \\sqrt{n}(\\vec X^\\top \\vec X)^{-1}\\vec X^\\top \\vec\\epsilon=\\left( \\frac{1}{n} \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\right)^{-1}\\cdot \\left( \\frac{1}{\\sqrt{n}} \\sum_{i=1}^n \\vec x_i \\epsilon_i \\right)."} />
+
+<p>Using central limit theorem and the fact that <Formula profile="math533" tex={"\\E[\\vec x_i e_i ] =0"} />, we have</p>
+
+<Formula profile="math533" display tex={"\\frac{1}{\\sqrt{n}} \\cdot \\sum_{i=1}^n \\vec x_i e_i  \\overset{d}{\\to} \\mathcal{N}\\Big( 0, \\Var(\\vec x_i \\epsilon_i)\\Big),"} />
+
+<p>and by some computations we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\Var(\\vec x_i e_i ) = \\E[\\vec x_i \\epsilon_i^2 \\vec x_i^\\top ] - \\Big( \\E[\\vec x_i \\epsilon_i] \\Big)^2\n\t\t=\\E\\Big[ \\vec x_i \\E[\\epsilon_i^2|\\vec x_i ] \\vec x_i^\\top \\Big]\n\t\t=\\sigma^2 \\E[\\vec x_i \\vec x_i^\\top ]\\tag{4.1}\\end{align}"} />
+
+<p>so using Slutsky's theorem we will have</p>
+
+<Formula profile="math533" display tex={"\\sqrt{n}(\\hat{\\vec\\beta}_n - \\vec\\beta) \\overset{d}{\\to} \\E\\Big[ \\vec x \\vec x^\\top \\Big]^{-1} \\cdot \\mathcal{N} \\Big(\\vec 0_p ,\\sigma^2 \\E[\\vec x \\vec x^\\top ] \\Big) := \\mathcal{N} \\Big( \\vec 0_p , \\sigma^2 \\E[\\vec x\\vec x^\\top]^{-1} \\Big)."} />
+
+</details>
+
+<p>Note that if we assume a Gaussian model, then we will have</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} - \\vec\\beta | \\vec X \\sim \\mathcal{N}\\Big( \\vec 0_p , \\sigma^2(\\vec X^\\top \\vec X)^{-1} \\Big)."} />
+
+<p>Now we will need to obtain a consistent variance estimator:</p>
+
+<Statement kind="theorem" id="theorem-4.3">
+<span slot="title">Theorem 4.3</span>
+
+<p>Let <Formula profile="math533" tex={"\\{ \\hat{\\sigma}_{naive}\\}, \\{ \\hat{\\sigma}_{cor} \\}"} /> be sequences of naive and corrected variance estimators, and assume an homoskedastic linear model and (H1),(H2),(H3), then</p>
+
+<Formula profile="math533" display tex={"\\hat{\\sigma}_{naive} \\overset{\\P}{\\to} \\sigma^2 \\quad \\hat{\\sigma}_{cor} \\overset{\\P}{\\to} \\sigma^2."} />
+
+</Statement>
+
+<p>Note that when <Formula profile="math533" tex={"p"} /> is fixed, deviding by <Formula profile="math533" tex={"n"} /> or <Formula profile="math533" tex={"n-p"} /> does not matter so we only prove for <Formula profile="math533" tex={"\\hat{\\sigma}_{naive}"} />.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By direct computation we have that</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\hat{\\sigma}_{naive}^2&:= \\frac{1}{n}\\sum_{i\\in[n]} (y_i - \\vec x_i^\\top \\hat{\\vec\\beta})^2\\tag{4.2}\\\\\n\t\t&=\\frac{1}{n} \\sum_{i \\in [n]} \\Big(y_i - \\vec x^\\top \\vec\\beta - \\vec x^\\top(\\vec\\beta - \\hat{\\vec\\beta})\\Big)^2\\tag{4.3}\\\\\n\t\t&=\\frac{1}{n}\\sum_{i\\in[n]} e_i^2 + (\\vec\\beta-\\hat{\\vec\\beta})^\\top \\frac{2}{n} \\sum_{i \\in [n]} e_i \\vec x_i + (\\vec\\beta - \\hat{\\vec\\beta})^\\top\\left( \\frac{1}{n}\\sum_{i \\in [n]} \\vec x_i \\vec x_i^\\top \\right) (\\vec\\beta - \\hat{\\vec\\beta}).\\tag{4.4}\\end{align}"} />
+
+<p>In the first term, since <Formula profile="math533" tex={"e_i"} />s are independent from our assumptions, so by WLLN, it will converge to <Formula profile="math533" tex={"\\E[e^2]=\\sigma^2"} /> in probability. Also we know <Formula profile="math533" tex={"\\hat{\\vec\\beta} \\to \\vec\\beta"} /> in probability so the second term and the third term will go to zero asymptotically. Hence <Formula profile="math533" tex={"\\hat{\\sigma}_{naive}^2 \\to \\sigma^2"} /> in probability.</p>
+
+</details>
+
+<p>Since we know that <Formula profile="math533" tex={"\\Var(\\hat{\\vec\\beta}|\\vec X) = \\sigma^2(\\vec X^\\top \\vec X)^{-1}"} />, so a natural choice of variance estimator is</p>
+
+<Formula profile="math533" display tex={"\\hat{V} := \\hat{\\sigma}_{cor}^2 (\\vec X^\\top \\vec X)^{-1}"} />
+
+<Statement kind="theorem" id="theorem-4.4">
+<span slot="title">Theorem 4.4</span>
+
+<p>Let <Formula profile="math533" tex={"\\{ \\hat{V}_n\\}"} /> be a sequence of variance estimators of the OLS, assume a homoskedastic model and (H1),(H2),(H3), we have</p>
+
+<Formula profile="math533" display tex={"n\\hat{V}_n \\overset{\\P}{\\to} \\sigma^2 \\E[\\vec x\\vec x^\\top ]^{-1}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We see that</p>
+
+<Formula profile="math533" display tex={"n\\hat{V}_n = \\left( \\frac{1}{n} \\sum_{i \\in [n]} \\hat{e}_i^2 \\right)\\cdot \\left( \\frac{1}{n} \\sum_{i \\in [n]} \\vec x_i \\vec x_i^\\top \\right)^{-1},"} />
+
+<p>then using the previous theorems, the result is immediate.</p>
+
+</details>
+
+<p>Now, assume we are interested in some function (not necessarily linear) of <Formula profile="math533" tex={"\\vec\\beta"} />, say <Formula profile="math533" tex={"\\theta := f(\\vec\\beta)"} /> for <Formula profile="math533" tex={"f: \\mathbb{R}^p \\to \\mathbb{R}"} />.</p>
+
+<Statement kind="theorem" id="theorem-4.5">
+<span slot="title">Theorem 4.5</span>
+
+<p>Let <Formula profile="math533" tex={"\\hat{\\theta}_n = f(\\hat{\\vec\\beta}_n)"} />, and <Formula profile="math533" tex={"\\{ \\hat{\\theta}_n\\}"} /> be a sequence of estimators of <Formula profile="math533" tex={"\\theta"} />, assume a homoskedastic linear model and (H1), (H2), (H3), and furthermore <Formula profile="math533" tex={"f \\in \\mathcal{C}^1(\\vec\\beta), \\nabla_f(\\vec\\beta) \\neq \\vec 0_p"} />, then</p>
+
+<Formula profile="math533" display tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta) \\overset{d}{\\to} \\mathcal{N}\\Big( 0 , \\sigma^2 \\nabla_f(\\vec\\beta)^\\top \\E\\Big[ \\vec x \\vec x^\\top \\Big]^{-1} \\nabla_f(\\vec\\beta) \\Big)"} />
+
+</Statement>
+
+<p>We will first recall <strong>mean value property</strong> in <Formula profile="math533" tex={"\\mathbb{R}^p"} />: Let <Formula profile="math533" tex={"f: \\mathbb{R}^p \\to \\mathbb{R}"} />, <Formula profile="math533" tex={"f \\in \\mathcal{C}^1([\\vec a,\\vec b])"} /> defined as <Formula profile="math533" tex={"[\\vec a,\\vec b] := t\\vec a+(1-t)\\vec b, t \\in (0,1)"} />, then <Formula profile="math533" tex={"\\exists c \\in (\\vec a,\\vec b)"} /> such that <Formula profile="math533" tex={"f(\\vec a)-f(\\vec b) = \\nabla f(\\vec c)^\\top (\\vec a-\\vec b)"} />.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Using mean value theorem, it can be shown that</p>
+
+<Formula profile="math533" display tex={"\\hat{\\theta}_n - \\theta = \\nabla f(\\vec c_n)^\\top (\\hat{\\vec\\beta}_n - \\vec\\beta)"} />
+
+<p>for some <Formula profile="math533" tex={"\\vec c_n \\in (\\hat{\\vec\\beta}_n, \\vec\\beta)"} />. So we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\sqrt{n}(\\hat{\\theta}_n - \\theta) &= \\sqrt{n} (\\hat{\\vec\\beta}_n - \\vec\\beta)^\\top \\nabla f(\\vec\\beta) + \\sqrt{n}(\\hat{\\vec\\beta}_n - \\vec\\beta)^\\top (\\nabla f(\\vec c_n) - \\nabla f(\\vec\\beta)).\\tag{4.5}\\end{align}"} />
+
+<p>Using central limit theorem and slutsky's theorem, we have</p>
+
+<Formula profile="math533" display tex={"\\sqrt{n}(\\hat{\\vec\\beta}_n - \\vec\\beta)^\\top \\nabla f(\\vec\\beta) \\to \\nabla f(\\vec\\beta)^\\top \\mathcal{N}\\Big( \\vec0_p , \\sigma^2 \\E[\\vec x \\vec x^\\top ]^{-1} \\Big)."} />
+
+<p>Also since <Formula profile="math533" tex={"\\vec c_n \\in (\\hat{\\vec\\beta}_n - \\vec\\beta)"} />, <Formula profile="math533" tex={"\\exists t \\in [0,1]"} /> such that</p>
+
+<Formula profile="math533" display tex={"\\vec c_n = t\\hat{\\vec\\beta}_n + (1-t)\\vec\\beta \\overset{\\P}{\\to} t\\vec\\beta+(1-t)\\vec\\beta = \\vec\\beta"} />
+
+<p>by continuous mapping theorem, we have <Formula profile="math533" tex={"\\nabla f(\\vec c_n) - \\nabla f(\\vec\\beta) = o(1)"} />, so the result follows.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.6">
+<span slot="title">Theorem 4.6</span>
+
+<p>Let <Formula profile="math533" tex={"\\{ \\hat{V}_n\\}"} /> be a sequence of variance estimators of <Formula profile="math533" tex={"\\theta"} />, assume an homoskedastic linear model and (H1),(H2),(H3), if <Formula profile="math533" tex={"f \\in \\mathcal{C}^1(\\vec\\beta)"} /> and <Formula profile="math533" tex={"\\nabla f(\\vec\\beta) \\neq \\vec 0_p"} />, then</p>
+
+<Formula profile="math533" display tex={"n \\hat{V}_n \\overset{\\P}{\\to} \\sigma^2 \\nabla f(\\vec\\beta)^\\top \\E[\\vec x \\vec x^\\top ]^{-1} \\nabla f(\\vec\\beta)"} />
+
+</Statement>
+
+<p>The proof is essentially a consequence of the previous theorem, together with continuous mapping theorem.</p>
+
+<Statement kind="theorem" id="theorem-4.7">
+<span slot="title">Theorem 4.7</span>
+
+<p>Let <Formula profile="math533" tex={"\\{ t_n\\}"} /> be a sequence of <Formula profile="math533" tex={"t"} />-statistics defined by</p>
+
+<Formula profile="math533" display tex={"t_\\theta = \\frac{\\hat{\\theta}_n - \\theta}{\\sqrt{\\hat{V}_\\theta}}"} />
+
+<p>then under the assumptions as before,</p>
+
+<Formula profile="math533" display tex={"t_{\\theta,n} \\overset{d}{\\to} \\mathcal{N}(0,1)."} />
+
+</Statement>
+</Chapter>

@@ -1,0 +1,208 @@
+---
+title: "5.4 Green's Function for Halfspace and Sphere"
+description: "MATH 475 · Laplace Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-5-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#laplace" title="Laplace Equations" slug="pde" index="4" total="4" previous={{"title": "5.3 Green's Functions", "href": "/posts/pde-5-03/"}} next={{"title": "6.1 Separation of Variables and the Dirichlet Condition", "href": "/posts/pde-6-01/"}}>
+<p>Finding Green's function is not easy. In this section we will derive the Green's function for two easy cases and hence solve the harmonic functions with those boundary conditions.</p>
+
+<h2 id="sec-5.4.1">5.4.1 Halfspace</h2>
+
+<p>A halfspace in <Formula profile="pde" tex={"\\mathbb{R}^3"} /> can be viewed as the region</p>
+
+<Formula profile="pde" display tex={"D=\\{(x,y,z) : z>0 \\}."} />
+
+<p>So for each <Formula profile="pde" tex={"\\vec x = (x,y,z) \\in D"} />, we can find its <em>reflected point</em> <Formula profile="pde" tex={"\\vec x^* = (x,y,-z) \\notin D"} />. Recall that the fundamental solution</p>
+
+<Formula profile="pde" display tex={"u(\\vec x) =- \\frac{1}{4\\pi} \\frac{1}{|\\vec x - \\vec x_0|}"} />
+
+<p>is harmoinc in <Formula profile="pde" tex={"D"} />, and it already satisfies (i), (iii) from the definition of a Green's function. We now propose a new function based on that to make it satisfy (ii) as well.<br/></p>
+
+<Statement kind="proposition" id="proposition-5.6">
+<span slot="title">Proposition 5.6</span>
+
+<p>Define</p>
+
+<Formula profile="pde" display tex={"G(\\vec x,\\vec x_0) = -\\frac{1}{4\\pi} \\frac{1}{|\\vec x - \\vec x_0|}+\\frac{1}{4\\pi}  \\frac{1}{|\\vec x - \\vec x_0^*|}."} />
+
+<p>Then <Formula profile="pde" tex={"G"} /> is the Green's function on <Formula profile="pde" tex={"D:=\\{(x,y,z):z>0\\}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We will verify all three conditions of a Green's function.<br/></p>
+
+<p>(i) Clearly <Formula profile="pde" tex={"G"} /> is finite and differentiable except at <Formula profile="pde" tex={"\\vec x_0"} />, and <Formula profile="pde" tex={"\\Delta G = 0"} /> since it is a sum of fundamental solutions.<br/></p>
+
+<p>(ii) Let <Formula profile="pde" tex={"\\vec x \\in \\pl D"} />, i.e., <Formula profile="pde" tex={"z=0"} />, then it is clear that <Formula profile="pde" tex={"|\\vec x - \\vec x_0| = |\\vec x - \\vec x_0^*|"} />, hence <Formula profile="pde" tex={"G(\\vec x, \\vec x_0)=0"} />.<br/></p>
+
+<p>(iii) Since <Formula profile="pde" tex={"\\vec x_0^* \\notin D"} />, so the function <Formula profile="pde" tex={"\\frac{1}{4\\pi} \\frac{1}{|\\vec x - \\vec x_0^*|}"} /> has no singularity in <Formula profile="pde" tex={"D"} />, and hence <Formula profile="pde" tex={"G"} /> has proper singularity at <Formula profile="pde" tex={"\\vec x_0"} />.</p>
+
+</details>
+
+<p>Equipped with <Formula profile="pde" tex={"G"} />, we now solve the Dirichlet problem for halfspace:</p>
+
+<Formula profile="pde" display tex={"\\Delta u = 0 , z>0 \\quad u(x,y,0) = h(x,y)"} />
+
+<p>On the boundary <Formula profile="pde" tex={"z=0"} />, we have <Formula profile="pde" tex={"\\pl G/ \\pl \\vec n = -\\pl G/ \\pl z |_{z=0}"} /> (we need outward pointing normal and <Formula profile="pde" tex={"D"} /> is the positive part of the halfplane), and we have</p>
+
+<Formula profile="pde" display tex={"-\\frac{\\pl G}{\\pl z} = \\frac{1}{4\\pi} \\left( \\frac{z+z_0}{|\\vec x - \\vec x_0^*|^3} - \\frac{z-z_0}{|\\vec x - \\vec x_0^*|^3}\\right) = \\frac{1}{2\\pi} \\frac{z_0}{|\\vec x - \\vec x_0|^3} \\quad \\text{on $z=0$}."} />
+
+<p>Hence the solution is given by</p>
+
+<Formula profile="pde" display tex={"u(x_0,y_0,z_0) = \\frac{z_0}{2\\pi} \\iint [(x-x_0)^2+(y-y_0)^2+z_0^2]^{-3/2} h(x,y) dxdy"} />
+
+<p>which is given by</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\frac{z_0}{2\\pi} \\iint_{\\pl D} \\frac{h(\\vec x)}{|\\vec x- \\vec x_0|^3} dS."} />
+
+<Statement kind="theorem" id="theorem-5.9">
+<span slot="title">Theorem 5.9</span>
+
+<p>The formula that solves the Dirichlet problem for the half-space is given by</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\frac{z_0}{2\\pi} \\iint_{\\pl D} \\frac{h(\\vec x)}{|\\vec x- \\vec x_0|^3} dS."} />
+
+</Statement>
+
+<h2 id="sec-5.4.2">5.4.2 Sphere</h2>
+
+<p>We define the region <Formula profile="pde" tex={"D"} /> as a sphere:</p>
+
+<Formula profile="pde" display tex={"D:=\\{ \\vec x \\in \\mathbb{R}^3: |\\vec x| < a\\}."} />
+
+<p>For any non-zero point <Formula profile="pde" tex={"\\vec x_0 \\in D"} />, we may define its reflection point in a similiar way:</p>
+
+<Formula profile="pde" display tex={"\\vec x_0^* = \\frac{a^2 \\vec x_0}{|\\vec x_0|^2}."} />
+
+<Statement kind="definition" id="definition-5.4">
+<span slot="title">Definition 5.4</span>
+
+<p>The Green's function for the sphere <Formula profile="pde" tex={"D"} /> is given by</p>
+
+<Formula profile="pde" display tex={"G(\\vec x,\\vec x_0) = -\\frac{1}{4\\pi} \\frac{1}{|\\vec x - \\vec x_0|} + \\frac{a}{4\\pi |\\vec x_0|} \\frac{1}{|\\vec x - \\vec x_0^*|}."} />
+
+</Statement>
+
+<p>In the case <Formula profile="pde" tex={"\\vec x_0=\\vec 0"} />, we may simplify the formula as</p>
+
+<Formula profile="pde" display tex={"G(\\vec x,\\vec 0) = -\\frac{1}{4\\pi |\\vec x|} + \\frac{1}{4\\pi a}."} />
+
+<p>And now we solve the Dirichlet poblem</p>
+
+<Formula profile="pde" display tex={"\\Delta u = 0, |\\vec x|<a \\quad u = h, |\\vec x| = a"} />
+
+<Statement kind="theorem" id="theorem-5.10">
+<span slot="title">Theorem 5.10</span>
+
+<p>The formula that solves the Dirichlet problem for the sphere is given by</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\frac{a^2-|\\vec x_0|^2}{4\\pi a} \\iint_{\\pl D} \\frac{h(\\vec x)}{|\\vec x - \\vec x_0|^3}dS."} />
+
+</Statement>
+
+<p>We can use spherical coordinate to represent the formula above as</p>
+
+<Formula profile="pde" display tex={"u(r_0,\\theta_0,\\phi_0) = \\frac{a(a^2-r_0^2)}{4\\pi}\\int_0^{2\\pi} \\int_0^\\pi \\frac{h(\\theta,\\phi)}{(a^2+r_0^2-2ar_0\\cos \\phi)^{3/2}}\\sin\\theta d\\theta d \\phi."} />
+
+<p>In <Formula profile="pde" tex={"2D"} />, we may also derive the Green's function for a Disc: <Formula profile="pde" tex={"D:=\\{ ( x,y), x^2+y^2<a^2\\}"} />. Consider <Formula profile="pde" tex={"\\vec x_0 \\in D"} /> and we define its reflected point by <Formula profile="pde" tex={"\\vec x_0^* := \\frac{a^2}{|\\vec x_0|^2} \\vec x_0 \\notin D"} />. Let</p>
+
+<span id="eq-5.11"><Formula profile="pde" display tex={"G(\\vec x,\\vec x_0) = \\frac{1}{2\\pi} \\log|\\vec x - \\vec x_0| - \\frac{1}{2\\pi} \\log\\left( \\frac{|\\vec x_0|}{a}|\\vec x - \\vec x_0^*|\\right)\\tag{5.11},"} /></span>
+
+<p>where we already can verify condition (i), (iii) from Green's function. We suffices to show <Formula profile="pde" tex={"G(\\vec x,\\vec x_0) = 0"} /> on <Formula profile="pde" tex={"\\pl D"} />. Choose <Formula profile="pde" tex={"\\vec x \\in \\pl D, |\\vec x| = a"} />, then we may use a congruent triangle statement to show that</p>
+
+<span id="eq-5.12"><Formula profile="pde" display tex={"| \\vec x - \\vec x_0| = \\left| \\frac{|\\vec x_0|}{a} \\vec x - \\frac{a}{|\\vec x_0|} \\vec x_0\\right|\n\\tag{5.12}"} /></span>
+
+<figure id="figure-5"><img src="/pde/greensdisc.jpeg" alt="Figure 5"/><figcaption>Figure 5. The congruent triangles formed by vertices <Formula profile="pde" tex={"\\vec 0, \\vec x, \\vec x_0"} /> and <Formula profile="pde" tex={"\\vec 0, \\frac{a}{|\\vec x_0|}\\vec x_0, \\frac{|\\vec x_0|}{a}\\vec x"} />. (<em>Credit: Strauss PDE, Chapter 7.4, Page 194.</em>)</figcaption></figure>
+
+<p>Hence in (<a href="/posts/pde-5-04/#eq-5.12">5.12</a>), we have</p>
+
+<span id="eq-5.13"><Formula profile="pde" display tex={"|\\vec x - \\vec x_0| = \\frac{|\\vec x_0|}{a} \\left| \\vec x - \\frac{a^2}{|\\vec x_0|^2} \\vec x_0 \\right| = \\frac{|\\vec x_0|}{a} |\\vec x - \\vec x_0^*|.\n\\tag{5.13}"} /></span>
+
+<p>So use the relation in (<a href="/posts/pde-5-04/#eq-5.13">5.13</a>) and plug into <Formula profile="pde" tex={"G(\\vec x,\\vec x_0)"} /> defined in (<a href="/posts/pde-5-04/#eq-5.11">5.11</a>), we see that <Formula profile="pde" tex={"G(\\vec x,\\vec x_0)=0"} />.<br/></p>
+
+<p>Note that the idea is exatly the same when we derive the Green's function for a ball where</p>
+
+<span id="eq-5.14"><Formula profile="pde" display tex={"G(\\vec x, \\vec x_0) = -\\frac{1}{4\\pi} |\\vec x - \\vec x_0| + \\frac{1}{4\\pi} \\frac{a}{|\\vec x_0|} |\\vec x - \\vec x_0^*|.\n\\tag{5.14}"} /></span>
+
+<p>The difference in the second term is because the difference in fundamental solution. Now let us prove theorem 23 as well as derive the fundamental solution in a 2D case.<br/></p>
+
+<p>First consider the Dirichlet problem in a ball</p>
+
+<Formula profile="pde" display tex={"\\Delta u = 0 , |\\vec x| < a \\quad u = h, |\\vec x|=a."} />
+
+<p>Let <Formula profile="pde" tex={"\\rho^2 = |\\vec x - \\vec x_0|^2"} />, then <Formula profile="pde" tex={"2(\\vec x - \\vec x_0) = 2\\rho \\nabla \\rho"} />, similarly we have <Formula profile="pde" tex={"\\nabla \\rho^* = (\\vec x - \\vec x_0^*)/ \\rho^*"} /> where <Formula profile="pde" tex={"\\rho^* = |\\vec x - \\vec x_0^*|"} />. So differentiate (<a href="/posts/pde-5-04/#eq-5.14">5.14</a>) yields</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\nabla G(\\vec x, \\vec x_0) &= \\frac{1}{4\\pi} \\frac{\\vec x - \\vec x_0}{\\rho^3} - \\frac{1}{4\\pi} \\frac{a}{|\\vec x_0|} \\frac{\\vec x - \\vec x_0^*}{\\rho^{*3}}\\\\\n&=\\frac{1}{4\\pi \\rho^3} \\left[ \\vec x - \\vec x_0 - \\left( \\frac{|\\vec x_0|}{a} \\right)^2 \\vec x + \\vec x_0 \\right].\\end{aligned}"} />
+
+<p>Hence on <Formula profile="pde" tex={"\\pl D"} /> we have</p>
+
+<Formula profile="pde" display tex={"\\frac{\\pl G}{\\pl \\vec n} = \\frac{\\vec x}{a}\\cdot \\nabla G(\\vec x ,\\vec x_0) = \\frac{a^2-|\\vec x_0|^2}{4\\pi a \\rho^3},"} />
+
+<p>which yields</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\frac{a^2-|\\vec x_0|^2}{4\\pi a}\\iint_{\\pl D} \\frac{h(\\vec x)}{|\\vec x - \\vec x_0|^3}dS."} />
+
+<p>So we may apply the same idea for the Dirichlet problem in a disc:</p>
+
+<Formula profile="pde" display tex={"\\Delta u = 0 , | \\vec x| < a \\quad u = h , |\\vec x| = a,"} />
+
+<p>where the Green's function for a disc is given by</p>
+
+<Formula profile="pde" display tex={"G(\\vec x, \\vec x_0) = \\frac{1}{2\\pi} \\log| \\vec x- \\vec x_0| - \\frac{1}{2\\pi} \\log \\left( \\frac{|\\vec x_0|}{a} |\\vec x - \\vec x_0^*| \\right)."} />
+
+<p>We differentiate the equation above, and use <Formula profile="pde" tex={"\\rho = | \\vec x - \\vec x_0|, \\rho^*=|\\vec x - \\vec x_0^*|"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\nabla G(\\vec x, \\vec x_0) &=\\frac{1}{2\\pi} \\frac{1}{\\rho} \\frac{\\vec x - \\vec x_0}{\\rho} - \\frac{1}{2\\pi} \\frac{1}{\\rho^*} \\frac{\\vec x - \\vec x_0^*}{\\rho^*}\\\\\n\t&=\\frac{1}{2\\pi \\rho^2} \\left[ \\vec x - \\vec x_0 - \\left( \\frac{|\\vec x_0|}{a} \\right)^2 \\vec x + \\vec x_0\\right].\\end{aligned}"} />
+
+<p>Hence on <Formula profile="pde" tex={"\\pl D"} /> where <Formula profile="pde" tex={"|\\vec x|=1"} />, we have the out-pointing unit normal vector given by</p>
+
+<Formula profile="pde" display tex={"\\frac{\\pl G}{\\pl \\vec n} = \\frac{\\vec x}{a} \\cdot \\nabla G(\\vec x,\\vec x_0) = \\frac{a^2-|\\vec x_0 |^2}{2\\pi a \\rho^2}"} />
+
+<p>then it follows that</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\frac{a^2-|\\vec x_0|^2}{2\\pi a} \\int_{\\pl D} \\frac{h(\\vec x)}{|\\vec x - \\vec x_0|^2} ds."} />
+
+<Statement kind="theorem" id="theorem-5.11">
+<span slot="title">Theorem 5.11 | Poisson's Problem</span>
+
+<p>The solution of the Poisson's problem</p>
+
+<Formula profile="pde" display tex={"\\Delta u = f , \\vec x \\in D \\quad u=h , \\vec x \\in \\pl D"} />
+
+<p>is given by</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\iint_{\\pl D} h(\\vec x) \\frac{\\pl G(\\vec x, \\vec x_0)}{\\pl \\vec n} dS + \\iiint_{D} f(\\vec x) G(\\vec x,\\vec x_0) d\\vec x."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First let <Formula profile="pde" tex={"G"} /> be the corresponding Green's function, we have</p>
+
+<Formula profile="pde" display tex={"\\Delta G(\\vec x,\\vec x_0) = \\delta(\\vec x-\\vec x_0), \\vec x \\in D, \\quad G(\\vec x, \\vec x_0) = 0, \\vec x \\in \\pl D."} />
+
+<p>Then using Green's second identity we have that</p>
+
+<Formula profile="pde" display tex={"\\iiint_D G \\Delta u - u \\Delta G = \\iint_{\\pl D} G \\frac{\\pl u}{\\pl \\vec n} - u \\frac{\\pl G}{\\pl \\vec n} dS,"} />
+
+<p>use boundary conditions and properties of <Formula profile="pde" tex={"G"} /> we have that</p>
+
+<Formula profile="pde" display tex={"\\iiint_D G(\\vec x,\\vec x_0) f(\\vec x) d\\vec x - \\iiint_D u(\\vec x) \\delta(\\vec x - \\vec x_0) d\\vec x= - \\iint_{\\pl D} h(\\vec x) \\frac{\\pl G(\\vec x,\\vec x_0)}{\\pl \\vec n}dS = 0,"} />
+
+<p>hence</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\iint_{\\pl D} h(\\vec x) \\frac{\\pl G(\\vec x, \\vec x_0)}{\\pl \\vec n} dS + \\iiint_{D} f(\\vec x) G(\\vec x,\\vec x_0) d\\vec x."} />
+
+</details>
+</Chapter>

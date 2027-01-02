@@ -1,0 +1,134 @@
+---
+title: "2.6 Integral of Simple Functions"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-06
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="6" total="12" previous={{"title": "2.4 Egorov's Theorem and Lusin's Theorem", "href": "/posts/math454-2-04/"}} next={{"title": "2.7 Integral of non-negative functions", "href": "/posts/math454-2-07/"}}>
+<Statement kind="definition" id="definition-2.7">
+<span slot="title">Definition 2.7</span>
+
+<p>Given a simple function <Formula profile="math454" tex={"\\phi = \\sum_{k=1}^L a_k \\mathbf{1}_{E_k}"} />, then the Lebesgue integral of <Formula profile="math454" tex={"\\phi"} /> is defined as</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\phi(x) dx = \\sum_{k=1}^L a_k m(E_k)"} />
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-2.4">
+<span slot="title">Corollary 2.4</span>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\mathbf{1}_A = m(A), \\hspace{0.2cm}, \\forall A \\in \\mathcal{M}, m(A) < +\\infty"} />
+
+</Statement>
+
+<p>Now, we have the properties of the Legesgue integral of simple functions:<br/></p>
+
+<Statement kind="proposition" id="proposition-2.12">
+<span slot="title">Proposition 2.12</span>
+
+<p>(Well Defined)</p>
+
+<p>If <Formula profile="math454" tex={"\\phi = \\sum_{k=1}^L a_k \\mathbf{1}_{E_k} = \\sum_{l=1}^{M} b_l \\mathbf{1}_{F_l}"} />, for <Formula profile="math454" tex={"E_k,F_l \\in M, a_k,b_l \\in \\mathbb{R}"} /> then</p>
+
+<Formula profile="math454" display tex={"\\sum_{k=1}^L a_k \\mathbf{1}_{E_k} = \\sum_{l=1}^M b_l \\mathbf{1}_{F_l}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, assume <Formula profile="math454" tex={"E_k"} />'s are pairwise disjoint, so are <Formula profile="math454" tex={"F_l"} />'s. Set <Formula profile="math454" tex={"a_0 = b_0 = 0"} />, and define</p>
+
+<Formula profile="math454" display tex={"E_0 = \\left( \\bigcup_{k=1}^L E_k \\right)^C ; F_0 = \\left( \\bigcup_{l=1}^M F_l \\right)^C"} />
+
+<p>i.e, <Formula profile="math454" tex={"\\lbrace E_0, E_1, \\cdots, E_L \\rbrace; \\lbrace F_0, F_1, \\cdots, F_M \\}"} /> are both a partition of <Formula profile="math454" tex={"\\mathbb{R}"} />. Then <Formula profile="math454" tex={"\\phi = \\sum_{k=1}^L a_k \\mathbf{1}_{E_k} = \\sum_{k=0}^L a_k \\mathbf{1}_{E_k}"} />, and note that <Formula profile="math454" tex={"\\mathbf{1}_{E_k} = \\sum_{l=0}^M \\mathbf{1}_{E_k \\cap F_l}"} />, meaning</p>
+
+<Formula profile="math454" display tex={"\\phi = \\sum_{k=0}^L \\sum_{l=0}^M a_k \\mathbf{1}_{E_k \\cap F_l}"} />
+
+<p>Similarly, we have</p>
+
+<Formula profile="math454" display tex={"\\phi = \\sum_{l=1}^M b_l \\mathbf{1}_{F_l} = \\sum_{l=0}^M b_l \\mathbf{1}_{F_l} = \\sum_{l=0}^M \\sum_{k=0}^L b_l \\mathbf{1}_{F_l \\cap E_k}"} />
+
+<p>If <Formula profile="math454" tex={"E_k \\cap F_l \\neq \\varnothing"} />, then <Formula profile="math454" tex={"a_l = b_l"} />, meaning that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\phi = \\sum_{k=1}^L a_k m(E_k) = \\phi = \\sum_{k=0}^L \\sum_{l=0}^M a_k m(E_k \\cap F_l)"} />
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\phi = \\sum_{k=1}^L a_k m(E_k) = \\phi = \\sum_{l=0}^M \\sum_{k=0}^L b_l m(E_k \\cap F_l)"} />
+
+<p>If <Formula profile="math454" tex={"E_k \\cap F_l = \\varnothing"} />, then <Formula profile="math454" tex={"m(E_k \\cap F_l ) = 0"} />, which is enough to match.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.13">
+<span slot="title">Proposition 2.13</span>
+
+<p>(Linearity)</p>
+
+<p>If <Formula profile="math454" tex={"\\phi"} /> and <Formula profile="math454" tex={"\\omega"} /> are two simple functions, <Formula profile="math454" tex={"a,b \\in \\mathbb{R}"} />, then <Formula profile="math454" tex={"a\\phi + b\\omega"} /> is again a simple function and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} a \\phi + b \\omega = a \\int_{\\mathbb{R}} \\phi + b \\int_{\\mathbb{R}} \\omega"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Obvious</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.14">
+<span slot="title">Proposition 2.14</span>
+
+<p>(Finite Additivity)</p>
+
+<p>If <Formula profile="math454" tex={"\\phi"} /> is a simple function, and <Formula profile="math454" tex={"A_1, A_2, \\cdots, A_N \\in \\mathcal{M}"} /> where <Formula profile="math454" tex={"m(A_i \\cap A_j) = \\varnothing, i \\neq j"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\cup_{n=1}^N A_n} \\phi = \\sum_{n=1}^N \\int_{A_n} \\phi"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Obvious</p>
+
+</details>
+
+<p>Note that <Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}"} />, <Formula profile="math454" tex={"\\mathbf{1}_{A} \\phi"} /> is again a simple function, and</p>
+
+<Formula profile="math454" display tex={"\\int_A \\phi = \\int_{\\mathbb{R}} \\mathbf{1}_A \\phi"} />
+
+<Statement kind="proposition" id="proposition-2.15">
+<span slot="title">Proposition 2.15</span>
+
+<p>(Monotoncity)</p>
+
+<p>If <Formula profile="math454" tex={"\\phi, \\omega"} /> are simple functions with <Formula profile="math454" tex={"\\phi \\leq \\omega"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\phi \\leq \\int_{\\mathbb{R}} \\omega"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="math454" tex={"\\phi = \\sum_{k=1}^L a_k \\mathbf{1}_{E_k}"} />, <Formula profile="math454" tex={"\\omega = \\sum_{l=1}^M b_l \\mathbf{1}_{F_l}"} />, then from proposition 42, we may easily see that it's true.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.16">
+<span slot="title">Proposition 2.16</span>
+
+<p>If <Formula profile="math454" tex={"\\phi"} /> is a simple function, then <Formula profile="math454" tex={"\\vert \\phi \\vert"} /> is also a simple function, and</p>
+
+<Formula profile="math454" display tex={"\\Big\\vert \\int_{\\mathbb{R}} \\phi \\Big\\vert \\leq \\int_{\\mathbb{R}} \\vert \\phi \\vert"} />
+
+</Statement>
+</Chapter>

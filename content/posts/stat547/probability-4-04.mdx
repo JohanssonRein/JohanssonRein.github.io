@@ -1,0 +1,286 @@
+---
+title: "4.4 Fourier transform"
+description: "Probability Theory I · Weak Convergence · 4.4 Fourier transform"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-4-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Weak Convergence" slug="weak-convergence" total="6" index="4" previous={{"title": "4.3 Characteristic functions", "href": "/posts/probability-4-03/"}} next={{"title": "4.5 Lévy's continuity theorem", "href": "/posts/probability-4-05/"}}>
+<Statement kind="definition" id="definition-4.9">
+<span slot="title">Definition 4.9 | <strong>Fourier transform</strong></span>
+
+<p>Given a function <Formula tex={"\\phi"} /> on <Formula tex={"\\R^d"} />, the Fourier transform of <Formula tex={"\\phi"} />, denoted by <Formula tex={"\\hat{\\phi}"} /> is given by</p>
+
+<Formula display tex={"\\hat{\\phi}(\\xi) :=\\int_{\\R^d} e^{i(\\xi,x)}\\phi(x)dx"} />
+
+<p>for every <Formula tex={"\\xi\\in\\R^d"} />, provided that the (Lebesgue) integral is defined.</p>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> In particular, if <Formula tex={"\\mu"} /> is a probability measure on <Formula tex={"(\\R^d,\\B(\\R^d))"} /> with density <Formula tex={"\\phi"} /> with respect to Lebesgue measure, then for all <Formula tex={"\\xi\\in\\R^d"} />, <Formula tex={"\\hat{\\mu}(\\xi) = \\hat{\\phi}(\\xi)"} />.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-4.9">
+<span slot="title">Proposition 4.9</span>
+
+<p>For every <Formula tex={"\\epsilon>0"} /> and <Formula tex={"x\\in\\R^d"} />, define</p>
+
+<Formula display tex={"p_\\epsilon(x) :=\\frac{1}{(2\\pi\\epsilon)^{d/2}} \\exp\\left( -\\frac{\\Vert x\\Vert^2}{2\\epsilon}\\right)"} />
+
+<p>where <Formula tex={"\\Vert\\cdot\\Vert"} /> is the Euclidean norm. Then</p>
+
+<Formula display tex={"\\hat{p}_\\epsilon(\\xi) = e^{-\\frac{\\epsilon}{2}\\Vert\\xi\\Vert^2},\\quad\\forall\\xi\\in\\R^d."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Without loss of generality, consider <Formula tex={"d=1"} /> and <Formula tex={"\\epsilon=1"} />. Define</p>
+
+<Formula display tex={"g(\\xi):=\\frac{1}{\\sqrt{2\\pi}}\\int_\\R e^{i\\xi x}e^{-x^2/2}dx"} />
+
+<p>where</p>
+
+<Formula display tex={"g'(\\xi)=\\frac{d}{d\\xi}\\frac{1}{\\sqrt{2\\pi}}\\int_\\R e^{i\\xi x} e^{-x^2/2}dx"} />
+
+<p>and as a consequence of dominated convergence theorem (see Theorem <a href="/posts/probability-1-05/#theorem-1.13">1.13</a>),</p>
+
+<Formula display tex={"g'(\\xi) = \\frac{1}{\\sqrt{2\\pi}}\\int_\\R\\frac{d}{d\\xi} e^{i\\xi x}e^{-x^2/2}dx = \\frac{i}{\\sqrt{2\\pi}}\\int_\\R xe^{i\\xi x} e^{-x^2/2}dx."} />
+
+<p>Observe that</p>
+
+<Formula display tex={"\\begin{aligned}g'(\\xi) &= -\\frac{i}{\\sqrt{2\\pi}}\\int_\\R e^{i\\xi x} \\frac{d}{dx}e^{-x^2/2}dx\\\\\n&=-e^{i\\xi x}e^{-x^2/2}\\Bigg|_{x=-\\infty}^{x=\\infty} + \\frac{i}{\\sqrt{2\\pi}} \\int_\\R i\\xi e^{i\\xi x} e^{-x^2/2} dx\\\\\n&= -\\xi g(\\xi).\\end{aligned}"} />
+
+<p>By solving the differential equation <Formula tex={"g'(\\xi) = -\\xi g(\\xi)"} /> with initial condition <Formula tex={"g(0)=1"} />, we have that</p>
+
+<Formula display tex={"g(\\xi)=e^{-\\xi^2/2}"} />
+
+<p>as desired.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> The general result follows by change of variable formula and Fubini-Tonelli theorem:</p>
+
+<Formula display tex={"\\hat{p}_\\epsilon(\\xi) = \\prod_{j=1}^d \\frac{1}{\\sqrt{2\\pi}} \\int_\\R e^{i\\sqrt{\\epsilon}\\xi_j x_j} e^{-x_j^2/2} dx_j = e^{-\\epsilon\\Vert \\xi\\Vert^2/2}."} />
+
+<p>As an immediate consequence, for every <Formula tex={"\\epsilon>0"} />, apply the proposition to <Formula tex={"p_{1/\\epsilon}(x)"} />, we have that</p>
+
+<Formula display tex={"\\hat{p}_{1/\\epsilon}(\\xi) =\\int_{\\R^d} e^{i(\\xi,x)}\\cdot\\left(\\frac{\\epsilon}{2\\pi}\\right)^{d/2} e^{-\\epsilon\\Vert x\\Vert^2/2}dx = e^{-\\frac{\\Vert\\xi\\Vert^2}{2\\epsilon}},"} />
+
+<p>which is,</p>
+
+<Formula display tex={"\\hat{p}_{1/\\epsilon}(x) = (2\\pi)^dp_\\epsilon(x)."} />
+
+</aside>
+
+<Statement kind="lemma" id="lemma-4.1">
+<span slot="title">Lemma 4.1 | <strong>Gaussian approximation</strong></span>
+
+<p>Let <Formula tex={"\\gamma_\\epsilon \\in \\mathcal{P}(\\R^d)"} /> be a probability measure that admits a density <Formula tex={"p_\\epsilon"} /> where</p>
+
+<Formula display tex={"p_\\epsilon(x) :=\\frac{1}{(2\\pi\\epsilon)^{d/2}} \\exp\\left( -\\frac{\\Vert x\\Vert^2}{2\\epsilon}\\right)."} />
+
+<p>Then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\gamma_\\epsilon \\wc \\delta_0"} /> as <Formula tex={"\\epsilon\\searrow 0"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For every <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d), \\mu\\ast\\gamma_\\epsilon \\wc\\mu"} /> as <Formula tex={"\\epsilon\\searrow0"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed the proof as follow.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>For every <Formula tex={"f\\in C_b(\\R^d)"} />, we have that</p>
+
+<Formula display tex={"\\gamma_\\epsilon(f) = \\int_{\\R^d} f(x)p_\\epsilon(x)dx = \\int_{\\R^d} f(\\sqrt{\\epsilon} x) p_1(x) dx."} />
+
+<p>By dominated convergence theorem,</p>
+
+<Formula display tex={"\\lim_{\\epsilon\\to 0} \\int_{\\R^d} f(\\sqrt{\\epsilon} \\cdot x) p_1(x) dx = \\int_{\\R^d} f(0) p_1(x) dx = f(0) = \\delta_0(f)."} />
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For every <Formula tex={"f\\in C_b(\\R^d)"} />, by the definition of convolution and Fubini-Tonelli theorem, we have</p>
+
+<Formula display tex={"\\mu\\ast\\gamma_\\epsilon(f) = \\int_{\\R^d}\\int_{\\R^d} f(x+y)\\mu(dx)\\gamma_\\epsilon(dy) = \\int_{\\R^d}\\left(\\int_{\\R^d} f(x+y)\\gamma_\\epsilon(dy)\\right)\\mu(dx)."} />
+
+<p>Using the result in 1, since <Formula tex={"\\gamma_\\epsilon \\wc \\delta_0"} />, hence</p>
+
+<Formula display tex={"\\lim_{\\epsilon\\to 0} \\int_{\\R^d} f(x+y)\\gamma_\\epsilon(dy) = \\int_{\\R^d} f(x+y)\\delta_0(dy) = f(x)"} />
+
+<p>and it follows that</p>
+
+<Formula display tex={"\\lim_{\\epsilon\\to0} \\mu\\ast\\gamma_{\\epsilon}(f) = \\int_{\\R^d}  f(x)\\mu(dx),"} />
+
+<p>for every <Formula tex={"f\\in C_b(\\R^d)"} /> as desired.</p>
+
+</li>
+</ul>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.8">
+<span slot="title">Theorem 4.8 | <strong>Fourier inversion formula</strong></span>
+
+<p>Let <Formula tex={"f\\in C_b(\\R^d;\\mathbb{C})\\cap L^1(\\R^d)"} />, and <Formula tex={"\\hat{f}\\in L^1(\\R^d)"} />. Then for every <Formula tex={"x\\in\\R^d"} />,</p>
+
+<Formula display tex={"f(x) = \\frac{1}{(2\\pi)^d}\\int_{\\R^d} e^{-i(\\xi,x)} \\hat{f}(\\xi)d\\xi"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"\\epsilon>0"} />, define</p>
+
+<Formula display tex={"I_\\epsilon(x):=\\frac{1}{(2\\pi)^d} \\int_{\\R^d} e^{-i(\\xi,x)}\\hat{f}(\\xi) e^{-\\epsilon\\Vert\\xi\\Vert^2/2}d\\xi."} />
+
+<p>Since <Formula tex={"\\hat{f}\\in L^1(\\R^d)"} />, dominated convergence theorem yields</p>
+
+<Formula display tex={"\\lim_{\\epsilon\\searrow 0} I_\\epsilon(x) = \\frac{1}{(2\\pi)^d}\\int_{\\R^d} e^{-i(\\xi,x)} \\hat{f}(\\xi)d\\xi."} />
+
+<p>On the other hand, by the definition of Fourier transform and Fubini-Tonelli theorem,</p>
+
+<Formula display tex={"\\begin{aligned}I_\\epsilon(x) &= \\frac{1}{(2\\pi)^d}\\int_{\\R^d} e^{-i(\\xi,x)}\\left(\\int_{\\R^d} e^{i(\\xi,y)} f(y)dy\\right) e^{-\\epsilon\\Vert\\xi\\Vert^2/2} d\\xi\\\\\n&=\\int_{\\R^d} f(y)\\left(\\frac{1}{(2\\pi)^d} \\int_{\\R^d} e^{-i(\\xi,x-y)} e^{-\\epsilon\\Vert\\xi\\Vert^2/2}d\\xi\\right)dy\\\\\n&=\\int_{\\R^d} f(y) p_\\epsilon(x-y)dy\\\\\n&=\\int_{\\R^d} f(x-y)p_\\epsilon(y)dy\\\\\n&=\\int_{\\R^d} f(x-y)\\gamma_\\epsilon(dy).\\end{aligned}"} />
+
+<p>Since <Formula tex={"\\gamma_\\epsilon\\wc\\delta_0"} /> and <Formula tex={"y\\mapsto f(x-y)"} /> is bounded and continuous, by the definition of weak convergence,</p>
+
+<Formula display tex={"\\lim_{\\epsilon\\searrow0} I_\\epsilon(x)=\\int_{\\R^d} f(x-y)\\delta_0(dy) = f(x)."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.9">
+<span slot="title">Theorem 4.9</span>
+
+<p>Let <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} />, and suppose that <Formula tex={"\\hat{\\mu} \\in L^1(\\R^d)"} />. Then <Formula tex={"\\mu\\ll \\text{Leb}"} />, and <Formula tex={"\\mu"} /> admits a density function <Formula tex={"p \\in C_b(\\R^d)"} /> given by</p>
+
+<Formula display tex={"p(x)=\\frac{1}{(2\\pi)^d} \\int_{\\R^d} e^{-i(\\xi,x)}\\hat{\\mu}(\\xi)d\\xi."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"\\epsilon"} />, let <Formula tex={"\\gamma_\\epsilon"} /> denote the Gaussian probability measure on <Formula tex={"(\\R^d,\\B(\\R^d))"} /> with density</p>
+
+<Formula display tex={"p_\\epsilon(x) = \\frac{1}{(2\\pi \\epsilon)^{d/2}} \\cdot e^{-\\frac{\\Vert x\\Vert^2}{2\\epsilon}},"} />
+
+<p>and define <Formula tex={"\\mu_\\epsilon := \\mu\\ast\\gamma_\\epsilon"} />. Then by definition, for every <Formula tex={"A\\in\\B(\\R^d)"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\mu_\\epsilon(A) &= \\int_{\\R^d}\\int_{\\R^d} \\mathbf{1}_A(x+y) p_{\\epsilon}(x) dx\\mu(dy)\\\\\n&=\\int_{\\R^d}\\int_{\\R^d} \\mathbf{1}_A(x)p_\\epsilon(x-y)dx\\mu(dy)\\\\\n&=\\int_A \\left(\\int_{\\R^d} p_\\epsilon(x-y)\\mu(dy)\\right)dx,\\end{aligned}"} />
+
+<p>so <Formula tex={"\\mu_\\epsilon"} /> admits a density function <Formula tex={"q_\\epsilon(x)"} /> given by</p>
+
+<Formula display tex={"q_\\epsilon(x) = \\int_{\\R^d} p_\\epsilon(x-y)\\mu(dy)"} />
+
+<p>and consequently <Formula tex={"\\mu_\\epsilon\\ll\\text{Leb}"} />. Note that</p>
+
+<Formula display tex={"0\\leq q_\\epsilon(x)\\leq\\int_{\\R^d} \\Vert p_\\epsilon\\Vert_\\infty \\mu(dy) = \\Vert p_\\epsilon\\Vert_\\infty =\\frac{1}{(2\\pi\\epsilon)^{d/2}}<\\infty,"} />
+
+<p>so <Formula tex={"q_\\epsilon"} /> is bounded. By continuity of the Gaussian density, <Formula tex={"q_\\epsilon"} /> is also continuous, therefore <Formula tex={"q_\\epsilon \\in C_b(\\R^d)"} />. On the other hand, we have that</p>
+
+<Formula display tex={"\\mu_\\epsilon(A) =\\int\\mathbf{1}_A q_\\epsilon(x) dx,"} />
+
+<p>and since <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} />, we have</p>
+
+<Formula display tex={"\\mu_\\epsilon(\\R^d) = \\int q_\\epsilon(x)dx = 1"} />
+
+<p>hence <Formula tex={"q_\\epsilon(x) \\in L^1(\\R^d)"} />. Therefore by Fourier inversion formula,</p>
+
+<Formula display tex={"\\begin{aligned}q_\\epsilon(x) &= \\frac{1}{(2\\pi)^d} \\int_{\\R^d} e^{-i(\\xi,x)} \\hat{q_\\epsilon}(\\xi)d\\xi\\\\\n&=\\frac{1}{(2\\pi)^d}\\int_{\\R^d} e^{-i(\\xi,x)} \\hat{\\mu\\ast\\gamma_\\epsilon}(\\xi)d\\xi\\\\\n&=\\frac{1}{(2\\pi)^d}\\int_{\\R^d} e^{-i(\\xi,x)}\\hat{\\mu}(\\xi)e^{-\\epsilon\\Vert\\xi\\Vert^2/2} d\\xi.\\end{aligned}"} />
+
+<p>Define</p>
+
+<Formula display tex={"p(x) :=\\frac{1}{(2\\pi)^d}\\int_{\\R^d} e^{-i(\\xi,x)}\\hat{\\mu}(\\xi)d\\xi,"} />
+
+<p>then we claim that <Formula tex={"q_\\epsilon \\to p"} /> as <Formula tex={"\\epsilon\\searrow 0"} />. Indeed,</p>
+
+<Formula display tex={"\\Vert q_\\epsilon - p\\Vert_\\infty \\leq\\frac{1}{(2\\pi)^d}\\int_{\\R^d} |\\hat{\\mu}(\\xi)|\\cdot\\Big| e^{-\\epsilon\\Vert\\xi\\Vert^2/2} - 1\\Big| d\\xi \\to 0,"} />
+
+<p>and therefore <Formula tex={"p\\in C_b(\\R^d)"} /> (that is, the collection of continuous and compactly supported functions on <Formula tex={"\\R^d"} />). It remains to prove that <Formula tex={"p"} /> is the density of <Formula tex={"\\mu"} />.<br/></p>
+
+<p>Let <Formula tex={"f\\in C_c(\\R^d)"} />, that is, there exists a compact set <Formula tex={"K\\subset \\R^d"} /> such that <Formula tex={"f(x)\\equiv0"} /> for all <Formula tex={"x\\in K^C"} />. Using continuity, <Formula tex={"f(K)"} /> is compact. Since <Formula tex={"f(K)\\subset\\R^d"} /> and compact, by Heine Borel theorem, <Formula tex={"f(K)"} /> is bounded and therefore <Formula tex={"f\\in C_b(\\R^d)"} />. By the Gaussian approximation lemma, <Formula tex={"\\mu_\\epsilon \\wc \\mu"} /> and consequently</p>
+
+<Formula display tex={"\\mu(f) = \\lim_{\\epsilon\\searrow0} \\mu_\\epsilon(f) = \\lim_{\\epsilon\\to0}\\int_{\\R^d} f(x)q_\\epsilon(x)dx=\\int_{\\R^d} f(x)p(x)dx."} />
+
+<p>For every <Formula tex={"n\\geq 1"} />, define</p>
+
+<Formula display tex={"h_n(x) := \\left( 1-\\frac{\\Vert x\\Vert}{n}\\right)^+,"} />
+
+<p>and it is easy to see that <Formula tex={"h_n\\in C_c(\\R^d)"} /> and <Formula tex={"0\\leq h_n\\nearrow 1"} />. By monotone convergence theorem,</p>
+
+<Formula display tex={"\\int_{\\R^d} p(x)dx=\\lim_{n\\to\\infty} \\int_{\\R^d} h_n(x)p(x)dx = \\lim_{n\\to\\infty} \\mu(h_n) = \\mu(\\R^d)=1,"} />
+
+<p>hence <Formula tex={"p"} /> defines a probability measure by</p>
+
+<Formula display tex={"\\nu(dx) := p(x)dx."} />
+
+<p>Finally, for every <Formula tex={"f\\in C_b(\\R^d)"} />, since <Formula tex={"fh_n \\in C_c(\\R^d)"} />, by dominated convergence theorem,</p>
+
+<Formula display tex={"\\mu(f) = \\lim_{n\\to\\infty} \\mu(fh_n) = \\lim_{n\\to\\infty} \\nu(f h_n) = \\nu(f),"} />
+
+<p>and by the uniqueness of weak convergence (Corollary <a href="/posts/probability-4-01/#corollary-4.2">4.2</a>), <Formula tex={"\\mu=\\nu"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.10">
+<span slot="title">Theorem 4.10 | <strong>Uniqueness of characteristic functions</strong></span>
+
+<p>Let <Formula tex={"\\mu,\\nu"} /> be two probability measures such that <Formula tex={"\\mu,\\nu\\in\\mathcal{P}(\\R^d)"} />. Then <Formula tex={"\\mu=\\nu"} /> if and only if</p>
+
+<Formula display tex={"\\hat{\\mu}(\\xi) = \\hat{\\nu}(\\xi),\\quad \\forall \\xi\\in\\R^d."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) is immediate by the uniqueness of measures.<br/></p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Now suppose that <Formula tex={"\\hat{\\mu}=\\hat{\\nu}"} /> for all <Formula tex={"\\xi\\in\\R^d"} />. For every <Formula tex={"\\epsilon>0"} />, let <Formula tex={"\\gamma_\\epsilon"} /> denote the Gaussian probability measure with density</p>
+
+<Formula display tex={"p_\\epsilon(x) = \\frac{1}{(2\\pi\\epsilon)^{d/2}} e^{-\\frac{\\Vert x\\Vert^2}{2\\epsilon}}."} />
+
+<p>Then by the property of convolution,</p>
+
+<Formula display tex={"\\hat{\\mu\\ast\\gamma_\\epsilon}(\\xi) = \\hat{\\mu}(\\xi)e^{-\\epsilon\\Vert\\xi\\Vert^2/2} = \\hat{\\nu}(\\xi)e^{-\\epsilon\\Vert \\xi\\Vert^2/2} = \\hat{\\nu\\ast\\gamma_\\epsilon}(\\xi),"} />
+
+<p>and moreover</p>
+
+<Formula display tex={"|\\hat{\\mu\\ast\\gamma_\\epsilon}(\\xi)| \\leq e^{-\\epsilon\\Vert\\xi\\Vert^2/2} \\in L^1(\\R^d)."} />
+
+<p>By Fourier inversion formula, <Formula tex={"\\mu\\ast\\gamma_\\epsilon,\\nu\\ast\\gamma_\\epsilon"} /> admit the same density, therefore <Formula tex={"\\mu\\ast\\gamma_\\epsilon=\\nu\\ast\\gamma_\\epsilon"} /> for every <Formula tex={"\\epsilon>0"} />. On the other hand, since <Formula tex={"\\mu\\ast\\gamma_\\epsilon \\wc\\mu"} />, and <Formula tex={"\\nu\\ast\\gamma_\\epsilon\\wc\\nu"} />, the result follows from Corollary <a href="/posts/probability-4-01/#corollary-4.2">4.2</a>.</p>
+
+</details>
+</Chapter>

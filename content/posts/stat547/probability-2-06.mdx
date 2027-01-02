@@ -1,0 +1,354 @@
+---
+title: "2.6 Lᵖ convergence and uniform integrability"
+description: "Probability Theory I · Probability Spaces · 2.6 Lᵖ convergence and uniform integrability"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-2-06
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Probability Spaces" slug="probability-spaces" total="8" index="6" previous={{"title": "2.5 Almost sure convergence and convergence in probability", "href": "/posts/probability-2-05/"}} next={{"title": "2.7 Tail σ-algebra", "href": "/posts/probability-2-07/"}}>
+<p>We next define another mode of convergence: <strong>Convergence in <Formula tex={"L^p"} /></strong>:</p>
+
+<Statement kind="definition" id="definition-2.21">
+<span slot="title">Definition 2.21</span>
+
+<p>Let <Formula tex={"\\{ X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables, <Formula tex={"1\\leq p<\\infty"} />. we say <Formula tex={"X_n"} /> converges to <Formula tex={"X"} /> in <Formula tex={"L^p"} />, denote as <Formula tex={"X_n \\overset{L^p}{\\to} X"} />, if <Formula tex={"X_n \\in L^p, X \\in L^p"} />, and</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\E|X_n-X|^p = 0."} />
+
+</Statement>
+
+<p>Equivalently, convergence in <Formula tex={"L^p"} /> can be written as</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\Vert X_n - X\\Vert_p = 0"} />
+
+<p>where <Formula tex={"\\Vert X\\Vert_p = \\big( \\E|X|^p \\big)^{1/p}"} />.</p>
+
+<Statement kind="proposition" id="proposition-2.23">
+<span slot="title">Proposition 2.23</span>
+
+<p>If <Formula tex={"X_n \\overset{L^p}{\\to} X"} />, then <Formula tex={"X_n \\overset{\\P}{\\to} X"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Markov's inequality,</p>
+
+<Formula display tex={"\\P(|X_n - X|>\\epsilon) \\leq \\frac{\\E|X_n-X|^p}{\\epsilon^p}."} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark 1.</strong> The converse of the proposition above is not true, that is convergence in probability does not imply <Formula tex={"L^p"} /> convergence. Consider the example</p>
+
+<Formula display tex={"X_n \\sim \\frac{1}{n}\\cdot\\delta_n + \\frac{n-1}{n}\\cdot\\delta_0;\\qquad X\\sim\\delta_0,"} />
+
+<p>where <Formula tex={"X_n"} /> is a binary random variable that takes on value <Formula tex={"n"} /> with probability <Formula tex={"1/n"} /> and takes on value <Formula tex={"0"} /> with probability <Formula tex={"(n-1)/n"} />; <Formula tex={"X"} /> is a random variable that is constant <Formula tex={"0"} />.</p>
+
+<p>Then <Formula tex={"X_n \\overset{\\P}{\\to} 0"} />, because for any <Formula tex={"\\epsilon>0"} />, consider <Formula tex={"n"} /> large enough (<Formula tex={"n>>\\epsilon"} />)</p>
+
+<Formula display tex={"\\begin{aligned}\\P(|X_n-X|>\\epsilon) &= \\P(\\omega\\in\\mathbb{R}: |X_n(\\omega)-X(\\omega)| >\\epsilon)\\\\\n&:=\\P(\\omega\\in\\mathbb{R}: X_n(\\omega)>\\epsilon)\\\\\n&=\\P(X_n = n) = \\frac{1}{n}\\end{aligned}"} />
+
+<p>which converges to <Formula tex={"0"} />. On the other hand,</p>
+
+<Formula display tex={"\\E|X_n-X|^p = 0^p\\cdot\\frac{n-1}{n} + n^p\\cdot\\frac{1}{n} \\geq 1 \\neq 0."} />
+
+</aside>
+
+<aside>
+
+<p><strong>Remark 2.</strong> Converges almost surely and convergence in <Formula tex={"L^p"} /> do not imply each other.<br/></p>
+
+<p>First consider a sequence of independent random variables such that <Formula tex={"X_n \\sim \\text{Bern}(\\frac{1}{n})"} />, where</p>
+
+<Formula display tex={"X_n \\sim \\frac{1}{n}\\delta_1 + \\frac{n-1}{n}\\delta_0."} />
+
+<p>Then for every <Formula tex={"p\\geq 1"} />,</p>
+
+<Formula display tex={"\\E|X_n|^p := \\frac{1}{n}\\to 0."} />
+
+<p>On the other hand,</p>
+
+<Formula display tex={"\\sum_{n=1}^\\infty \\P(X_n=1) = \\sum_{n=1}^\\infty \\frac{1}{n}=\\infty"} />
+
+<p>so by Borel-Cantelli lemma (BC 2), <Formula tex={"\\P(X_n=1 \\text{ i.o.})=1"} />, and as a consequence, <Formula tex={"X_n"} /> does not converge almost surely to <Formula tex={"0"} />.<br/></p>
+
+<p>As another example, consider</p>
+
+<Formula display tex={"X_n \\sim n^{1/p}\\cdot \\mathbb{1}_{[0,1/n]}(Y),\\qquad Y \\sim \\text{Unif}([0,1])"} />
+
+<p>meaning <Formula tex={"X = n^{1/p}"} /> when <Formula tex={"0\\leq Y\\leq\\frac{1}{n}"} /> (with probability <Formula tex={"1/n"} />) and is <Formula tex={"0"} /> otherwise. It is easy to check that</p>
+
+<Formula display tex={"\\E|X_n|^p = \\left(\\frac{1}{n}\\right)^{1/p}\\cdot p + 0^p \\cdot\\frac{n-1}{n} = 1,"} />
+
+<p>and</p>
+
+<Formula display tex={"\\P(\\lim_n X_n = 0) = 1"} />
+
+<p>meaning <Formula tex={"X_n \\overset{a.s}{\\to} 0"} />.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-2.24">
+<span slot="title">Proposition 2.24</span>
+
+<p>Let <Formula tex={"1<p<\\infty"} /> and <Formula tex={"q"} /> be its conjugate exponent, i.e.,</p>
+
+<Formula display tex={"\\frac{1}{p}+\\frac{1}{q}=1."} />
+
+<p>Suppose <Formula tex={"X_n \\overset{L^p}{\\to} X"} />, then for every <Formula tex={"Y\\in L^q(\\P)"} />, <Formula tex={"X_n Y \\overset{L^1}{\\to} XY."} /></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Hölder's inequality,</p>
+
+<Formula display tex={"\\E|X_nY - XY| \\leq\\E[|X_n-X||Y|] \\leq \\Vert X_n-X\\Vert_p\\Vert Y\\Vert_q \\to 0."} />
+
+</details>
+
+<p>Note that in the proposition above, the same conclusion holds for <Formula tex={"p=1"} /> whenever <Formula tex={"Y"} /> is bounded.</p>
+
+<Statement kind="corollary" id="corollary-2.5">
+<span slot="title">Corollary 2.5</span>
+
+<p>If <Formula tex={"X_n\\overset{L^p}{\\to} X"} /> for some <Formula tex={"p\\geq 1"} />, then</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\E[X_n] = \\E[X]."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof immediately follows from the proposition above by taking <Formula tex={"Y\\equiv q, p=1"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-2.22">
+<span slot="title">Definition 2.22</span>
+
+<p>A random variable is <strong>integrable</strong> if <Formula tex={"\\E|X|<\\infty"} />; A collection of random variables <Formula tex={"\\{ X_t\\}_{t\\in T}"} /> is <strong>uniformly integrable</strong> if</p>
+
+<Formula display tex={"\\lim_{M\\to\\infty} \\sup_{t\\in T} \\E|X_t|\\cdot\\mathbb{1}_{|X_t|>M} = 0."} />
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> Suppose <Formula tex={"X_t \\in L^1(\\P)"} />, then by dominated convergence theorem,</p>
+
+<Formula display tex={"\\lim_{M\\to\\infty} \\E\\Big[ |X_t|\\cdot\\mathbb{1}_{|X_t|>M} \\Big] = \\E\\left[ |X_t|\\cdot\\lim_{M\\to\\infty} \\mathbb{1}_{|X_t|>M} \\right] = 0."} />
+
+<p>Uniform integrability requires this convergence to hold uniformly over <Formula tex={"t\\in T"} />.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-2.25">
+<span slot="title">Proposition 2.25</span>
+
+<p>If <Formula tex={"\\{X_n\\}_{t\\in T}"} /> is uniformly integrable, then <Formula tex={"\\sup_{t\\in T} \\E|X_t|<\\infty"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By uniform integrability, choose <Formula tex={"M>0"} /> such that</p>
+
+<Formula display tex={"\\sup_{t\\in T} \\E\\Big[|X_t|\\cdot\\mathbb{1}_{|X_t|>M}\\Big]=1,"} />
+
+<p>then for every <Formula tex={"t\\in T"} />:</p>
+
+<Formula display tex={"\\E|X_t| = \\E|X_t|\\mathbb{1}_{|X_t|\\leq M} + \\E|X_t|\\mathbb{1}_{|X_t|>M} \\leq M+1."} />
+
+<p>Consequently <Formula tex={"\\sup_{t\\in T} \\E|X_t| \\leq M+1<\\infty"} />.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> The converse of the proposition above is not true. Consider</p>
+
+<Formula display tex={"X_n(\\omega) := n\\cdot\\mathbb{1}_{[0,1/n]}(\\omega),"} />
+
+<p>then <Formula tex={"\\E|X_t| \\equiv 1 <\\infty"} />, hence <Formula tex={"\\sup_{n\\in\\mathbb{N}} \\E|X_n|<\\infty"} />. However for each <Formula tex={"M>0"} />, we can find <Formula tex={"n"} /> large enough such that for all <Formula tex={"n \\geq M"} />,</p>
+
+<Formula display tex={"\\E|X_n|\\cdot\\mathbb{1}_{|X_n|\\geq M} = \\E|X_n| = 1 \\neq 0."} />
+
+</aside>
+
+<Statement kind="corollary" id="corollary-2.6">
+<span slot="title">Corollary 2.6</span>
+
+<p>Let <Formula tex={"\\{X_t\\}_{t\\in T}"} /> be a collection of random variables.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>Suppose there exists a nonnegative random variable <Formula tex={"Y\\in L^1(\\P)"} /> such that <Formula tex={"|X_t|\\leq Y"} /> a.s. for every <Formula tex={"t\\in T"} />, then <Formula tex={"\\{ X_t\\}_{t\\in T}"} /> is uniformly integrable;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>Suppose there exists <Formula tex={"p>1"} /> such that</p>
+
+<Formula display tex={"\\sup_{t\\in T} \\E|X_t|^p <\\infty,"} />
+
+<p>then <Formula tex={"\\{X_t\\}_{t\\in T}"} /> is uniformly integrable.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.14">
+<span slot="title">Theorem 2.14 | <strong>Vitali convergence theorem</strong></span>
+
+<p>Let <Formula tex={"\\{ X_n\\}_{n=1}^\\infty"} /> be a sequence of random variables, then the following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"X_n \\overset{L^1}{\\to} X"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"X_n \\overset{\\P}{\\to} X"} /> and <Formula tex={"\\{ X_n\\}"} /> is uniformly integrable.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>1 <Formula tex={"\\implies"} /> 2: Convergence in <Formula tex={"L^1"} /> trivially implies convergence in probability. Based on assumption we have <Formula tex={"X \\in L^1, X_n \\in L^1"} /> for all <Formula tex={"n \\in\\mathbb{N}"} />, and <Formula tex={"X_n \\overset{L^1}{\\to} X"} />. For all <Formula tex={"M>0"} />, by triangle inequality,</p>
+
+<Formula display tex={"\\begin{aligned}\\E|X_n|\\cdot\\mathbb{1}_{|X_n|\\geq M} &\\leq \\E|X_n-X|\\cdot\\mathbb{1}_{|X_n|\\geq M} + \\E|X|\\cdot\\mathbb{1}_{|X_n|\\geq M}\\\\\n&\\underbrace{\\E|X_n-X|}_\\text{A} + \\underbrace{\\E|X|\\cdot\\mathbb{1}_{|X|\\leq\\sqrt{M}, |X_n|\\geq M}}_\\text{B1} + \\underbrace{\\E|X|\\cdot\\mathbb{1}_{|X|>\\sqrt{M}, |X_n|\\geq M}}_\\text{B2}\\end{aligned}"} />
+
+<p>Since <Formula tex={"X_n \\overset{L^1}{\\to} X"} />, so <Formula tex={"A \\to 0"} />. For B1, we have the following:</p>
+
+<Formula display tex={"\\begin{aligned}\\E|X| \\cdot\\mathbb{1}_{|X|\\leq \\sqrt{M}, |X_n|\\geq M} &\\leq \\sqrt{M}\\cdot\\P(|X|\\leq M;|X_n|\\geq M)\\\\\n&\\leq \\sqrt{M}\\cdot\\P(|X_n|\\geq M)\\\\\n&\\leq \\sqrt{M} \\cdot\\frac{\\E|X_n|}{M}.\\end{aligned}"} />
+
+<p>By triangle inequality</p>
+
+<Formula display tex={"\\E|X_n| \\leq \\E|X_n-X| + \\E|X|."} />
+
+<p>Since <Formula tex={"X_n \\overset{L^1}{\\to} X"} />, hence <Formula tex={"\\sup_n \\E|X_n| \\to 0"} />, that is, B1 <Formula tex={"\\to 0"} />.<br/></p>
+
+<p>Finally, for B2, we have that</p>
+
+<Formula display tex={"\\E|X| \\cdot\\mathbb{1}_{|X|\\geq\\sqrt{M},|X_n|\\geq M} \\leq \\E|X| \\cdot\\mathbb{1}_{|X|>\\sqrt{M}}  \\to 0,"} />
+
+<p>as <Formula tex={"M \\to \\infty"} /> since <Formula tex={"X \\in L^1"} />. Hence for any <Formula tex={"\\epsilon>0"} />, we may choose <Formula tex={"N,M"} /> large enough such that all three terms A, B1, B2 are less than <Formula tex={"\\epsilon/3"} /> for all <Formula tex={"n\\geq N"} />, meaning</p>
+
+<Formula display tex={"\\sup_{n\\in\\mathbb{N}} \\E|X_n|\\cdot\\mathbb{1}_{|X_n|\\geq M|} \\leq\\epsilon,"} />
+
+<p>hence we have uniform integrability.</p>
+
+<p>(2) <Formula tex={"\\implies"} /> (1): Assume <Formula tex={"\\{ X_n\\}"} /> is uniformly integrable, then <Formula tex={"X_n \\in L^1"} /> for all <Formula tex={"n\\in\\mathbb{N}"} />. Since <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, so there exists a subsequence <Formula tex={"\\{ X_{n_k}\\}"} /> such that <Formula tex={"X_{n_k} \\overset{a.s}{\\to} X"} />. Using Fatou's lemma,</p>
+
+<Formula display tex={"\\E|X| = \\E\\Big[ \\liminf_k |X_{n_k} | \\Big] \\leq \\liminf_k \\E|X_{n_k}| \\leq \\sup_n \\E|X_n|<\\infty,"} />
+
+<p>hence <Formula tex={"X \\in L^1"} />. To show <Formula tex={"L^1"} /> convergence, we need a technical lemma:</p>
+
+<Statement kind="lemma" id="lemma-2.2">
+<span slot="title">Lemma 2.2</span>
+
+<p>If <Formula tex={"\\{X_n\\}"} /> is uniformly integrable and <Formula tex={"X \\in L^1"} />, then <Formula tex={"\\{ X_n-X\\}"} /> is uniformly integrable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of lemma</summary>
+
+<p>For all <Formula tex={"M>0"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\E|X_n-X|\\cdot\\mathbb{1}_{|X_n-X|\\geq M} &\\leq \\E[|X_n|+|X|]\\cdot\\mathbb{1}_{\\{|X_n|\\geq M/2 \\}\\cup\\{ |X|\\geq M/2\\}}\\\\\n&\\leq \\underbrace{\\E|X_n|\\cdot\\mathbb{1}_{|X_n|\\geq M/2}}_\\text{C1} +\\underbrace{\\E|X|\\cdot\\mathbb{1}_{|X|\\geq M/2}}_\\text{C2} + \\underbrace{\\E|X_n|\\cdot\\mathbb{1}_{|X|\\geq M/2}}_\\text{C3} + \\underbrace{\\E|X|\\cdot\\mathbb{1}_{|X_n|\\geq M/2}}_\\text{C4}\\end{aligned}"} />
+
+<p>where</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"\\sup"} /> C1 <Formula tex={"\\to 0"} /> as <Formula tex={"M\\to \\infty"} /> since <Formula tex={"\\{X_n\\}"} /> is uniformly integrable;</p>
+
+</li>
+
+<li>
+
+<p>C2 <Formula tex={"\\to 0"} /> as <Formula tex={"M \\to \\infty"} /> since <Formula tex={"X \\in L^1"} />;</p>
+
+</li>
+
+<li>
+
+<p>C3 can be bounded using Markov's inequality:</p>
+
+<Formula display tex={"\\begin{aligned}\\E|X_n|\\cdot\\mathbb{1}_{|X|\\geq M/2} &=\\E|X_n|\\cdot\\mathbb{1}_{|X|\\geq M/2, |X_n| \\geq \\sqrt{M}} + \\E|X_n|\\cdot\\mathbb{1}_{|X|\\geq M/2, |X_n| < \\sqrt{M}}\\\\\n&\\leq \\E|X_n|\\cdot\\mathbb{1}_{|X_n|\\geq\\sqrt{M}} + \\sqrt{M}\\P\\left(|X| \\geq \\frac{M}{2} \\right)\\\\\n&\\leq \\E|x_n|\\cdot\\mathbb{1}_{|X_n|\\geq\\sqrt{M}} + \\sqrt{M}\\cdot\\frac{2\\E|X|}{M}\\\\\n&\\to 0\\end{aligned}"} />
+
+<p>as <Formula tex={"M\\to\\infty"} />;</p>
+
+</li>
+
+<li>
+
+<p>C4 is bounded by the exact same technique in C3.</p>
+
+</li>
+</ul>
+
+</details>
+
+<p>Now we already know that <Formula tex={"\\{ X_n -X\\}"} /> is uniformly integrable due to the lemma, we will finally show <Formula tex={"X_n \\overset{L^1}{\\to} X"} />. For all <Formula tex={"M>0"} />, <Formula tex={"\\epsilon>0"} />, write</p>
+
+<Formula display tex={"\\E|X_n-X| = \\underbrace{\\E|X_n-X|\\cdot\\mathbb{1}_{|X_n-X|\\geq M}}_\\text{D1} + \\underbrace{\\E|X_n-X|\\cdot\\mathbb{1}_{\\epsilon\\leq|X_n-X|< M}}_\\text{D2} + \\underbrace{\\E|X_n-X|\\cdot\\mathbb{1}_{|X_n-X|<\\epsilon}}_\\text{D3}"} />
+
+<p>where</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"\\sup"} /> D1 <Formula tex={"\\to 0"} /> as <Formula tex={"M \\to \\infty"} /> since <Formula tex={"\\{ X_n-X\\}"} /> is uniformly integrable;</p>
+
+</li>
+
+<li>
+
+<p>D2 can be bounded by Markov's inequality as well:</p>
+
+<Formula display tex={"\\text{D2 } \\leq M\\P(|X_n-X|>\\epsilon) \\to 0"} />
+
+<p>since <Formula tex={"X_n \\overset{\\P}{\\to} X"} />;</p>
+
+</li>
+
+<li>
+
+<p>D3 is already less than <Formula tex={"\\epsilon"} /> by construction.</p>
+
+</li>
+</ul>
+
+<p>Hence <Formula tex={"\\E|X_n-X|\\to 0"} />.</p>
+
+</details>
+</Chapter>

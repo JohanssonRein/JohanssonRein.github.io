@@ -1,0 +1,196 @@
+---
+title: "4.5 Absolutely Continuous Functions"
+description: "MATH 454 · Differentiation Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-4-05
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-4" title="Differentiation Theory" slug="math454" index="5" total="5" previous={{"title": "4.4 Functions With Bounded Variation", "href": "/posts/math454-4-04/"}} next={{"title": "What's Next?", "href": "/posts/math454-5-01/"}}>
+<Statement kind="definition" id="definition-4.3">
+<span slot="title">Definition 4.3</span>
+
+<p>Given <Formula profile="math454" tex={"F: [a,b] \\to \\mathbb{R}"} /> is called absolutely continuous on <Formula profile="math454" tex={"[a,b]"} />, denoted by <Formula profile="math454" tex={"F \\in AC([a,b])"} />, if <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, <Formula profile="math454" tex={"\\exists \\delta >0"} />, such that for any disjoint intervals <Formula profile="math454" tex={"(a_k,b_k) \\subset (a,b)"} />, <Formula profile="math454" tex={"k = 1,2,\\cdots,N"} /> with <Formula profile="math454" tex={"\\sum_{k=1}^N \\vert a_k - b_k \\vert \\leq \\delta"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\sum_{k=1}^N \\vert F(b_k) - F(a_k) \\vert \\leq \\epsilon."} />
+
+</Statement>
+
+<aside>
+
+<p>Remark</p>
+
+<p>Note that <Formula profile="math454" tex={"(a_k,b_k)"} />'s are not necessarily a partition of <Formula profile="math454" tex={"(a,b)"} />.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-4.6">
+<span slot="title">Proposition 4.6</span>
+
+<p>If <Formula profile="math454" tex={"F \\in AC([a,b])"} />, then <Formula profile="math454" tex={"F"} /> is uniformly continuous on <Formula profile="math454" tex={"[a,b]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall \\epsilon >0"} />, let <Formula profile="math454" tex={"\\delta>0"} />, <Formula profile="math454" tex={"\\forall x,y \\in [a,b]"} />, if <Formula profile="math454" tex={"\\vert y -x \\vert < \\delta"} />, then <Formula profile="math454" tex={"\\vert F(y) - F(x) \\vert < \\epsilon"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.7">
+<span slot="title">Proposition 4.7</span>
+
+<p>If <Formula profile="math454" tex={"f \\in AC([a,b])"} /> and <Formula profile="math454" tex={"\\displaystyle{F(x) = \\int_a^x f(t) dt}"} />, <Formula profile="math454" tex={"t \\in [a,b]"} />, then <Formula profile="math454" tex={"F"} /> is absolutely continuous.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Recall that <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, <Formula profile="math454" tex={"\\exists M"} />, such that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\{ f^* > M\\}} \\vert f \\vert < \\frac{\\epsilon}{2}."} />
+
+<p>then set <Formula profile="math454" tex={"\\delta = \\epsilon/ 2M"} />, then for all <Formula profile="math454" tex={"(a_k,b_k) \\subset (a,b)"} /> disjoint, where <Formula profile="math454" tex={"k=1,2,\\cdots,N"} />, such that <Formula profile="math454" tex={"\\sum_{k=1}^N \\vert b_k - a_k \\vert < \\delta"} />,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\sum_{k=1}^N \\vert F(b_k) - F(a_k) \\vert &< \\sum_{k=1}^N \\int_{a_k}^{b_k} \\vert f \\vert\\\\\n&= \\sum_{k=1}^N \\left[ \\int_{(a_k,b_k) \\cap \\{ f^* > M \\}} \\vert f \\vert + \\int_{(a_k,b_k) \\cap \\{ f^* \\leq M \\}} \\vert f \\vert \\right] \\\\\n& \\leq \\int_{\\bigcup_{k=1}^N (a_k,b_k) \\cap \\{ f^* > M \\}} \\vert f \\vert + M \\sum_{k=1}^N \\vert b_k - a_k \\vert \\\\\n& \\leq \\frac{\\epsilon}{2} + \\frac{\\epsilon}{2}.\\end{aligned}"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.8">
+<span slot="title">Proposition 4.8</span>
+
+<p>If <Formula profile="math454" tex={"F,G \\in AC([a,b])"} />, then trivially <Formula profile="math454" tex={"F \\pm G"} /> are both absolutely continuous.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>:)</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.9">
+<span slot="title">Proposition 4.9</span>
+
+<p>If <Formula profile="math454" tex={"F"} /> is absolutely continuous, then <Formula profile="math454" tex={"F \\in BV([a,b])"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Set <Formula profile="math454" tex={"\\epsilon = 1"} />, take <Formula profile="math454" tex={"\\delta>0"} />, consider a partition of <Formula profile="math454" tex={"(a,b)"} />:</p>
+
+<Formula profile="math454" display tex={"a = t_0 < t_1 < \\cdots < t_L = b"} />
+
+<p>such that</p>
+
+<Formula profile="math454" display tex={"t_{i+1} = t_i + \\frac{b-a}{L} \\hspace{0.3cm}, \\frac{b-a}{L} \\leq \\delta"} />
+
+<p>Now for each <Formula profile="math454" tex={"i = 0,1,\\cdots,L"} />, for any partition of <Formula profile="math454" tex={"[t_i,t_{i+1}]"} />, where</p>
+
+<Formula profile="math454" display tex={"t_i = x_0 < x_1 < \\cdots < x_N = t_{i+1}"} />
+
+<p>and <Formula profile="math454" tex={"(x_k.x_{k+1})"} /> are disjoint, and</p>
+
+<Formula profile="math454" display tex={"\\sum_{k=0}^{N-1} \\vert x_{k+1} - X_k \\vert - x_k \\vert = \\vert t_{i+1} - t_i \\vert \\leq \\delta"} />
+
+<p>which implies</p>
+
+<Formula profile="math454" display tex={"\\sum_{k=0}^{N-1} \\vert F(x_{k+1} - x_k) \\vert \\leq 1 \\implies T_F(t_i,t_{i+1}) \\leq 1"} />
+
+<p>Then <Formula profile="math454" tex={"T_F(a,b) = \\sum_{i=0}^{L-1} T_F(t_i,t_{i+1}) \\leq L <+\\infty"} /></p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.10">
+<span slot="title">Proposition 4.10</span>
+
+<p>If <Formula profile="math454" tex={"F"} /> is continuous on <Formula profile="math454" tex={"[a,b]"} /> and differentiable everywhere on <Formula profile="math454" tex={"(a,b)"} /> and <Formula profile="math454" tex={"\\vert F'(x) \\vert \\leq M"} />, (where <Formula profile="math454" tex={"M"} /> is a constant) for all <Formula profile="math454" tex={"x \\in (a,b)"} />, then <Formula profile="math454" tex={"F \\in AC([a,b])"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We used the mean value Theorem to show that</p>
+
+<Formula profile="math454" display tex={"\\forall x,y \\in [a,b], \\vert F(x) - F(y) \\vert \\leq M\\vert x - y \\vert."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.7">
+<span slot="title">Theorem 4.7</span>
+
+<p>If <Formula profile="math454" tex={"F \\in AC([a,b])"} />, then <Formula profile="math454" tex={"F'"} /> exists a.e. on <Formula profile="math454" tex={"[a,b]"} /> and furthermore <Formula profile="math454" tex={"F' \\in \\mathcal{L}^1([a,b])"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The following is immediately apparent from the fact that the <Formula profile="math454" tex={"AC"} /> functions are a subset of the <Formula profile="math454" tex={"BV"} /> functions.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.8">
+<span slot="title">Theorem 4.8</span>
+
+<p>Given <Formula profile="math454" tex={"F \\in AC([a,b])"} />, <Formula profile="math454" tex={"F"} /> is a constant on <Formula profile="math454" tex={"[a,b]"} /> if and only if <Formula profile="math454" tex={"F'(x) = 0"} /> a,e. on <Formula profile="math454" tex={"[a,b]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Trivial.</p>
+
+</details>
+
+<aside>
+
+<p>Remark</p>
+
+<p>The condition <Formula profile="math454" tex={"F \\in AC([a,b])"} /> cannot be dropped, think of <Formula profile="math454" tex={"F"} /> being the Cantor-Lebesgue function.</p>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-4.9">
+<span slot="title">Theorem 4.9</span>
+
+<p>(Fundamental Theorem of Calculus)</p>
+
+<p>If <Formula profile="math454" tex={"F \\in AC([a,b])"} /> then <Formula profile="math454" tex={"F'"} /> exists a.e. on <Formula profile="math454" tex={"(a,b)"} />, <Formula profile="math454" tex={"F' \\in \\mathcal{L}^1([a,b])"} /> and <Formula profile="math454" tex={"\\forall x \\in [a,b]"} />, we have</p>
+
+<Formula profile="math454" display tex={"F(x) - F(a) = \\int_a^x F'(t)dt"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="math454" tex={"F \\in AC([a,b])"} />, then it implies <Formula profile="math454" tex={"F'"} /> exists a.e. on <Formula profile="math454" tex={"(a,b)"} />. <Formula profile="math454" tex={"F' \\in \\mathcal{L}^1([a,b])"} />, define</p>
+
+<Formula profile="math454" display tex={"G(x) = F(a) + \\int_a^x F'(t) dt, \\forall x \\in [a,b]"} />
+
+<p>Then according to property 72, <Formula profile="math454" tex={"G(x) \\in AC([a,b])"} />, and by the theorem <Formula profile="math454" tex={"41"} />, we know that <Formula profile="math454" tex={"G'(x) = F'(x)"} /> a.e on <Formula profile="math454" tex={"[a,b]"} />, that means take <Formula profile="math454" tex={"H = F-G \\in AC([a,b])"} /> and <Formula profile="math454" tex={"H' = F' = G' = 0"} />, thus <Formula profile="math454" tex={"H"} /> is a constant, thus</p>
+
+<Formula profile="math454" display tex={"H(x) = H(a) = 0, \\forall x \\in [a,b]"} />
+
+<p>Then</p>
+
+<Formula profile="math454" display tex={"F(x) = G(x) = F(a) + \\int_a^x F'(t) dt, \\forall x \\in [a,b]."} />
+
+</details>
+
+<p>What we have covered so far is basically the end of this course (MATH 454 Honors Analysis 3). But there are way more topics to learn in analysis. One of the most important applications to the topics we have covered so far is probability theory. Probability is a special measure with total measure being <Formula profile="math454" tex={"1"} />, and many topics in probability theory have direct connection with measure theory and Lebesgue integration. Furthermore, in MATH 455 (Honors Analysis 4), we will focus on more abstract spaces like Hilbert spaces and functional analysis. I hope you will like it as well :).<br/></p>
+
+<p>Finally, I would like to express my deepest gratitude to my professor who taught this course amazingly: Prof. Linan Chen.<br/></p>
+</Chapter>

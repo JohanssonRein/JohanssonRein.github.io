@@ -4,7 +4,8 @@ from collections import Counter
 import html, json, re
 
 base = Path(__file__).resolve().parent
-out = base.parents[1]/'content/posts'
+out = base.parents[1]/'content/posts/math357'
+out.mkdir(exist_ok=True)
 source = (base/'summary.tex').read_text(encoding='utf8')
 source = source.split(r'\section{Basic Results}',1)[1].split(r'\end{document}')[0]
 source = source.replace(r'\newpage','').replace(r'\hrulefill\\','')
@@ -156,11 +157,12 @@ title: "{page_title}"
 description: "Honors Statistics at McGill University · {title}"
 publishDate: "2026-12-31T12:00:00Z"
 lectureNote: true
+slug: math357-{slug}
 ---
 
-import Chapter from "../../src/components/probability/Chapter.astro";
-import Statement from "../../src/components/probability/Statement.astro";
-import Formula from "../../src/components/probability/Formula.astro";
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
 
 <Chapter title="MATH 357 · Honors Statistics" slug="math357" home="/notes/stats/" index="{i}" total="{len(pages)}"{nav}>
 <p><em>Final review by Johnson Zhang. Please report any typos or mistakes to the author.</em></p>

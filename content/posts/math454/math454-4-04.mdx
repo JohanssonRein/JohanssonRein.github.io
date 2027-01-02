@@ -1,0 +1,103 @@
+---
+title: "4.4 Functions With Bounded Variation"
+description: "MATH 454 · Differentiation Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-4-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-4" title="Differentiation Theory" slug="math454" index="4" total="5" previous={{"title": "4.3 Increasing Functions", "href": "/posts/math454-4-03/"}} next={{"title": "4.5 Absolutely Continuous Functions", "href": "/posts/math454-4-05/"}}>
+<Statement kind="definition" id="definition-4.2">
+<span slot="title">Definition 4.2</span>
+
+<p>We define a function <Formula profile="math454" tex={"F:[a,b] \\to \\mathbb{R}"} /> is of bounded variation on <Formula profile="math454" tex={"[a,b]"} />, denoted by <Formula profile="math454" tex={"F \\in BV([a,b])"} /> if</p>
+
+<Formula profile="math454" display tex={"T_F(a,b) := \\sup\\left\\{ \\sum_{k=1}^N \\vert F(x_k) - F(x_{k-1}) \\vert \\hspace{0.2cm} : \\hspace{0.2cm} N \\geq 1, a = x_1 < x_2 < \\cdots < x_N = b \\right\\}\n< +\\infty"} />
+
+<p><Formula profile="math454" tex={"T_F(a,b)"} /> is called the total variation of <Formula profile="math454" tex={"F"} /> over <Formula profile="math454" tex={"[a,b]"} />.</p>
+
+</Statement>
+
+<p>Some properties follow:<br/></p>
+
+<aside>
+
+<p>Properties of Bounded Variation</p>
+
+<p>(i) For <Formula profile="math454" tex={"x \\in [a,b]"} />, set <Formula profile="math454" tex={"V_F(x) = T_F(a,x)"} />, then <Formula profile="math454" tex={"V_F(x)"} /> is an increasing function and is always non-negative, and <Formula profile="math454" tex={"\\forall a \\leq x < y \\leq b, V_F(y) - V_F(x) = T_F(x,y)"} />, i.e</p>
+
+<Formula profile="math454" display tex={"T_F(a,x) + T_F(x,y) = T_F(a,y)"} />
+
+<p>(ii) If <Formula profile="math454" tex={"F,G \\in BV([a,b])"} />, then <Formula profile="math454" tex={"F \\pm G \\in BV([a,b])"} /> and</p>
+
+<Formula profile="math454" display tex={"T_{F+G}(a,b) \\leq T_F(a,b) + T_G(a,b)"} />
+
+<p>(iii) If <Formula profile="math454" tex={"F"} /> is monotonic, then <Formula profile="math454" tex={"F \\in BV([a,b])"} />.</p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> We may just assume <Formula profile="math454" tex={"F"} /> is increasing, then <Formula profile="math454" tex={"\\forall"} /> partition <Formula profile="math454" tex={"a = x_0 < x_1 < \\cdots < x_N = n"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\sum_{k=1}^N \\vert F(x_k) - F(x_{k-1}) \\vert = \\sum_{k=1}^N F(x_k) - F(x_{k-1}) \n= F(b) - F(a)\\end{aligned}"} />
+
+<p>and <Formula profile="math454" tex={"T_F(a,b) = \\vert F(b) - F(a) \\vert"} /> for general monotonic functions.</p>
+
+<p>(iv) If <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"\\displaystyle{F(x) = \\int_a^x f(t) dt}"} /> or <Formula profile="math454" tex={"x \\in [a,b]"} />, then <Formula profile="math454" tex={"F \\in BV([a,b])"} /> and</p>
+
+<Formula profile="math454" display tex={"T_F(a,b) \\leq \\Vert f \\Vert_1 = \\int_a^b \\vert f(t) \\vert dt."} />
+
+<p><Formula profile="math454" tex={"\\bullet"} /> <Formula profile="math454" tex={"\\forall a = x_0 < x_1 < \\cdots < x_N = b"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\sum_{k=1}^N \\vert F(x_k) - F(x_{k-1}) \\vert = \\sum_{k-1}^N \\Bigg\\vert \\int_{x_{k-1}}^{x_k} f(t) dt \\Bigg\\vert \\leq \\sum_{k=1}^N \\int_{x_{k-1}}^{x_k} \\vert f(t) \\vert dt = \\int_a^b \\vert f(t) \\vert dt < +\\infty"} />
+
+</aside>
+
+<aside>
+
+<p>(v) If <Formula profile="math454" tex={"F \\in BV([a,b])"} />, then <Formula profile="math454" tex={"F"} /> is bounded on <Formula profile="math454" tex={"[a,b]"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> <Formula profile="math454" tex={"\\forall x \\in [a,b]"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\vert F(x) \\vert &\\leq \\vert F(x) - F(a) \\vert + \\vert F(a) \\vert \\\\\n&\\leq T_F(a,x) + \\vert F(a) \\vert\\\\\n&\\leq T_F(a,b) + \\vert F(a) \\vert < +\\infty\\end{aligned}"} />
+
+<p>(vi) If <Formula profile="math454" tex={"F"} /> is continuous on <Formula profile="math454" tex={"[a,b]"} /> and differentiable everywhere on <Formula profile="math454" tex={"(a,b)"} /> and <Formula profile="math454" tex={"\\exists M>0"} /> such that <Formula profile="math454" tex={"\\vert F'(x) \\vert \\leq M"} />, then <Formula profile="math454" tex={"\\forall x \\in (a,b)"} />, then <Formula profile="math454" tex={"F \\in BV([a,b])"} />.</p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> By the mean value theorem, <Formula profile="math454" tex={"\\forall x,y \\in (a,b), x <y"} />, <Formula profile="math454" tex={"\\exists z \\in (a,y)"} />, such that</p>
+
+<Formula profile="math454" display tex={"\\frac{F(y) - F(x)}{y-x} = F'(z)"} />
+
+<p>For every such <Formula profile="math454" tex={"y"} />, we then have <Formula profile="math454" tex={"\\vert F(y) - F(x) \\vert \\leq M(y-x)"} /> and so <Formula profile="math454" tex={"\\forall a = x_1 < x_2 < \\cdots < x_n = b"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\sum_{k=1}^N \\vert F(x_k) - F(x_{k-1}) \\vert \\leq M(b-a) < +\\infty"} />
+
+<p>(vii) In proposition (vi), the assumption <Formula profile="math454" tex={"\\vert F' \\vert \\leq M"} /> <strong>cannot</strong> be dropped.</p>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-4.5">
+<span slot="title">Theorem 4.5</span>
+
+<p>A function <Formula profile="math454" tex={"F :[a,b] \\to \\mathbb{R}"} /> is in <Formula profile="math454" tex={"BV([a,b])"} /> if and only if there exist <Formula profile="math454" tex={"H,G : [a,b] \\to \\mathbb{R}"} /> such that <Formula profile="math454" tex={"H,G"} /> are all increasing and <Formula profile="math454" tex={"F(x) = H(x) - G(x)"} /> for all <Formula profile="math454" tex={"x \\in [a,b]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula profile="math454" tex={"\\Longleftarrow"} />) :If <Formula profile="math454" tex={"F(x) = H(x) - G(x)"} /> with <Formula profile="math454" tex={"H,G"} /> both increasing, and <Formula profile="math454" tex={"H,G \\in BV([a,b])"} />, then by previous properties, we know that this direction is trivial.<br/> <Formula profile="math454" tex={"(\\Longrightarrow)"} /> : Assume <Formula profile="math454" tex={"F \\in BV([a,b])"} />, define <Formula profile="math454" tex={"H(x) = T_F(a,x)"} /> for all <Formula profile="math454" tex={"x \\in [a,b]"} />, and we claim that <Formula profile="math454" tex={"H(x)"} /> is increasing by definition. Also let <Formula profile="math454" tex={"G(x) = H(x) - F(x)"} />, then <Formula profile="math454" tex={"\\forall x,y \\in [a,b]"} /> with <Formula profile="math454" tex={"x<y"} />,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}G(y) - G(x) &= H(y) - H(x) - (F(y) - F(x)) \\\\\n&= T_F(x,y) - (F(y) - F(x)) \\\\\n&\\geq T_F(x,y) - \\vert F(y) - F(x) \\vert \\geq 0.\\end{aligned}"} />
+
+<p>and thus <Formula profile="math454" tex={"G(x)"} /> is increasing.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.6">
+<span slot="title">Theorem 4.6</span>
+
+<p>If <Formula profile="math454" tex={"F :[a,b] \\to \\mathbb{R}"} /> is in <Formula profile="math454" tex={"BV([a,b])"} />, then <Formula profile="math454" tex={"F"} /> is continuous on <Formula profile="math454" tex={"[a,b]"} /> except for at most countably many points; <Formula profile="math454" tex={"F'"} /> exists a.e on <Formula profile="math454" tex={"[a,b]"} />; <Formula profile="math454" tex={"F' \\in \\mathcal{L}^1([a,b])"} />.</p>
+
+</Statement>
+</Chapter>

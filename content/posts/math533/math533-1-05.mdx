@@ -1,0 +1,19 @@
+---
+title: "1.5 Closing Remark"
+description: "MATH 533 · Linear Regression and Regression Analysis"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+slug: math533-1-05
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c1" title="Linear Regression and Regression Analysis" slug="math533" index="5" total="5" previous={{"title": "1.4 Design Matrix and Linear Models", "href": "/posts/math533-1-04/"}} next={{"title": "2.1 Derivations of the OLS Estimator", "href": "/posts/math533-2-01/"}}>
+<p>Linear regression analysis may have several objectives, for example:(i) Estimate the regression function <Formula profile="math533" tex={"m(\\vec x)"} />; (ii) Make predictions on new/unobserved points, especially in random design;(iii) Recover the true signal <Formula profile="math533" tex={"m(\\vec x_i)"} /> from noisy observations <Formula profile="math533" tex={"y_i = m(\\vec x_i)+\\epsilon_i"} />, and this is sometimes called denoising;(iv) Understand how a covariate <Formula profile="math533" tex={"\\vec X_j"} /> affects the response <Formula profile="math533" tex={"y"} />.<br/></p>
+
+<p>However, there are limitations of traditional linear models: (i) The regression function may not be linear at all; (ii) The data may exhibit dependence; (iii) The data may not be identically distributed; (iv) The conditional variance may not be constant; (v) The data may be high-dimensional where <Formula profile="math533" tex={"p>>n"} />.<br/></p>
+
+<p>That motivates us to continue our study on regression.</p>
+</Chapter>

@@ -16,7 +16,7 @@ for url,s in docs.items():
     links=s.select('nav[aria-label="MATH 533"] a')
     assert len(links)==18,url
     if url!=home:
-        mdx=(here.parents[1]/'content/posts'/(url.split('/')[-2]+'.mdx')).read_text(encoding='utf8')
+        mdx=(here.parents[1]/'content/posts/math533'/(url.split('/')[-2]+'.mdx')).read_text(encoding='utf8')
         expected=[json.loads(t) for t in re.findall(r'<Formula profile="math533" (?:display )?tex=\{(.*?)\} />',mdx)]
         assert expected==[t.text for t in s.select('#chapter .katex annotation')],url
         assert any(a.get('aria-current')=='page' and a['href']==url for a in links)

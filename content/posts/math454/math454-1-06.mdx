@@ -1,0 +1,391 @@
+---
+title: "1.6 Properties of a Lebesgue Measure"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-06
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="6" total="11" previous={{"title": "1.5 Defining Measurable Sets", "href": "/posts/math454-1-05/"}} next={{"title": "1.7 Relation Between 𝔅ℝ and ℳ", "href": "/posts/math454-1-07/"}}>
+<p>Now we shall discuss some important properties for a Lebesgue measure <Formula profile="math454" tex={"m"} />.<br/></p>
+
+<Statement kind="proposition" id="proposition-1.17">
+<span slot="title">Proposition 1.17</span>
+
+<p>(Translation Invariant)</p>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}, x \\in \\mathbb{R}"} />, then <Formula profile="math454" tex={"A + x \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(A) = m(A+x)"} />.<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We have proved this in the previous lecture.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.18">
+<span slot="title">Proposition 1.18</span>
+
+<p>(Any Interval Is Measurable)</p>
+
+<p><Formula profile="math454" tex={"\\forall a,b \\in \\mathbb{R}, a < b"} />, we have <Formula profile="math454" tex={"(a,b) \\in\\mathcal{M}"} /> and <Formula profile="math454" tex={"m((a,b)) = b-a"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"a<b, a,b \\in \\mathbb{R}"} />, then <Formula profile="math454" tex={"\\forall B \\subset \\mathbb{R}"} /> we only need to show</p>
+
+<Formula profile="math454" display tex={"m^*(B) = m^*(B \\cap (a,b)) + m^*(B \\cap (a,b)^C)"} />
+
+<p>As mentioned previously, we only need to prove</p>
+
+<Formula profile="math454" display tex={"m^*(B) \\geq m^*(B \\cap (a,b)) + m^*(B \\cap (a,b)^C)"} />
+
+<p>Assume that <Formula profile="math454" tex={"m^*(B) < +\\infty"} />, then <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, one can always find a sequence of open intervals <Formula profile="math454" tex={"\\lbrace I_n, n \\geq 1 \\rbrace"} /> such that</p>
+
+<Formula profile="math454" display tex={"B \\subset \\bigcup_{n=1}^{\\infty} I_n \n\\hspace{0.2cm} \\text{and} \\hspace{0.2cm}\nm^*(B) + \\epsilon \\geq \\sum_{n=1}^{\\infty} l(I_n)"} />
+
+<p>For each <Formula profile="math454" tex={"n \\geq 1"} />, let <Formula profile="math454" tex={"J_n = I_n \\cap (a,b)"} />; <Formula profile="math454" tex={"K_n = I_n \\cap (-\\infty,a]"} />; <Formula profile="math454" tex={"L_n = I_n \\cap [b, +\\infty)"} />, and for any fixed <Formula profile="math454" tex={"n"} />, <Formula profile="math454" tex={"J_n,K_n,L_n"} /> are almost disjoint, hence</p>
+
+<Formula profile="math454" display tex={"m^*(I_n) = m^*(J_n) + m^*(K_n) + m^*(L_n)"} />
+
+<p>so we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m^*(B) \\geq \\sum_{n=1}^{\\infty} l(I_n) - \\epsilon &= \\sum_{n=1}^{\\infty} l(J_n) + \\sum_{n=1}^{\\infty} \\left( l(K_n) + l(L_n) \\right) - \\epsilon \\\\\n& = \\sum_{n=1}^{\\infty} m^* \\left( I_n \\bigcap (a,b) \\right) + \\sum_{n=1}^{\\infty} m^* \\left( I_n \\bigcap (a,b)^C \\right) - \\epsilon \\\\\n& \\geq m^* \\left( \\bigcup_{n=1}^{\\infty} I_n \\bigcap (a,b) \\right) + m^* \\left( \\bigcup_{n=1}^{\\infty} I_n \\bigcap (a,b)^C \\right) - \\epsilon \\\\\n& \\geq m^*(B \\cap (a,b)) + m^*(B \\cap (a,b)^C)-\\epsilon\\end{aligned}"} />
+
+<p>where <Formula profile="math454" tex={"\\epsilon"} /> is chosen arbitrarily small.</p>
+
+</details>
+
+<p>We have the following regularity properties for Lebesgue measure <Formula profile="math454" tex={"m"} />:<br/></p>
+
+<Statement kind="proposition" id="proposition-1.19">
+<span slot="title">Proposition 1.19</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}, \\epsilon >0"} />, there exists an open set <Formula profile="math454" tex={"G"} /> where <Formula profile="math454" tex={"A \\subset G"} /> such that</p>
+
+<Formula profile="math454" display tex={"m(G \\backslash A) < \\epsilon"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>It is equivalent to prove that <Formula profile="math454" tex={"m(G) - m(A) < \\epsilon"} />. Since we also have <Formula profile="math454" tex={"m(G) = m(A) + m(G \\backslash A)"} />, so when the measure is not infinity, we are done. Now consider when the measure is infinity, that is assume <Formula profile="math454" tex={"m(A) = +\\infty"} />. Then consider the sequences <Formula profile="math454" tex={"A_n := A \\bigcap [-n,n]"} />, where <Formula profile="math454" tex={"m(A_n) < +\\infty"} /> and there exists an open set such that <Formula profile="math454" tex={"A_n \\subset G_n"} /> where <Formula profile="math454" tex={"m(G_n \\backslash A_n) < \\epsilon / 2^n"} />. The let <Formula profile="math454" tex={"G = \\bigcup_{n=1}^{\\infty} G_n"} />, <Formula profile="math454" tex={"A = \\bigcup_{n=1}^{\\infty} A_n"} />, we now have <Formula profile="math454" tex={"G"} /> is open and <Formula profile="math454" tex={"A \\subset G"} />, also</p>
+
+<Formula profile="math454" display tex={"m(G \\backslash A) = m \\left( \\bigcup_{n=1}^{\\infty} (G_n \\backslash A) \\leq \\sum_{n=1}^{\\infty} m(G_n \\backslash A) \\right) \\leq \\sum_{n=1}^{\\infty} m(G_n \\backslash A_n) < \\epsilon"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.20">
+<span slot="title">Proposition 1.20</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}, \\epsilon > 0"} />, there exists a closed set <Formula profile="math454" tex={"F"} /> where <Formula profile="math454" tex={"F\\subset A"} /> such that</p>
+
+<Formula profile="math454" display tex={"m(A \\backslash F) < \\epsilon"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>to be implemented.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.21">
+<span slot="title">Proposition 1.21</span>
+
+<p>(Outer Regular)</p>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}"} />, we have</p>
+
+<Formula profile="math454" display tex={"m(A) := \\inf \\lbrace m(G) : G \\hspace{0.2cm} \\text{is open}, A \\subset G \\rbrace"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>to be implemented.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.22">
+<span slot="title">Proposition 1.22</span>
+
+<p>(Inner Regular)</p>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}"} />, we have</p>
+
+<Formula profile="math454" display tex={"m(A) := \\sup \\lbrace m(K) : K \\hspace{0.2cm} \\text{is compact}, K \\subset A \\rbrace"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>to be implemented</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.23">
+<span slot="title">Proposition 1.23</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(A) < \\infty"} />, then <Formula profile="math454" tex={"\\forall \\epsilon >0"} /> there exists a compact set <Formula profile="math454" tex={"K \\subset A"} /> such that</p>
+
+<Formula profile="math454" display tex={"m(A \\backslash K) < \\epsilon"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By (ii), we know that <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, there exists a closed set <Formula profile="math454" tex={"F \\subset A"} /> such that</p>
+
+<Formula profile="math454" display tex={"m(A \\backslash F) < \\frac{\\epsilon}{2}"} />
+
+<p>Now for each <Formula profile="math454" tex={"n"} />, set <Formula profile="math454" tex={"F_n = [-n,n] \\cap F"} />, now we know that <Formula profile="math454" tex={"F_n"} /> is compact, hence <Formula profile="math454" tex={"A \\backslash F_n"} /> is decreasing and <Formula profile="math454" tex={"\\bigcap_{n=1}^{\\infty} (A \\backslash F_n) = A \\backslash F"} />, by continuity from above,</p>
+
+<Formula profile="math454" display tex={"m(A \\backslash F) = \\lim_{n \\rightarrow \\infty} m(A \\backslash F_n) \\leq \\frac{\\epsilon}{2}"} />
+
+<p>then there exists a number <Formula profile="math454" tex={"N"} /> such that <Formula profile="math454" tex={"m(A \\backslash F_N) < \\epsilon"} />, since <Formula profile="math454" tex={"F_n"} /> is compact, <Formula profile="math454" tex={"F_n \\subset A"} />, thus</p>
+
+<Formula profile="math454" display tex={"m(A \\backslash F_N) < \\epsilon"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.24">
+<span slot="title">Proposition 1.24</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(A) < +\\infty"} />, then <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, there exists a finite collection of intervals <Formula profile="math454" tex={"I_1,I_2,\\cdots,I_N"} /> such that</p>
+
+<Formula profile="math454" display tex={"m \\left( A \\lhd \\left( \\bigcup_{n=1}^N I_n \\right) \\right) < \\epsilon"} />
+
+<p>we define <Formula profile="math454" tex={"A \\lhd B = (A \\backslash B) \\bigcap (B \\backslash A)"} />.<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, choose <Formula profile="math454" tex={"\\lbrace I_n , n\\geq 1 \\rbrace"} /> to be a sequence of open intervals such that <Formula profile="math454" tex={"A \\subset \\bigcup_{n=1}^{\\infty} I_n"} /> and</p>
+
+<Formula profile="math454" display tex={"m(A) > \\sum_{n=1}^{\\infty} l(I_n) - \\frac{\\epsilon}{2}"} />
+
+<p>since <Formula profile="math454" tex={"m(A) < +\\infty"} />, so the sequence <Formula profile="math454" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} l(I_n) }"} /> is convergent so we have <Formula profile="math454" tex={"N"} /> large enough such that</p>
+
+<Formula profile="math454" display tex={"\\sum_{n=N+1}^{\\infty}l(I_n) <\\frac{\\epsilon}{2}"} />
+
+<p>then we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m \\left( A \\lhd \\bigcup_{n=1}^N I_n \\right) &= m \\left( A \\Big\\backslash \\bigcup_{n=1}^N I_n \\right) + m \\left( \\bigcup_{n=1}^N I_n \\Big\\backslash A \\right)\\\\\n&\\leq m \\left( \\bigcup_{n=1}^{\\infty} I_n \\Big\\backslash \\bigcup_{n=1}^N I_n \\right) + m \\left( \\bigcup_{n=1}^{\\infty} I_n \\Big\\backslash A\\right)\\\\\n&= m \\left(\\bigcup_{n=N+1}^{\\infty} I_n \\right) + m \\left( \\bigcup_{n=1}^{\\infty}I_n \\Big\\backslash A \\right)\\\\\n&\\leq \\frac{\\epsilon}{2} + \\sum_{n=N+1}^{\\infty} l(I_n) - m(A) = \\epsilon\\end{aligned}"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.25">
+<span slot="title">Proposition 1.25</span>
+
+<p>(Completeness)</p>
+
+<p>Given <Formula profile="math454" tex={"(\\mathbb{R},\\mathcal{M},m)"} /> is a complete measure space in the sense that <Formula profile="math454" tex={"\\forall A \\subset \\mathbb{R}"} /> if <Formula profile="math454" tex={"\\forall B \\in \\mathcal{M}"} /> such that <Formula profile="math454" tex={"A \\subset B"} /> and <Formula profile="math454" tex={"m(B) = 0"} />, then <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(A) = 0"} />. i.e any subset of a null set is again a null set.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="math454" tex={"A \\subset \\mathbb{R}"} /> such that <Formula profile="math454" tex={"A \\subset B"} /> for some <Formula profile="math454" tex={"B \\in \\mathcal{M}"} /> with <Formula profile="math454" tex={"m(B) = 0"} />. We want to show that <Formula profile="math454" tex={"\\forall E \\subset \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"m^*(E) = m^*(E \\cap A) + m^*(E \\cap A^C)"} />
+
+<p>which means we only need to show</p>
+
+<Formula profile="math454" display tex={"m^*(E) \\geq m^*(E \\cap A) + m^*(E \\cap A^C)"} />
+
+<p>Since <Formula profile="math454" tex={"A \\subset B"} />, we then have <Formula profile="math454" tex={"m^*(E \\cap A) \\leq m^*(E \\cap B)"} />, since <Formula profile="math454" tex={"B \\in \\mathcal{M}"} />, thus</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m^*(E \\cap A^C) &= m^*(E \\cap A^C \\cap B) + m^*(E \\cap A^C \\cap B^C)\\\\\n&\\leq m^*(B) + m^*(E \\cap B^C)\\end{aligned}"} />
+
+<p>then</p>
+
+<Formula profile="math454" display tex={"m^*(E \\cap A) + m^*(E \\cap A^C) \\leq m^*(E \\cap B) + m^*(E \\cap B^C) = m^*(E)"} />
+
+<p>thus <Formula profile="math454" tex={"\\mathcal{A} \\in \\mathcal{M}"} /> and it follows that <Formula profile="math454" tex={"m(A) = 0"} />.</p>
+
+</details>
+
+<p>Remark: An equivalent statement of saying <Formula profile="math454" tex={"(\\mathbb{R},\\mathcal{M},m)"} /> is complete is: <Formula profile="math454" tex={"\\forall E \\subset \\mathbb{R}"} />, if <Formula profile="math454" tex={"F,G \\in \\mathcal{M}"} /> such that <Formula profile="math454" tex={"F \\subset E \\subset G"} /> and <Formula profile="math454" tex={"m(G \\backslash F) = 0"} />, then <Formula profile="math454" tex={"E \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(E) = m(G) = m(F)"} />.<br/></p>
+
+<p><strong>Uniqueness of <Formula profile="math454" tex={"m"} /></strong><br/></p>
+
+<p>Let's consider <Formula profile="math454" tex={"m \\Big|_{\\mathfrak{B}_{\\mathbb{R}}}"} /> where <Formula profile="math454" tex={"(\\mathbb{R}, \\mathfrak{B}_{\\mathbb{R}},m)"} /> is a measure space, we have the following proposition:<br/></p>
+
+<Statement kind="proposition" id="proposition-1.26">
+<span slot="title">Proposition 1.26</span>
+
+<p>Up to re-scaling, the Lebesgue measure <Formula profile="math454" tex={"m"} /> is the unique, non-trivial measure on <Formula profile="math454" tex={"(\\mathbb{R}, \\mathfrak{B}_{\\mathbb{R}})"} /> such that it's finite on compact sets and translation invariant.</p>
+
+</Statement>
+
+<p>That is, if <Formula profile="math454" tex={"\\mu"} /> is another measure on <Formula profile="math454" tex={"(\\mathbb{R},\\mathfrak{R}_{\\mathbb{R}})"} />, then <Formula profile="math454" tex={"\\mu = c m"} /> for <Formula profile="math454" tex={"c \\in \\mathbb{R}"} />.<br/></p>
+
+<p>The uniqueness of <Formula profile="math454" tex={"m"} /> can be derived from the famous <em>Dynkin's <Formula profile="math454" tex={"\\pi-d"} /> Theorem</em>, which we will introduce later.<br/></p>
+
+<Statement kind="theorem" id="theorem-1.4">
+<span slot="title">Theorem 1.4</span>
+
+<p>Given a space <Formula profile="math454" tex={"X"} />, let <Formula profile="math454" tex={"\\mathcal{C}"} /> be a collection of the subset of <Formula profile="math454" tex={"\\mathcal{C}"} />, then <Formula profile="math454" tex={"\\mathcal{C}"} /> is called a <em><Formula profile="math454" tex={"\\pi"} />-system</em> if <Formula profile="math454" tex={"A,B \\in \\mathcal{C}"} /> implies <Formula profile="math454" tex={"A \\bigcap B \\in \\mathcal{C}"} />. Now assume <Formula profile="math454" tex={"\\mathcal{F} = \\sigma(\\mathcal{C})"} />, a <Formula profile="math454" tex={"\\sigma"} />-algebra generated by this <Formula profile="math454" tex={"\\pi"} />-system and <Formula profile="math454" tex={"\\mu_1, \\mu_2"} /> are 2 <em>finite</em> measures on <Formula profile="math454" tex={"(X,\\mathcal{F})"} /> such that <Formula profile="math454" tex={"\\mu_1(X) = \\mu_2(X)"} /> and <Formula profile="math454" tex={"\\mu_1 = \\mu_2"} /> on <Formula profile="math454" tex={"\\mathcal{C}"} />, then <Formula profile="math454" tex={"\\mu_1 = \\mu_2"} /> for the entire <Formula profile="math454" tex={"\\mathcal{F}"} />.</p>
+
+</Statement>
+
+<p>Recall that <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}} := \\sigma( \\lbrace (a,b) : a,b \\in \\mathbb{R}, a<b \\rbrace )"} />, we claim that <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}} \\bigcap \\lbrace \\varnothing \\rbrace"} /> is a <Formula profile="math454" tex={"\\pi"} />-system.<br/></p>
+
+<p>For each <Formula profile="math454" tex={"n \\geq 1"} />, consider the set <Formula profile="math454" tex={"\\mathcal{C}_{\\cap [-n,n]} : = \\lbrace (a,b) \\bigcap [-n,n] : a,b \\in \\mathbb{R} \\rbrace"} />, it is again a <em><Formula profile="math454" tex={"\\pi"} />-system</em> and we have that</p>
+
+<Formula profile="math454" display tex={"\\sigma( \\mathcal{C}_{\\cap [-n,n]} ) = \\sigma(\\mathcal{C})_{\\cap [-n,n]}"} />
+
+<p>which implies</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}_{[-n,n]} = \\sigma ( \\mathcal{C}_{\\cap [-n,n]})"} />
+
+<p>Now we give the formal definition of a <Formula profile="math454" tex={"\\pi"} />-system and a <Formula profile="math454" tex={"d"} />-system.<br/></p>
+
+<Statement kind="definition" id="definition-1.8">
+<span slot="title">Definition 1.8</span>
+
+<p>Let <Formula profile="math454" tex={"X"} /> to be a space (non-empty sets), let <Formula profile="math454" tex={"\\mathcal{I}"} /> be a collection of subsets of <Formula profile="math454" tex={"X"} />, then <Formula profile="math454" tex={"\\mathcal{I}"} /> is a <Formula profile="math454" tex={"\\pi"} />-system if <Formula profile="math454" tex={"\\forall A,B \\in \\mathcal{I}"} />, <Formula profile="math454" tex={"A \\bigcap B \\in \\mathcal{I}"} /></p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-1.9">
+<span slot="title">Definition 1.9</span>
+
+<p>Let <Formula profile="math454" tex={"X"} /> to be a space (non-empty sets), let <Formula profile="math454" tex={"\\mathcal{D}"} /> be a collection of subsets of <Formula profile="math454" tex={"X"} />, then <Formula profile="math454" tex={"\\mathcal{D}"} /> is a <Formula profile="math454" tex={"d"} />-system if the followings hold:<br/></p>
+
+<p>① <Formula profile="math454" tex={"X \\in \\mathcal{D}"} />;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"A,B \\in \\mathcal{D}"} /> with <Formula profile="math454" tex={"A \\subset B"} />, then <Formula profile="math454" tex={"B \\backslash A \\in \\mathcal{D}"} />;<br/></p>
+
+<p>③ If <Formula profile="math454" tex={"\\lbrace A_n : n\\geq 1 \\rbrace \\in \\mathcal{D}"} /> and the sequence is increasing, i.e <Formula profile="math454" tex={"A_n \\subset A_{n+1}"} />, then <Formula profile="math454" tex={"\\displaystyle{\\bigcup_{n=1}^{\\infty} A_n \\in \\mathcal{D}}"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.5">
+<span slot="title">Theorem 1.5</span>
+
+<p>Let <Formula profile="math454" tex={"X"} /> be a space and <Formula profile="math454" tex={"\\mathcal{F}"} /> be a collection of subsets of <Formula profile="math454" tex={"X"} />, then <Formula profile="math454" tex={"\\mathcal{F}"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra if and only if <Formula profile="math454" tex={"\\mathcal{F}"} /> is a <Formula profile="math454" tex={"\\pi"} />-system and <Formula profile="math454" tex={"\\mathcal{F}"} /> is a <Formula profile="math454" tex={"d"} />-system.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.27">
+<span slot="title">Proposition 1.27</span>
+
+<p>If <Formula profile="math454" tex={"\\mu"} /> is a measure on <Formula profile="math454" tex={"(\\mathbb{R},\\mathfrak{B}_{\\mathbb{R}})"} /> such that <Formula profile="math454" tex={"\\forall I \\in \\mathbb{R}"} />, we have <Formula profile="math454" tex={"\\mu(I) = l(I)"} />, then <Formula profile="math454" tex={"\\mu"} /> is the Lebesgue measure <Formula profile="math454" tex={"m"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall n \\geq 1"} />, consider <Formula profile="math454" tex={"\\mu"} /> restricted on <Formula profile="math454" tex={"\\mathfrak{B}_{[-n,n]}"} />, clearly</p>
+
+<Formula profile="math454" display tex={"\\mu([-n,n]) = m([-n,n]) = 2n"} />
+
+<p>we have that <Formula profile="math454" tex={"\\mathcal{C}_{\\cap [-n,n]}"} /> as the generating <Formula profile="math454" tex={"\\pi"} />-system of <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} />, Now <Formula profile="math454" tex={"\\forall a,b \\in \\mathbb{R}"} />, since <Formula profile="math454" tex={"\\mu(\\varnothing) = m(\\varnothing) = 0"} />, then</p>
+
+<Formula profile="math454" display tex={"\\mu((a,b)\\cap[-n,n]) = l((a,b)\\cap[-n,n]) = m((a,b)\\cap[-n,n])"} />
+
+<p>according to the theorem, <Formula profile="math454" tex={"\\mu = m"} /> on <Formula profile="math454" tex={"\\mathfrak{B}_{[-n,n]}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\mu(A) = \\lim_{n \\rightarrow \\infty} \\mu(A_n) = \\lim_{n \\rightarrow \\infty} m(A_n) = m(A_n)"} />
+
+</details>
+
+<p>To prove the proposition ⑤ (Uniqueness of <Formula profile="math454" tex={"m"} />), we first need to prove that <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} /> is translation invariant.<br/></p>
+
+<p>We may use the “Good Set Strategy", that is we first define some “good set", and then we try to show that everything we need to prove is indeed inside the “good set".<br/></p>
+
+<p>We define the collection of good set as:</p>
+
+<Formula profile="math454" display tex={"\\forall x \\in \\mathbb{R}, \\Sigma := \\lbrace B \\in \\mathfrak{B}_{\\mathbb{R}} : B + x \\in \\mathfrak{B}_{\\mathbb{R}} \\rbrace"} />
+
+<p>the we show that <Formula profile="math454" tex={"\\Sigma"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra, once <Formula profile="math454" tex={"\\Sigma"} /> is a <Formula profile="math454" tex={"\\sigma"} />-algebra, we already know that</p>
+
+<Formula profile="math454" display tex={"\\lbrace (a,b) : a,b \\in \\mathbb{R} \\rbrace \\subset \\Sigma \\subset \\mathfrak{B}_{\\mathbb{R}}"} />
+
+<p>then we can easily show that</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}_{\\mathbb{R}} = \\sigma( \\lbrace (a,b) : a,b \\in \\mathbb{R}, a<b \\rbrace ) \\subset \\Sigma"} />
+
+<p>then we can show that <Formula profile="math454" tex={"\\Sigma = \\mathfrak{B}_{\\mathbb{R}}"} />.<br/></p>
+
+<p>Now, we prove the uniqueness of <Formula profile="math454" tex={"m"} />:<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Set <Formula profile="math454" tex={"c = \\mu([0,1]), c > 0"} />. Since if <Formula profile="math454" tex={"c=0"} /> then <Formula profile="math454" tex={"\\mu"} /> is trivial.<br/></p>
+
+<Formula profile="math454" display tex={"\\forall n \\geq 1, \\mu\\left( \\left( 0, \\frac{1}{n} \\right] \\right) = \\frac{c}{n}"} />
+
+<Formula profile="math454" display tex={"\\forall m = 1,2,\\cdots,n-1, \\mu \\left( \\left( 0, \\frac{m}{n} \\right] \\right) = \\frac{m}{n}c"} />
+
+<Formula profile="math454" display tex={"\\forall q \\in \\mathbb{Q} ,\\cap (0,1], \\mu((0,q]) = qc"} />
+
+<Formula profile="math454" display tex={"\\forall q \\in \\mathbb{Q}^+, \\mu((0,q]) = qc"} />
+
+<Formula profile="math454" display tex={"\\forall a \\in \\mathbb{R}, \\mu((a,a+q]) = qc"} />
+
+<p>since <Formula profile="math454" tex={"\\mathbb{Q}"} /> is dense in <Formula profile="math454" tex={"\\mathbb{R}"} />, thus for any interval <Formula profile="math454" tex={"I \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"\\mu(I) = cl(I)"} /> by continuity.<br/></p>
+
+<p>Also, <Formula profile="math454" tex={"\\forall, n \\geq 1, ab \\in \\mathbb{R}, a<b"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\mu((a,b)\\cap[-n,n]) = cl((a,b) \\cap [-n,n]) = cm((a,b)\\cap[-n,n])"} />
+
+<p>thus we have <Formula profile="math454" tex={"\\mu = cm"} /> on <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} />, and we can conclude that <Formula profile="math454" tex={"\\mu = cm"} /> on <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} />.</p>
+
+</details>
+
+<p><strong>Scaling Property</strong><br/></p>
+
+<Statement kind="proposition" id="proposition-1.28">
+<span slot="title">Proposition 1.28</span>
+
+<p>The Lebesgue measure <Formula profile="math454" tex={"m"} /> has the scaling property that <Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}, c \\in \\mathbb{R}"} />, we have</p>
+
+<Formula profile="math454" display tex={"cA := \\lbrace cx , x\\in A \\rbrace \\in \\mathcal{M}, m(cA) = \\vert c \\vert m(A)"} />
+
+</Statement>
+
+<p>First proof : (Direct Proof)</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Key points here is : Given <Formula profile="math454" tex={"A \\subset \\mathbb{R}, \\lbrace I_n, n \\geq 1 \\rbrace"} /> is an open interval covering of <Formula profile="math454" tex={"A"} /> if and only if <Formula profile="math454" tex={"\\lbrace cI_n, n \\geq 1 \\rbrace (c \\neq 0)"} /> is an open interval covering of <Formula profile="math454" tex={"cA"} /> and <Formula profile="math454" tex={"l(cI_n) = \\vert c \\vert l(I_n)"} /> also <Formula profile="math454" tex={"m^*(cA) = \\vert c \\vert m^*(A)"} /></p>
+
+</details>
+
+<p>Second proof:</p>
+
+<p><em>Proof.</em> Alternatively, we can prove the scaling property on <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} />, <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}"} />, define</p>
+
+<Formula profile="math454" display tex={"\\mu_c(B) = m(cB)"} />
+
+<p>and we can easily check that <Formula profile="math454" tex={"\\mu_c"} /> is indeed a measure and it's translation invariant, and <Formula profile="math454" tex={"\\mu_c = \\vert c \\vert m"} /> on <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} />, it means</p>
+
+<Formula profile="math454" display tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}, c \\in \\mathbb{R} \\backslash {0}, m(cB) = \\vert c \\vert m(B)"} />
+
+<p>and we have something different...<br/></p>
+
+<p>How can we go from <Formula profile="math454" tex={"\\mathfrak{B}_{\\mathbb{R}}"} /> to <Formula profile="math454" tex={"\\mathcal{M}"} />?<br/></p>
+</Chapter>

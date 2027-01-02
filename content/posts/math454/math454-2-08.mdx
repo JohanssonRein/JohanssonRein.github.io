@@ -1,0 +1,131 @@
+---
+title: "2.8 Integral for General Measurable (Integrable) Functions"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-08
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="8" total="12" previous={{"title": "2.7 Integral of non-negative functions", "href": "/posts/math454-2-07/"}} next={{"title": "2.9 Convergence Theorems of Integral", "href": "/posts/math454-2-09/"}}>
+<Statement kind="definition" id="definition-2.9">
+<span slot="title">Definition 2.9</span>
+
+<p>Let <Formula profile="math454" tex={"f"} /> be measurable, then define the integral of <Formula profile="math454" tex={"f"} /> as</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f := \\int_{\\mathbb{R}} f^+ - \\int_{\\mathbb{R}} f^-"} />
+
+<p>provided that at least one of <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f^+, \\int_{\\mathbb{R}} f^-}"} /> is finite. Otherwise, we say the <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f}"} /> is undefined.</p>
+
+</Statement>
+
+<p>Note that only having <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f}"} /> defined is not sufficient for the desired properties (like linearity, monotoncity) to hold, so we give another definition:</p>
+
+<Statement kind="definition" id="definition-2.10">
+<span slot="title">Definition 2.10</span>
+
+<p>Let <Formula profile="math454" tex={"f"} /> be measurable, then <Formula profile="math454" tex={"f"} /> is integrable, denoted by <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, if</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f^+ < +\\infty \\hspace{0.2cm} ; \\int_{\\mathbb{R}} f^- < + \\infty"} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.22">
+<span slot="title">Proposition 2.22</span>
+
+<p>Two properties follow directly from the definition:<br/></p>
+
+<p>Let <Formula profile="math454" tex={"f"} /> be measurable, then <Formula profile="math454" tex={"f"} /> is integrable if and only if <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} \\vert f \\vert < +\\infty}"} />.<br/></p>
+
+<p>Let <Formula profile="math454" tex={"f"} /> be measurable, then <Formula profile="math454" tex={"f"} /> is integrable if and only if <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f}"} /> is finite valued.</p>
+
+</Statement>
+
+<p>Now, we will further discuss of the properties of integrable functions <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />.<br/></p>
+
+<Statement kind="proposition" id="proposition-2.23">
+<span slot="title">Proposition 2.23</span>
+
+<p>(Triangle-Inequality)</p>
+
+<Formula profile="math454" display tex={"\\Big\\vert \\int_{\\mathbb{R}} f(x) dx \\Big\\vert \\leq \\int_{\\mathbb{R}} \\vert f(x) \\vert dx"} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.24">
+<span slot="title">Proposition 2.24</span>
+
+<p>Let <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then <Formula profile="math454" tex={"f"} /> is finite for almost everywhere.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.25">
+<span slot="title">Proposition 2.25</span>
+
+<p>(Linearity)</p>
+
+<p>Let <Formula profile="math454" tex={"f,g \\in \\mathcal{L}^1(\\mathbb{R})"} />, then <Formula profile="math454" tex={"af + bg \\in \\mathcal{L}^1(\\mathbb{R})"} /> and</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} af + bg = a \\int_{\\mathbb{R}} f + b \\int_{\\mathbb{R}} g"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First we will show that <Formula profile="math454" tex={"af \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} af = a \\int_{\\mathbb{R}} f}"} />.</p>
+
+<Formula profile="math454" display tex={"\\vert a f \\vert \\leq \\vert a \\vert \\vert f \\vert \\implies \\int_{\\mathbb{R}} \\vert a f \\vert \\leq \\int_{\\mathbb{R}} \\vert a \\vert \\cdot \\vert f \\vert < +\\infty"} />
+
+<p>which means <Formula profile="math454" tex={"af \\in \\mathcal{L}^1(\\mathbb{R})"} />. Also note that we have <Formula profile="math454" tex={"(af)^+ = \\begin{cases} af^+, a\\geq 0 \\\\ -af^-, a < 0 \\end{cases}"} /> and same for <Formula profile="math454" tex={"(af)^- = \\begin{cases} af^-, a \\geq 0 \\\\ -af^+ , a < 0 \\end{cases}"} />, so we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} af = \\int_{\\mathbb{R}} (af)^+ - \\int_{\\mathbb{R}} (af)^- = \\begin{cases} \\displaystyle{\\int_{\\mathbb{R}} af^+ - af^- , a \\geq 0} \\\\ \\\\ \\displaystyle{\\int_{\\mathbb{R}} -af^- - (-a)f^+, a < 0} \\end{cases}"} />
+
+<p>meaning that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} af = \\begin{cases} \\displaystyle{a\\int_{\\mathbb{R}} f^+ - f^-, a \\geq 0} \\\\ \\\\ \\displaystyle{-a\\int_{\\mathbb{R}} f^- - f^+, a<0} \\end{cases} = a \\int_{\\mathbb{R}} f"} />
+
+<p>Similarly, <Formula profile="math454" tex={"bg \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} bg = b \\int_{\\mathbb{R}} g}"} />. Now, <Formula profile="math454" tex={"W.L.O.G"} />, assume <Formula profile="math454" tex={"a=b=1"} />, we will show that <Formula profile="math454" tex={"f + g \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f+g = \\int_{\\mathbb{R}} f + \\int_{\\mathbb{R}} g}"} />. Given <Formula profile="math454" tex={"\\vert f + g \\vert \\leq \\vert f \\vert + \\vert g \\vert"} />, by monotoncity we have <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} \\vert f + g \\vert < +\\infty}"} /> and thus <Formula profile="math454" tex={"f + g  \\in \\mathcal{L}^1(\\mathbb{R})"} />. Let <Formula profile="math454" tex={"h = f+g"} />, then <Formula profile="math454" tex={"\\vert f \\vert, \\vert g \\vert, \\vert h \\vert < +\\infty"} /> for almost everywhere, same for the integrals. Then we have <Formula profile="math454" tex={"h^+ - h^- = f^+ - f^- + g^+ - g^-"} />, meaning that <Formula profile="math454" tex={"h^+ + f^- + g^- = f^+ + g^+ + g^-"} />, by linearity of integral of non-negative functions, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} h^+ + \\int_{\\mathbb{R}} f^- + \\int_{\\mathbb{R}} g^- = \\int_{\\mathbb{R}} f^+ + \\int_{\\mathbb{R}} g^+ + \\int_{\\mathbb{R}} h^-,"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} h^+ - h^- = \\int_{\\mathbb{R}} f^+ + g^+ - (f^- + g^-),"} />
+
+<p>i.e</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} h = \\int_{\\mathbb{R}} f + g"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.26">
+<span slot="title">Proposition 2.26</span>
+
+<p>Let <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, if <Formula profile="math454" tex={"A \\in \\mathcal{M}, m(A) = 0"} />, then <Formula profile="math454" tex={"\\displaystyle{\\int_A f = 0}"} />. In particular, if <Formula profile="math454" tex={"f,g \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"f = g"} /> for almost everywhere, then <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f = \\int_{\\mathbb{R}} g}"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.27">
+<span slot="title">Proposition 2.27</span>
+
+<p>(Monotoncity)</p>
+
+<p>Let <Formula profile="math454" tex={"f,g \\in \\mathcal{L}^1(\\mathbb{R})"} />, if <Formula profile="math454" tex={"f \\leq g"} /> for almost everywhere, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f \\leq \\int_{\\mathbb{R}} g"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Set <Formula profile="math454" tex={"h = g -f"} />, then <Formula profile="math454" tex={"h \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"h \\geq 0"} /> for almost everywhere, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} h = \\int_{\\mathbb{R}} g - f \\geq 0 \\implies \\int_{\\mathbb{R}} g \\geq \\int_{\\mathbb{R}} f"} />
+
+</details>
+</Chapter>

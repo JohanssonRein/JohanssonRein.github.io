@@ -1,0 +1,83 @@
+---
+title: "3.1 Basic Theory of Testing"
+description: "MATH 533 · Inference in the Gaussian Regression Model"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+slug: math533-3-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c3" title="Inference in the Gaussian Regression Model" slug="math533" index="1" total="3" previous={{"title": "2.3 Properties of OLS and Gauss-Markov Theorem", "href": "/posts/math533-2-03/"}} next={{"title": "3.2 t-Statistic and F-Statistic for testing", "href": "/posts/math533-3-02/"}}>
+<p>In the previous chapter, we provide an estimate of <Formula profile="math533" tex={"\\vec\\beta"} /> by <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} />. We would like to know if <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} /> is “good enough". We partition <Formula profile="math533" tex={"\\mathbb{R}^p = \\mathcal{H}_0 \\cup \\mathcal{H}_1"} /> as two hypothesis and design a test statistics <Formula profile="math533" tex={"t(\\mathcal{D}_n)"} /> based on the data. The test statistic is designed in a way, such that if the null hypothesis <Formula profile="math533" tex={"\\mathcal{H}_0"} /> is true, we can determine the distribution. So whenever it is true we can then see how likely it was to observe <Formula profile="math533" tex={"t(\\mathcal{D}_n)"} />.<br/></p>
+
+<p>For example, suppose that <Formula profile="math533" tex={"t(\\mathcal{D}_n) \\sim N(0,1)"} /> when the null hypothesis (<Formula profile="math533" tex={"\\mathcal{H}_0"} />) is true, and we want to see how likely is it that <Formula profile="math533" tex={"t=100"} />? Under this normal assumption it is extremely unlikely, so we may see <Formula profile="math533" tex={"\\mathcal{H}_0"} /> is extremely unlikely to be true.<br/></p>
+
+<p>For a two-sided test with symmetric distribution, for a realization <Formula profile="math533" tex={"t'"} /> of <Formula profile="math533" tex={"t(\\mathcal{D}_n)"} />, the <Formula profile="math533" tex={"p"} />-value can be interpreted as</p>
+
+<Formula profile="math533" display tex={"p = \\P_{\\theta_0} \\Big( |t(\\mathcal{D}_n)| \\geq |t'| \\Big),"} />
+
+<p>that is, the probability under <Formula profile="math533" tex={"\\mathcal{H}_0"} /> that the test statistic is larger (as large) than what we observed. Also we define the significance level of a test as the probability of rejecting <Formula profile="math533" tex={"\\mathcal{H}_0"} /> when it is true.<br/></p>
+
+<p>In a linear model, if we predict <Formula profile="math533" tex={"\\hat{m}(\\vec x) = \\vec x^\\top \\vec\\beta_{n}"} />, it is unlikely that the true value <Formula profile="math533" tex={"y"} /> is the same as predicted <Formula profile="math533" tex={"\\hat{m}(\\vec x)"} />, and we wish to construct a random interval <Formula profile="math533" tex={"\\hat{C} := [a,b]"} /> for some <Formula profile="math533" tex={"a<b"} /> such that</p>
+
+<Formula profile="math533" display tex={"\\P\\Big( y \\in \\hat{C} \\Big) = 1-\\alpha"} />
+
+<p>where <Formula profile="math533" tex={"\\alpha"} /> is the significance level, or the miscoverage level. Assume we have a centered symmetric distribution, then we define <Formula profile="math533" tex={"z_{\\alpha/2}"} /> ()the quantile of order <Formula profile="math533" tex={"\\alpha/2"} />) by</p>
+
+<Formula profile="math533" display tex={"\\P\\Big( -z_{\\alpha/2} \\leq t(\\mathcal{D}_n )\\leq z_{\\alpha/2} \\Big) = 1-\\alpha"} />
+
+<p>that is, <Formula profile="math533" tex={"z_{\\alpha/2} = F^{-1}(\\alpha/2)"} /> for the cumulative distribution function <Formula profile="math533" tex={"F"} />. The value <Formula profile="math533" tex={"z_{\\alpha/2}"} /> is also called the critical value of the test, and we reject <Formula profile="math533" tex={"\\mathcal{H}_0"} /> if the observation <Formula profile="math533" tex={"t(\\mathcal{D}_n)"} /> does not belong in the interval <Formula profile="math533" tex={"[-z_{\\alpha/2},z_{\\alpha/2}]"} />. <em>Note that it is only for centered symmetric distribution, for example standard normal. For <Formula profile="math533" tex={"\\chi^2"} /> distribution we need to specify two different tails and the rejection region is different. See the appendix for the construction of confidence intervals as well as hypothesis tests.</em></p>
+
+<Statement kind="theorem" id="theorem-3.1">
+<span slot="title">Theorem 3.1 | Distribution of OLS and Sample Residuals</span>
+
+<p>Consider a gaussian linear model, that is, <Formula profile="math533" tex={"y_i = \\vec x_i^\\top \\vec\\beta+\\epsilon_i"} /> where <Formula profile="math533" tex={"\\epsilon_i \\sim \\mathcal{N}(0,\\sigma^2)"} />, then given <Formula profile="math533" tex={"\\vec X"} />, the vectors <Formula profile="math533" tex={"\\hat{\\vec e}"} /> and <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} /> are independent and jointly normal:</p>
+
+<Formula profile="math533" display tex={"\\begin{pmatrix}\n\t\t\\hat{\\vec\\beta}_n - \\vec\\beta \\\\ \\hat{\\vec e}\n\t\\end{pmatrix} \\Bigg| \\vec X \\sim\n\t\\mathcal{N}\n\t\\left(\n\t\\vec 0_{p+n} , \\sigma^2\n\t\\begin{pmatrix}\n\t\t\\Big(\\vec X^\\top\\vec X)^{-1} & \\vec 0_{p,n} \\\\ \\vec 0_{n,p} & \\vec M \n\t\\end{pmatrix}\n\t\\right)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Their independence is ensured by the model it self. Note that</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} = \\Big(\\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top \\vec y = \\vec\\beta+\\Big(\\vec X^\\top \\vec X\\Big)^{-1}\\vec X^\\top\\vec \\epsilon"} />
+
+<p>hence we have</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} - \\vec\\beta = \\Big( \\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top \\vec\\beta, \\quad \\hat{\\vec e} = \\vec y - \\hat{\\vec y} = \\vec M \\vec y =\\cancel{\\vec M \\vec X \\vec \\beta} +  \\vec M \\vec\\epsilon"} />
+
+<p>By the unbiasedness of <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} /> and the zero mean property of <Formula profile="math533" tex={"\\hat{\\vec e}"} />, we only need to find the covariance matrix of the random vector <Formula profile="math533" tex={"((\\hat{\\vec\\beta} - \\vec\\beta)^\\top , (\\hat{\\vec e})^\\top )^\\top"} />, where we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\Var\\left(\\begin{pmatrix} \\hat{\\vec\\beta} - \\vec\\beta \\\\ \\hat{\\vec e} \\end{pmatrix} \\Bigg| \\vec X  \\right) &= \\Var\\left( \\begin{pmatrix} \\Big( \\vec X^\\top \\vec X \\Big)^{-1} \\vec X^\\top  \\\\ \\vec M \\end{pmatrix} \\vec\\epsilon \\Bigg| \\vec X\\right)\\tag{3.1}\\\\\n\t&=\\begin{pmatrix}\n\t\t(\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\\\ \\vec M \\\n\t\\end{pmatrix} \\sigma^2 \\mathbb{I}_n \\begin{pmatrix} \\vec X(\\vec X^\\top \\vec X)^{-1} & \\vec M \\end{pmatrix}\\tag{3.2}\\\\\n\t&= \\sigma^2 \\mathbb{I}_n\n\t\\begin{pmatrix}\n\t\t(\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\vec X (\\vec X^\\top \\vec X)^{-1} & (\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\vec M \\\\ \\vec M \\vec X(\\vec X^\\top \\vec X)^{-1} & \\vec M \n\t\\end{pmatrix}\\tag{3.3}\\\\\n\t&=\\sigma^2 \\cdot\n\t\\begin{pmatrix}\n\t\t(\\vec X^\\top \\vec X)^{-1} & \\vec 0_{p,n} \\\\\n\t\t\\vec 0_{n,p} & \\vec M\n\t\\end{pmatrix}.\\tag{3.4}\\end{align}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.2">
+<span slot="title">Theorem 3.2 | Distribution of the Scaled Variance Estimator</span>
+
+<p>Consider a Gaussian linear model, then the rescaled estimator <Formula profile="math533" tex={"\\hat{\\sigma}_{cor}^2"} /> defined in (<a href="/posts/math533-2-03/#eq-2.68">2.68</a>) satisfies</p>
+
+<Formula profile="math533" display tex={"(n-p) \\cdot \\frac{\\hat{\\sigma}_{cor}^2}{\\sigma^2} \\sim \\chi^2(n-p)"} />
+
+<p>which is a <Formula profile="math533" tex={"\\chi^2"} /> distribution with <Formula profile="math533" tex={"(n-p)"} /> degrees of freedom.</p>
+
+</Statement>
+
+<p><strong>Remark:</strong> If <Formula profile="math533" tex={"\\vec z \\sim \\mathcal{N}(\\vec 0_p,\\mathbb{I}_p)"} /> and <Formula profile="math533" tex={"\\vec A \\in \\mathcal{M}_p"} /> is determinstic and idepotent, then <Formula profile="math533" tex={"\\vec z^\\top \\vec A \\vec z \\sim \\chi^2(\\text{rank}(\\vec A))"} />.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By direct compitation we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}(n-p) \\cdot \\frac{\\hat{\\sigma}_{cor}^2}{\\sigma^2} &= (n-p) \\cdot \\frac{1}{\\sigma^2} \\frac{1}{n-p} \\sum_{i \\in [n]} \\hat{e}_i^2 = \\frac{1}{\\sigma^2} \\hat{\\vec e}^\\top \\hat{\\vec e} = \\left( \\frac{\\vec e}{\\sigma}\\right)^\\top \\vec M \\frac{\\vec e}{\\sigma},\\tag{3.5}\\end{align}"} />
+
+<p>and we are done since <Formula profile="math533" tex={"\\text{rank}(\\vec M) = n-p"} /> and <Formula profile="math533" tex={"\\vec e/\\sigma \\sim \\mathcal{N}(\\vec 0, \\mathbb{I})"} />.</p>
+
+</details>
+</Chapter>

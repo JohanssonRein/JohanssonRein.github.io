@@ -1,0 +1,178 @@
+---
+title: "4.1 Hardy-Littlewoood (HL) maximal function"
+description: "MATH 454 · Differentiation Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-4-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-4" title="Differentiation Theory" slug="math454" index="1" total="5" previous={{"title": "3.3 Fubini-Tonelli Theorem", "href": "/posts/math454-3-03/"}} next={{"title": "4.2 Lebesgue Differentiation Theorem", "href": "/posts/math454-4-02/"}}>
+<p>In the Riemann setting, the notation of differentiation is closely related to integration, for example, if</p>
+
+<Formula profile="math454" display tex={"F(x) = \\int_a^x f(t) dt"} />
+
+<p>for <Formula profile="math454" tex={"x \\in [a,b]"} /> and <Formula profile="math454" tex={"f"} /> being Riemann integrable on <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"F"} /> is differentiable and we have</p>
+
+<Formula profile="math454" display tex={"F'(x) = f(x), x \\in (a,b)"} />
+
+<p>Also, if <Formula profile="math454" tex={"F"} /> is differentiable and <Formula profile="math454" tex={"F'"} /> is Riemann integrable on <Formula profile="math454" tex={"[a,b]"} />, then</p>
+
+<Formula profile="math454" display tex={"F(b) - F(a) = \\int_a^b F'(x) dx"} />
+
+<p>What if we consider the Lebesgue setting?</p>
+
+<Statement kind="definition" id="definition-4.1">
+<span slot="title">Definition 4.1</span>
+
+<p>Assume <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, the Hardy-Littlewood (HL) maximal function of <Formula profile="math454" tex={"f"} />, denoted by <Formula profile="math454" tex={"f^*"} />, is defined as</p>
+
+<Formula profile="math454" display tex={"\\forall x \\in \\mathbb{R}, f^*(x) := \\sup_{I \\in \\mathcal{I}(x) }\\left\\{ \\frac{1}{m(I)} \\int_I \\vert f(t) \\vert dt \\right\\}"} />
+
+<p>where</p>
+
+<Formula profile="math454" display tex={"\\mathcal{I}(x) := \\{ \\text{open interval $I$, such that $x \\in I$.} \\}"} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-4.1">
+<span slot="title">Proposition 4.1</span>
+
+<p>Given <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, let <Formula profile="math454" tex={"f^*"} /> be the HL maximal function of <Formula profile="math454" tex={"f"} />, then <Formula profile="math454" tex={"f^*"} /> is <Formula profile="math454" tex={"\\mathcal{M}"} /> measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>It is sufficient to show that <Formula profile="math454" tex={"\\forall a \\in [0,+\\infty]"} />, <Formula profile="math454" tex={"\\{ f^* > a \\} \\in \\mathcal{M}"} />. If <Formula profile="math454" tex={"x \\in \\{ f^* > a \\}"} />, thus <Formula profile="math454" tex={"f^*(x) >a"} /> and by definition,</p>
+
+<Formula profile="math454" display tex={"a \\leq f^*(x) = \\sup_{I \\in \\mathcal{I}(x)} \\left\\{ \\frac{1}{m(I)} \\int_I \\vert f(x) \\vert dx \\right\\}"} />
+
+<p>which implies <Formula profile="math454" tex={"\\exists I \\in \\mathcal{I}(x)"} />, such that <Formula profile="math454" tex={"\\displaystyle{\\frac{1}{m(I)} \\int_I \\vert f(x) \\vert dx > a}"} />, and since <Formula profile="math454" tex={"I"} /> is open, so <Formula profile="math454" tex={"\\exists \\delta >0"} />, such that <Formula profile="math454" tex={"(x - \\delta, x+\\delta) \\subset I"} />, i.r <Formula profile="math454" tex={"\\forall y \\in (x - \\delta, x+ \\delta), y \\in I"} />, <Formula profile="math454" tex={"I \\in \\mathcal{I}(y)"} />, which means</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}f^*(y) &= \\sup_{J \\in \\mathcal{I}(y)} \\left\\{ \\frac{1}{m(J)} \\int_J \\vert f(y) \\vert dy \\right\\}\\\\\n&\\geq \\frac{1}{m(I)} \\int_I \\vert f(x) \\vert dx > a\\end{aligned}"} />
+
+<p>which means that <Formula profile="math454" tex={"y \\in \\{ f^* > a \\}"} />, thus</p>
+
+<Formula profile="math454" display tex={"(x - \\delta, x+ \\delta) \\subset \\{ f^* > a \\}"} />
+
+<p>This implies that <Formula profile="math454" tex={"\\{ f^* > a\\}"} /> is open, thus measurable.</p>
+
+</details>
+
+<p>Recall that if <Formula profile="math454" tex={"f \\in \\mathcal{L}^1{([a,b])}"} />, then we define <Formula profile="math454" tex={"F(x) = \\displaystyle{\\int_{[a,x]} f(t) dt}"} />, since a singleton has measure <Formula profile="math454" tex={"0"} />, we shall write <Formula profile="math454" tex={"F(x)"} /> as</p>
+
+<Formula profile="math454" display tex={"F(x) = \\int_a^x f(t) dt, \\forall x \\in [a,b]"} />
+
+<p>If we are interested in <Formula profile="math454" tex={"F'(x)"} />, which we will define later as the derivative of <Formula profile="math454" tex={"F(x)"} />, is of the form</p>
+
+<Formula profile="math454" display tex={"\\lim_{h \\to 0} \\frac{F(x+h) - F(x)}{h}"} />
+
+<p>also</p>
+
+<Formula profile="math454" display tex={"F'(x) = \\lim_{h \\to 0} \\frac{1}{h} \\int_{x}^{x+h} f(t) dt = \\lim_{h \\to 0} \\frac{1}{m((x,x+h))} \\int_{[x,x+h]} f(t) dt"} />
+
+<Statement kind="theorem" id="theorem-4.1">
+<span slot="title">Theorem 4.1</span>
+
+<p>(Vitali's Covering Lemma)<br/></p>
+
+<p>Assume that <Formula profile="math454" tex={"\\mathcal{I} := \\{I_1, I_2,\\cdots, I_N \\}"} /> is a finite sequence of open intervals, then there exists a sub-collection of intervals</p>
+
+<Formula profile="math454" display tex={"J := \\{ I_{k_1}, I_{k_2}, \\cdots, I_{k_M} \\} \\subset \\mathcal{I}"} />
+
+<p>such that <Formula profile="math454" tex={"I_{k_i} \\bigcap I_{k_j} = \\varnothing"} /> for <Formula profile="math454" tex={"i \\neq j"} /> and</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcup_{n=1}^N I_n \\right) \\leq 3\\sum_{j=1}^M m(I_{k_j})"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, assume that <Formula profile="math454" tex={"m(I_n) < +\\infty"} /> for every <Formula profile="math454" tex={"I_n \\in \\mathcal{I}"} />, we begin with the biggest interval in <Formula profile="math454" tex={"\\mathcal{I}"} />, denote that interval by <Formula profile="math454" tex={"I_{k_1}"} />, and set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{I}_{k_1} := \\{ I \\in \\mathcal{I}, \\text{such that $I \\bigcap I_{k_1} \\neq \\varnothing$} \\}"} />
+
+<p>We claim that <Formula profile="math454" tex={"\\forall I \\in \\mathcal{I}_{k_1}"} />, <Formula profile="math454" tex={"I \\cap I_{k_1} \\neq \\varnothing"} /> and <Formula profile="math454" tex={"m(I) \\leq m(I_{k_1})"} /> and <Formula profile="math454" tex={"I \\subset 3I_{k_1}"} />, and this implies that</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{I \\in \\mathcal{I}_{k_1}} I \\subset 3I_{k_1}"} />
+
+<p>Now consider <Formula profile="math454" tex={"\\mathcal{I} \\backslash \\mathcal{I}_{k_1}"} /> and we denote the biggest interval among those to be <Formula profile="math454" tex={"I_{k_2}"} />, and set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{I}_{k_2} := \\{ I \\in \\mathcal{I} \\backslash \\mathcal{I}_{k_1}, \\text{such that $I \\bigcap I_{k_2} \\neq \\varnothing$} \\}"} />
+
+<p>and likewise we have</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{I \\in \\mathcal{I}_{k_2}} I \\subset 3I_{k_2}"} />
+
+<p>So by repeating this process until all intervals have used, and by choice we know <Formula profile="math454" tex={"I_{k_i} \\bigcap I_{k_j} = \\varnothing"} /> if <Formula profile="math454" tex={"k_i \\neq k_j"} />, and <Formula profile="math454" tex={"\\mathcal{I}_{k_1}, \\mathcal{I}_{k_2}, \\cdots, \\mathcal{I}_{k_M}"} /> forms a partition of <Formula profile="math454" tex={"\\mathcal{I}"} />, then</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcup_{n=1}^N I_n \\right) = \\sum_{j=1}^M m\\left( \\bigcup_{I \\in \\mathcal{I}_{k_j}} I \\right)\\leq 3 \\sum_{j=1}^M (I_{k_j})."} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.2">
+<span slot="title">Proposition 4.2</span>
+
+<p>Suppose <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} /> and <Formula profile="math454" tex={"f^*"} /> be the HL maximal function of <Formula profile="math454" tex={"f"} />, then <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, we have</p>
+
+<Formula profile="math454" display tex={"m(\\{ x \\in \\mathbb{R} : f^*(x) > \\epsilon \\}) \\leq \\frac{3}{\\epsilon} \\Vert f \\Vert_1 := \\frac{3}{\\epsilon} \\int_{\\mathbb{R}} \\vert f \\vert"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Fix <Formula profile="math454" tex={"\\epsilon >0"} />, write <Formula profile="math454" tex={"B := \\{ x \\in \\mathbb{R} : f^*(x) > \\epsilon \\}"} />, recall that</p>
+
+<Formula profile="math454" display tex={"m(B) := \\sup\\{ m(K) : K \\subset B, \\text{$K$ is compact} \\}"} />
+
+<p>Thus it suffices to show that <Formula profile="math454" tex={"m(K) \\leq \\frac{3}{\\epsilon} \\Vert f \\Vert_1"} /> for every compact set <Formula profile="math454" tex={"K \\subset B"} />. For every <Formula profile="math454" tex={"x \\in L \\subset B"} />, we know that <Formula profile="math454" tex={"f^*(x) > \\epsilon"} />, thus there exists open interval <Formula profile="math454" tex={"I_x"} /> such that <Formula profile="math454" tex={"x \\in I_x"} /> and also <Formula profile="math454" tex={"\\displaystyle{\\frac{1}{m(I_x)} \\int_{I_x} \\vert f \\vert > \\epsilon}"} />, then <Formula profile="math454" tex={"K \\subset \\bigcup_{x \\in K}I_x"} />, and there exists <Formula profile="math454" tex={"\\mathcal{I} := \\{ I_1,I_2,\\cdots,I_N \\}"} /> such that <Formula profile="math454" tex={"K \\subset \\bigcup_{i=1}^N I_i"} />, and by the Canteli covering lemma, we now have</p>
+
+<Formula profile="math454" display tex={"m(K) \\leq m \\left( \\bigcup_{i=1}^N I_i \\right) \\leq 3 \\sum_{j=1}^M m(I_{k_j})"} />
+
+<p>for some disjoint sets <Formula profile="math454" tex={"I_{k_1}, I_{k_2}, \\cdots, I_{k_M}"} />. Meanwhile we have <Formula profile="math454" tex={"\\forall 1 \\leq j \\leq M"} />, <Formula profile="math454" tex={"\\displaystyle{m(I_{k_j}) \\leq \\frac{1}{\\epsilon} \\int_{I_{k_j}} \\vert f \\vert}"} /> and thus</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m(K) \\leq 3\\sum_{j=1}^M m(I_{k_j}) &\\leq \\frac{3}{\\epsilon}\\sum_{j=1}^M \\int_{I_{k_j}} \\vert f \\vert \\\\\n&=\\frac{3}{\\epsilon}\\int_{\\bigcup_{j=1}^M I_{k_J}} \\vert f \\vert \\\\\n&\\leq \\frac{3}{\\epsilon} \\Vert f \\Vert_1\\end{aligned}"} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.1">
+<span slot="title">Corollary 4.1</span>
+
+<p>Given <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then <Formula profile="math454" tex={"f^*"} /> is finite valued a.e.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall N>0"} />, <Formula profile="math454" tex={"m(\\{ f^* > N \\}) \\leq \\frac{3}{N}\\Vert f \\Vert_1 \\to 0"} />, as <Formula profile="math454" tex={"N \\to +\\infty"} />, and <Formula profile="math454" tex={"m(\\{ f^* =+\\infty)\\}"} /> is a null set.</p>
+
+</details>
+
+<aside>
+
+<p>Remark</p>
+
+<p><Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} /> <strong>DO NOT</strong> imply <Formula profile="math454" tex={"f^* \\in \\mathcal{L}^1(\\mathbb{R})"} /> in general. To see this, suppose <Formula profile="math454" tex={"f = \\mathbf{1}_{[-1,1]} \\in \\mathcal{L}^1(\\mathbb{R})"} /> and</p>
+
+<Formula profile="math454" display tex={"f^* := \\sup_{I \\in \\mathcal{I}(x)} \\frac{1}{m(I)} \\int_I \\vert f \\vert"} />
+
+<p>in general,</p>
+
+<Formula profile="math454" display tex={"\\frac{1}{b-a} \\int_a^b f(t) dt = \\begin{cases} 0, \\text{if $(a,b) \\cap [-1,1] = \\varnothing$} \\\\ \\\\ \\frac{\\min\\{ b,1 \\} - \\max\\{ a,-1\\}}{b-a} , \\text{otherwise} \\end{cases}"} />
+
+<p>From here, we can derive that</p>
+
+<Formula profile="math454" display tex={"f^*(x) = \\begin{cases} 1 , \\text{if $x \\in (-1,1)$} \\\\ \\\\ \\frac{2}{\\vert x \\vert +1}, \\text{otherwise} \\end{cases}"} />
+
+<p>and <Formula profile="math454" tex={"f^*(x) \\notin \\mathcal{L}^1(\\mathbb{R})"} />.<br/></p>
+
+</aside>
+</Chapter>

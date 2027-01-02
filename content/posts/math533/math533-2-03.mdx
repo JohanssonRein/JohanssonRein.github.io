@@ -1,0 +1,227 @@
+---
+title: "2.3 Properties of OLS and Gauss-Markov Theorem"
+description: "MATH 533 · The Ordinary Least Squares Estimator"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+slug: math533-2-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c2" title="The Ordinary Least Squares Estimator" slug="math533" index="3" total="3" previous={{"title": "2.2 Hat Matrix and Annihilator Matrix", "href": "/posts/math533-2-02/"}} next={{"title": "3.1 Basic Theory of Testing", "href": "/posts/math533-3-01/"}}>
+<p>We will investigate several properties of the OLS estimator given by</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta}_n := \\Big(\\vec X^\\top \\vec X \\Big)^{-1} \\vec X^\\top \\vec y"} />
+
+<Statement kind="theorem" id="theorem-2.2">
+<span slot="title">Theorem 2.2</span>
+
+<p>The OLS estimator is (conditional) unbiased given <Formula profile="math533" tex={"\\vec X"} />, that is,</p>
+
+<Formula profile="math533" display tex={"\\E\\Big[\\hat{\\vec\\beta}_n \\Big|\\vec X\\Big] = \\vec\\beta."} />
+
+<p>Also the covariance of the OLS estimator is given by</p>
+
+<Formula profile="math533" display tex={"\\Var\\Big( \\hat{\\vec\\beta}_n \\Big| \\vec X \\Big) = \\sigma^2 \\Big(\\vec X^\\top \\vec X \\Big)^{-1}"} />
+
+<p>where <Formula profile="math533" tex={"\\sigma^2 := \\Var(\\vec\\epsilon) = \\Var(\\vec y | \\vec X)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E\\Big[\\hat{\\vec\\beta}_n \\Big|\\vec X\\Big] &=\\E\\Big[ \\Big(\\vec X^\\top \\vec X \\Big)^{-1} \\vec X^\\top \\vec y \\Big| \\vec X ]\\tag{2.39}\\\\\n&=\\Big(\\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top \\E\\Big[\\vec y \\Big| \\vec X \\Big]\\tag{2.40}\\\\\n&=\\Big(\\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top\\E\\Big[\\vec X \\vec\\beta +\\vec e\\Big|\\vec X\\Big]\\tag{2.41}\\\\\n&=\\Big(\\vec X^\\top\\vec X\\Big)^{-1} \\vec X^\\top \\vec X \\E\\Big[\\vec\\beta \\Big| \\vec X \\Big]\\tag{2.42}\\\\\n&=\\vec\\beta.\\tag{2.43}\\end{align}"} />
+
+<p>where we used the fact that <Formula profile="math533" tex={"\\E[\\vec e | \\vec X] = \\vec 0"} />. For the variance term, note that we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\Var\\Big( \\hat{\\vec\\beta}_n \\Big| \\vec X\\Big) &= \\Var\\Big((\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\vec y \\Big| \\vec X \\Big)\\tag{2.44}\\\\\n&=\\Big((\\vec X^\\top\\vec X)^{-1} \\vec X^\\top\\Big)  \\cdot \\Var(\\vec y|\\vec X)\\cdot \\Big((\\vec X^\\top\\vec X)^{-1} \\vec X^\\top\\Big)^\\top\\tag{2.45}\\\\\n&=(\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\cdot \\sigma^2\\cdot \\vec X(\\vec X^\\top\\vec X)^{-1}\\tag{2.46}\\\\\n&=(\\vec X^\\top \\vec X)^{-1} \\sigma^2.\\tag{2.47}\\end{align}"} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>(i) For a response given by one data <Formula profile="math533" tex={"y_i \\in \\mathbb{R}"} />, we have <Formula profile="math533" tex={"y_i = \\vec x_i^\\top \\vec\\beta+e_i"} />, when put them into a vector, we then have</p>
+
+<Formula profile="math533" display tex={"\\vec y = \\vec X \\vec\\beta + \\vec e."} />
+
+<p>(ii) The conditional unbiased and variance will also imply the unconditional case:</p>
+
+<Formula profile="math533" display tex={"\\E\\Big[ \\hat{\\vec\\beta}_n \\Big] = \\E\\Big[ \\E\\Big[ \\hat{\\vec\\beta}_n \\Big| \\vec X \\Big]\\Big] = \\E[\\vec\\beta]"} />
+
+<Formula profile="math533" display tex={"\\Var(\\hat{\\vec\\beta}_n) = \\E[\\Var(\\hat{\\vec\\beta}_n|\\vec X)] + \\Var(\\E[\\hat{\\vec\\beta}_n | \\vec X]) = \\sigma^2 \\E\\Big[ \\Big(\\vec X^\\top \\vec X\\Big)^{-1} \\Big]."} />
+
+</aside>
+
+<Statement kind="definition" id="definition-2.4">
+<span slot="title">Definition 2.4</span>
+
+<p>An estimator <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} /> of <Formula profile="math533" tex={"\\vec\\beta"} /> is said to be linear (in <Formula profile="math533" tex={"y_i"} />) if there exists a weight matrix <Formula profile="math533" tex={"\\vec W \\in \\mathcal{M}_{p,n}"} /> such that <Formula profile="math533" tex={"\\hat{\\vec\\beta} = \\vec W \\vec y"} />.</p>
+
+</Statement>
+
+<p>Note that for the OLS estimator <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} />, it is also linear since we have</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} = \\Big(\\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top \\vec y := \\hat{\\vec W}\\vec y"} />
+
+<p>where <Formula profile="math533" tex={"\\hat{\\vec W} := (\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\in \\mathbb{R}^{p \\times n}"} />.</p>
+
+<Statement kind="theorem" id="theorem-2.3">
+<span slot="title">Theorem 2.3 | Gauss-Markov</span>
+
+<p>Assume a full rank homoscedastic linear model, the OLS estimator <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} /> is the <strong>Best Linear Unbiased Estimator (BLUE)</strong> estimator of <Formula profile="math533" tex={"\\vec\\beta"} />. Which is, for any linear unbiased estimator <Formula profile="math533" tex={"\\tilde{\\vec\\beta}_n"} />, we have</p>
+
+<Formula profile="math533" display tex={"\\Var\\Big( \\tilde{\\vec\\beta}_n \\Big| \\vec X\\Big) \\succeq \\Var\\Big( \\hat{\\vec\\beta}_n \\Big| \\vec X\\Big)."} />
+
+</Statement>
+
+<p><em>Note that <Formula profile="math533" tex={"\\succeq"} /> is the sense in terms of matrix, if <Formula profile="math533" tex={"\\vec A \\succeq \\vec 0"} /> then it means <Formula profile="math533" tex={"\\vec A"} /> is positive definite.</em></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math533" tex={"\\tilde{\\vec\\beta}"} /> be linear and unbiased, then <Formula profile="math533" tex={"\\exists \\tilde{\\vec W} \\in \\mathbb{R}^{p \\times n}"} /> such that <Formula profile="math533" tex={"\\tilde{\\vec \\beta} = \\tilde{\\vec W}\\vec y"} /> also <Formula profile="math533" tex={"\\E[\\tilde{\\vec\\beta}] = \\vec\\beta"} />. Then we can relate <Formula profile="math533" tex={"\\hat{\\vec\\beta},\\tilde{\\vec\\beta}"} /> by</p>
+
+<Formula profile="math533" display tex={"\\tilde{\\vec\\beta}= (\\tilde{\\vec W} - \\hat{\\vec W} + \\hat{\\vec W})\\vec y := (\\vec D+\\hat{\\vec W})\\vec y = \\vec D \\vec y + \\hat{\\vec\\beta}"} />
+
+<p>where <Formula profile="math533" tex={"\\vec D:= \\tilde{\\vec W} - \\hat{\\vec W}"} />. We further have</p>
+
+<Formula profile="math533" display tex={"\\tilde{\\vec \\beta} = \\vec D\\vec X \\vec\\beta+ \\hat{\\vec\\beta}"} />
+
+<p>and taking expectation on both sides will yield</p>
+
+<Formula profile="math533" display tex={"\\E[\\tilde{\\vec \\beta} |\\vec X] = \\E[\\vec D\\vec X\\vec\\beta|\\vec X]+ \\E[\\hat{\\vec\\beta} |\\vec X]"} />
+
+<p>using the fact that <Formula profile="math533" tex={"\\hat{\\vec\\beta},\\tilde{\\vec\\beta}"} /> are unbiased, with the property of conditional expectation, we have <Formula profile="math533" tex={"\\vec D\\vec X = \\vec 0"} />. Then we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\tilde{\\vec\\beta}-\\vec\\beta &= \\tilde{\\vec\\beta} - \\hat{\\vec\\beta} + \\hat{\\vec\\beta}-\\vec\\beta\\tag{2.48}\\\\\n&=(\\tilde{\\vec W}-\\hat{\\vec W})\\vec y + \\hat{\\vec\\beta} - \\vec\\beta\\tag{2.49}\\\\\n&=\\vec D(\\vec X \\vec\\beta+\\vec\\epsilon) + \\hat{\\vec W}\\vec y - \\vec\\beta\\tag{2.50}\\\\\n&=\\vec D\\vec \\epsilon + \\hat{\\vec W}\\vec\\epsilon + \\hat{\\vec W}\\vec X\\vec\\beta - \\vec \\beta\\tag{2.51}\\\\\n&=(\\vec D+\\hat{\\vec W})\\vec\\epsilon + (\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\vec X \\vec\\beta - \\vec\\beta\\tag{2.52}\\\\\n&=(\\vec D+\\hat{\\vec W})\\vec\\epsilon.\\tag{2.53}\\end{align}"} />
+
+<p>Now finally</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\Var(\\tilde{\\vec\\beta} - \\vec\\beta |\\vec X) &= \\Var((\\vec D+\\hat{\\vec W})\\vec\\epsilon | \\vec X)\\tag{2.54}\\\\\n&=(\\vec D+ \\hat{\\vec W}) \\cdot \\sigma^2 \\cdot (\\vec D+\\hat{\\vec W})^\\top\\tag{2.55}\\\\\n&=\\sigma^2(\\vec D\\vec D^\\top + \\vec D \\hat{\\vec W}^\\top + \\hat{\\vec W}\\vec D^\\top + \\hat{\\vec W} \\hat{\\vec W}^\\top )\\tag{2.56}\\\\\n&=\\sigma^2(\\vec D\\vec D^\\top + (\\vec X^\\top \\vec X)^{-1})\\tag{2.57}\\\\\n&=\\sigma^2\\cdot\\vec D\\vec D^\\top + \\Var(\\hat{\\vec\\beta}|\\vec X).\\tag{2.58}\\end{align}"} />
+
+<p>Since <Formula profile="math533" tex={"\\vec D\\vec D^\\top"} /> is positive definite, it follows that</p>
+
+<Formula profile="math533" display tex={"\\Var(\\tilde{\\vec\\beta} | \\vec X) \\succeq \\Var(\\hat{\\vec\\beta} | \\vec X)."} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.2">
+<span slot="title">Corollary 2.2 | Unconditional Gauss-Markov</span>
+
+<p>Let <Formula profile="math533" tex={"\\tilde{\\vec\\beta}"} /> be a linear unbiased estimator of <Formula profile="math533" tex={"\\vec\\beta"} />, then</p>
+
+<Formula profile="math533" display tex={"\\Var(\\tilde{\\vec \\beta}) \\succeq \\Var(\\hat{\\vec\\beta})"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that we have</p>
+
+<Formula profile="math533" display tex={"\\Var(\\vec X) = \\Var(\\E[\\vec X|\\vec Y)) + \\E[\\Var(\\vec X| \\vec Y)]"} />
+
+<p>so we will have</p>
+
+<Formula profile="math533" display tex={"\\Var(\\tilde{\\vec\\beta}) = \\Var(\\E[\\tilde{\\vec\\beta}|\\vec  X]) + \\E[\\Var(\\tilde{\\vec\\beta} | \\vec X)] = \\Var(\\vec\\beta) + \\Var(\\tilde{\\vec\\beta} | \\vec X) := \\Var(\\tilde{\\vec\\beta} | \\vec X),"} />
+
+<p>and similarly for <Formula profile="math533" tex={"\\Var(\\hat{\\vec\\beta})"} /> we have <Formula profile="math533" tex={"\\Var(\\hat{\\vec\\beta})=\\Var(\\hat{\\vec\\beta}|\\vec X)"} />, so the result follows.</p>
+
+</details>
+
+<p>Recall that <Formula profile="math533" tex={"e_i = \\epsilon_i = y_i - \\vec x_i^\\top\\vec\\beta"} /> and <Formula profile="math533" tex={"\\hat{e}_i = y_i - \\vec x_i^\\top \\hat{\\vec\\beta}"} />. We further study some properties of the sample residuals:</p>
+
+<Statement kind="proposition" id="proposition-2.11">
+<span slot="title">Proposition 2.11</span>
+
+<p>The sample residual is conditionally unbiased, that is, <Formula profile="math533" tex={"\\E[\\hat{e}_i | \\vec X] = \\E[\\epsilon_i | \\vec X]=0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We in fact let <Formula profile="math533" tex={"\\hat{\\vec e}_i = (\\hat{e}_1,\\cdots,\\hat{e}_n)^\\top"} /> then</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E[\\hat{\\vec e} | \\vec X] &= \\E[\\vec y - \\vec X\\hat{\\vec\\beta}|\\vec X]\\tag{2.59}\\\\\n&=\\E[\\vec y- \\vec X(\\vec X^\\top \\vec X)^{-1} \\vec X^\\top \\vec y|\\vec X]\\tag{2.60}\\\\\n&=\\E[(\\mathbb{I} - \\vec X(\\vec X^\\top \\vec X)^{-1} \\vec X^\\top)\\vec y | \\vec X]\\tag{2.61}\\\\\n&=\\E[\\vec M \\vec y | \\vec X]\\tag{2.62}\\\\\n&=\\vec 0.\\tag{2.63}\\end{align}"} />
+
+<p>So it follows that <Formula profile="math533" tex={"\\E[\\hat{e}_i | \\vec X]=0"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.12">
+<span slot="title">Proposition 2.12</span>
+
+<p>The conditional variance of the sample residuals are given by</p>
+
+<Formula profile="math533" display tex={"\\Var(\\hat{e}_i | \\vec X) = \\E[ \\hat{e}_i^2 | \\vec X] = \\sigma^2(1-h_{ii})"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The first equality is easy, since one have</p>
+
+<Formula profile="math533" display tex={"\\Var(\\hat{e}_i|\\vec X) = \\E[\\hat{e}_i^2|\\vec X] + \\Big(\\E[\\hat{e}_i | \\vec X] \\Big)^2 = \\E[\\hat{e}_i^2| \\vec X]."} />
+
+<p>For the other equality, note that</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\Var(\\hat{\\vec e}_n | \\vec X) &= \\Var(\\vec M \\vec e | \\vec X)\\tag{2.64}\\\\\n&=M \\Var(\\vec e| \\vec X) \\vec M^\\top\\tag{2.65}\\\\\n&=\\sigma^2 \\vec M^2\\tag{2.66}\\\\\n&=\\sigma^2(\\mathbb{I} - \\vec H).\\tag{2.67}\\end{align}"} />
+
+<p>Hence</p>
+
+<Formula profile="math533" display tex={"\\Var(\\hat{e}_i | \\vec X) = \\Big[ \\sigma^2\\Big( \\mathbb{I}_n - \\vec H \\Big) \\Big]_{ii} = \\sigma^2(1-h_{ii})."} />
+
+</details>
+
+<p>If we wish to estimate <Formula profile="math533" tex={"\\E[\\vec\\epsilon^2]"} />, then a natural estimator is defined by</p>
+
+<Formula profile="math533" display tex={"\\hat{\\sigma}^2_{naive} := \\frac{1}{n} \\sum_{i \\in [n]} \\hat{e}_i^2."} />
+
+<p>However this estimator is not ideal.</p>
+
+<Statement kind="theorem" id="theorem-2.4">
+<span slot="title">Theorem 2.4</span>
+
+<p>The estimator <Formula profile="math533" tex={"\\hat{\\sigma}^2_{naive}"} /> is negatively biased, that is,</p>
+
+<Formula profile="math533" display tex={"\\E\\Big[ \\hat{\\sigma}^2_{naive}\\Big] = \\frac{n-p}{n} \\sigma^2<\\sigma^2."} />
+
+<p>and the bias corrected estimator is defined by</p>
+
+<span id="eq-2.68"><Formula profile="math533" display tex={"\\hat{\\sigma}^2_{cor} := \\frac{1}{n-p} \\sum_{i \\in [n]} \\hat{e}^2_i. \\tag{2.68}"} /></span>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\frac{1}{n} \\sum_{i \\in [n]} \\hat{e}_i^2 = \\frac{1}{n} \\hat{\\vec e}^\\top \\hat{\\vec e}\n=\\frac{1}{n} \\vec\\epsilon^\\top \\vec M \\vec \\epsilon\n=\\frac{1}{n}\\text{tr}(\\vec\\epsilon^\\top \\vec M \\vec\\epsilon),\\tag{2.69}\\end{align}"} />
+
+<p>then we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\frac{1}{n} \\E[\\vec\\epsilon^\\top \\vec M \\vec\\epsilon | \\vec X] &= \\frac{1}{n} \\E\\Big[ \\text{tr}(\\vec\\epsilon \\vec\\epsilon^\\top \\vec M)\\Big| \\vec X\\Big]\\tag{2.70}\\\\\n&=\\frac{1}{n}\\text{tr}\\Big( \\E[\\vec\\epsilon\\vec\\epsilon^\\top ] \\vec M \\Big)\\tag{2.71}\\\\\n&=\\frac{1}{n}(\\sigma^2(n-p))\\tag{2.72}\\end{align}"} />
+
+<p>as desired.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.5">
+<span slot="title">Theorem 2.5</span>
+
+<p>Consider a Gaussian regression model, then the conditional likelihood of the model is</p>
+
+<Formula profile="math533" display tex={"L_n(\\vec\\beta,\\sigma) = \\frac{1}{(2\\pi \\sigma^2)^{n/2}} \\exp \\left( -\\sum_{i \\in [n]} \\frac{(y_i - \\vec x_i^\\top\\vec\\beta)^2}{2\\sigma^2}\\right)"} />
+
+</Statement>
+</Chapter>

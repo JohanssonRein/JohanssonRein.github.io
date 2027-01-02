@@ -1,0 +1,323 @@
+---
+title: "2.9 Convergence Theorems of Integral"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-09
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="9" total="12" previous={{"title": "2.8 Integral for General Measurable (Integrable) Functions", "href": "/posts/math454-2-08/"}} next={{"title": "2.10 Riemann & Lebesgue Integral", "href": "/posts/math454-2-10/"}}>
+<p>In this section, we will discuss under what condition is <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} \\lim f_n = \\lim \\int_{\\mathbb{R}} f_n}"} /> true. Also, in this part <Formula profile="math454" tex={"\\lim f_n = f"} /> pointwise can all be replaced with "almost everywhere".<br/></p>
+
+<Statement kind="theorem" id="theorem-2.12">
+<span slot="title">Theorem 2.12</span>
+
+<p>(Monotone Convergence Theorem (MON))</p>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace, f"} /> be non-negative and measurable functions, if <Formula profile="math454" tex={"f_n"} /> is increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n = f"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By monotoncity of non-negative functions, we know that <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\displaystyle{\\int_{\\mathbb{R}} f_n}"} /> exists and <br/><Formula profile="math454" tex={"\\displaystyle{\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n \\leq \\int_{\\mathbb{R}} f}"} /> for almost everywhere, now we will show the reverse inequality. Now for each <Formula profile="math454" tex={"n \\geq 1"} />, select <Formula profile="math454" tex={"\\lbrace \\phi_{n,k} : k \\geq 1 \\rbrace"} /> to be a sequence of simple functions such that <Formula profile="math454" tex={"\\phi_{n,k}"} /> is increasing and <Formula profile="math454" tex={"\\lim_{k \\to \\infty} \\phi_{n,k} = f_n"} />. Define <Formula profile="math454" tex={"g_k := \\max \\lbrace \\phi_{1,k} , \\phi_{2,k}, \\cdots, \\phi_{k,k} \\rbrace"} />, where we know <Formula profile="math454" tex={"g_n"} /> is simple and increasing, also <Formula profile="math454" tex={"g_k \\leq f"} />, thus <Formula profile="math454" tex={"\\lim_{n \\to \\infty} g_k \\leq f"} /> and thus for every fixed <Formula profile="math454" tex={"n \\geq 1"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\lim_{k \\to \\infty} g_k \\geq \\lim_{k \\to \\infty} \\phi_{n,k} = f_n,"} />
+
+<p>and thus</p>
+
+<Formula profile="math454" display tex={"\\lim_{k \\to \\infty} g_k \\geq \\lim_{k \\to \\infty} f_n = f"} />
+
+<p>and we have <Formula profile="math454" tex={"\\lim_{k \\to \\infty} g_k = f"} />, where <Formula profile="math454" tex={"\\displaystyle{\\lim_{k \\to \\infty} \\int_{\\mathbb{R}} g_k = \\int_{\\mathbb{R}} f}"} />, since <Formula profile="math454" tex={"\\phi_{1,k} , \\phi_{2,k}, \\cdots \\leq f_k"} />, it means that <Formula profile="math454" tex={"g_k \\leq f_k"} /> and thus <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} g_k \\leq \\int_{\\mathbb{R}} f_k}"} />, where</p>
+
+<Formula profile="math454" display tex={"\\lim_{k \\to \\infty} \\int_{\\mathbb{R}} g_k = \\int_{\\mathbb{R}} f \\leq \\lim_{k \\to \\infty} \\int_{\\mathbb{R}} f_k"} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.6">
+<span slot="title">Corollary 2.6</span>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace , f"} /> be measurable functions such that <Formula profile="math454" tex={"f_n"} /> is increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n = f"} /> and <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_1^- < +\\infty}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula profile="math454" tex={"f_n"} /> is increasing, in particular <Formula profile="math454" tex={"f \\geq f_1"} /> and <Formula profile="math454" tex={"f^- \\leq f_1^-"} />, and all of which are finite valued for almost everywhere, thus <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_n^- \\leq \\int_{\\mathbb{R}} f_1^- < +\\infty}"} />. For all <Formula profile="math454" tex={"n \\geq 1"} />, set <Formula profile="math454" tex={"\\widetilde{f_n} := f_n + f_1^-"} />, and <Formula profile="math454" tex={"\\widetilde{f_n} \\geq 0"} /> and is increasing, also <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\widetilde{f_n} = f + f_1^- := \\widetilde{f}"} />, now by <Formula profile="math454" tex={"MON"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\widetilde{f} = \\lim_{n \\to +\\infty} \\int_{\\mathbb{R}} \\widetilde{f_n},"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} (f + f_1^-) = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} (f_n + f_1^-)"} />
+
+<p>If we could apply linearity, then we are already done, but that's not the case. We will do the following instead:<br/></p>
+
+<p>Let <Formula profile="math454" tex={"\\widetilde{f_n} = f_n + f_1^- = f_n^+ + f_n^- + f_1^-"} />, where <Formula profile="math454" tex={"\\widetilde{f_n} + f_n^- = f_n^+ + f_1^-"} />, now by applying linearity, we get</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\widetilde{f_n} = \\int_{\\mathbb{R}} f_n^+ - \\int_{\\mathbb{R}} f_n^- + \\int_{\\mathbb{R}} f_1^-,"} />
+
+<p>similarly,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\widetilde{f} = \\int_{\\mathbb{R}} + \\int_{\\mathbb{R}} f_1^-"} />
+
+</details>
+
+<p>Here is a remark: The condition <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_1^- < +\\infty}"} /> is necessary. We may consider <Formula profile="math454" tex={"f_n(x) = \\begin{cases} -1 , x \\geq n \\\\ 0, x<n \\end{cases}"} />, where <Formula profile="math454" tex={"f_n"} /> is increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n = 0"} />, however <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_n = -\\infty}"} />, where <Formula profile="math454" tex={"MON"} /> fails.</p>
+
+<Statement kind="theorem" id="theorem-2.13">
+<span slot="title">Theorem 2.13</span>
+
+<p>(Reverse MON)</p>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n\\geq 1 \\rbrace, f"} /> be measurable functions, <Formula profile="math454" tex={"f_n"} /> is decreasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n = f"} />, if <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_1^+ < +\\infty}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>This proof is left as an exercise.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.14">
+<span slot="title">Theorem 2.14</span>
+
+<p>(Fatou's)</p>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> be a sequence of non-negative and measurable functions, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\liminf_{n} (f_n)\\leq \\liminf_n \\left( \\int_{\\mathbb{R}} f_n \\right)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall m \\geq 1"} />, let <Formula profile="math454" tex={"g_m := \\inf_{n \\geq m} f_n"} />, where <Formula profile="math454" tex={"g_m \\geq 0"} /> and is increasing. Also <Formula profile="math454" tex={"\\lim_{m \\to \\infty} g_m = \\liminf_n (f_n)"} />, by <Formula profile="math454" tex={"MON"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\liminf_n (f_n) = \\lim_{m \\to \\infty} \\int_{\\mathbb{R}} g_m"} />
+
+<p><Formula profile="math454" tex={"\\forall n \\geq m"} />, <Formula profile="math454" tex={"g_m \\leq f_n"} />, thus by monotoncity of non-negative functions,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} g_m \\leq \\int_{\\mathbb{R}} f_n, \\forall n \\geq m,"} />
+
+<p>which implies</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} g_m \\leq \\inf_{n \\geq m} \\int_{\\mathbb{R}} f_n,"} />
+
+<p>i.e</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\liminf_n (f_n) \\leq \\liminf_n \\left( \\int_{\\mathbb{R}} f_n \\right)"} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.7">
+<span slot="title">Corollary 2.7</span>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> be a sequence of measurable functions, if there exists a measurable function <Formula profile="math454" tex={"g"} />, such that <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} g^- < +\\infty}"} />, <Formula profile="math454" tex={"\\forall n \\geq 1 : f_n \\geq g"} />. Then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\liminf_n (f_n) \\leq \\liminf_n \\left( \\int_{\\mathbb{R}} f_n \\right)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula profile="math454" tex={"f \\geq g"} /> for all <Formula profile="math454" tex={"n \\geq 1"} />, we then have <Formula profile="math454" tex={"f_n^- \\leq g^-, f_n^- < +\\infty, \\displaystyle{\\int_{\\mathbb{R}} f_n^- < +\\infty}"} />. Set <Formula profile="math454" tex={"\\widetilde{f_n} := f_n + g^-"} />, then <Formula profile="math454" tex={"\\widetilde{f_n} \\geq 0"} />. By <Formula profile="math454" tex={"Fatou's"} /> theorem,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\liminf_n (\\widetilde{f_n}) \\leq \\liminf_n \\left( \\int_{\\mathbb{R}} \\widetilde{f_n} \\right),"} />
+
+<p>then check linearity of</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\liminf_n (f_n + g^-) \\leq \\liminf_n \\left( \\int_{\\mathbb{R}} (f_n + g^-)\\right)"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.15">
+<span slot="title">Theorem 2.15</span>
+
+<p>(Reverse Fatou)</p>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> be measurable, if there exists a measurable function <Formula profile="math454" tex={"g"} /> such that <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} g^+ < +\\infty}"} />, and <Formula profile="math454" tex={"\\forall n \\geq 1 :f_n \\leq g"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\limsup_n (f_n) \\geq \\limsup_n \\left( \\int_{\\mathbb{R}} f_n \\right)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>This proof is left as an exercise.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.16">
+<span slot="title">Theorem 2.16</span>
+
+<p>(Dominated Convergence Theorem)</p>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace, f"} /> be measurable functions, if there exists <Formula profile="math454" tex={"g \\in \\mathcal{L}^1(\\mathbb{R})"} /> such that <Formula profile="math454" tex={"\\forall n \\geq 1 : \\vert f_n \\vert \\leq \\vert g \\vert"} /> and <Formula profile="math454" tex={"f_n \\longrightarrow f"} /> for almost everywhere, then <Formula profile="math454" tex={"f_n \\longrightarrow f"} /> in <Formula profile="math454" tex={"\\mathcal{L}^1(\\mathbb{R})"} />, i.e <Formula profile="math454" tex={"\\displaystyle{\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\vert f_n - f \\vert = 0}"} />, in particular</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula profile="math454" tex={"\\vert f_n \\vert \\leq \\vert g \\vert"} /> and <Formula profile="math454" tex={"f = \\lim_{n \\to \\infty} f_n"} />, then <Formula profile="math454" tex={"\\vert f \\vert \\leq \\vert g \\vert"} /> for almost everywhere, meaning <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} \\vert f_n \\vert \\leq \\int_{\\mathbb{R}} \\vert g \\vert}"} /> for almost everywhere and <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} \\vert f \\vert \\leq \\int_{\\mathbb{R}} \\vert g \\vert}"} /> for almost everywhere, and thus <Formula profile="math454" tex={"f_n , f \\in \\mathcal{L}^1(\\mathbb{R})"} />. Notice that <Formula profile="math454" tex={"\\vert f_n - f \\vert \\leq 2 \\vert g \\vert"} />, thus by applying reverse <Formula profile="math454" tex={"Fatou"} /> to <Formula profile="math454" tex={"\\lbrace \\vert f_n - f \\vert \\rbrace"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\limsup_n ( \\vert f_n - f ) \\vert \\geq \\limsup_n \\left(\\int_{\\mathbb{R}} \\vert f_n - f \\vert \\right)"} />
+
+<p>Which means <Formula profile="math454" tex={"\\displaystyle{\\limsup_n \\int_{\\mathbb{R}} \\vert f_n - f \\vert = 0}"} />, and</p>
+
+<Formula profile="math454" display tex={"\\left| \\int_{\\mathbb{R}} f_n - \\int_{\\mathbb{R}} f\\right| = \\left| \\int_{\\mathbb{R}} (f_n - f) \\right| =\\int_{\\mathbb{R}} \\left| f_n - f \\right| \\longrightarrow_{n \\to \\infty} 0,"} />
+
+<p>meaning that <Formula profile="math454" tex={"\\displaystyle{\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} f_n = \\int_{\\mathbb{R}} f}"} />.</p>
+
+</details>
+
+<p>Here is a remark: In order to apply <Formula profile="math454" tex={"DOM"} />, we must find <Formula profile="math454" tex={"g \\in \\mathcal{L}^1(\\mathbb{R})"} /> such that <Formula profile="math454" tex={"\\vert g \\vert \\geq \\vert f_n \\vert"} /> for all <Formula profile="math454" tex={"n \\geq 1"} />, take <Formula profile="math454" tex={"f_n  = \\mathbf{1}_{[n,2n]}"} />, then <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n = 0"} />, but <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_n = n}"} />, and <Formula profile="math454" tex={"DOM"} /> does not apply.</p>
+
+<Statement kind="proposition" id="proposition-2.28">
+<span slot="title">Proposition 2.28</span>
+
+<p>Let <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, and <Formula profile="math454" tex={"\\lbrace h_n : n\\geq 1 \\rbrace"} /> is a sequence of measurable functions that are uniformly bounded, i.e <Formula profile="math454" tex={"\\exists M > 0"} />, such that <Formula profile="math454" tex={"\\forall n \\geq 1 : \\vert h_n \\vert \\leq M"} /> for almost everywhere. If <Formula profile="math454" tex={"h_n \\longrightarrow h"} /> for almost everywhere for some measurable functions <Formula profile="math454" tex={"h"} />, then</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} (f \\cdot h_n ) = \\int_{\\mathbb{R}} (f \\cdot h)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall n \\geq 1"} />, <Formula profile="math454" tex={"\\vert f h_n \\vert \\leq M\\vert f \\vert \\in \\mathcal{L}^1(\\mathbb{R})"} />, the conclusion follows from <Formula profile="math454" tex={"DOM"} />.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.8">
+<span slot="title">Corollary 2.8</span>
+
+<p>If <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, <Formula profile="math454" tex={"\\exists"} /> compact set <Formula profile="math454" tex={"K \\subset \\mathbb{R}"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\int_{K^C} \\vert f \\vert < \\epsilon"} />
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-2.9">
+<span slot="title">Corollary 2.9</span>
+
+<p>If <Formula profile="math454" tex={"f \\in \\mathcal{L}^1(\\mathbb{R})"} />, then <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, <Formula profile="math454" tex={"\\exists N \\geq 1"} />, such that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\vert f \\vert > N} \\vert f \\vert < \\epsilon"} />
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-2.10">
+<span slot="title">Corollary 2.10</span>
+
+<p>If <Formula profile="math454" tex={"\\{ A_n \\} \\subset \\mathcal{M}"} />, such that <Formula profile="math454" tex={"\\{ A_n \\}"} /> is increasing, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\bigcup_{n=1}^{\\infty} A_n} f = \\lim_{n \\to \\infty} \\int_{A_n} f"} />
+
+<p>Similarly, if <Formula profile="math454" tex={"\\{ A_n \\}"} /> is decreasing, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\bigcap_{n=1}^{\\infty} A_n} f = \\lim_{n \\to \\infty} \\int_{A_n} f"} />
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-2.11">
+<span slot="title">Corollary 2.11</span>
+
+<p>If <Formula profile="math454" tex={"\\{ B_n \\} \\subset \\mathbb{M}"} /> and are pairwise disjoint, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\bigcup_{n=1}^{\\infty} B_n} f = \\sum_{n=1}^{\\infty} \\int_{B_n}^n f"} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.29">
+<span slot="title">Proposition 2.29</span>
+
+<p>Assume <Formula profile="math454" tex={"f"} /> is a non-negative, measurable and finite valued function a.e, <Formula profile="math454" tex={"\\forall k \\in \\mathbb{Z}"} />, set <Formula profile="math454" tex={"A_k := \\{ x \\in \\mathbb{R} : 2^k \\leq f(x) < 2^{k+1} \\}"} /> where <Formula profile="math454" tex={"A_k \\in \\mathcal{M}"} />, then <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f < +\\infty}"} /> if and only if <Formula profile="math454" tex={"\\sum_{k \\in \\mathbb{Z}} 2^k m(A_k) < +\\infty"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula profile="math454" tex={"\\Longrightarrow"} />) : Assume that <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f}"} /> converge, note that <Formula profile="math454" tex={"A_k"} />'s are disjoint, and <Formula profile="math454" tex={"\\bigcup_{k \\in \\mathbb{Z}} A_k = \\{ 0 < f < +\\infty \\}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\int_{\\{ 0 < f < +\\infty \\}} f = \\sum_{k \\in \\mathbb{Z}} \\int_{A_k} f"} />
+
+<p>For each <Formula profile="math454" tex={"k"} />, <Formula profile="math454" tex={"\\forall x \\in A_k"} />, <Formula profile="math454" tex={"2^k  \\leq f(x) < 2^{k+1}"} />, and</p>
+
+<Formula profile="math454" display tex={"2^k m(A_k) \\leq \\int_{A_k} f < 2^{k+1} m(A_k),"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"\\sum_{k \\in \\mathbb{Z}} 2^k m(A_k) \\leq \\sum_{k \\in \\mathbb{Z}} \\int_{A_k} f(x)dx < +\\infty."} />
+
+<p>(<Formula profile="math454" tex={"\\Longleftarrow"} />) : Assume that <Formula profile="math454" tex={"\\sum_{k \\in \\mathbb{Z} } 2^{k+1} m(A_k) < +\\infty"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\int_{\\{ 0 < f < +\\infty \\}} f = \\sum_{k \\in \\mathbb{Z}} \\int_{A_k} f < \\sum_{k \\in \\mathbb{Z}} 2^{k+1} m(A_k) = 2 \\sum_{k \\in \\mathbb{Z}} 2^k m(A_k) < +\\infty"} />
+
+</details>
+
+<p>This proposition is really useful in dealing some integrals, we shall illustrate this by some examples: <br/></p>
+
+<p><strong>Example 1.</strong> Consider the function defined by <Formula profile="math454" tex={"f(x) = \\vert x \\vert^{-\\alpha} \\cdot \\mathbf{1}_{[-1,1]}(x)"} />, <Formula profile="math454" tex={"\\alpha >0"} />, where <Formula profile="math454" tex={"f"} /> is finite valued. What can we say about the convergence of <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f}"} /> under Lebesgue integral?<br/></p>
+
+<p><strong>Solution:</strong> For any <Formula profile="math454" tex={"k \\in \\mathbb{Z}"} />, we define <Formula profile="math454" tex={"A_k := \\{ 2^k \\leq f < 2^{k+1} \\} = \\{ 2^k < \\vert x \\vert^{-\\alpha} < 2^{k+1} \\}"} /> given that <Formula profile="math454" tex={"\\vert f \\vert \\geq 1, x \\in [-1,1]"} />. By solving this we get</p>
+
+<Formula profile="math454" display tex={"A_k := [ -2^{-k/\\alpha} , -2^{-(k+1)/ \\alpha} )\\cup (-2^{-(k+1)/ \\alpha} , 2^{-k/ \\alpha} ], k \\geq 0,"} />
+
+<p>and <Formula profile="math454" tex={"A_k  \\varnothing"} /> if <Formula profile="math454" tex={"k<0"} />, this implies that</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\sum_{k \\in \\mathbb{Z}} 2^k m(A_k) &= \\sum_{k=0}^{\\infty} 2^k \\cdot 2(1 - 2^{-1/ \\alpha}) 2^{-k / \\alpha} \\\\\n& = 2 (1 - 2^{-1/\\alpha} )\\sum_{k=0}^{\\infty} 2^{k(1-(1/\\alpha)}\\end{aligned}"} />
+
+<p>converge if and only if <Formula profile="math454" tex={"0 < \\alpha < 1"} />, and <Formula profile="math454" tex={"\\displaystyle{\\int_{[-1,1]} \\vert x \\vert^{-\\alpha} dx}"} /> converges if and only if <Formula profile="math454" tex={"0<\\alpha<1"} />.<br/></p>
+
+<p><strong>Example 2.</strong> Consider the series of functions given by <Formula profile="math454" tex={"\\displaystyle{f_n(x) = \\left(1 + \\frac{x}{n} \\right)^{-n} \\cdot \\sin\\left( \\frac{x}{n} \\right)}"} />, what do we know about the convergence of <Formula profile="math454" tex={"\\displaystyle{\\lim_{n \\to \\infty} \\int_{(0,+\\infty)} f_n(x) dx}"} /> under Lebesgue integral?<br/></p>
+
+<p><strong>Solution:</strong> We observe that</p>
+
+<Formula profile="math454" display tex={"f(x) \\leq \\left( 1 + \\frac{x}{n} \\right)^{-n} \\leq \\left( 1 + \\frac{x}{2} \\right)^{-2}, \\forall x >0, n \\geq 2."} />
+
+<p>Let <Formula profile="math454" tex={"g(x) = \\displaystyle{\\left( 1 + \\frac{x}{2} \\right)^{-2}}"} />, we claim that <Formula profile="math454" tex={"g(x) \\in \\mathcal{L}^1((0,+\\infty))"} />, then by <Formula profile="math454" tex={"DOM"} />, we get</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{(0,+\\infty)} f_n = \\int_{(0,+\\infty)} \\lim_{n \\to \\infty} f_n = 0,"} />
+
+<p>thus it converges.<br/></p>
+
+<p><strong>Example 3.</strong> Consider the series of functions given by <Formula profile="math454" tex={"f_n(x) = x^{-c} \\cdot (\\cosh x)^{-1/n}"} />, <Formula profile="math454" tex={"c>0"} />, what do we know about the convergence of <Formula profile="math454" tex={"\\displaystyle{\\lim_{n \\to \\infty} \\int_{(1,+\\infty)} f_n(x)}"} />?<br/></p>
+
+<p><strong>Solution:</strong> We know that <Formula profile="math454" tex={"\\forall x \\geq 1"} />, <Formula profile="math454" tex={"\\cosh x \\geq 1"} />, and the sequence <Formula profile="math454" tex={"(\\cosh x)^{-1/n}"} /> is increasing, with <Formula profile="math454" tex={"\\lim_{n \\to \\infty} (\\cosh x)^{-1/n} = 1"} />, thus <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n(x) = x^{-c}, \\forall x \\geq 1"} />. Let <Formula profile="math454" tex={"g(x) = x^{-c}"} />, consider two cases:<br/></p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> When <Formula profile="math454" tex={"c > 1"} />, we know that <Formula profile="math454" tex={"g(x) \\in \\mathcal{L}^1((1,+\\infty))"} />, by <Formula profile="math454" tex={"DOM"} /> we have</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{(1,+\\infty)} f_n(x) dx = \\int_{(1,+\\infty)} \\lim_{n \\to \\infty} f_n(x)dx = \\int_{(1,+\\infty)} x^{-c} dx < +\\infty"} />
+
+<p>and it converges.<br/></p>
+
+<p><Formula profile="math454" tex={"\\bullet"} /> when <Formula profile="math454" tex={"0<c\\leq 1"} />, by <Formula profile="math454" tex={"Fatou's"} /> lemma, we have</p>
+
+<Formula profile="math454" display tex={"\\liminf_n \\int_{(1,+\\infty)} f_n \\geq \\int_{(1,+\\infty)} \\liminf_n f_n = \\int_{(1,+\\infty)} x^{-c} dx = +\\infty"} />
+
+<p>and it diverges.<br/></p>
+
+<p>We may see that the conditions for certain integral to converge are the same for both Riemann integral and Lebesgue integral. What are the main differences and similarities between the two?</p>
+</Chapter>

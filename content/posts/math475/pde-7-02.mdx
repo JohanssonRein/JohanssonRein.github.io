@@ -1,0 +1,320 @@
+---
+title: "7.2 Orthogonality and General Fourier Series"
+description: "MATH 475 · Fourier Series"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-7-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#fourier" title="Fourier Series" slug="pde" index="2" total="4" previous={{"title": "7.1 The Coefficients for Sine and Cosine Series", "href": "/posts/pde-7-01/"}} next={{"title": "7.3 Fourier Series Corresponding to Different Boundary Conditions", "href": "/posts/pde-7-03/"}}>
+<Statement kind="definition" id="definition-7.5">
+<span slot="title">Definition 7.5</span>
+
+<p>Let <Formula profile="pde" tex={"f,g \\in C([a,b])"} /> be two real-valued functions, their inner product is defined as</p>
+
+<Formula profile="pde" display tex={"\\la f,g \\ra \\equiv \\int_a^b f(x) g(x) dx"} />
+
+<p>and we say <Formula profile="pde" tex={"f(x),g(x)"} /> are orthogonal if <Formula profile="pde" tex={"\\la f,g \\ra = 0"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-7.6">
+<span slot="title">Definition 7.6</span>
+
+<p>With the inner product defined in the previous definition, we define the <Formula profile="pde" tex={"L^2"} /> norm of a function <Formula profile="pde" tex={"f(x)"} /> as</p>
+
+<Formula profile="pde" display tex={"||f(x)||^2 := \\la f(x), f(x) \\ra = \\int_a^b f^2(x) dx."} />
+
+</Statement>
+
+<p>We wish to study the linear operator</p>
+
+<Formula profile="pde" display tex={"A = -\\frac{d^2}{dx^2}"} />
+
+<p>with some boundary conditions. Some common boundary conditions are as follows:</p>
+
+<ul>
+
+<li>
+
+<p><strong>Dirichlet Boundary Condition:</strong> A function <Formula profile="pde" tex={"X(x)"} /> on <Formula profile="pde" tex={"[a,b]"} /> such that <Formula profile="pde" tex={"X(a)=X(b)=0"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Neumann Boundary Condition:</strong> A function <Formula profile="pde" tex={"X(x)"} /> on <Formula profile="pde" tex={"[a,b]"} /> such that <Formula profile="pde" tex={"X'(a)=X'(b)=0"} />;</p>
+
+</li>
+
+<li>
+
+<p><strong>Periodic Boundary Condition:</strong> A function <Formula profile="pde" tex={"X(x)"} /> on <Formula profile="pde" tex={"[a,b]"} /> such that <Formula profile="pde" tex={"X(a)=X(b); X'(a)=X'(b)"} />.</p>
+
+</li>
+</ul>
+
+<p>To generalize the idea of eigenvalues and eigenvectors, we wish to find a constant <Formula profile="pde" tex={"\\lambda \\in \\mathbb{R}"} /> and a non-zero function <Formula profile="pde" tex={"X"} /> satisfying the boundary conditions and such that</p>
+
+<Formula profile="pde" display tex={"AX=\\lambda X."} />
+
+<p>We say such a function <Formula profile="pde" tex={"X"} /> is an <em>eigenfunction</em> and <Formula profile="pde" tex={"\\lambda"} /> is the associated <em>eigenvalue</em>. Also, <strong>the eigenfunctions corresponding to different eigenvalues are orthogonal.</strong> To see this, let <Formula profile="pde" tex={"X_1,X_2"} /> be two different eigenfunctions satisfying the same boundary condition, then</p>
+
+<Formula profile="pde" display tex={"-X_1'' = \\lambda_1 X_1 \\quad -X_2'' = \\lambda_2 X_2"} />
+
+<p>and we assume <Formula profile="pde" tex={"\\lambda_1 \\neq \\lambda_2"} />, then we need to show</p>
+
+<Formula profile="pde" display tex={"\\int_a^b X_1 X_2 dx = 0"} />
+
+<p>which is equivalent as showing</p>
+
+<Formula profile="pde" display tex={"(\\lambda_1-\\lambda_2)\\int_a^b X_1 X_2 dx = \\int_a^b (-X_1''X_2+ X_2''X_1 )dx = 0"} />
+
+<p>the right hand side of the equation above can be simplified using <em>Green's second identity</em>, and equipped with boundary conditions, it will simplify to zero in all three cases.<br/></p>
+
+<p>In general, we consider the following boundary conditions:</p>
+
+<Formula profile="pde" display tex={"\\alpha_1X(a) +\\beta_2 X(b) + \\gamma_1 X'(a) + \\delta_1 X'(b)=0"} />
+
+<Formula profile="pde" display tex={"\\alpha_2X(a) +\\beta_2 X(b) + \\gamma_2X'(a) + \\delta_2X'(b)=0"} />
+
+<Statement kind="definition" id="definition-7.7">
+<span slot="title">Definition 7.7</span>
+
+<p>Such a set of boundary conditions defined as above is called symmetric if</p>
+
+<Formula profile="pde" display tex={"f'(x)g(x) - f(x)g'(x) \\Bigg|_a^b = 0"} />
+
+<p>where <Formula profile="pde" tex={"f(x),g(x)"} /> satisfy the boundary condition defined above.</p>
+
+</Statement>
+
+<Statement kind="example" id="example-7.5">
+<span slot="title">Example 7.5</span>
+
+<p>On the interval <Formula profile="pde" tex={"(0,l)"} />, is the boundary condition <Formula profile="pde" tex={"u(0,t)=0, u_x(l,t)=0"} /> symmetric?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 7.5</summary>
+
+<p>Take <Formula profile="pde" tex={"f,g"} /> be arbitrary test functions such that <Formula profile="pde" tex={"f(0)=0, f'(l)=0; g(0)=0, g'(l)=0"} />, then</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}f'(x) g(x) - f(x) g'(x) \\Bigg|_{a}^b &= f'(l)g(l) - f(l)g'(l) - f'(0)g(0)+f(0)g'(0)\\\\\n\t&\\equiv 0.\\end{aligned}"} />
+
+<p>Hence the boundary condition is symmetric.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-7.1">
+<span slot="title">Theorem 7.1</span>
+
+<p>With symmetric boundary condtions, any two eigenfunctions that correspond to different eigenvalues are orthogonal.</p>
+
+</Statement>
+
+<p>Now let <Formula profile="pde" tex={"\\lambda_n"} /> be the eigenvalue of the eigenfunction <Formula profile="pde" tex={"X_n(x)"} />, we write</p>
+
+<Formula profile="pde" display tex={"\\phi(x)  = \\sum_n A_n X_n(x)"} />
+
+<p>then</p>
+
+<Formula profile="pde" display tex={"\\la \\phi(x), X_m(x) \\ra = \\sum_{n} A_n \\la X_n , X_m \\ra = A_m \\la X_m , X_m \\ra"} />
+
+<p>by orthogonality.</p>
+
+<Statement kind="definition" id="definition-7.8">
+<span slot="title">Definition 7.8</span>
+
+<p>Suppose we have symmetric boundary conditions, and for a function <Formula profile="pde" tex={"\\phi(x)"} /> satisfy the form <Formula profile="pde" tex={"\\phi(x) = \\sum_n A_n X_n(x)"} />, then</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{\\la \\phi(x), X_n(x) \\ra}{||X_n(x)||^2} = \\frac{\\int_a^b \\phi(x) X_n(x) dx}{\\int_a^b X_n^2 dx}"} />
+
+<p>is called the general Fourier series of the function <Formula profile="pde" tex={"\\phi(x)"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-7.2">
+<span slot="title">Theorem 7.2</span>
+
+<p>All eigenvalues of the eigenvalue problem <Formula profile="pde" tex={"-X''=\\lambda X=0"} /> over functions <Formula profile="pde" tex={"X(x), x \\in [a,b]"} /> satisfying symmetric boundary conditions are real.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="pde" tex={"\\lambda \\in \\mathbb{C}"} /> is an eigenvalue of <Formula profile="pde" tex={"X(x)"} />, then by complex conjugate, <Formula profile="pde" tex={"\\bar{\\lambda}"} /> is also an eigenvalue of <Formula profile="pde" tex={"\\bar{X}"} />. Hence</p>
+
+<Formula profile="pde" display tex={"\\la \\bar{X}, \\lambda X \\ra = \\la \\bar{\\lambda} \\bar{X}, X \\ra"} />
+
+<p>which means we have</p>
+
+<Formula profile="pde" display tex={"\\int_a^b (\\lambda-\\bar{\\lambda})X\\bar{X} dx = 0"} />
+
+<p>hence <Formula profile="pde" tex={"\\lambda=\\bar{\\lambda}"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-7.3">
+<span slot="title">Theorem 7.3</span>
+
+<p>Assume for a symmetric boundary condition for <Formula profile="pde" tex={"x \\in [a,b]"} />. If <Formula profile="pde" tex={"f(x)f'(x) \\Bigg|_a^b \\leq 0"} /> for all functions <Formula profile="pde" tex={"f(x)"} /> satisfying the boundary conditions, then all eigenvalues are positive.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"X(x)"} /> be the function satisfying the symmetric boundary conditions as well as the property above, and <Formula profile="pde" tex={"-X''(x) = \\lambda X(x)"} />. Then use Green's first identity, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\int_a^b X''(x) X(x) dx &= X'(x) X(x) \\Bigg|_a^b - \\int_a^b (X'(x))^2 dx\\end{aligned}"} />
+
+<p>which means</p>
+
+<Formula profile="pde" display tex={"-\\lambda \\int_a^b X^2(x) dx = X'(x) X(x) \\Bigg|_a^b - \\int_a^b (X'(x))^2 dx \\leq0"} />
+
+<p>hence <Formula profile="pde" tex={"\\lambda \\geq 0"} />.</p>
+
+</details>
+
+<p>This also explains why earlier we state <Formula profile="pde" tex={"\\lambda>0"} /> for the Dirichlet boundary condition for wave equation using separation of variables.</p>
+
+<Statement kind="example" id="example-7.6">
+<span slot="title">Example 7.6</span>
+
+<p>Consider the wave equation <Formula profile="pde" tex={"u_{tt}=c^2 u_{xx}"} /> on <Formula profile="pde" tex={"0<x<l"} />, with initial boundary conidition <Formula profile="pde" tex={"u(0,t)=u_x(l,t)=0"} /> and <Formula profile="pde" tex={"u(x,0)=x"} />, <Formula profile="pde" tex={"u_t(x,0)=0"} />. Find the solution explicity in series form.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 7.6</summary>
+
+<p>Note that in this wave equation the boundary condition is a bit different! But we may still use separation of variables to find the solutions of <Formula profile="pde" tex={"X,T"} /> given by <Formula profile="pde" tex={"u(x,t) = X(x)T(t)"} />, and hence</p>
+
+<Formula profile="pde" display tex={"u_{tt} = X(x)T''(t) = c^2 u_{xx} = c^2 X''(x) T(t) \\implies -\\frac{T''(t)}{c^2 T(t)} = - \\frac{X''(x)}{X(x)}= \\lambda"} />
+
+<p>we claim that we indeed have a symmetric boundary condition, since</p>
+
+<Formula profile="pde" display tex={"\\Big(f'(l)g(l) - f(l)g'(l)\\Big)- \\Big( f'(0)g(0) - f(0)g'(0)\\Big)=0,"} />
+
+<p>and by theorem 19,20, all eigenvalues are non-negative. It sufficies to consider positive eigenvalues because otherwise we simply have a trivial solution. We can then solve <Formula profile="pde" tex={"X,T"} />:</p>
+
+<Formula profile="pde" display tex={"T''(t) + \\lambda c^2 T(t) = 0 \\implies T(t) = A \\sin c\\sqrt{\\lambda} t + B \\cos c \\sqrt{\\lambda} t."} />
+
+<Formula profile="pde" display tex={"X''(x) +\\lambda X(x) = 0 \\implies X(x) =  C\\sin \\sqrt{\\lambda} x + D\\cos \\sqrt{\\lambda} x."} />
+
+<p>Now we equate with boundary conditions:</p>
+
+<Formula profile="pde" display tex={"u(0,t)=0 \\implies X(0)=0 \\implies D \\equiv 0."} />
+
+<Formula profile="pde" display tex={"u_x(l,t) = 0 \\implies X'(x)\\Bigg|_{x=l} = \\sqrt{\\lambda} C \\cos \\sqrt{\\lambda} l= 0 \\implies \\lambda = \\frac{(\\frac{\\pi}{2}+n\\pi)^2}{l^2}."} />
+
+<p>So for each <Formula profile="pde" tex={"n"} />, the eigenvalues and eigenfunctions are</p>
+
+<Formula profile="pde" display tex={"\\lambda_n = \\frac{(\\frac{\\pi}{2}+n\\pi)^2}{l^2},\\quad X_n = \\sin  \\frac{\\frac{\\pi}{2}+n\\pi}{l}x."} />
+
+<p>As for <Formula profile="pde" tex={"T"} />, we now have</p>
+
+<Formula profile="pde" display tex={"T_n(t) = A_n \\sin c \\frac{\\frac{\\pi}{2}+n\\pi}{l}t + B_n \\cos c \\frac{\\frac{\\pi}{2}+n\\pi}{l} t,"} />
+
+<p>so the solution is</p>
+
+<Formula profile="pde" display tex={"u(x,t) =\\sum_{n=1}^\\infty X_n(x)T_n(t) =  \\sum_{n=1}^\\infty \\left( A_n \\sin c \\frac{\\frac{\\pi}{2}+n\\pi}{l}t + B_n \\cos c \\frac{\\frac{\\pi}{2}+n\\pi}{l} t\\right) \\cdot \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x."} />
+
+<p>We now use boundary conditions to find <Formula profile="pde" tex={"A_n,B_n"} />, where</p>
+
+<Formula profile="pde" display tex={"u(x,0) = \\sum_{n=1}^\\infty B_n \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x=x,"} />
+
+<p>and the coefficients of <Formula profile="pde" tex={"B_n"} /> can be easily computed by</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}B_n &=\\frac{\\la x, \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x\\ra}{\\la \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x, \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x \\ra} = \\frac{2}{l}\\int_0^l x \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x dx = (-1)^n \\cdot \\frac{2l}{(n+\\frac{1}{2})^2\\pi^2}.\\end{aligned}"} />
+
+<p>For another boundary condition <Formula profile="pde" tex={"u_t(x,0)=0"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}u_t(x,0) &= \\sum_{n=1}^\\infty \\left( \\frac{l}{c(\\frac{\\pi}{2}+n\\pi)} A_n \\cos c \\frac{\\frac{\\pi}{2}+n\\pi}{l} \\times 0-\\frac{l}{c(\\frac{\\pi}{2}+n\\pi)} B_n \\sin c\\frac{\\frac{\\pi}{2}+n\\pi}{l}\\times 0 \\right) \\cdot \\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x\\\\\n    &=\\sum_{n=1}^\\infty \\frac{l}{c(\\frac{\\pi}{2}+n\\pi)} A_n\\sin \\frac{\\frac{\\pi}{2}+n\\pi}{l}x,\\end{aligned}"} />
+
+<p>hence <Formula profile="pde" tex={"A_n \\equiv 0"} />. So the general solution is given by</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_{n=1}^\\infty (-1)^n \\cdot \\frac{2l}{(n+\\frac{1}{2})^2\\pi^2}\n    \\cos c \\left(\\frac{\\frac{\\pi}{2}+n\\pi}{l} t\\right)\\cdot \\sin\\left( \\frac{\\frac{\\pi}{2}+n\\pi}{l}x\\right)."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-7.4">
+<span slot="title">Theorem 7.4 | Gram-Schmidt Orthogonalization</span>
+
+<p>Let <Formula profile="pde" tex={"\\{X_n\\}"} /> be a sequence of mutually linearly independent vectors in an inner product space <Formula profile="pde" tex={"(V, \\la \\cdot , \\cdot \\ra)"} />, then we may get a sequence <Formula profile="pde" tex={"\\{ Z_n\\}"} /> of mutually orthonormal vectors by the following procedure:</p>
+
+<ul>
+
+<li>
+
+<p><strong>Step 1:</strong> Define</p>
+
+<Formula profile="pde" display tex={"Z_1 := \\frac{X_1}{||X_1||};"} />
+
+</li>
+
+<li>
+
+<p><strong>Step 2:</strong> For all <Formula profile="pde" tex={"X_i, i>1"} />, define</p>
+
+<Formula profile="pde" display tex={"Y_i = X_i - \\sum_{j=1}^{i-1} \\la X_i, Z_j \\ra Z_j;"} />
+
+<p>where</p>
+
+<Formula profile="pde" display tex={"Z_j = \\frac{Y_i}{||Y_i||},"} />
+
+<p>and we normalize <Formula profile="pde" tex={"Y_i"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>This theorem is especially useful in linear algebra for constructing ortonormal basis for an inner product space.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First, it is easy to see that <Formula profile="pde" tex={"||Z_i||=1"} />. By induction, when <Formula profile="pde" tex={"n=1"} /> the result is trivial. For <Formula profile="pde" tex={"n>1"} />, any <Formula profile="pde" tex={"k<n"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\la Z_n, Y_k \\ra &= \\left\\langle  Z_n, X_k - \\sum_{j=1}^{k-1} \\la X_k,Z _j \\ra Z_j \\right\\rangle\\\\\n\t&=\\la Z_n , X_k \\ra - \\sum_{j=1}^{k-1} \\la X_k, Z_j \\ra\\la Z_n, Z_j \\ra\\\\\n\t&=\\la Z_n, X_k \\ra - \\la X_n, Z_k\\ra \\quad (\\text{since $\\{Z_1,\\cdots,Z_{n-1} \\}$ are orthonormal})\\\\\n\t&=0.\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-7.5">
+<span slot="title">Theorem 7.5 | Cauchy-Schwarz Inequality</span>
+
+<p>Let <Formula profile="pde" tex={"(V,\\la \\cdot, \\cdot \\ra)"} /> be an inner product space, <Formula profile="pde" tex={"\\vec u, \\vec v \\in V"} />, then</p>
+
+<Formula profile="pde" display tex={"|\\la \\vec u, \\vec v \\ra | \\leq ||\\vec u|| \\cdot ||\\vec v||."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Consider a function <Formula profile="pde" tex={"g(t) = ||\\vec u + t\\vec v||^2"} /> where <Formula profile="pde" tex={"g(t)\\geq 0"} />, then</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}g(t) &= ||\\vec v||^2 t^2 +2\\la \\vec u ,\\vec v \\ra t + ||\\vec u ||^2.\\end{aligned}"} />
+
+<p>Note that <Formula profile="pde" tex={"g(t)"} /> is a quadraic equation so the minimizer is obtained at</p>
+
+<Formula profile="pde" display tex={"t_{\\text{min}}= -\\frac{b}{2a} = -\\frac{2\\la \\vec u , \\vec v \\ra}{2||\\vec v||^2},"} />
+
+<p>and by definition <Formula profile="pde" tex={"g(t_{\\text{min}})\\geq0"} /> so we have</p>
+
+<Formula profile="pde" display tex={"||\\vec v||^2 \\cdot \\frac{|\\la \\vec u , \\vec v \\ra |^2}{||\\vec v||^4} -\\frac{2|\\la \\vec u,\\vec v \\ra |^2}{||\\vec v||^2} + ||\\vec u||^2 \\geq 0,"} />
+
+<p>which is Cauchy-Schwarz inequality:</p>
+
+<Formula profile="pde" display tex={"||\\vec u||^2 \\cdot ||\\vec v||^2 \\geq | \\la \\vec u, \\vec v \\ra |^2."} />
+
+</details>
+</Chapter>

@@ -1,0 +1,248 @@
+---
+title: "2.7 Integral of non-negative functions"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-07
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="7" total="12" previous={{"title": "2.6 Integral of Simple Functions", "href": "/posts/math454-2-06/"}} next={{"title": "2.8 Integral for General Measurable (Integrable) Functions", "href": "/posts/math454-2-08/"}}>
+<Statement kind="definition" id="definition-2.8">
+<span slot="title">Definition 2.8</span>
+
+<p>If <Formula profile="math454" tex={"f"} /> is a non-negative, measurable functions, then the Lebesgue integral of <Formula profile="math454" tex={"f"} /> is defined as</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f(x) dx := \\sup \\left\\{ \\int_{\\mathbb{R}} h(x) dx : \\text{$h$ is simple}, h \\leq f \\right\\}"} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.10">
+<span slot="title">Theorem 2.10</span>
+
+<p>This definition is the same as definition 16 restricted to non-negative simple functions.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="math454" tex={"\\phi = \\sum_{k=1}^L a_k \\mathbf{1}_{E_k}"} /> is non-negative, thus for <Formula profile="math454" tex={"f"} /> non-negative, we should have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f \\geq \\int_{\\mathbb{R}} \\phi"} />
+
+<p>which means we only need to show that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f \\leq \\int_{\\mathbb{R}} \\phi"} />
+
+<p>We will show that <Formula profile="math454" tex={"\\forall \\omega"} /> simple functions, <Formula profile="math454" tex={"\\omega \\leq \\phi"} />, meaning <Formula profile="math454" tex={"\\int_{\\mathbb{R}} \\omega \\leq \\int_{\\mathbb{R}} \\phi"} /> by monotoncity.</p>
+
+</details>
+
+<p>Notice that given <Formula profile="math454" tex={"f \\geq 0"} /> to be measurable, there exists a sequence of simple functions <Formula profile="math454" tex={"\\lbrace \\phi_n : n \\geq 1 \\rbrace"} /> such that <Formula profile="math454" tex={"\\phi_n \\leq f"} /> and</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n = \\int_{\\mathbb{R}} f"} />
+
+<Statement kind="theorem" id="theorem-2.11">
+<span slot="title">Theorem 2.11</span>
+
+<p>Suppose <Formula profile="math454" tex={"f \\geq 0"} /> and is measurable, if <Formula profile="math454" tex={"\\lbrace \\phi_n \\rbrace"} /> is a sequence of simple functions such that <Formula profile="math454" tex={"\\phi_n \\leq \\phi_{n+1}"} />, and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n = f"} /> pointwise, then</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n = \\int_{\\mathbb{R}} f"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"L.H.S =\\displaystyle{\\lim_{n \\to \\infty} \\int_{\\mathbb{R} \\phi_n}}"} />, <Formula profile="math454" tex={"\\displaystyle{R.H.S = \\int_{\\mathbb{R}} f}"} />, since <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n = f"} />, thus by definition <Formula profile="math454" tex={"L.H.S \\leq R.H.S"} /> holds trivially. So we only need to show</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n \\geq \\int_{\\mathbb{R}} f"} />
+
+<p>i.e by showing <Formula profile="math454" tex={"\\forall \\omega"} /> simple, <Formula profile="math454" tex={"\\omega \\leq f"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\omega \\leq \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n"} />
+
+<p>Assume <Formula profile="math454" tex={"\\omega = \\sum_{k=1}^L a_k \\mathbf{1}_{E_k} = \\sum_{k=0}^L a_k \\mathbf{1}_{E_k}"} />, where <Formula profile="math454" tex={"\\lbrace E_0, E_1, \\cdots, E_L\\rbrace"} /> is a partition of <Formula profile="math454" tex={"\\mathbb{R}"} />. Since</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} \\omega = \\sum_{k=0}^L a_k m(E_k), \\int_{\\mathbb{R}} \\phi = \\sum_{k=0}^L \\int_{E_k} \\phi_n,"} />
+
+<p>it's sufficient to show that <Formula profile="math454" tex={"\\forall k = 0,1, \\cdots, L"} />,</p>
+
+<Formula profile="math454" display tex={"a_k m(E_k) \\leq \\lim_{n \\to \\infty} \\int_{E_k} \\phi_n \\hspace{2cm} (*)"} />
+
+<p>Fix <Formula profile="math454" tex={"k"} /> for now, if <Formula profile="math454" tex={"a_k = 0"} /> or <Formula profile="math454" tex={"m(E_k) = 0"} />, then <Formula profile="math454" tex={"(*)"} /> holds trivially.<br/></p>
+
+<p>Assume <Formula profile="math454" tex={"a_k > 0, m(E_k) > 0"} />, then for a fixed <Formula profile="math454" tex={"k"} />,</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\phi_n = f \\geq \\omega \\implies \\forall x \\in E_k, \\lim_{n \\to \\infty} \\phi_n(x) \\geq a_k"} />
+
+<p>Now <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, set</p>
+
+<Formula profile="math454" display tex={"C_n^{\\epsilon} := \\lbrace x \\in E_K : \\Phi_n(x) \\geq (1 - \\epsilon)a_k \\rbrace"} />
+
+<p>since <Formula profile="math454" tex={"\\phi_n \\leq \\phi_{n+1}"} />, <Formula profile="math454" tex={"C_n^{\\epsilon} \\subset C_{n+1}^{\\epsilon}"} /> and <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} C_n^{\\epsilon} = E_k"} />, that means</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{E_k} \\phi_n = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\mathbf{1}_{E_k} \\phi_n \n\\geq \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\mathbf{1}_{C_n^{\\epsilon}} \\phi_n\n \\geq \\lim_{n \\to \\infty} (1-\\epsilon)a_k m(C_n^{\\epsilon})\n= (1-\\epsilon)a_k m(E_k)"} />
+
+<p>Since <Formula profile="math454" tex={"\\epsilon"} /> is chosen arbitrarily, so</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{E_k} \\phi_n \\geq a_k m(E_k)"} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.5">
+<span slot="title">Corollary 2.5</span>
+
+<p>For any <Formula profile="math454" tex={"f \\geq 0"} /> measurable, if <Formula profile="math454" tex={"\\forall n \\geq 1, k = 0,1,2,\\cdots,n2^n"} /> with <Formula profile="math454" tex={"A_{n,k} = \\displaystyle{\\left\\{ \\frac{k}{2^n} \\leq f < \\frac{k+1}{2^n} \\right\\}}"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\sum_{k=0}^{n2^n} \\frac{k}{2^n} m(A_{n,k})"} />
+
+</Statement>
+
+<p>Now, we will introduce several properties of the integral of non-negative functions.<br/></p>
+
+<Statement kind="proposition" id="proposition-2.17">
+<span slot="title">Proposition 2.17</span>
+
+<p>(Well Defined) If <Formula profile="math454" tex={"f,g \\geq 0"} /> and are measurable such that <Formula profile="math454" tex={"f = g"} /> for almost everywhere, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\int_{\\mathbb{R}} g"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace \\phi_n : n\\geq  1\\rbrace"} />, <Formula profile="math454" tex={"\\lbrace \\omega_n : n \\geq 1 \\rbrace"} /> be sequences of two simple functions such that <Formula profile="math454" tex={"\\phi_n, \\omega_n"} /> are increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n = f ; \\lim_{n \\to \\infty} \\omega_n = g"} />. Define</p>
+
+<Formula profile="math454" display tex={"h_n = \\phi_n \\mathbf{1}_{f = g} + \\omega_n \\mathbf{1}_{f \\neq g},"} />
+
+<p>then we claim that <Formula profile="math454" tex={"h"} /> is again simple and increasing, also <Formula profile="math454" tex={"\\lim_{n \\to \\infty} h_n = g"} />, which implies</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} g = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} h_n = \\lim_{n \\to \\infty} \\left( \\int_{f = g} \\phi_n + \\int_{f \\neq g} \\omega_n \\right),"} />
+
+<p>as <Formula profile="math454" tex={"n \\to \\infty"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{\\mathbb{R}} h_n = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n,"} />
+
+<p>meaning that</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} g = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} \\phi_n"} />
+
+<p>Meanwhile we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f = \\lim_{n \\to \\infty} \\phi_n = \\lim_{n \\to \\infty} \\int_{f = g} \\phi_n"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.18">
+<span slot="title">Proposition 2.18</span>
+
+<p>(Linearity)</p>
+
+<p>Let <Formula profile="math454" tex={"f,g \\geq 0"} /> be measurable, and <Formula profile="math454" tex={"a,b \\in \\mathbb{R}^+"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} af + bg = a\\int_{\\mathbb{R}} f + b \\int_{\\mathbb{R}} g"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Take <Formula profile="math454" tex={"\\lbrace \\phi_n \\rbrace, \\lbrace \\omega \\rbrace"} /> as in the previous proof, and set <Formula profile="math454" tex={"h_n = \\lbrace a\\phi_n + b \\omega_n \\rbrace"} />, where <Formula profile="math454" tex={"h_n"} /> is simple and increasing, <Formula profile="math454" tex={"\\lim_{n \\to \\infty} h_n = af + bg"} />, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} af + bg = \\lim_{n \\to \\infty} \\int_{\\mathbb{R}} h_n = \\lim_{a \\to \\infty} \\left( a \\int_{\\mathbb{R}} \\phi_n + b \\int_{\\mathbb{R}} \\omega_n \\right) = a \\int_{\\mathbb{R}} f + b \\int_{\\mathbb{R}} g"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.19">
+<span slot="title">Proposition 2.19</span>
+
+<p>(Monotoncity)</p>
+
+<p>Let <Formula profile="math454" tex={"f,g \\geq 0"} /> be measurable with <Formula profile="math454" tex={"f \\leq g"} /> for almost everywhere, then</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f \\leq \\int_{\\mathbb{R}} g"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, say <Formula profile="math454" tex={"f \\leq g"} /> point-wise, and let <Formula profile="math454" tex={"\\phi"} /> be a simple function, then <Formula profile="math454" tex={"\\lbrace \\phi : \\phi \\leq f \\rbrace \\subset \\lbrace \\phi : \\phi \\leq g \\rbrace"} />, where by definition we have</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f \\leq \\int_{\\mathbb{R}} g"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.20">
+<span slot="title">Proposition 2.20</span>
+
+<p>(Markov's Inequality)</p>
+
+<p>Let <Formula profile="math454" tex={"f \\geq 0"} /> be measurable and <Formula profile="math454" tex={"0 < a <+\\infty"} />, then</p>
+
+<Formula profile="math454" display tex={"m(\\lbrace f > a \\rbrace) \\leq \\frac{1}{a} \\int_{\\mathbb{R}} f"} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.21">
+<span slot="title">Proposition 2.21</span>
+
+<p>Let <Formula profile="math454" tex={"f \\geq 0"} /> and is measurable, then we have :<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}}} f = 0"} /> if and only if <Formula profile="math454" tex={"f \\equiv 0"} /> for almost everywhere.<br/></p>
+
+<p>② Let <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />, then <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f = 0}"} /> implies whether <Formula profile="math454" tex={"f \\equiv 0"} /> for almost everywhere on A, or <Formula profile="math454" tex={"m(A) = 0"} />.<br/></p>
+
+<p>③ If <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f < +\\infty}"} />, then <Formula profile="math454" tex={"f"} /> is finite for almost everywhere.</p>
+
+</Statement>
+
+<p>①<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\Longleftarrow"} /> is trivial, now assume <Formula profile="math454" tex={"\\displaystyle{\\int_{\\mathbb{R}} f = 0}"} />, we want to show the set <Formula profile="math454" tex={"A:=\\lbrace f > 0 \\rbrace"} /> has zero measure. For each <Formula profile="math454" tex={"n"} />, the set <Formula profile="math454" tex={"A_n := \\lbrace f \\geq 1/n \\rbrace"} /> is increasing, and <Formula profile="math454" tex={"\\bigcup_{n=1}^{\\infty} A_n = A"} />, by the properties of a measure, it also implies that <Formula profile="math454" tex={"m(A) = \\lim_{n \\to \\infty} m(A_n)"} />. Now assume <Formula profile="math454" tex={"m(A) = \\delta > 0"} />, then <Formula profile="math454" tex={"\\lim_{n \\to \\infty} m(A_n) = \\delta > 0"} />, meaning that <Formula profile="math454" tex={"\\exists N"} /> large enough such that <Formula profile="math454" tex={"m(A_N) > \\delta/2"} />, since <Formula profile="math454" tex={"f \\geq f \\mathbf{1}_{A_N} \\geq \\displaystyle{\\frac{1}{N} \\mathbf{1}_{A_N}}"} />, by monnotoncity,</p>
+
+<Formula profile="math454" display tex={"\\int_{\\mathbb{R}} f \\geq \\int_{\\mathbb{R}} \\frac{1}{N} \\mathbf{1}_{A_N} = \\frac{1}{N} m(A_N) \\geq \\frac{1}{N} \\frac{\\delta}{2} > 0,"} />
+
+<p>a contradiction.</p>
+
+</details>
+
+<p>②<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By ①. we know that</p>
+
+<Formula profile="math454" display tex={"\\int_{A} f = 0 \\Longleftrightarrow \\mathbf{1}_A f = 0, \\text{for almost everywhere}"} />
+
+<p>then there are only two cases:<br/></p>
+
+<p>If <Formula profile="math454" tex={"m(A) = 0"} />, then <Formula profile="math454" tex={"\\mathbf{1}_A f = 0"} /> holds for almost everywhere;<br/></p>
+
+<p>If <Formula profile="math454" tex={"m(A) \\neq 0"} />, then <Formula profile="math454" tex={"\\mathbf{1}_A = 1, \\forall x \\in A \\implies f \\equiv 0"} /> for almost everywhere</p>
+
+</details>
+
+<p>③<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math454" tex={"A = \\lbrace f = +\\infty \\rbrace"} />, assume <Formula profile="math454" tex={"m(A) = \\delta > 0"} />, then</p>
+
+<p><Formula profile="math454" tex={"\\forall n \\geq 1, f \\geq f \\mathbf{1}_A \\implies \\displaystyle{\\int_{\\mathbb{R}} f \\geq \\int_{\\mathbb{R}} n \\mathbf{1}_A = n m(A) > 0}"} />,</p>
+
+<p>a contradiction.</p>
+
+</details>
+</Chapter>

@@ -1,0 +1,242 @@
+---
+title: "6.1 Separation of Variables and the Dirichlet Condition"
+description: "MATH 475 · Boundary Problems"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-6-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#boundary" title="Boundary Problems" slug="pde" index="1" total="1" previous={{"title": "5.4 Green's Function for Halfspace and Sphere", "href": "/posts/pde-5-04/"}} next={{"title": "7.1 The Coefficients for Sine and Cosine Series", "href": "/posts/pde-7-01/"}}>
+<p>We first consider the homogeneous Dirichlet conditions for the wave equation:</p>
+
+<Formula profile="pde" display tex={"u_{tt} = c^2 u_{xx} \\quad (0<x<l),\\quad u(0,t) = 0 = u(l,t)"} />
+
+<p>with initial conditions <Formula profile="pde" tex={"u(x,0)=\\phi(x), u_t(x,0) = \\psi(x)"} />. The method we shall use consists of building up the general solution as a linear combination of special ones that are easy to find. We say a <em>separated solution</em> is a solution of the wave equation defined above taking the form</p>
+
+<Formula profile="pde" display tex={"u(x,t) = X(x) T(t)"} />
+
+<p>by assuming a solution of the form (6.2), we have</p>
+
+<Formula profile="pde" display tex={"X(x) T''(t) = c^2 X''(x) T(t) \\implies -\\frac{T''}{c^2 T} = -\\frac{X''}{X} = \\lambda"} />
+
+<p>where <Formula profile="pde" tex={"\\lambda"} /> is a constant since <Formula profile="pde" tex={"\\frac{\\pl \\lambda}{\\pl x} = \\frac{\\pl \\lambda}{\\pl t} = 0"} />, we will later show that <Formula profile="pde" tex={"\\lambda>0"} />, so define <Formula profile="pde" tex={"\\lambda=\\beta^2,\\beta>0"} />, so we have a pair of separable ODEs:</p>
+
+<Formula profile="pde" display tex={"X''+\\beta^2 X=0 \\quad T''+c^2\\beta^2 T = 0"} />
+
+<p>which leads to the solution</p>
+
+<Formula profile="pde" display tex={"X(x) = C\\cos\\beta x+D\\sin \\beta x \\quad T(t) = A\\cos\\beta ct+B\\sin\\beta ct"} />
+
+<p>we now want to impose boundary condition that <Formula profile="pde" tex={"u(0,t)=u(l,t)=0"} />, i.e <Formula profile="pde" tex={"X(0)=X(l)=0"} />, so <Formula profile="pde" tex={"X(0) = C,X(l)=D\\sin\\beta l"} />, and <Formula profile="pde" tex={"\\beta l = n\\pi"} />, so for each <Formula profile="pde" tex={"n"} /> we have a separate solution for <Formula profile="pde" tex={"X"} />, denote by <Formula profile="pde" tex={"X_n(x)"} />, and so <Formula profile="pde" tex={"u_n(x,t) =X_n(x) T_n(t)"} /></p>
+
+<Formula profile="pde" display tex={"\\lambda_n = \\left( \\frac{n\\pi}{l} \\right)^2, X_n(x) = \\sin\\frac{n \\pi x}{l}"} />
+
+<p>and</p>
+
+<Formula profile="pde" display tex={"u_n(x,t) = \\left( A_n \\cos \\frac{n \\pi c t}{l} + B_n \\sin \\frac{n \\pi c t}{l} \\right) \\sin \\frac{n \\pi x}{l}"} />
+
+<p>so we can write the general solution as a sum of <Formula profile="pde" tex={"u_n"} />:</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_n \\left( A_n \\cos \\frac{n \\pi c t}{l} + B_n \\sin \\frac{n\\pi c t}{l} \\right) \\sin \\frac{n \\pi x}{l}."} />
+
+<p>This formula will solve the wave equation with boundary condition</p>
+
+<Formula profile="pde" display tex={"u_{tt} = c^2 u_{xx}, u(0,t)=u(l,t)=0, u(x,0)=\\phi(x), u_t(x,0)=\\psi(x)"} />
+
+<p>if</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\sum_n A_n \\sin \\frac{n\\pi x}{l} \\quad \\psi(x) = \\sum_n \\frac{n\\pi c}{l} B_n \\sin \\frac{n \\pi x}{l}"} />
+
+<p>Later, we will see Fourier series, and then (6.10) will become more clear.<br/></p>
+
+<p>We may also consider the diffusion equation</p>
+
+<Formula profile="pde" display tex={"\\textbf{DE:} u_t = ku_{xx} (0<x<l,0<t<\\infty), \\quad \\textbf{BC:} u(0,t)=u(l,t)=0, \\quad \\textbf{IC:} u(x,0)=\\phi(x)"} />
+
+<p>we may separate variables as before, let <Formula profile="pde" tex={"u(x,t) = X(x)T(t)"} /> and get the following</p>
+
+<Formula profile="pde" display tex={"\\frac{T'}{kT} = \\frac{X''}{X}=-\\lambda"} />
+
+<p>So we have <Formula profile="pde" tex={"T' = -\\lambda kT"} /> and the solution is given by <Formula profile="pde" tex={"T(t) = A e^{-\\lambda k t}"} />, also <Formula profile="pde" tex={"-X''=\\lambda X"} /> is the exact same equation we get as in the wave equation, so in general we have</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_n A_n e^{-(n\\pi / l)^2 k t}\\sin \\frac{n\\pi x}{l}"} />
+
+<p>and this solves (6.11) if</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\sum_n A_n \\sin \\frac{n\\pi x}{l}."} />
+
+<p>The numbers <Formula profile="pde" tex={"\\lambda_n = (n\\pi / l)^2"} /> are called the <em>eigenvalues</em>, the functions <Formula profile="pde" tex={"X_n(x) = \\sin(n\\pi x/l)"} /> are called the <em>eogenfunctions</em>. The reason is that they satisfy</p>
+
+<Formula profile="pde" display tex={"-\\frac{d^2}{dx^2}X = \\lambda X, \\quad X(0) = X(l)=0"} />
+
+<Statement kind="example" id="example-6.1">
+<span slot="title">Example 6.1</span>
+
+<p>Consider a metal rod of length <Formula profile="pde" tex={"l"} />, insulated along its sides except the ends. The rod has tempreture <Formula profile="pde" tex={"T=1"} /> and suddenly both ends are plunged into a bath of <Formula profile="pde" tex={"T=0"} />. In this seneario write down the differential equations and write out the general solution.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 6.1</summary>
+
+<p>The rod satisfies heat equation, where we have</p>
+
+<Formula profile="pde" display tex={"u_t = k u_{xx}, u(0,t)=u(l,t)=0, u(x,0)=1."} />
+
+<p>By separation of variables, we seek a solution of the form <Formula profile="pde" tex={"u(x,t) = X(x) T(t)"} />, so</p>
+
+<Formula profile="pde" display tex={"u_t = X(x) T'(t) = ku_{xx} = k X''(x) T(t) \\implies -\\frac{T'(t)}{kT(t)} = - \\frac{X''(x)}{X(x)}"} />
+
+<p>which means the ratio must be a constant since <Formula profile="pde" tex={"X"} />, <Formula profile="pde" tex={"T"} /> are independent. So we will have two separate ODEs:</p>
+
+<Formula profile="pde" display tex={"T'(t) = -k\\lambda T(t) \\quad X''(x) = -\\lambda X(x) \\quad \\lambda \\in \\mathbb{R}."} />
+
+<p>Here <Formula profile="pde" tex={"\\lambda"} /> is called the eigenvalue. Later we will see that, under a symmetric boundary condition and theorem 19,20, all eigenvalues must be non-negative. Which means <Formula profile="pde" tex={"\\lambda\\geq 0"} />. If <Formula profile="pde" tex={"\\lambda=0"} /> then we will only have the trivial solution. So assume <Formula profile="pde" tex={"\\lambda>0"} />, and the above two ODEs can be easily solved as follows:</p>
+
+<Formula profile="pde" display tex={"T'(t) = -k\\lambda T(t) \\implies T(t) = C e^{-\\lambda k t}, \\quad C \\in \\mathbb{R};"} />
+
+<Formula profile="pde" display tex={"X''(x) + \\lambda X(x) = 0 \\implies X(x) = A\\sin(\\sqrt{\\lambda} x)+B\\cos(\\sqrt{\\lambda} x)."} />
+
+<p>We now equate the boundary conditions:</p>
+
+<Formula profile="pde" display tex={"u(0,t)=0 \\implies X(0)=0 \\implies B \\equiv 0."} />
+
+<Formula profile="pde" display tex={"u(l,t) = 0 \\implies X(l)=0 \\implies A\\sin(\\sqrt{\\lambda} x) = 0 \\implies \\sqrt{\\lambda} = \\frac{n\\pi}{l}, n \\in \\mathbb{N}."} />
+
+<Formula profile="pde" display tex={"u(x,0)=1 \\implies T(0)=1 \\overset{\\text{plug in values for $\\lambda, C$}}{\\implies} T(t) = e^{-(n\\pi/l)^2 kt}."} />
+
+<p>We hence have the following set of eigenvalues and eigenfunctions:</p>
+
+<Formula profile="pde" display tex={"\\lambda_n = \\frac{n^2\\pi^2}{l^2} , \\quad X_n = \\sin \\frac{n\\pi x}{l}, \\quad n \\in \\mathbb{N}."} />
+
+<p>The general solution can then be viewed as</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_{n=1}^\\infty  X_n(x) T_n(t) = \\sum_{n=1}^\\infty A_n e^{-(n\\pi/l)^2 kt}  \\sin \\frac{n\\pi x}{l}."} />
+
+<p>Since <Formula profile="pde" tex={"u(x,t) = X(x) T(t)"} />, so now our goal is to find <Formula profile="pde" tex={"A_n"} /> where</p>
+
+<Formula profile="pde" display tex={"\\sum_{n=1}^\\infty A_n \\sin \\frac{n\\pi x}{l} \\equiv \\phi(x)=1."} />
+
+<p>Those <Formula profile="pde" tex={"A_n"} />s are exactly the coefficients of Fourier sine series of <Formula profile="pde" tex={"\\phi(x)=1"} />, and it is easy to see that</p>
+
+<Formula profile="pde" display tex={"1 = \\sum_{n=1}^\\infty \\frac{4}{\\pi} \\left( \\frac{1}{2n-1} \\sin \\frac{(2n-1)\\pi x}{l} \\right)."} />
+
+<p>So we have</p>
+
+<Formula profile="pde" display tex={"A_n = \\begin{cases}\n    \t0 & \\text{if $n$ is even}\\\\\n    \t\\frac{4}{n\\pi} & \\text{if $n$ is odd}\n    \\end{cases}."} />
+
+</details>
+
+<Statement kind="example" id="example-6.2">
+<span slot="title">Example 6.2</span>
+
+<p>Suppose we have a partical on <Formula profile="pde" tex={"(0,l)"} /> satisfying the Schrödinger's equation <Formula profile="pde" tex={"u_t = i u_{xx}"} /> (<Formula profile="pde" tex={"i^2=-1"} />) with Dirichlet boundary condition (that is, <Formula profile="pde" tex={"u(0,t)=u(l,t)=0"} />). Find a series solution to this problem.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 6.2</summary>
+
+<p>Again, we perform separation of variables:</p>
+
+<Formula profile="pde" display tex={"u(x,t) = X(x) T(t),"} />
+
+<p>and</p>
+
+<Formula profile="pde" display tex={"u_t = X(x)T'(t) = iu_{xx} = iX''(x)T(t) \\implies -\\frac{T'(t)}{i T(t)} = - \\frac{X''(x)}{X(x)} = \\lambda"} />
+
+<p>as in the previous example. With symmetric boundary condition and by theorem 19,20 (see later), the eigenvalues are non-negative, and here we may assume eigenvalues are positive otherwise we have only the trivial solution. Note that the solution for <Formula profile="pde" tex={"X"} /> is the same as the previous example, so we have</p>
+
+<Formula profile="pde" display tex={"\\lambda_n = \\frac{n^2\\pi^2}{l^2}, \\quad X_n(x) = \\sin \\frac{n \\pi x}{l}, \\quad n \\in \\mathbb{N}."} />
+
+<p>As for <Formula profile="pde" tex={"T"} />, we simply have</p>
+
+<Formula profile="pde" display tex={"T'(t) + i \\lambda T(t) = 0 \\implies T(t) = Ce^{-i \\lambda t}"} />
+
+<p>equip with boundary condition, plug in <Formula profile="pde" tex={"\\lambda"} />, we have</p>
+
+<Formula profile="pde" display tex={"T(t) = e^{-(n\\pi/l)^2i t}."} />
+
+<p>So the general solution takes the form</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_{n=1}^\\infty X_n(x) T_n(t) = \\sum_{n=1}^\\infty A_n e^{-(n\\pi/l)^2 it} \\sin \\frac{n\\pi x}{l}."} />
+
+</details>
+
+<Statement kind="example" id="example-6.3">
+<span slot="title">Example 6.3</span>
+
+<p>Consider waves in a resistant medium satisfying the following equation on <Formula profile="pde" tex={"(0,l)"} />:</p>
+
+<Formula profile="pde" display tex={"u_{tt} = c^2 u_{xx} - r u_t, u(0,t)=u(l,t) =0, u(x,0)=\\phi(x), u_t(x,0)=\\psi(x). \\quad (r \\in \\mathbb{R})"} />
+
+<p>Find a series solution to the problem for:<br/></p>
+
+<p>(i) <Formula profile="pde" tex={"0<r<2\\pi c/l"} />;<br/></p>
+
+<p>(ii) <Formula profile="pde" tex={"2\\pi c/l < r< 4\\pi c/l"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 6.3</summary>
+
+<p>Using separation of variables, <Formula profile="pde" tex={"u(x,t)=X(x)T(t)"} /> hence <Formula profile="pde" tex={"u_{tt} = c^2 u_{xx} - ru_t"} /> can be written as</p>
+
+<Formula profile="pde" display tex={"X(x) T''(t) = c^2 X''(x) T(t) - r X(x) T'(t) \\implies -\\frac{T''(t)}{c^2T(t)}-\\frac{rT'(t)}{c^2T(t)} = -\\frac{X''(x)}{X(x)} = \\lambda, \\lambda \\in \\mathbb{R}."} />
+
+<p>The solution for <Formula profile="pde" tex={"X(x)"} /> is simply given by</p>
+
+<Formula profile="pde" display tex={"X(x) = A\\sin \\sqrt{\\lambda} t+B\\cos \\sqrt{\\lambda} t,"} />
+
+<p>we claim that all eigenvalues are non-negative (theorem 20), and in this case it suffices to consider positive eigenvalues hence equip with boundary condition we get <Formula profile="pde" tex={"B\\equiv0"} /> and the following eigenvalues and eigenfunctions:</p>
+
+<Formula profile="pde" display tex={"\\lambda_n = \\frac{n^2\\pi^2}{l^2}, \\quad X_n = \\sin \\frac{n\\pi x}{l}."} />
+
+<p>As for <Formula profile="pde" tex={"T"} />, we have the ODE</p>
+
+<Formula profile="pde" display tex={"T''(t) + rT'(t) + \\lambda c^2 T(t) = 0"} />
+
+<p>whose auxiliary equation is given by</p>
+
+<Formula profile="pde" display tex={"x^2 + rx+\\lambda c^2=0 \\implies \\Delta = r^2 - 4\\lambda c^2"} />
+
+<ul>
+
+<li>
+
+<p>Under (i), we have</p>
+
+<Formula profile="pde" display tex={"\\Delta \\leq 4c^2\\left( \\frac{\\pi^2}{l^2} - \\lambda \\right) <0, \\quad \\text{since } \\lambda_n = \\frac{n^2\\pi^2}{l^2}, n \\geq 1."} />
+
+<p>So the solutions are given by</p>
+
+<Formula profile="pde" display tex={"x = -\\frac{r}{2} \\pm \\frac{\\sqrt{4\\lambda c^2-r^2}}{2}i."} />
+
+<p>So the solution to <Formula profile="pde" tex={"T"} /> is simply</p>
+
+<Formula profile="pde" display tex={"T(t) = Ce^{-\\frac{r}{2}t} \\sin \\left(\\frac{\\sqrt{4\\lambda c^2-r^2}}{2} t \\right)+ D e^{-\\frac{r}{2}t} \\cos\\left( \\frac{\\sqrt{4\\lambda c^2-r^2}}{2} t\\right)."} />
+
+<p>Now, for each <Formula profile="pde" tex={"\\lambda_n"} />, we have</p>
+
+<Formula profile="pde" display tex={"T_n(t) = e^{-\\frac{r}{2}t} \\left[ C_n\\sin\\left( \\frac{\\sqrt{4n^2\\pi^2c^2 - r^2l^2}}{2l} t \\right) + D_n\\cos\\left( \\frac{\\sqrt{4n^2\\pi^2c^2-r^2l^2}}{2l} t \\right)\\right]."} />
+
+<p>Hence the general solution takes the form</p>
+
+<Formula profile="pde" display tex={"\\begin{align}u(x,t) &=\\sum_{n=1}^\\infty X_n(x) T_n(t)\\tag{6.1}\\\\\n\t\t&=\\sum_{n=1}^\\infty e^{-\\frac{r}{2}t} \\left[ C_n\\sin\\left( \\frac{\\sqrt{4n^2\\pi^2c^2-r^2l^2}}{2l} t \\right) + D_n\\cos\\left( \\frac{\\sqrt{4n^2\\pi^2c^2-r^2l^2}}{2l} t \\right)\\right] \\sin \\frac{n\\pi x}{l}.\\tag{6.2}\\end{align}"} />
+
+</li>
+
+<li>
+
+<p>The case in (ii) can be done in a similar way.</p>
+
+</li>
+</ul>
+
+</details>
+</Chapter>

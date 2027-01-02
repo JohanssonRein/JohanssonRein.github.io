@@ -1,0 +1,188 @@
+---
+title: "7.4 Convergence of Fourier Series"
+description: "MATH 475 · Fourier Series"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+slug: pde-7-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#fourier" title="Fourier Series" slug="pde" index="4" total="4" previous={{"title": "7.3 Fourier Series Corresponding to Different Boundary Conditions", "href": "/posts/pde-7-03/"}}>
+<p>We first introduce different modes of convergence:</p>
+
+<Statement kind="definition" id="definition-7.9">
+<span slot="title">Definition 7.9</span>
+
+<p>Consider a sequence of functions <Formula profile="pde" tex={"\\{ f_n \\}_{n=1}^\\infty"} /> defined on <Formula profile="pde" tex={"[a,b]"} />.</p>
+
+<ul>
+
+<li>
+
+<p><Formula profile="pde" tex={"f_n"} /> converges to <Formula profile="pde" tex={"f"} /> pointwise, if and only if for every <Formula profile="pde" tex={"x \\in [a,b]"} />, <Formula profile="pde" tex={"f_n(x) \\to f(x)"} /> as <Formula profile="pde" tex={"n \\to \\infty"} />.</p>
+
+</li>
+
+<li>
+
+<p><Formula profile="pde" tex={"f_n"} /> converges to <Formula profile="pde" tex={"f"} /> uniformly, if and only if</p>
+
+<Formula profile="pde" display tex={"\\sup_{x \\in [a,b]} |f_n(x) - f(x)| \\to 0 \\quad \\text{as $n \\to \\infty$}."} />
+
+</li>
+
+<li>
+
+<p><Formula profile="pde" tex={"f_n"} /> converges to <Formula profile="pde" tex={"f"} /> in <Formula profile="pde" tex={"L^2"} /> if and only if</p>
+
+<Formula profile="pde" display tex={"\\int_a^b | f_n(x) - f(x)|^2 dx \\overset{n \\to \\infty}{\\to} 0."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<p>In the sence of Fourier series <Formula profile="pde" tex={"S_n = \\displaystyle{\\sum_{n} A_n X_n}"} />, the pointwise convergence will always hold. How can we justify the other types of convergence? The following theorem tells.</p>
+
+<Statement kind="theorem" id="theorem-7.6">
+<span slot="title">Theorem 7.6</span>
+
+<p>Let <Formula profile="pde" tex={"f(x)"} /> be defined on <Formula profile="pde" tex={"[a,b]"} />, and <Formula profile="pde" tex={"\\displaystyle{S_n = \\sum A_n X_n}"} /> be the Fourier series of <Formula profile="pde" tex={"f(x)"} />, then:</p>
+
+<ul>
+
+<li>
+
+<p><Formula profile="pde" tex={"S_n"} /> converges to <Formula profile="pde" tex={"f(x)"} /> uniformly, provided that <Formula profile="pde" tex={"f(x), f'(x), f''(x)"} /> exist, are continuous on <Formula profile="pde" tex={"[a,b]"} /> and <Formula profile="pde" tex={"f(x)"} /> satisfies the symmetric boundary conditions.</p>
+
+</li>
+
+<li>
+
+<p><Formula profile="pde" tex={"S_n"} /> converges to <Formula profile="pde" tex={"f(x)"} /> in <Formula profile="pde" tex={"L^2"} />, provided that</p>
+
+<Formula profile="pde" display tex={"\\int_a^b |f(x)|^2 dx <\\infty."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Next, we present convergence for full Fourier series. We say a function <Formula profile="pde" tex={"f(x)"} /> is piecewise continuous on an interval <Formula profile="pde" tex={"[a,b]"} /> if it is continuous at all but a finite number of points and has jump dicontinuities at all those points.</p>
+
+<Statement kind="theorem" id="theorem-7.7">
+<span slot="title">Theorem 7.7</span>
+
+<p>The classical full Fourier series convergences to <Formula profile="pde" tex={"f(x)"} /> pointwise on <Formula profile="pde" tex={"[a,b]"} /> provided that <Formula profile="pde" tex={"f(x)"} /> is continuous on <Formula profile="pde" tex={"[a,b]"} /> and <Formula profile="pde" tex={"f'(x)"} /> is piecewise continuous on <Formula profile="pde" tex={"[a,b]"} />. More generally if <Formula profile="pde" tex={"f(x)"} /> is onlypiecewise continuous on <Formula profile="pde" tex={"[a,b]"} /> and <Formula profile="pde" tex={"f'(x)"} /> is also piecewise continuous on <Formula profile="pde" tex={"[a,b]"} />, then the classical Fourier series converges at every point <Formula profile="pde" tex={"x"} /> where</p>
+
+<Formula profile="pde" display tex={"\\sum_n A_n X_n(x) = \\frac{1}{2}[ f(x^+) + f(x^-)]."} />
+
+</Statement>
+
+<p>We may view this theorem as follows: At a jump discontinuity the series converges to the average of the limits from the right and from the left.</p>
+
+<Statement kind="theorem" id="theorem-7.8">
+<span slot="title">Theorem 7.8 | Bessel's Inequality</span>
+
+<p>Let <Formula profile="pde" tex={"\\phi(x) \\in L^2((a,b))"} /> and suppose <Formula profile="pde" tex={"\\{ X_n(x)\\}"} /> is an orthogonal family of functions on <Formula profile="pde" tex={"(a,b)"} />. Define</p>
+
+<Formula profile="pde" display tex={"A_n:= \\frac{\\la \\phi(x), X_n(x)\\ra}{||X_n(x)||^2},"} />
+
+<p>then</p>
+
+<Formula profile="pde" display tex={"\\sum_{n=1}^\\infty A_n^2 \\int_a^b | X_n(x)|^2 dx \\leq \\int_a^b | \\phi(x) |^2 dx."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"\\{ c_n\\}"} /> be a sequence of real numbers, define</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}E_N &:= \\int_a^b \\left| \\phi(x) - \\sum_{n=1}^N c_n X_n(x) \\right|^2 dx\\\\\n\t\t&=\\int_a^b |\\phi(x)|^2 dx - 2\\sum_{n=1}^N c_n \\int_a^b \\phi(x) X_n(x) dx + \\sum_{m=1}^N\\sum_{n=1}^N c_mc_n\\int_a^b X_m(x)X_n(x)dx\\\\\n\t\t&=||\\phi(x)||^2 - 2\\sum_{n=1}^N c_n \\la \\phi(x), X_n(x) \\ra + \\sum_{n=1}^N c_n^2 ||X_n||^2 \\quad \\text{by orthogonality of $\\{ X_n \\}$}\\end{aligned}"} />
+
+<p>View above as a function of each <Formula profile="pde" tex={"c_n"} />, we see that it is then a quadratic function: <Formula profile="pde" tex={"f(c_n) = a_n c_n^2 + b_n c_n + d_n"} /> and each <Formula profile="pde" tex={"c_n"} /> is minimized at</p>
+
+<Formula profile="pde" display tex={"c_n = -\\frac{b_n}{2a_n} = \\frac{\\la \\phi(x), X_n(x)\\ra}{||X_n(x)||^2}."} />
+
+<p>With <Formula profile="pde" tex={"c_n"} /> minimized as above, we have</p>
+
+<Formula profile="pde" display tex={"E_N = ||\\phi(x)||^2 - \\sum_{n=1}^N A_n^2 ||X_n(x)||^2."} />
+
+<p>By definition, <Formula profile="pde" tex={"E_N \\geq 0"} />, so</p>
+
+<Formula profile="pde" display tex={"||\\phi(x)||^2 \\geq \\sum_{n=1}^N A_n^2 ||X_n(x)||^2"} />
+
+<p>which is,</p>
+
+<Formula profile="pde" display tex={"\\sum_{n=1}^N A_n^2 \\int_a^b |X_n(x)|^2 dx \\leq \\int_a^b |\\phi(x)|^2 dx"} />
+
+<p>and the Bessel's inequaity is proven by taking <Formula profile="pde" tex={"N \\to \\infty"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-7.9">
+<span slot="title">Theorem 7.9 | Parseval's Equality</span>
+
+<p>Let <Formula profile="pde" tex={"\\phi(x) \\in L^2((a,b))"} />, and <Formula profile="pde" tex={"X_n(x), A_n(x)"} /> be the eigenfunctions and Fourier coefficients of any general Fourier series for <Formula profile="pde" tex={"\\phi(x)"} /> respectively. Then</p>
+
+<Formula profile="pde" display tex={"\\sum_{n=1}^\\infty A_n^2 \\int_a^b |X_n(x)|^2 dx = \\int_a^b |\\phi(x)|^2 dx."} />
+
+</Statement>
+
+<p>We will not prove this theorem.<br/></p>
+
+<p>Let <Formula profile="pde" tex={"\\phi(x) \\equiv 1 \\in L^2((0,\\pi))"} />, using classical Fourier sine series defined on <Formula profile="pde" tex={"(0,\\pi)"} />, we have</p>
+
+<Formula profile="pde" display tex={"X_n(x) = \\sin\\frac{n\\pi x}{l} = \\sin (nx)"} />
+
+<p>and</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{\\la \\phi(x), X_n(x) \\ra}{||X_n(x)||^2} = \\frac{\\int_0^\\pi \\sin(nx)dx}{\\int_0^\\pi \\sin^2(nx) dx} = \\frac{4}{n\\pi} \\quad \\text{for odd $n$}."} />
+
+<p>hence using Parseval's equality, we have</p>
+
+<Formula profile="pde" display tex={"\\sum_{\\text{odd $n$}} \\left( \\frac{4}{n\\pi} \\right)^2 \\cdot \\int_0^\\pi \\sin^2(nx) dx= \\int_0^\\pi 1^2 dx"} />
+
+<p>which is</p>
+
+<Formula profile="pde" display tex={"\\sum_{\\text{odd $n$}} \\left( \\frac{4}{n\\pi} \\right)^2 \\cdot \\frac{\\pi}{2} = \\pi"} />
+
+<p>i.e,</p>
+
+<Formula profile="pde" display tex={"\\sum_{\\text{odd $n$}} \\frac{1}{n^2} = \\frac{\\pi^2}{8}."} />
+
+<Statement kind="theorem" id="theorem-7.10">
+<span slot="title">Theorem 7.10 | Riemann-Lebesgue Lemma</span>
+
+<p>If <Formula profile="pde" tex={"\\phi(x) \\in L^2((a,b))"} />, then the classical Fourier coefficients of <Formula profile="pde" tex={"\\phi(x)"} /> goes to <Formula profile="pde" tex={"0"} /> as <Formula profile="pde" tex={"n \\to \\infty"} />.</p>
+
+</Statement>
+
+<p>By Riemann-Lebesgue lemma, recall the Dirichlet boundary conditions on <Formula profile="pde" tex={"[0,l]"} />, we have that every <Formula profile="pde" tex={"\\phi(x)"} /> defined on <Formula profile="pde" tex={"(0,l)"} /> with <Formula profile="pde" tex={"||\\phi(x)||^2<\\infty"} /> satisfies</p>
+
+<Formula profile="pde" display tex={"\\int_0^l \\phi(x) \\sin \\frac{n \\pi x}{l} dx \\to 0, \\quad \\text{as $n \\to \\infty$}."} />
+
+<p>Since <Formula profile="pde" tex={"C_C^\\infty"} /> functions are surely square integrabe, so the above equation also means</p>
+
+<Formula profile="pde" display tex={"\\sin \\frac{n \\pi x}{l} \\to 0 \\quad \\text{ in distribution}."} />
+
+<Statement kind="theorem" id="theorem-7.11">
+<span slot="title">Theorem 7.11</span>
+
+<p>Suppose <Formula profile="pde" tex={"\\phi \\in L^2((a,b))"} />, then its general Fourier series associated with any symmetric boundary conditions converges to <Formula profile="pde" tex={"\\phi"} /> in <Formula profile="pde" tex={"L^2"} /> on <Formula profile="pde" tex={"(a,b)"} />. We say the eigenfunctions assciated with a symmetric boundary condition are complete in <Formula profile="pde" tex={"L^2((a,b))"} />.</p>
+
+</Statement>
+
+<p>We shall omit the proof for this theorem.</p>
+
+<Statement kind="definition" id="definition-7.10">
+<span slot="title">Definition 7.10</span>
+
+<p>A sequence of functions <Formula profile="pde" tex={"\\{ f_n\\}"} /> defined on <Formula profile="pde" tex={"[a,b]"} /> converges to <Formula profile="pde" tex={"f"} /> pointwise, if and only if for every <Formula profile="pde" tex={"x \\in [a,b]"} />, <Formula profile="pde" tex={"f_n(x) \\to f(x)"} /> as <Formula profile="pde" tex={"n \\to \\infty"} />.</p>
+
+</Statement>
+</Chapter>

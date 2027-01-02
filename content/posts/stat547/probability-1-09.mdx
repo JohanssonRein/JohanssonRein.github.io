@@ -1,0 +1,385 @@
+---
+title: "1.9 Product spaces"
+description: "Probability Theory I · Basics of Measure Theory · 1.9 Product spaces"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-1-09
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Basics of Measure Theory" slug="measure-theory" total="10" index="9" previous={{"title": "1.8 Kernels", "href": "/posts/probability-1-08/"}} next={{"title": "1.10 Decomposition of measures", "href": "/posts/probability-1-10/"}}>
+<Statement kind="definition" id="definition-1.32">
+<span slot="title">Definition 1.32</span>
+
+<p>Let <Formula tex={"(E,\\EE),(F,\\F)"} /> be measurable spaces, <Formula tex={"A\\subset E, B \\subset F"} />, we write</p>
+
+<Formula display tex={"A \\times B := \\{(x,y)| x \\in A, y \\in B\\},"} />
+
+<p>and <Formula tex={"A \\times B"} /> is called the <strong>product</strong> of <Formula tex={"A"} /> and <Formula tex={"B"} />. If <Formula tex={"A \\in \\EE, B \\in \\F"} />, <Formula tex={"A \\times B"} /> is called a <strong>measurable rectangle</strong>, and we define a <strong>product <Formula tex={"\\sigma"} />-algebra</strong> on <Formula tex={"E\\times F"} /> by <Formula tex={"\\EE \\otimes F"} />, such that</p>
+
+<Formula display tex={"\\begin{aligned}\\EE \\otimes \\F &:= \\sigma \\{ \\text{collection of all measurable rectangles on $E \\times F$} \\}\\\\\n&=\\sigma\\{ A\\times B : A \\in \\EE, B \\in \\F\\}.\\end{aligned}"} />
+
+</Statement>
+
+<p>The measurable space <Formula tex={"(E\\times F, \\EE \\otimes \\F)"} /> is called the product space of <Formula tex={"(E,\\EE)"} /> and <Formula tex={"(F,\\F)"} />. Also note that the collections of rectangles is a generating <Formula tex={"p"} />-system. Simply because if <Formula tex={"A_1\\times B_1, A_2\\times B_2 \\in \\EE\\otimes\\F"} />, then</p>
+
+<Formula display tex={"(A_1\\times B_1)\\cap(A_2\\times B_2) = (A_1\\cap A_2)\\times(B_1\\cap B_2)\\in\\EE\\otimes\\F."} />
+
+<Statement kind="proposition" id="proposition-1.37">
+<span slot="title">Proposition 1.37 | <strong>Coordinate projections</strong></span>
+
+<p>Let <Formula tex={"(E,\\EE),(F,\\F)"} /> be measurable spaces. Define the coordinate projections by</p>
+
+<Formula display tex={"\\pi_1 : E\\times F \\to E, \\quad \\pi_1(x,y)=x,"} />
+
+<p>and</p>
+
+<Formula display tex={"\\pi_2 : E\\times F \\to F, \\quad \\pi_2(x,y)=y."} />
+
+<p>Then <Formula tex={"\\EE\\otimes\\F"} /> is the smallest <Formula tex={"\\sigma"} />-algebra for which both <Formula tex={"\\pi_1,\\pi_2"} /> are measurable. In particular, <Formula tex={"\\EE\\otimes\\F = \\sigma(\\pi_1,\\pi_2)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By definition, for every <Formula tex={"A\\in \\EE, B\\in\\F"} />,</p>
+
+<Formula display tex={"\\pi^{-1}_1(A) = A\\times F,\\quad \\pi_2^{-1}(B) = E\\times B,"} />
+
+<p>hence <Formula tex={"\\sigma(\\pi_1,\\pi_2)\\subset\\EE\\otimes\\F"} />. On the other hand, let <Formula tex={"A\\times B \\in \\EE\\otimes\\F"} />, then</p>
+
+<Formula display tex={"A\\times B = \\pi_1^{-1}(A) \\cap \\pi^{-1}_{2}(B) \\in \\sigma(\\pi_1,\\pi_2)."} />
+
+</details>
+
+<Statement kind="corollary" id="corollary-1.3">
+<span slot="title">Corollary 1.3</span>
+
+<p>Let <Formula tex={"(\\Omega,\\H)"} /> be a measurable space. <Formula tex={"X:\\Omega \\to E"} /> and <Formula tex={"Y:\\Omega\\to F"} /> be two functions. Then</p>
+
+<Formula display tex={"(X,Y) :\\Omega \\to E\\times F"} />
+
+<p>is measurable if and only if <Formula tex={"X, Y"} /> are measurable.</p>
+
+</Statement>
+
+<p>We may also define the product Borel <Formula tex={"\\sigma"} />-algebra. Recall that for a topological space <Formula tex={"(E,\\tau)"} />, the Borel <Formula tex={"\\sigma"} />-algebra on <Formula tex={"E"} /> is defined as <Formula tex={"\\B(E):=\\sigma(\\tau)"} />. What if we want to define the <Formula tex={"\\sigma"} /> algebra on a product of topological (or metric) spaces?</p>
+
+<Statement kind="proposition" id="proposition-1.38">
+<span slot="title">Proposition 1.38</span>
+
+<p>If <Formula tex={"E,F"} /> are separable metric spaces, then</p>
+
+<Formula display tex={"\\B(E)\\otimes\\B(F) =\\B(E\\times\\F)."} />
+
+</Statement>
+
+<p>As an immediate consequence,</p>
+
+<Formula display tex={"\\B(\\R^d) = \\underbrace{\\B(\\R)\\otimes\\cdots\\otimes\\B(\\R)}_\\text{$d$ times}."} />
+
+<p>Now suppose we have a function <Formula tex={"f(x,y) : E \\times F \\to \\mathbb{R}"} />, we say <Formula tex={"f"} /> is <strong>jointly measurable</strong> if it is <Formula tex={"\\EE \\otimes \\F"} /> measurable, denote as <Formula tex={"f\\in m(\\EE\\otimes\\F)"} />, if <Formula tex={"f^{-1}(B) \\in \\EE \\otimes \\F"} />, for any <Formula tex={"B \\in \\mathcal{B}({\\mathbb{R}})"} />. It is said to be <strong>separately measurable</strong> if <Formula tex={"x\\mapsto f(x,y)"} /> is <Formula tex={"\\EE"} /> measurable and <Formula tex={"y\\mapsto f(x,y)"} /> is <Formula tex={"\\F"} /> measurable.<br/></p>
+
+<p>If <Formula tex={"f"} /> is <Formula tex={"\\EE \\otimes \\F"} /> measurable, then <Formula tex={"x \\mapsto f(x,y)"} /> is measurable in <Formula tex={"(E,\\EE)"} />, and <Formula tex={"y \\mapsto f(x,y)"} /> is measurable in <Formula tex={"(F,\\F)"} />. That is, <strong>joint measurability with respect to the product <Formula tex={"\\sigma"} /> implies separate measurability with respect to the coordinate <Formula tex={"\\sigma"} />-algebra</strong>. Note that the converse is not true. A construction is done by Sierpiński under the <strong>continuum hypothesis</strong> (CH).</p>
+
+<Statement kind="example" id="example-1.4">
+<span slot="title">Example 1.4</span>
+
+<p>Let <Formula tex={"A \\subset\\mathbb{R}"} /> be a non-Borel set. That is, <Formula tex={"A \\notin \\B(\\R)"} /> (using the axiom of choice (AC), such non-measurable set exists, for example the Vitali set). Define <Formula tex={"M:=\\{(x,x): x\\in A\\}"} />, and let <Formula tex={"f=\\mathbb{1}_M"} />. For every fixed <Formula tex={"x_0 \\in\\mathbb{R}"} />,</p>
+
+<Formula display tex={"f(x_0,y) :=\\begin{cases} \\mathbb{1}_{\\{x\\}}(y) & \\text{ if $x\\in A$}\\\\ 0 &\\text{ if $x\\notin A$}\n\\end{cases}."} />
+
+<p>Then <Formula tex={"f"} /> is separately measurable, but not jointly Borel measurable.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-1.39">
+<span slot="title">Proposition 1.39</span>
+
+<p>Let <Formula tex={"(E,\\EE),(F,\\F)"} /> be two measurable spaces, let <Formula tex={"f:E\\times F \\to \\mathbb{R}"} /> be <Formula tex={"\\EE\\otimes\\F"} /> measurable, then</p>
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p><Formula tex={"\\forall x_0 \\in E"} /> fixed, the function <Formula tex={"y \\mapsto f(x_0,y)"} /> is <Formula tex={"\\F"} /> measurable;</p>
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p><Formula tex={"\\forall y_0 \\in F"} /> fixed, the function <Formula tex={"x \\mapsto f(x,y_0)"} /> is <Formula tex={"\\EE"} /> measurable.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed with monotone class theorem. Let</p>
+
+<Formula display tex={"\\mathcal{H} := \\big\\{ f \\in m(\\EE\\otimes\\F) : \\text{i, ii\\hspace{0.2cm} hold for $f$}\\big\\}."} />
+
+<p>We start by verifying <Formula tex={"\\mathcal{H}"} /> is a monotone class. First <Formula tex={"\\mathcal{H}"} /> is a vector space, and obviously <Formula tex={"1 \\in\\mathcal{H}"} />. Also if <Formula tex={"\\{ f_n\\} \\subset\\mathcal{H}"} /> and <Formula tex={"f_n \\nearrow f"} />, then we know <Formula tex={"f\\in\\mathcal{H}"} /> since the limit of measurable functions is measurable. Next define</p>
+
+<Formula display tex={"\\mathcal{I} := \\{ A \\times B : A \\in \\EE, B \\in \\F \\}"} />
+
+<p>then it is easy to see that <Formula tex={"\\mathcal{I}"} /> is a <Formula tex={"p"} />-system generating <Formula tex={"\\EE\\otimes\\F"} />. Suppose <Formula tex={"M = A\\times B \\in\\mathcal{I}"} />, then we claim that the indicator function <Formula tex={"\\mathbb{1}_M(x,y) \\in \\mathcal{H}"} />, because</p>
+
+<Formula display tex={"\\mathbb{1}_M(x,y) = \\mathbb{1}_{A\\times B}(x,y) = \\mathbb{1}_A(x)\\cdot\\mathbb{1}_B(y),"} />
+
+<p>so by monotone class theorem, <Formula tex={"\\mathcal{H}"} /> contains the <Formula tex={"\\sigma"} /> algebra generated by <Formula tex={"\\EE\\times\\F"} /> measurable functions, hence <Formula tex={"\\mathcal{H}"} /> contains all <Formula tex={"\\EE\\times\\F"} /> measurable functions.</p>
+
+</details>
+
+<p>Suppose <Formula tex={"(E,\\EE),(F,\\F)"} /> be two measurable spaces, <Formula tex={"\\mu,\\nu"} /> are <strong>finite</strong> measures on <Formula tex={"(E,\\EE),(F,\\F)"} /> respectively. Given a <Formula tex={"\\EE\\otimes \\F"} /> measurable function <Formula tex={"f: E\\times F\\to\\mathbb{R}"} />, we define the following two functions:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>For <Formula tex={"x \\in E"} />, define the integral where we integrate the second coordinate out:</p>
+
+<Formula display tex={"M_x = I_1^f(x):=\\int_F f(x,y)\\nu(dy);"} />
+
+<p>and <Formula tex={"M_x"} /> is also called the <strong><Formula tex={"x"} />-section of <Formula tex={"M"} /></strong>;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For <Formula tex={"y\\in F"} />, define the integral where we integrate the first coordinate out:</p>
+
+<Formula display tex={"M^y = I_2^f(y) := \\int_E f(x,y) \\mu(dx)."} />
+
+<p>and <Formula tex={"M^y"} /> is also called the <strong><Formula tex={"y"} />-section of <Formula tex={"M"} /></strong>.</p>
+
+</li>
+</ul>
+
+<p>The Fubini theorem states that, under certain conditions we can interchange the order of integration. The goal of this section is to establish this result.</p>
+
+<Statement kind="proposition" id="proposition-1.40">
+<span slot="title">Proposition 1.40</span>
+
+<p>Suppose <Formula tex={"f \\in m(\\EE\\otimes\\F)"} /> and <Formula tex={"f"} /> is bounded (we also denote <Formula tex={"f \\in b(\\EE\\otimes\\F)"} /> as bounded and measurable functions), then <Formula tex={"M_x\\in b\\EE, M^y \\in b\\F"} />. Moreover,</p>
+
+<Formula display tex={"\\int_E M_x \\mu(dx) \\overset{(*)}{=} \\int_F M^y\\nu(dy)."} />
+
+<p>That is, the order of integration does not matter:</p>
+
+<Formula display tex={"\\int_E\\left(\\int_F f(x,y) \\nu(dy)\\right)\\mu(dx) = \\int_F\\left(\\int_E f(x,y)\\mu(dx)\\right)\\nu(dy)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof again relies on monotone class theorem. Define</p>
+
+<Formula display tex={"\\mathcal{H} := \\{ f \\in b(\\EE\\otimes\\F) : M_x,M^y \\in b(\\EE\\otimes\\F),  \\text{ (*) also holds for $f$} \\}."} />
+
+<p>It is straightforward to verify that <Formula tex={"\\mathcal{H}"} /> is a monotone class.</p>
+
+<p>Let <Formula tex={"M = A\\times B"} /> where <Formula tex={"A \\in \\EE, B\\in\\F"} />, then <Formula tex={"\\mathbb{1}_M(x,y) = \\mathbb{1}_A(x)\\cdot\\mathbb{1}_B(y)."} /> Hence for all <Formula tex={"x \\in E"} />:</p>
+
+<Formula display tex={"M_x = I_1^{\\mathbb{1}_M}(x) = \\int_F \\mathbb{1}_{M}(x,y)\\nu(dy) = \\mathbb{1}_A(x)\\nu(B)"} />
+
+<p>and for all <Formula tex={"y\\in F"} />:</p>
+
+<Formula display tex={"M_y = I_2^{\\mathbb{1}_M}(x,y) = \\int_E \\mathbb{1}_M(x,y) \\mu(dx) = \\mathbb{1}_B(y) \\mu(A)."} />
+
+<p>Hence <Formula tex={"\\mathbb{1}_M(x,y) \\in\\mathcal{H}"} />, and by monotone class theorem it holds for all functions in <Formula tex={"\\mathcal{H}"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-1.19">
+<span slot="title">Theorem 1.19 | <strong>Existence and uniqueness of product measure</strong></span>
+
+<p>Let <Formula tex={"(E,\\EE,\\mu)"} />, <Formula tex={"(F,\\F,\\nu)"} /> be measurable spaces and assume <Formula tex={"\\mu,\\nu"} /> are finite. Then there exists a unique measure <Formula tex={"\\lambda = \\mu\\otimes\\nu"} /> on the product space <Formula tex={"(E\\times F,\\EE\\otimes\\F)"} /> such that</p>
+
+<Formula display tex={"\\lambda(A\\times B) = \\mu(A)\\nu(B)"} />
+
+<p>for every <Formula tex={"A\\in\\EE, B\\in\\F"} />. Moreover for every <Formula tex={"M \\in \\EE\\otimes\\F"} />,</p>
+
+<Formula display tex={"\\lambda(M) = \\int_E \\nu(M_x) \\mu(dx) = \\int_F \\mu(M^y) \\nu(dy)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"M\\in\\EE\\otimes\\F"} />, define</p>
+
+<Formula display tex={"\\lambda(M) :=\\int_E\\left(\\int_F\\mathbb{1}_M(x,y) \\nu(dy)\\right)\\mu(dx)=\\int_E \\nu(M_x) \\mu(dx)."} />
+
+<p>By construction, <Formula tex={"\\lambda(\\varnothing)=0"} />. Let <Formula tex={"\\{M_n\\}_{n=1}^\\infty \\subset \\EE\\otimes\\F"} /> be a sequence of disjoint sets, then by countable additivity and monotone convergence theorem, we have</p>
+
+<Formula display tex={"\\lambda\\left(\\bigcup_{n=1}^\\infty M_n\\right) = \\int_E \\nu\\left(\\bigcup_{n=1}^\\infty (M_n)_x \\right)\\mu(dx) = \\int_E\\sum_{n=1}^\\infty \\nu((M_n)_x) \\mu(dx) = \\sum_{n=1}^\\infty \\lambda(M_n)."} />
+
+<p>Thus <Formula tex={"\\lambda"} /> is a measure on <Formula tex={"(E\\times F,\\EE\\otimes\\F)"} />. For every measurable rectangle <Formula tex={"A\\times B \\in \\EE\\otimes\\F"} />,</p>
+
+<Formula display tex={"\\lambda(A\\times B) = \\int_E\\mathbb{1}_A(x)\\nu(B)\\mu(dx) = \\mu(A)\\nu(B),"} />
+
+<p>and the uniqueness follows from monotone class theorem for measures, since measurable rectangles form a <Formula tex={"p"} />-system generating <Formula tex={"\\EE\\otimes\\F"} /> and contains <Formula tex={"E\\times F"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-1.33">
+<span slot="title">Definition 1.33</span>
+
+<p>Let <Formula tex={"(E,\\EE,\\mu),(F,\\F,\\nu)"} /> be two measure spaces. Given a measurable function <Formula tex={"f:E\\times F\\to\\overline{\\R}"} />, define its <strong>sections</strong> by</p>
+
+<Formula display tex={"f_x: F\\to\\overline{\\R},\\quad f_x(y) := f(x,y),"} />
+
+<p>and</p>
+
+<Formula display tex={"f^y : E\\to\\overline{\\R},\\quad f^y(x) := f(x,y)."} />
+
+</Statement>
+
+<p>Hence, if <Formula tex={"f(x,y)"} /> is measurable then <Formula tex={"f_x"} /> is <Formula tex={"\\F"} /> measurable and <Formula tex={"f^y"} /> is <Formula tex={"\\EE"} /> measurable. In particular, if <Formula tex={"f=\\mathbb{1}_M"} /> for some <Formula tex={"M\\in\\EE\\otimes\\F"} />, then</p>
+
+<Formula display tex={"(\\mathbb{1}_M)_x=\\mathbb{1}_{M_x};\\quad (\\mathbb{1}_M)_y = \\mathbb{1}_{M_y}."} />
+
+<Statement kind="theorem" id="theorem-1.20">
+<span slot="title">Theorem 1.20 | <strong>Tonelli's theorem</strong></span>
+
+<p>Let <Formula tex={"(E,\\EE,\\mu),(F,\\F,\\nu)"} /> be two measure spaces and assume <Formula tex={"\\mu,\\nu"} /> are both finite. Suppose <Formula tex={"f \\in m(\\EE\\otimes\\F)_+"} />. Then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>The mapping <Formula tex={"x\\mapsto \\nu(f_x)"} /> is <Formula tex={"\\EE"} /> measurable;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>The mapping <Formula tex={"y\\mapsto \\mu(f^y)"} /> is <Formula tex={"\\F"} /> measurable;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>We have</p>
+
+<Formula display tex={"\\int_{E\\times F} f(x,y) d(\\mu\\otimes\\nu)(x,y) = \\int_E\\left(\\int_F f(x,y)\\nu(dy)\\right)\\mu(dx) = \\int_F\\left(\\int_E f(x,y)\\mu(dx)\\right)\\nu(dy)."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> Tonelli's theorem does not require the integrability of <Formula tex={"f"} />, hence all three integrals above may equal to <Formula tex={"\\infty"} />.</p>
+
+</aside>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First suppose <Formula tex={"f"} /> is simple. That is, <Formula tex={"f=\\mathbb{1}_M"} /> where <Formula tex={"M\\in\\EE\\otimes \\F"} />. Then</p>
+
+<Formula display tex={"\\nu(f_x) = \\nu(M_x),\\quad \\mu(f^y) = \\mu(M^y)"} />
+
+<p>hence 1,2 automatically hold. Similarly,</p>
+
+<Formula display tex={"(\\mu\\otimes \\nu)(M) =\\int_E \\nu(M_x)dx = \\int_F\\mu(M^y)\\nu(dy)."} />
+
+<p>Now suppose <Formula tex={"f=\\sum_{i=1}^n a_i \\mathbb{1}_{M_i}"} /> where <Formula tex={"a_i\\geq 0, M_i \\in \\EE\\otimes\\F"} />, then the desired results hold by linearity of integral.</p>
+
+<p>Finally let <Formula tex={"f\\in m(\\EE\\otimes\\F)_+"} />, then approximate <Formula tex={"f"} /> by a sequence of increasing simple functions, and apply monotone convergence theorem.</p>
+
+</details>
+
+<p>Fubini's theorem generalises the idea to integrable functions. But before that we need to make one remark.</p>
+
+<Statement kind="theorem" id="theorem-1.21">
+<span slot="title">Theorem 1.21 | <strong>Fubini's theorem</strong></span>
+
+<p>Let <Formula tex={"(E,\\EE,\\mu), (F,\\F,\\nu)"} /> be measure spaces and assume <Formula tex={"\\mu,\\nu"} /> are both finite. Suppose <Formula tex={"f \\in L^1(\\mu\\otimes\\nu)"} />, then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"f_x \\in L^1(\\nu)"} /> for <Formula tex={"\\mu"} />-a.e.;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"f^y \\in L^1(\\mu)"} /> for <Formula tex={"\\nu"} />-a.e.;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>The mappings <Formula tex={"x\\mapsto \\nu(f_x)"} /> and <Formula tex={"y\\mapsto\\mu(f^y)"} /> are defined almost everywhere and integrable, that is:</p>
+
+<Formula display tex={"\\int_{E\\times F} f(x,y) d(\\mu\\otimes\\nu)(x,y) = \\int_E\\left(\\int_F f(x,y)\\nu(dy)\\right)\\mu(dx) = \\int_F\\left(\\int_E f(x,y)\\mu(dx)\\right)\\nu(dy)."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"f\\in L^1(\\mu\\otimes\\nu)"} />, hence <Formula tex={"(\\mu\\otimes\\nu)(|f|)<\\infty"} />. Applying Tonelli's theorem to <Formula tex={"|f|"} /> yields</p>
+
+<Formula display tex={"\\int_{E\\times F} |f| d(\\mu\\otimes\\nu) = \\int_E \\nu(|f_x|)\\mu(dx) = \\int_F \\mu(|f^y|) \\nu(dy) <\\infty,"} />
+
+<p>hence <Formula tex={"\\nu(|f_x|), \\mu(|f_y|)<\\infty"} /> a.e., which proves 1 and 2. Apply Tonelli's theorem to <Formula tex={"f^+"} /> and <Formula tex={"f^-"} />, the mapping</p>
+
+<Formula display tex={"x\\mapsto \\nu(f_x) = \\nu((f^+)_x) - \\nu((f^-)_x)"} />
+
+<p>is measurable almost everywhere (exclude the case when both quantity equal <Formula tex={"\\infty"} />). By triangle inequality,</p>
+
+<Formula display tex={"\\int_E |\\nu(f_x)|\\mu(dx) \\leq \\int_E \\nu(|f_x|)\\mu(dx) = \\int_{E\\times F} |f| d(\\mu\\otimes\\nu)<\\infty,"} />
+
+<p>so <Formula tex={"f_x\\in L^1(\\mu)"} />. Similarly one can show <Formula tex={"f^y \\in L^1(\\nu)"} />. Finally by linearity of integral and Tonelli's theorem,</p>
+
+<Formula display tex={"\\begin{aligned}\\int_{E\\times F} f d(\\mu\\otimes\\nu) &= \\int_{E\\times F} f^+ d(\\mu\\otimes\\nu) - \\int f^- d(\\mu\\otimes\\nu)\\\\\n&=\\int_E \\nu((f^+)_x) \\mu(dx) - \\int_E \\nu((f^-)_x)\\mu(dx)\\\\\n&=\\int_E \\nu(f)\\mu(dx),\\end{aligned}"} />
+
+<p>and the other equality follows by symmetry.</p>
+
+</details>
+
+<p>Note that Tonelli's theorem and Fubini's theorem can be extended to <Formula tex={"\\sigma"} />-finite measures. See the end of chapter exercise for more detail.</p>
+
+<aside>
+
+<p><strong>Remark.</strong> An application of Fubini-Tonelli theorem on discrete measures is the interchangeability of sums. Consider the counting measure on <Formula tex={"\\mathbb{N}"} /> and apply the <Formula tex={"\\sigma"} />-finite version of Fubini-Tonelli theorem, we have:</p>
+
+<ul>
+
+<li>
+
+<p>(<strong>Tonelli's theorem</strong>) If <Formula tex={"a_{ij}\\geq 0"} /> for all <Formula tex={"i,j\\in\\mathbb{N}"} />, then</p>
+
+<Formula display tex={"\\sum_{i=1}^\\infty\\sum_{j=1}^\\infty a_{ij} = \\sum_{j=1}^\\infty\\sum_{i=1}^\\infty a_{ij};"} />
+
+</li>
+
+<li>
+
+<p>(<strong>Fubini's theorem</strong>) If <Formula tex={"\\sum_{i=1}^\\infty\\sum_{j=1}^\\infty |a_{ij}|<\\infty"} />, then</p>
+
+<Formula display tex={"\\sum_{i=1}^\\infty\\sum_{j=1}^\\infty a_{ij} = \\sum_{j=1}^\\infty\\sum_{i=1}^\\infty a_{ij}."} />
+
+</li>
+</ul>
+
+</aside>
+</Chapter>

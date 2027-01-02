@@ -1,0 +1,179 @@
+---
+title: "2.2 Approximation by simple functions"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-02
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="2" total="12" previous={{"title": "2.1 Measurable Functions", "href": "/posts/math454-2-01/"}} next={{"title": "2.3 Convergence Almost Everywhere and Convergence in Measure", "href": "/posts/math454-2-03/"}}>
+<p>Given a function <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\overline{\\mathbb{R}}"} /> is measurable, then:<br/></p>
+
+<p>① <Formula profile="math454" tex={"f = f^+ - f^-"} />, where <Formula profile="math454" tex={"f^+,f^- \\geq 0"} /> and are all measurable.<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\forall n \\geq 1"} />, <Formula profile="math454" tex={"f_n^+ = (f^+ \\wedge  n) \\mathbf{1}_{[-n,n]}"} />.<br/></p>
+
+<figure id="figure-2"><img src="/math454/IMG_39EF52E137B5-1.jpeg" alt="Figure 2"/><figcaption>Figure 2. The graph of <Formula profile="math454" tex={"f_n^+"} />, where <Formula profile="math454" tex={"f^+ \\wedge n)"} /> represents a truncation, and <Formula profile="math454" tex={"\\mathbf{1}_{[-n,n]}"} /> represents a cut-off</figcaption></figure>
+
+<p>Obviously, <Formula profile="math454" tex={"f_n^+"} /> is non-negative and measurable, bounded by <Formula profile="math454" tex={"n"} />, zero outside of a bounded set, but also <Formula profile="math454" tex={"\\lbrace f_n^+ : n\\geq 1 \\rbrace"} /> is increasing and <Formula profile="math454" tex={"\\lim f_n^+ = f^+"} />.<br/></p>
+
+<p>Similarly, define <Formula profile="math454" tex={"f_n^- = (f^- \\wedge n) \\mathbf{1}_{[-n,n]}"} />, still <Formula profile="math454" tex={"\\lbrace f_n^- : n \\geq 1 \\rbrace"} /> is increasing and <Formula profile="math454" tex={"\\lim f_n^- = f^-"} />.<br/></p>
+
+<p>③ Fix <Formula profile="math454" tex={"n"} />, consider <Formula profile="math454" tex={"f_n^+"} /> and for <Formula profile="math454" tex={"k = 0,1,2, \\cdots, n2^n"} />, define</p>
+
+<Formula profile="math454" display tex={"A_{n,k} := \\left\\{ x \\in [-n,n] : \\frac{k}{2^n} \\leq f_n^+(x) < \\frac{k+1}{2^n}\\right\\} \\in \\mathcal{M}"} />
+
+<p>We claim that <Formula profile="math454" tex={"A_{n,k} \\bigcap A_{n,l} = \\varnothing"} />, if <Formula profile="math454" tex={"k \\neq l"} />, then set</p>
+
+<Formula profile="math454" display tex={"\\phi_{n} = \\sum_{k=0}^{n2^n} \\mathbf{1}_{A_{n,k}} \\frac{k}{2^n}"} />
+
+<p>where these <Formula profile="math454" tex={"\\phi_n"} />'s are simple functions.<br/></p>
+
+<figure id="figure-3"><img src="/math454/Screenshot%202024-12-06%20at%2011.22.08.jpeg" alt="Figure 3"/><figcaption>Figure 3. A more detailed picture on the functions we defined.</figcaption></figure>
+
+<Statement kind="definition" id="definition-2.3">
+<span slot="title">Definition 2.3</span>
+
+<p><Formula profile="math454" tex={"\\phi"} /> is a <em>simple function</em> if</p>
+
+<Formula profile="math454" display tex={"\\phi = \\sum_{k=1}^L \\mathbf{1}_{E_k}a_k"} />
+
+<p>where <Formula profile="math454" tex={"L"} /> is a positive integer, <Formula profile="math454" tex={"a_k"} />'s are constant and <Formula profile="math454" tex={"E_k \\in \\mathcal{M}"} />, <Formula profile="math454" tex={"m(E_K) < +\\infty"} />.<br/></p>
+
+<p>Also, we claim that <Formula profile="math454" tex={"\\lbrace \\phi_n : n \\geq 1 \\rbrace"} /> is increasing, and <Formula profile="math454" tex={"\\lim \\phi_n = f^+"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We will prove that <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n(x) = f^+(x)"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"\\forall n \\in \\mathbb{R}"} />, when <Formula profile="math454" tex={"n"} /> is large enough, <Formula profile="math454" tex={"x \\in [-n,n]"} /> will hold. Then clearly <Formula profile="math454" tex={"f^+(x) = f^+(x) \\mathbf{1}_{[-n,n]}(x)"} />. Assume <Formula profile="math454" tex={"f^+(x) < +\\infty"} />, then by making <Formula profile="math454" tex={"n"} /> even larger when necessary, one can make <Formula profile="math454" tex={"f^+(x) < n"} />. In fact, <Formula profile="math454" tex={"f^+(x) <  n \\implies f^+(x) = (f \\wedge n) \\mathbf{1}_{[-n,n]}(x) = f^+_n(x)"} />. Further, we observe that <Formula profile="math454" tex={"0 \\leq f^+_n(x) - \\phi_n(x) < 2^{-n}"} />, meaning that <Formula profile="math454" tex={"0 \\leq f^+(x) - \\phi_n(x) < 2^{-n}"} />, as <Formula profile="math454" tex={"n \\to \\infty"} />, we have <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n(x) = f^+(x)"} />.<br/></p>
+
+<p>Now assume that <Formula profile="math454" tex={"f^+(x) = +\\infty"} />, then it must be that <Formula profile="math454" tex={"\\phi_n(x) = n"} /> for all large <Formula profile="math454" tex={"n"} />, thus it is still true.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.2">
+<span slot="title">Theorem 2.2</span>
+
+<p>If <Formula profile="math454" tex={"g"} /> is measurable and <Formula profile="math454" tex={"g \\geq 0"} />, then there exists a sequence of simple functions <Formula profile="math454" tex={"\\lbrace \\phi_n : n \\geq 1 \\rbrace"} /> such that <Formula profile="math454" tex={"\\lbrace \\phi_n : n \\geq 1 \\rbrace"} /> is increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n(x) = g(x)"} /> for all <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.3">
+<span slot="title">Theorem 2.3</span>
+
+<p>If <Formula profile="math454" tex={"f"} /> is measurable, then there exists a sequence of simple functions <Formula profile="math454" tex={"\\lbrace \\xi_n : n \\geq 1 \\rbrace"} /> such that <Formula profile="math454" tex={"\\vert \\xi_n \\vert"} /> is increasing and <Formula profile="math454" tex={"\\vert \\xi_n \\vert \\leq \\vert f \\vert"} /> for all <Formula profile="math454" tex={"x \\in \\mathbb{R}"} /> and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\xi_n(x) = f(x)"} />.</p>
+
+</Statement>
+
+<p>Now, we would like to approximate the function by step functions.<br/></p>
+
+<Statement kind="definition" id="definition-2.4">
+<span slot="title">Definition 2.4</span>
+
+<p><Formula profile="math454" tex={"\\theta"} /> is called a step function, if</p>
+
+<Formula profile="math454" display tex={"\\theta(x) = \\sum_{k=1}^L a_k \\mathbf{1}_{I_k}(x)"} />
+
+<p>where <Formula profile="math454" tex={"L \\in \\mathbb{N}"} /> and <Formula profile="math454" tex={"a_k"} />'s are constant, <Formula profile="math454" tex={"I_k"} />'s are finite open intervals.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.4">
+<span slot="title">Theorem 2.4</span>
+
+<p>If <Formula profile="math454" tex={"f"} /> is measurable, then there exists a sequence of step functions <Formula profile="math454" tex={"\\lbrace \\theta_n : n \\geq 1 \\rbrace"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\theta_n(x) = f(x)"} />
+
+<p>for almost every <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, assume <Formula profile="math454" tex={"f"} /> is non-negative. Given that <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> with finite measure, recall that <Formula profile="math454" tex={"\\forall \\epsilon > 0"} />, <Formula profile="math454" tex={"\\exists I_1, I_2, \\cdots, I_n"} /> open and finite, such that <Formula profile="math454" tex={"m(A \\triangle \\bigcup I_n) < \\epsilon"} />. By re-arranging these <Formula profile="math454" tex={"I_i"} />'s if necessary, we may assume that <Formula profile="math454" tex={"I_i"} />'s are pairwise disjoint, hence</p>
+
+<Formula profile="math454" display tex={"\\mathbf{1}_{\\bigcup I_i} = \\sum_{i=1}^n \\mathbf{1}_{I_i}"} />
+
+<p>Now define</p>
+
+<Formula profile="math454" display tex={"\\theta_A = \\sum_{n=1}^{n} \\mathbf{1}_{I_i},"} />
+
+<p>then we know that</p>
+
+<Formula profile="math454" display tex={"m \\left( \\lbrace x \\in \\mathbb{R} : \\mathbf{1}_A(x) \\neq \\theta_A \\rbrace \\right) < \\epsilon"} />
+
+<p>where</p>
+
+<Formula profile="math454" display tex={"\\lbrace x \\in \\mathbb{R} : \\mathbf{1}_A(x) \\neq \\theta_A \\rbrace =\nA \\triangle \\left(\\bigcup I_n\\right)"} />
+
+<p>Since <Formula profile="math454" tex={"f"} /> is measurable and non-negative, then there exists a sequence of simple functions <Formula profile="math454" tex={"\\lbrace \\phi_n : n \\geq 1 \\rbrace"} />, such that <Formula profile="math454" tex={"\\lim_{n \\to \\infty} \\phi_n = f"} />, in particular,</p>
+
+<Formula profile="math454" display tex={"\\phi_n = \\sum_{k=0}^{n2^n} \\frac{k}{2^n} \\mathbf{1}_{A_{n,k}}"} />
+
+<p>It means that <Formula profile="math454" tex={"\\forall n \\geq 1; k = 0,1,2,\\cdots,n2^n"} />, we can find a step function <Formula profile="math454" tex={"\\theta_{n,k}"} /> such that</p>
+
+<Formula profile="math454" display tex={"m \\left( \\lbrace x \\in \\mathbb{R} : \\mathbf{1}_{A_{n,k}}(x) \\neq \\theta_{n,k}(x) \\rbrace \\right) < \\frac{1}{2^n(n2^n+1)}"} />
+
+<p>Set</p>
+
+<Formula profile="math454" display tex={"\\theta_n := \\sum_{k=0}^{n2^n} \\frac{k}{2^n}\\theta_{n,k} ; E_n := \\lbrace x \\in \\mathbb{R}, \\theta_n(x) \\neq \\phi_n(x) \\rbrace"} />
+
+<p>Then</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m(E_n) &\\leq m\\left( \\bigcup_{k=0}^{n2^n} \\lbrace \\theta_{n,k} \\neq \\mathbf{1}_{A_{n,k}} \\rbrace \\right)\\\\\n&\\leq \\sum_{k=0}^{n2^n} m \\left( \\lbrace \\theta_{n,k} \\neq \\mathbf{1}_{A_{n,k}} \\rbrace\\right) \\\\\n& \\leq (n2^n+1) \\frac{1}{2^n(n2^n +1)} \\\\\n&= 2^{-n}\\end{aligned}"} />
+
+<p>It implies that <Formula profile="math454" tex={"m(E_n) \\leq 2^{-n}"} />, <Formula profile="math454" tex={"\\phi_n"} />'s are chosen such that <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}, \\vert \\phi_n(x) = f_n(x) \\vert \\leq 2^{-n}"} />, if <Formula profile="math454" tex={"F_n := \\lbrace x \\in \\mathbb{R} : \\vert \\theta_n(x) - f_n(x) \\vert > 2^{-n} \\rbrace"} />, then <Formula profile="math454" tex={"F_n \\subset E_n"} /> and <Formula profile="math454" tex={"m(F_n) \\leq 2^{-n}"} />.<br/></p>
+
+<Statement kind="corollary" id="corollary-2.3">
+<span slot="title">Corollary 2.3</span>
+
+<p>For almost every <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />, there exists <Formula profile="math454" tex={"m \\geq 1"} />, such that <Formula profile="math454" tex={"\\forall n \\geq m"} />,</p>
+
+<Formula profile="math454" display tex={"\\vert \\theta_n(x) - f_n(x) \\vert \\leq \\frac{1}{2^n}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Consider the compliment:<br/></p>
+
+<p><Formula profile="math454" tex={"\\forall m"} />, such that <Formula profile="math454" tex={"\\exists n \\geq m"} />, we have <Formula profile="math454" tex={"\\vert \\theta_n(x) - f_n(x) \\vert > 2^{-n}"} />. In terms of sets operation, we will show that</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcap_{m=1}^{\\infty} \\bigcup_{n=m}^{\\infty} \\lbrace x \\in \\mathbb{R} : \\vert \\theta_n(x) = f_n(x) \\vert > \\frac{1}{2^n} \\rbrace\\right) = 0"} />
+
+<p>i.e <Formula profile="math454" tex={"m(\\bigcap \\bigcup F_n ) = 0"} />.<br/></p>
+
+<p>Define <Formula profile="math454" tex={"B_m = \\bigcup_{n=m}^{\\infty} F_n"} />, clearly <Formula profile="math454" tex={"B_m"} /> is decreasing, then</p>
+
+<Formula profile="math454" display tex={"m\\left( \\bigcap_{m=1}^{\\infty} \\bigcup_{n=m}^{\\infty} F_n \\right) = \\lim_{m \\to \\infty} m(B_m) \\leq \\lim_{m \\to \\infty} \\sum_{n=m}^{\\infty} m(F_n) = 0"} />
+
+</details>
+
+<p>Then for almost everywhere, <Formula profile="math454" tex={"\\exists m \\geq 1"} />, <Formula profile="math454" tex={"\\forall n \\geq m, \\vert \\theta_n - f_n \\vert \\leq 2^{-n}"} />. Meaning that fora almost everywhere, <Formula profile="math454" tex={"\\lim_{n \\to \\infty} (\\theta_n - f_n) =0"} />, therefore, we have <Formula profile="math454" tex={"\\theta_n = f"} /> as <Formula profile="math454" tex={"n \\to \\infty"} /> almost everywhere.<br/></p>
+
+</details>
+
+<p>Our previous work will result in an important lemma:<br/></p>
+
+<Statement kind="theorem" id="theorem-2.5">
+<span slot="title">Theorem 2.5</span>
+
+<p>(Borel-Cantelli)</p>
+
+<p>If there exists a sequence of measurable intervals <Formula profile="math454" tex={"\\lbrace F_n : n \\geq 1 \\rbrace \\subset \\mathcal{M}"} /> such that <Formula profile="math454" tex={"\\displaystyle{\\sum_{n=1}^{\\infty} m(F_n) < +\\infty}"} />, then <Formula profile="math454" tex={"m(\\limsup_n F_n) = 0"} />, i.e</p>
+
+<Formula profile="math454" display tex={"m\\left( \\bigcap_{n=1}^{\\infty} \\bigcup_{n=m}^{\\infty} F_n \\right) = 0"} />
+
+</Statement>
+</Chapter>

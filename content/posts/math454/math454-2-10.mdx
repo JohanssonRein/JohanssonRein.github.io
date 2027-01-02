@@ -1,0 +1,80 @@
+---
+title: "2.10 Riemann & Lebesgue Integral"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-10
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="10" total="12" previous={{"title": "2.9 Convergence Theorems of Integral", "href": "/posts/math454-2-09/"}} next={{"title": "2.11 ℒᵖ Space", "href": "/posts/math454-2-11/"}}>
+<p>Let's recall some properties from the Riemann Integral:</p>
+
+<Statement kind="proposition" id="proposition-2.30">
+<span slot="title">Proposition 2.30</span>
+
+<p>Let <Formula profile="math454" tex={"f"} /> be bounded on <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"f"} /> is Riemann integrable on <Formula profile="math454" tex={"[a,b]"} /> if <Formula profile="math454" tex={"f"} /> is continuous on <Formula profile="math454" tex={"[a,b]"} />, or <Formula profile="math454" tex={"f"} /> is monotone on <Formula profile="math454" tex={"[a,b]"} />, or <Formula profile="math454" tex={"f"} /> is continuous except at possibility finitely many points in <Formula profile="math454" tex={"[a,b]"} />.</p>
+
+</Statement>
+
+<p>Recall that the function <Formula profile="math454" tex={"f = \\mathbf{1}_{\\mathbb{Q} \\cap [0,1]}"} /> is not Riemann integrable, but <Formula profile="math454" tex={"f"} /> is Lebesgue integrable, since <Formula profile="math454" tex={"\\vert f \\vert \\leq \\mathbf{1}_{[0,1]} \\in \\mathcal{L}^1([0,1])"} />. Here are three remarks:<br/></p>
+
+<p><strong>1.</strong> There exists a bounded function on a bounded interval, such that it is not Riemann integrable.<br/></p>
+
+<p><strong>2.</strong> In general, <Formula profile="math454" tex={"g"} /> is Riemann integrable and <Formula profile="math454" tex={"\\vert f \\vert \\leq \\vert g \\vert"} /> does not apply <Formula profile="math454" tex={"f"} /> is Riemann integrable (like the example we constructed).<br/></p>
+
+<p><strong>3.</strong> In general, theorems like DOM, MON do not apply to Riemann integral. Here is an example: Take <Formula profile="math454" tex={"\\{ q_n \\}"} /> to be an enumeration of <Formula profile="math454" tex={"\\mathbb{Q} \\cap [0,1]"} />, define</p>
+
+<Formula profile="math454" display tex={"f_n(x) = \\begin{cases} 1 : x \\in \\{ q_1,q_2,\\cdots,q_n \\} \\\\\n0 : \\text{otherwise} \\end{cases},"} />
+
+<p>in this case <Formula profile="math454" tex={"f_n(x)"} /> is increasing and <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n = f = \\mathbf{1}_{\\mathbb{Q} \\cap [0,1]}"} />, now <Formula profile="math454" tex={"\\forall n \\geq 1"} />, <Formula profile="math454" tex={"f_n"} /> is only discontinuous at finitely many points, so <Formula profile="math454" tex={"f_n"} /> is Riemann integrable on <Formula profile="math454" tex={"[0,1]"} /> and <Formula profile="math454" tex={"\\displaystyle{\\int_0^1 f_n(x) dx = 0}"} />. However <Formula profile="math454" tex={"\\lim_{n \\to \\infty} f_n(x)"} /> is NOT Riemann integrable.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.17">
+<span slot="title">Theorem 2.17</span>
+
+<p>Assume <Formula profile="math454" tex={"f"} /> is bounded and Riemann integrable on <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"f"} /> is Lebesgue integrable on <Formula profile="math454" tex={"[a,b]"} />, and moreover both integral match in value.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Say <Formula profile="math454" tex={"f"} /> is Riemann integrable on <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"\\exists M"} /> such that <Formula profile="math454" tex={"\\vert f \\vert < M"} /> on <Formula profile="math454" tex={"[a,b]"} />, and there are step functions <Formula profile="math454" tex={"\\{ \\phi_n \\} , \\{ \\omega_n \\}"} /> such that</p>
+
+<Formula profile="math454" display tex={"\\phi_n \\leq f \\leq \\omega_n"} />
+
+<p>on <Formula profile="math454" tex={"[a,b]"} />, <Formula profile="math454" tex={"W.L.O.G"} />, <Formula profile="math454" tex={"\\vert \\phi_n \\vert, \\vert \\omega_n \\vert \\leq M, \\forall n \\geq 1"} />, and</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_a^b \\phi_n = \\int_a^b f = \\lim_{n \\to \\infty} \\int_a^b \\omega_n"} />
+
+<p>If we denote <Formula profile="math454" tex={"\\displaystyle{\\phi = \\lim_{n \\to \\infty} \\int_a^b \\phi_n ; \\omega = \\lim_{n \\to \\infty} \\int_a^b \\omega_n}"} />, then since <Formula profile="math454" tex={"\\{ \\phi_n \\}, \\{\\omega_n \\}"} /> are simple functions, thus they are measurable, and it also applies to <Formula profile="math454" tex={"\\phi, \\omega"} />, where <Formula profile="math454" tex={"\\phi \\leq f \\leq \\omega"} />. Observe that Lebesgue integral and Riemann integral coincide on step functions, thus</p>
+
+<Formula profile="math454" display tex={"\\int_a^b \\phi_n = \\int_{[a,b]} \\phi_n ; \\int_a^b \\omega_n = \\int_{[a,b]} \\omega_n,"} />
+
+<p>thus by DOM,</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\int_{[a,b]} \\phi = \\lim_{n \\to \\infty} \\int_{[a,b]} \\phi_n &= \\lim_{n \\to \\infty} \\int_{a}^b \\phi_n  \\\\\n&= \\int_{a}^b f= \\lim_{n \\to \\infty} \\int_{a}^b \\omega_n \\\\\n&= \\lim_{n \\to \\infty} \\int_{[a,b]} \\omega_n\\\\\n&= \\int_{[a,b]} \\omega_n\\end{aligned}"} />
+
+<p>Note that <Formula profile="math454" tex={"\\phi \\leq \\omega \\implies \\displaystyle{\\int_{{a,b]}} (\\omega - \\phi) \\geq 0}"} />, also <Formula profile="math454" tex={"\\displaystyle{\\int_{[a.b]} (\\omega - \\phi) = 0 \\implies \\omega = \\phi}"} /> a.e on <Formula profile="math454" tex={"[a,b]"} />, where <Formula profile="math454" tex={"f = \\omega = \\phi"} /> a.e on <Formula profile="math454" tex={"[a,b]"} />, <Formula profile="math454" tex={"f"} /> is measurable. Since <Formula profile="math454" tex={"\\vert f \\vert \\leq M"} /> on <Formula profile="math454" tex={"[a,b]"} />, thus <Formula profile="math454" tex={"f"} /> is Lebesgue integrable, and it has the same value as the Riemann integral.</p>
+
+</details>
+
+<p>Theorem <Formula profile="math454" tex={"25"} /> is useful in many ways. Consider the following example:<br/></p>
+
+<p><strong>Example:</strong> Determine <Formula profile="math454" tex={"\\displaystyle{\\lim_{n \\to \\infty} \\int_{[0,+\\infty)} \\frac{n}{1+n^2 x^2} dx }"} />.<br/></p>
+
+<p><strong>Solution:</strong> Observe that</p>
+
+<Formula profile="math454" display tex={"\\int_{[0,+\\infty)} \\frac{n}{1+n^2x^2}dx = \\int_{[0,T]} \\frac{n}{1+n^2x^2} dx + \\int_{[T,+\\infty)} \\frac{n}{1+n^2x^2} dx"} />
+
+<p>As <Formula profile="math454" tex={"T \\to \\infty"} />, by DOM we have <Formula profile="math454" tex={"\\displaystyle{\\int_{[T,+\\infty)} \\frac{n}{1+n^2x^2} dx \\to 0}"} />, as <Formula profile="math454" tex={"n \\to +\\infty"} />, and</p>
+
+<Formula profile="math454" display tex={"\\int_{[0,T]} \\frac{n}{1+n^2x^2} dx = \\int_0^T \\frac{n dx}{1+n^2x^2} = \\arctan(nT)"} />
+
+<p>By setting <Formula profile="math454" tex={"n \\to \\infty"} />, we have <Formula profile="math454" tex={"\\displaystyle{\\int_{[0,T]} \\frac{n}{1+n^2x^2} dx = \\frac{\\pi}{2}}"} />, and</p>
+
+<Formula profile="math454" display tex={"\\lim_{n \\to \\infty} \\int_{[0,+\\infty)} \\frac{n}{1+n^2 x^2} dx = \\frac{\\pi}{2}."} />
+</Chapter>

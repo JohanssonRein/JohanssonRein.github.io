@@ -1,0 +1,347 @@
+---
+title: "2.1 Measurable Functions"
+description: "MATH 454 · Integration Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-2-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-2" title="Integration Theory" slug="math454" index="1" total="12" previous={{"title": "1.11 A measurable set that is not a Borel set", "href": "/posts/math454-1-11/"}} next={{"title": "2.2 Approximation by simple functions", "href": "/posts/math454-2-02/"}}>
+<p>We will consider the function <Formula profile="math454" tex={"f"} /> defined on <Formula profile="math454" tex={"\\mathbb{R}"} /> that could take <Formula profile="math454" tex={"+\\infty,-\\infty"} /> as its value, i.e</p>
+
+<Formula profile="math454" display tex={"f : \\mathbb{R} \\longrightarrow \\overline{\\mathbb{R}}"} />
+
+<p>where <Formula profile="math454" tex={"\\overline{\\mathbb{R}} = \\mathbb{R} \\bigcup \\lbrace +\\infty, -\\infty \\rbrace"} />. We say <Formula profile="math454" tex={"f"} /> is extended real valued.<br/></p>
+
+<p>If <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}, -\\infty < f < +\\infty"} />, then we say <Formula profile="math454" tex={"f"} /> is finite valued.<br/></p>
+
+<Statement kind="definition" id="definition-2.1">
+<span slot="title">Definition 2.1</span>
+
+<p>Given a function <Formula profile="math454" tex={"f"} />, take <Formula profile="math454" tex={"a \\in \\mathbb{R}"} />, we define</p>
+
+<Formula profile="math454" display tex={"f^{-1}([-\\infty,a)) := \\lbrace x \\in \\mathbb{R}, f(x) \\in [-\\infty,a) \\rbrace"} />
+
+<p>as the <em>inverse image</em> (or pre-image) of <Formula profile="math454" tex={"f"} />.</p>
+
+</Statement>
+
+<p>Similarly, we have</p>
+
+<Formula profile="math454" display tex={"f^{-1}((a,\\infty]) := \\lbrace x \\in \\mathbb{R}, f(x) \\in (a,+\\infty] \\rbrace."} />
+
+<p>And generally,</p>
+
+<Formula profile="math454" display tex={"\\forall B \\subset \\mathbb{R}, f^{-1}(B) := \\lbrace x \\in \\mathbb{R}, f(x) \\in B \\rbrace"} />
+
+<Statement kind="proposition" id="proposition-2.1">
+<span slot="title">Proposition 2.1</span>
+
+<p>① <Formula profile="math454" tex={"\\forall B \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}(B^C) = (f^{-1}(B))^C"} />.<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\forall A,B \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}(A \\cap B) = f^{-1}(A) \\cap f^{-1}(B)"} /> and <Formula profile="math454" tex={"f^{-1}(A \\cup B) = f^{-1}(A) \\cup f^{-1}(B)"} />, the same also holds for countable union and intersection.<br/></p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.1">
+<span slot="title">Theorem 2.1</span>
+
+<p>Say <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> is measurable, if and only if <Formula profile="math454" tex={"\\forall A \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}([-\\infty,a))"} /> is measurable.</p>
+
+</Statement>
+
+<p>We also have these equivalent definitions:<br/></p>
+
+<p>Say <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> is measurable, if and only if <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, we have one of the following: ① <Formula profile="math454" tex={"f^{-1}((a,+\\infty])"} /> is measurable; ② <Formula profile="math454" tex={"f^{-1}([a,+\\infty])"} /> is measurable; ③ <Formula profile="math454" tex={"f^{-1}([-\\infty,-a])"} /> is measurable.<br/></p>
+
+<p>The idea is similar to Borel set, we shall take ③ as an example to illustrate this:<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, we have</p>
+
+<Formula profile="math454" display tex={"f^{-1}([-\\infty,a)) = \\bigcup_{n=1}^{\\infty} f^{-1}\\left( \\left[-\\infty,a-\\frac{1}{n} \\right] \\right)"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"f^{-1}([-\\infty,a]) = \\bigcup_{n=1}^{\\infty} f^{-1} \\left( \\left[ -\\infty, a + \\frac{1}{n} \\right) \\right)"} />
+
+</details>
+
+<p>Also, if <Formula profile="math454" tex={"f"} /> is finite-valued, then <Formula profile="math454" tex={"f"} /> is measurable if and only if <Formula profile="math454" tex={"\\forall a,b \\in \\mathbb{R}, a < b"} />, we have one of the following: ① <Formula profile="math454" tex={"f^{-1}((a,b))"} /> is measurable; ② <Formula profile="math454" tex={"f^{-1}([a,b])"} /> is measurable; ③ <Formula profile="math454" tex={"f^{-1}([a,b))"} /> is measurable; ④ <Formula profile="math454" tex={"f^{-1}((a,b])"} /> is measurable.<br/></p>
+
+<p>Now consider the Borel <Formula profile="math454" tex={"\\sigma"} />-algebra <Formula profile="math454" tex={"\\mathfrak{B}_{\\overline{\\mathbb{R}}}"} /> of the completion of <Formula profile="math454" tex={"\\mathbb{R}"} /> defined by</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}_{\\overline{\\mathbb{R}}} := \\sigma(\\mathfrak{B}_{\\mathbb{R}} \\cup \\lbrace +\\infty \\rbrace \\cup \\lbrace -\\infty \\rbrace )"} />
+
+<p>We claim that <Formula profile="math454" tex={"\\mathfrak{R}_{\\overline{\\mathbb{R}}} = \\sigma( \\lbrace [-\\infty,a) : a \\in \\mathbb{R} \\rbrace )"} />.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, write <Formula profile="math454" tex={"[-\\infty,a)"} /> as <Formula profile="math454" tex={"(-\\infty,a) \\bigcup \\lbrace -\\infty\\rbrace"} /> and clearly <Formula profile="math454" tex={"\\sigma((-\\infty,a) \\bigcup {-\\infty}) \\subset \\mathfrak{B}_{\\overline{\\mathbb{R}}}"} />, we only need to prove the other direction.<br/></p>
+
+<p>Note that</p>
+
+<Formula profile="math454" display tex={"\\lbrace -\\infty \\rbrace = \\bigcap_{n=1}^{\\infty} [-\\infty,-n), \\lbrace +\\infty \\rbrace = \\overline{\\mathbb{R}} \\Big\\backslash \\left( \\bigcup_{n=1}^{\\infty} [-\\infty,n) \\right)"} />
+
+<p>which implies</p>
+
+<Formula profile="math454" display tex={"\\lbrace +\\infty, -\\infty \\rbrace \\in \\sigma( \\lbrace [-\\infty,a) : a \\in \\mathbb{R} \\rbrace )"} />
+
+<p>thus <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"(-\\infty,a) = [-\\infty,a) \\backslash {-\\infty} \\in \\sigma( \\lbrace [-\\infty,a) : a \\in \\mathbb{R} \\rbrace )"} />, meaning</p>
+
+<Formula profile="math454" display tex={"\\mathfrak{B}_{\\overline{\\mathbb{R}}} \\subset \\sigma( \\lbrace [-\\infty,a) : a \\in \\mathbb{R} \\rbrace )"} />
+
+<p>as desired.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.2">
+<span slot="title">Proposition 2.2</span>
+
+<p>A function <Formula profile="math454" tex={"f: \\mathbb{R} \\longrightarrow \\overline{\\mathbb{R}}"} /> is measurable if and only if <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\overline{\\mathbb{R}}}"} />, <Formula profile="math454" tex={"f^{-1}(B) \\in \\mathcal{M}"} />.<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula profile="math454" tex={"\\Longleftarrow"} />) : Obvious, because <Formula profile="math454" tex={"[-\\infty,a) \\in \\mathfrak{B}_{\\mathbb{R}} , \\forall a \\in \\mathbb{R}"} />.<br/></p>
+
+<p>(<Formula profile="math454" tex={"\\Longrightarrow"} />) : We will use one of the results:<br/></p>
+
+<p>Given a collection of <Formula profile="math454" tex={"\\mathbb{C}"} /> of subsets of <Formula profile="math454" tex={"\\overline{\\mathbb{R}}"} />. we have<br/></p>
+
+<Formula profile="math454" display tex={"f^{-1}(\\mathcal{C}) := \\lbrace f^{-1}(B) : B \\in \\mathcal{C} \\rbrace"} />
+
+<p>then <Formula profile="math454" tex={"f^{-1}(\\sigma(\\mathcal{C}) = \\sigma( f^{-1}(\\mathcal{C}))"} />.<br/></p>
+
+<p>Now take <Formula profile="math454" tex={"\\mathcal{C} := \\lbrace [-\\infty,a) : a \\in \\mathbb{R} \\rbrace"} />, then</p>
+
+<Formula profile="math454" display tex={"f^{-1}(\\mathfrak{B}_{\\overline{\\mathbb{R}}} = f^{-1}( \\sigma( \\lbrace [-\\infty,a) : a \\in \\mathbb{R} \\rbrace )) = \\sigma( f^{-1} ( [-\\infty,a) ) : a \\in \\mathbb{R} \\rbrace \\in \\mathcal{M}"} />
+
+</details>
+
+<p>Similarly, if <Formula profile="math454" tex={"f"} /> is finite valued, then <Formula profile="math454" tex={"f"} /> is measurable if and only if <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}, f^{-1}(B) \\in \\mathcal{M}"} />.<br/></p>
+
+<Statement kind="proposition" id="proposition-2.3">
+<span slot="title">Proposition 2.3</span>
+
+<p>Given <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\overline{\\mathbb{R}}"} />, define</p>
+
+<Formula profile="math454" display tex={"f_{\\mathbb{R}}(x) = \n\\begin{cases}\nf(x), \\text{if $-\\infty < f(x) < +\\infty$} \\\\\n\\\\\n0, \\text{otherwise}\n\\end{cases},"} />
+
+<p>then <Formula profile="math454" tex={"f"} /> is measurable if and only if <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}"} />, we have <Formula profile="math454" tex={"f^{-1}_{\\mathbb{R}}(B) \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"\\lbrace f = +\\infty \\rbrace, \\lbrace f = -\\infty \\rbrace \\in \\mathcal{M}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula profile="math454" tex={"\\Longleftarrow"} />) : We assume <Formula profile="math454" tex={"R.H.S"} />, then <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}([-\\infty,a)) = \\lbrace f = -\\infty \\rbrace \\bigcup f^{-1}_{\\mathbb{R}}((-\\infty,a)) \\in \\mathcal{M}"} />.<br/></p>
+
+<p>(<Formula profile="math454" tex={"\\Longrightarrow"} />) : We assume <Formula profile="math454" tex={"f"} /> is measurable, obviously <Formula profile="math454" tex={"\\lbrace f = +\\infty \\rbrace, \\lbrace f = -\\infty \\rbrace \\in \\mathcal{M}"} />, then <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}f^{-1}_{\\mathbb{R}}(B) &= \\lbrace x \\in \\mathbb{R} : f_{\\mathbb{R}}(x) \\in B \\rbrace \\\\\n&= \\lbrace x \\in \\mathbb{R}, f_{\\mathbb{R}}(x) \\in B, -\\infty < f(x) < +\\infty \\rbrace \\cup \\lbrace x \\in \\mathbb{R},  f(x) =  \\pm \n\\infty \\rbrace \\in \\mathcal{M}\\end{aligned}"} />
+
+</details>
+
+<Statement kind="definition" id="definition-2.2">
+<span slot="title">Definition 2.2</span>
+
+<p>If a statement is true for every <Formula profile="math454" tex={"x \\in A"} /> for <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> such that <Formula profile="math454" tex={"m(A^C) = 0"} />, then we say that the statement is true almost everywhere (is true for almost every <Formula profile="math454" tex={"x"} />).<br/></p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.4">
+<span slot="title">Proposition 2.4</span>
+
+<p>If <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\overline{\\mathbb{R}}"} /> is measurable and <Formula profile="math454" tex={"f = g"} /> almost everywhere, then <Formula profile="math454" tex={"g"} /> is measurable.</p>
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-2.1">
+<span slot="title">Corollary 2.1</span>
+
+<p>If <Formula profile="math454" tex={"f"} /> is a finite valued almost everywhere, then <Formula profile="math454" tex={"f"} /> is measurable if and only if <Formula profile="math454" tex={"f_{\\mathbb{R}}"} /> is measurable, if and only if <Formula profile="math454" tex={"\\forall a,b \\in \\mathbb{R}, a<b"} /> we have <Formula profile="math454" tex={"f^{-1}((a,,b)) \\in \\mathcal{M}"} />.<br/></p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.5">
+<span slot="title">Proposition 2.5</span>
+
+<p>① If <Formula profile="math454" tex={"f(x) = c"} /> (<Formula profile="math454" tex={"f"} /> is constant function), then <Formula profile="math454" tex={"f"} /> is measurable;<br/></p>
+
+<p>② If <Formula profile="math454" tex={"f = \\mathbf{1}_A"} /> for some <Formula profile="math454" tex={"A \\subset \\mathbb{R}"} />, then <Formula profile="math454" tex={"f"} /> is measurable if and only if <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />, where <Formula profile="math454" tex={"f"} /> is the characteristic function of <Formula profile="math454" tex={"A"} /> defined by</p>
+
+<Formula profile="math454" display tex={"f(x) = \n\\begin{cases}\n1 , x \\in A \\\\\n\\\\\n0 , x \\notin A\n\\end{cases}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>① : Assume <Formula profile="math454" tex={"f(x) = c"} />, then we have <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"f^{-1}([-\\infty,a)) = \n\\begin{cases}\n\\mathbb{R}, c < a\\\\\n\\varnothing, c \\geq a\n\\end{cases}\n\\in \\mathcal{M}"} />
+
+<p>② : Assume <Formula profile="math454" tex={"f = \\mathbf{1}_A"} />, then we have <Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />,</p>
+
+<Formula profile="math454" display tex={"f^{-1}([-\\infty,a)) = \n\\begin{cases}\n\\mathbb{R}, a>1\\\\\n\\varnothing, a\\leq 0 \\\\\nA^C, 0<a\\leq 1\n\\end{cases}\n\\in \\mathcal{M}"} />
+
+<p>if and only if <Formula profile="math454" tex={"A \\in \\mathcal{M}"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.6">
+<span slot="title">Proposition 2.6</span>
+
+<p>If <Formula profile="math454" tex={"f"} /> is a finite valued continuous function on <Formula profile="math454" tex={"\\mathbb{R}"} />, then <Formula profile="math454" tex={"f"} /> is measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The fact that if <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> is continuous, if and only if for all open set <Formula profile="math454" tex={"G \\subset \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}(G)"} /> is open. Then <Formula profile="math454" tex={"\\forall a,b \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"f^{-1}((a,b))"} /> is open <Formula profile="math454" tex={"\\in \\mathcal{M}"} />.</p>
+
+</details>
+
+<p>In fact, if <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> is continuous, then <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}"} />, <Formula profile="math454" tex={"f^{-1}(B) \\in \\mathfrak{B}_{\\mathbb{R}}"} />.<br/></p>
+
+<p>Further, if <Formula profile="math454" tex={"f^{-1}"} /> exists and is continuous, then <Formula profile="math454" tex={"\\forall B \\in \\mathfrak{B}_{\\mathbb{R}}, f(B) \\in \\mathfrak{B}_{\\mathbb{R}}"} />.<br/></p>
+
+<Statement kind="proposition" id="proposition-2.7">
+<span slot="title">Proposition 2.7</span>
+
+<p>If <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> (finite-valued) is measurable and <Formula profile="math454" tex={"g : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> is continuous, then <Formula profile="math454" tex={"g \\circ f : \\mathbb{R} \\longrightarrow \\mathbb{R}"} /> is measurable. (Note that the order matters!)</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}(g \\circ f)^{-1}([-\\infty,a)) &:= \\lbrace x \\in \\mathbb{R}, g(f(x)) < a \\rbrace\\\\\n\\\\\n&= \\lbrace x \\in \\mathbb{R}, f(x) \\in g^{-1}([-\\infty,a)) \\rbrace\\\\\n\\\\\n&= f^{-1}(g^{-1}([-\\infty,a))) \\in \\mathcal{M}\\end{aligned}"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.8">
+<span slot="title">Proposition 2.8</span>
+
+<p>If a function <Formula profile="math454" tex={"f : \\mathbb{R} \\longrightarrow \\overline{\\mathbb{R}}"} /> is measurable, then<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\forall c \\in \\mathbb{R}"} />, <Formula profile="math454" tex={"cf"} /> is measurable;<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\vert f \\vert"} /> is measurable;<br/></p>
+
+<p>③ <Formula profile="math454" tex={"\\forall k \\in \\mathbb{N}"} />, <Formula profile="math454" tex={"f^k"} /> is measurable.<br/></p>
+
+<p>④ If <Formula profile="math454" tex={"f,g"} /> are two measurable functions (finite-valued), then <Formula profile="math454" tex={"f+g"} />, <Formula profile="math454" tex={"f\\cdot g"} />, <Formula profile="math454" tex={"f \\lor g := \\max \\lbrace f ,g \\rbrace"} />, <Formula profile="math454" tex={"f \\wedge g := \\min\\lbrace f , g \\rbrace"} /> are all measurable functions.</p>
+
+</Statement>
+
+<p>We will only give a proof on <Formula profile="math454" tex={"(4)\\;"} />:<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"\\forall a \\in \\mathbb{R}"} />, we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}(f+g)^{-1}([-\\infty,a)) &= \\lbrace x \\in \\mathbb{R}, f(x) + g(x) < a \\rbrace \\\\\n\\\\\n&= \\lbrace x \\in \\mathbb{R}, f(x) < a - g(x) \\rbrace\\\\\n\\\\\n&= \\bigcup_{q \\in \\mathbb{Q}} \\lbrace x \\in \\mathbb{R}, f(x) < q < a - g(x) \\rbrace \\\\\n\\\\\n&= \\bigcup_{q \\in \\mathbb{Q}} \\left( \\lbrace x \\in\\mathbb{R}, f(x) < q \\rbrace  \\cap \\lbrace x \\in \\mathbb{R}, g(x) < a - q \\rbrace \\right) \\in \\mathcal{M}\\end{aligned}"} />
+
+<p>Thus <Formula profile="math454" tex={"f-g"} /> is also measurable, and we have</p>
+
+<Formula profile="math454" display tex={"f \\cdot g = \\frac{1}{4} [ (f+g)^2 - (f-g)^2 ]"} />
+
+<p>is also measurable, and</p>
+
+<Formula profile="math454" display tex={"f \\lor g = \\frac{1}{2}( \\vert f - g \\vert + \\vert f + g \\vert"} />
+
+<p>is also measurable, and finally</p>
+
+<Formula profile="math454" display tex={"f \\wedge g = -\\max \\lbrace -f,-g \\rbrace"} />
+
+<p>is also measurable.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-2.2">
+<span slot="title">Corollary 2.2</span>
+
+<p>If a function <Formula profile="math454" tex={"f"} /> is measurable, then <Formula profile="math454" tex={"f^+ := f \\vee 0 = \\max \\lbrace f,0 \\rbrace"} /> and <Formula profile="math454" tex={"f^- = -(f \\vee 0) = \\max \\lbrace -f,0 \\rbrace"} /> are also measurable.<br/></p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.9">
+<span slot="title">Proposition 2.9</span>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> be a sequence of measurable functions, then</p>
+
+<Formula profile="math454" display tex={"\\sup(f_n),\\inf(f_n),\\lim_{n \\to \\infty} \\sup(f_n), \\lim_{n \\to \\infty} \\inf(f_n)"} />
+
+<p>are all measurable functions.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>To show that <Formula profile="math454" tex={"\\sup(f_n)"} /> is measurable, we will study that <Formula profile="math454" tex={"\\forall a  \\in \\mathbb{R}, \\lbrace \\sup f_n \\leq a \\rbrace"} />.<br/></p>
+
+<p><Formula profile="math454" tex={"x \\in \\lbrace \\sup f_n \\leq a \\rbrace"} /> implies <Formula profile="math454" tex={"\\sup f_n(x) \\leq a"} />, meaning <Formula profile="math454" tex={"f_n(x) \\leq a, \\forall n"} />. Thus <Formula profile="math454" tex={"x \\in \\bigcup_{n=1}^{\\infty} \\lbrace f_n \\leq a \\rbrace"} />, that is</p>
+
+<Formula profile="math454" display tex={"\\lbrace \\sup f_n \\leq a \\rbrace = \\cup_{n=1}^{\\infty} \\lbrace f_n < a \\rbrace \\in \\mathcal{M},"} />
+
+<p>meaning <Formula profile="math454" tex={"\\sup f_n"} /> is measurable.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-2.10">
+<span slot="title">Proposition 2.10</span>
+
+<p>Let <Formula profile="math454" tex={"\\lbrace f_n : n \\geq 1 \\rbrace"} /> be a sequence of measurable functions. then all of the following sets are measurable:<br/></p>
+
+<p>① <Formula profile="math454" tex={"\\lbrace x \\in \\mathbb{R} : \\lim f_n(x) \\hspace{0.2cm} \\text{exists} \\rbrace"} />;<br/></p>
+
+<p>② <Formula profile="math454" tex={"\\lbrace \\lim f_n = \\pm \\infty \\rbrace ; \\lbrace \\lim f_n = c : c \\in \\mathbb{R} \\rbrace"} />.</p>
+
+</Statement>
+
+<p>Proof of ① :</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>① <Formula profile="math454" tex={"\\Longleftrightarrow \\lbrace \\lim \\sup f_n = \\lim \\inf f_n \\rbrace"} />, and finite. Thus <Formula profile="math454" tex={"(1)\\; = \\lbrace -\\infty < \\lim \\sup f_n < +\\infty\\rbrace \\cap \\lbrace -\\infty < \\lim \\inf f_n < + \\infty \\rbrace \\cap \\lbrace \\lim \\sup f_n = \\lim \\inf f_n \\rbrace"} />, where everything is measurable.</p>
+
+</details>
+
+<p>Proof of ② :</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First consider <Formula profile="math454" tex={"\\lbrace \\lim f_n = c \\rbrace"} />, meaning <Formula profile="math454" tex={"\\forall x \\in \\mathbb{R}"} />, the set</p>
+
+<Formula profile="math454" display tex={"\\lbrace \\forall \\epsilon >0 , \\exists n \\geq 1 : \\forall m \\geq n, \\vert f_m(x) - c \\vert \\leq \\epsilon \\rbrace"} />
+
+<p>can be written as</p>
+
+<Formula profile="math454" display tex={"\\lbrace \\forall x \\in \\mathbb{R}, k \\geq 1, \\exists n \\geq 1 : \\forall m \\geq n, \\left| f_m(x) - c \\right| \\leq \\frac{1}{k} \\rbrace."} />
+
+<p>that is,</p>
+
+<Formula profile="math454" display tex={"\\bigcap_{k=1}^{\\infty} \\bigcup_{n=1}^{\\infty} \\bigcap_{m=n}^{\\infty} \\lbrace \\vert f_m(x) - c \\vert \\leq \\frac{1}{k} \\rbrace \\in \\mathcal{M}."} />
+
+<p>For the other part, use the definition of a <em>Cauchy Sequence</em>.</p>
+
+</details>
+</Chapter>

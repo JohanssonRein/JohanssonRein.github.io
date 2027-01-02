@@ -1,0 +1,251 @@
+---
+title: "4.3 Increasing Functions"
+description: "MATH 454 · Differentiation Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-4-03
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-4" title="Differentiation Theory" slug="math454" index="3" total="5" previous={{"title": "4.2 Lebesgue Differentiation Theorem", "href": "/posts/math454-4-02/"}} next={{"title": "4.4 Functions With Bounded Variation", "href": "/posts/math454-4-04/"}}>
+<p>Let <Formula profile="math454" tex={"F"} /> be an increasing function on <Formula profile="math454" tex={"[a,b]"} /> (we restrict to finite valued functions). If needed, whenever necessary, we can extend <Formula profile="math454" tex={"F(x)"} /> to <Formula profile="math454" tex={"\\mathbb{R}"} /> by <Formula profile="math454" tex={"F(x) = F(a)"} /> for all <Formula profile="math454" tex={"x < a"} /> and <Formula profile="math454" tex={"F(x) = F(b)"} /> for all <Formula profile="math454" tex={"x > b"} />.<br/></p>
+
+<Statement kind="proposition" id="proposition-4.3">
+<span slot="title">Proposition 4.3</span>
+
+<p>Assume that <Formula profile="math454" tex={"F"} /> is increasing on <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"f"} /> is continuous except at countably many points in <Formula profile="math454" tex={"[a,b]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Already proven in MATH <Formula profile="math454" tex={"255"} />.</p>
+
+</details>
+
+<p>For a general function <Formula profile="math454" tex={"x \\in \\mathbb{R}"} />, we define the followings:</p>
+
+<Formula profile="math454" display tex={"\\overline{D_r} F(x) = \\limsup_{h \\to 0} \\frac{F(x+h) - F(x)}{h}; \\hspace{0.3cm} \\underline{D_r}F(x) = \\liminf_{h \\to 0} \\frac{F(x+h) - F(x)}{h}"} />
+
+<Formula profile="math454" display tex={"\\overline{D_l} F(x) = \\limsup_{h \\to 0} \\frac{F(x) - F(x-h)}{h} ; \\hspace{0.3cm} \\underline{D_l} F(x) = \\liminf_{h \\to 0} \\frac{F(x) - F(x-h)}{h}"} />
+
+<p>If all <Formula profile="math454" tex={"4"} /> limits match, then <Formula profile="math454" tex={"F'"} /> exists and is equal to any of the <Formula profile="math454" tex={"4"} /> listed.<br/></p>
+
+<Statement kind="theorem" id="theorem-4.4">
+<span slot="title">Theorem 4.4</span>
+
+<p>(Vitali's Covering Theorem)<br/></p>
+
+<p>Given a set <Formula profile="math454" tex={"E \\subset \\mathbb{R}"} />, a collection <Formula profile="math454" tex={"\\mathcal{J}"} /> of intervals is called a Vitali covering of <Formula profile="math454" tex={"E"} /> if <Formula profile="math454" tex={"\\forall x \\in E"} />, <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, <Formula profile="math454" tex={"\\exists I \\in \\mathcal{J}"} />, such that <Formula profile="math454" tex={"x \\in I, m(I) < \\epsilon"} />. If <Formula profile="math454" tex={"m(E)<+\\infty"} />, <Formula profile="math454" tex={"\\mathcal{J}"} /> is a Vitalli covering of <Formula profile="math454" tex={"E"} />, then <Formula profile="math454" tex={"\\forall \\epsilon >0"} />, <Formula profile="math454" tex={"\\exists I_1, I_2, \\cdots, I_N \\in \\mathcal{J}"} /> such that <Formula profile="math454" tex={"I_i \\bigcap I_j = \\varnothing, i \\neq j"} /> and</p>
+
+<Formula profile="math454" display tex={"m\\left( E \\Bigg\\backslash \\bigcup_{n=1}^N I_n \\right) \\leq \\epsilon."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math454" tex={"W.L.O.G"} />, assume that <Formula profile="math454" tex={"m \\left( \\bigcup_{I \\in \\mathcal{J}} I \\right) <+\\infty"} />, now define</p>
+
+<Formula profile="math454" display tex={"\\alpha_1 = \\sup\\{ m(I) : I \\in \\mathcal{J} \\} < +\\infty"} />
+
+<p>then <Formula profile="math454" tex={"\\exists I_1 \\in \\mathcal{J}"} />, such that <Formula profile="math454" tex={"m(I_1) > \\frac{\\alpha}{2}"} />, set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{J}_1 = \\{ I \\in \\mathcal{J}, I \\cap I_1 = \\varnothing \\}"} />
+
+<p>and define</p>
+
+<Formula profile="math454" display tex={"\\alpha_2 = \\sup \\{ m(I) : I \\in \\mathcal{J}_1 \\} < +\\infty"} />
+
+<p>so <Formula profile="math454" tex={"\\exists I_2 \\in \\mathcal{J}"} />, such that <Formula profile="math454" tex={"m(I_2) > \\frac{\\alpha_2}{2}"} />. Continue this approach, define</p>
+
+<Formula profile="math454" display tex={"\\mathcal{J}_2 := \\{ I \\in \\mathcal{J} , I \\cap I_1 = \\varnothing, I \\cap I_2 = \\varnothing \\}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\alpha_3 = \\sup \\{ m(I) : I \\in \\mathcal{J}_2 \\}"} />
+
+<p>Repeat this process, we'll get <Formula profile="math454" tex={"\\{ \\alpha_k \\}, \\{ I_K \\}"} /> such that <Formula profile="math454" tex={"I_i \\cap I_j = \\varnothing, i \\neq j"} />, and</p>
+
+<Formula profile="math454" display tex={"\\alpha_k := \\sup\\{ m(I) : I \\in \\mathcal{J}, I \\cap I_j = \\varnothing, \\forall j = 1,2,\\cdots,k-1 \\}."} />
+
+<p>Since we have</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{k=1}^{+\\infty} I_k \\subset \\bigcup_{I \\in \\mathcal{J}} I, \\text{and} \\hspace{0.2cm} m \\left( \\bigcup_{k=1}^{+\\infty} I_k \\right) < +\\infty,"} />
+
+<p>thus by countable additivity,</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcup_{k=1}^{+\\infty} I_k \\right) = \\sum_{k=1}^{+\\infty} m(I_k)"} />
+
+<p>since</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{k=1}^{+\\infty} I_k \\subset \\bigcup_{I \\in \\mathcal{J}}I, \\sum_{k=1}^{+\\infty} \\frac{\\alpha_k}{2} \\leq \\sum m(I_k) < +\\infty, \\alpha_k \\to 0, \\text{as $k \\to +\\infty$}."} />
+
+<p>Then fix any <Formula profile="math454" tex={"\\epsilon >0"} />, <Formula profile="math454" tex={"\\exists N"} /> large enough such that</p>
+
+<Formula profile="math454" display tex={"\\sum_{k = N+1}^{+\\infty} m(I_k) < \\frac{\\epsilon}{2}"} />
+
+<aside>
+
+<p>Claim: <Formula profile="math454" tex={"\\displaystyle{m \\left( E \\Bigg\\backslash \\bigcup_{i=1}^N I_i \\right) < \\epsilon}"} />.<br/></p>
+
+</aside>
+
+<p>To see this, note that it suffices to show that</p>
+
+<Formula profile="math454" display tex={"m \\left( E \\Bigg\\backslash \\bigcup_{i=1}^N \\overline{I}_i \\right) < \\epsilon"} />
+
+<p>Since <Formula profile="math454" tex={"\\overline{I}_i"} /> is closed and <Formula profile="math454" tex={"\\forall x \\in E \\backslash \\bigcup_{i=1}^N \\overline{I}_i"} />, we have</p>
+
+<Formula profile="math454" display tex={"d\\left(x, \\bigcup_{i=1}^N \\overline{I}_i \\right) = \\Lambda>0"} />
+
+<p>Recall that <Formula profile="math454" tex={"\\mathcal{J}"} /> is a Vitali covering of <Formula profile="math454" tex={"E"} />, then <Formula profile="math454" tex={"\\exists I^* \\in \\mathcal{J}"} /> such that <Formula profile="math454" tex={"x \\in I^*"} /> and <Formula profile="math454" tex={"m(I^*) < \\Lambda"} />, thus it must be that</p>
+
+<Formula profile="math454" display tex={"I^* \\cap I_i = \\varnothing, \\forall i - 1,2,\\cdots,N"} />
+
+<p>Thus <Formula profile="math454" tex={"m(I^*) \\leq \\alpha_{N+1}"} />. Assume that <Formula profile="math454" tex={"N^* \\geq N+1"} /> such that <Formula profile="math454" tex={"m(I^*) \\leq \\alpha_{N^*}"} />, then <Formula profile="math454" tex={"\\exists j = N+1, N^*"} /> such that <Formula profile="math454" tex={"I^* \\cap I_j \\neq \\varnothing"} />, and <Formula profile="math454" tex={"m(I^*) \\leq \\alpha_{N^*} \\leq \\alpha_j \\leq 2m(I_j)"} />, so <Formula profile="math454" tex={"I^* \\subset 5I_j"} />, and then</p>
+
+<Formula profile="math454" display tex={"E \\bigg\\backslash \\bigcup_{i=1}^N \\overline{I}_i \\subset \\bigcup_{k =N+1}^{+\\infty} 5 I_j"} />
+
+<p>thus</p>
+
+<Formula profile="math454" display tex={"m \\left( E \\Bigg\\backslash \\bigcup_{i=1}^N \\overline{I}_i \\right) \\leq 5\\sum_{k=N+1}^{+\\infty} m(I_k) \\leq \\epsilon"} />
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.4">
+<span slot="title">Proposition 4.4</span>
+
+<p>Assume that <Formula profile="math454" tex={"F"} /> is an increasing function on <Formula profile="math454" tex={"[a,b]"} />, then <Formula profile="math454" tex={"F'"} /> exists a.e on <Formula profile="math454" tex={"[a,b]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Clearly, <Formula profile="math454" tex={"\\forall x \\in [a,b]"} />,</p>
+
+<Formula profile="math454" display tex={"\\overline{D_r}F(x) \\geq \\underline{D_r}F(x) ; \\underline{D_l}F(x) \\leq \\underline{D_l} F(x)"} />
+
+<p>So if we could just show</p>
+
+<Formula profile="math454" display tex={"\\overline{D_r}F(x) \\leq \\underline{D_l}F(x) , \\overline{D_l}F(x) \\leq \\underline{D_r}F(x)"} />
+
+<p>then we're done (cooked).<br/></p>
+
+<p>We first will show that</p>
+
+<Formula profile="math454" display tex={"\\overline{D_l}F(x) \\leq \\underline{D_r}F(x)"} />
+
+<p>Set <Formula profile="math454" tex={"E =\\{ x \\in \\mathbb{R} : \\overline{D_l}F(x) > \\underline{D_r}F(x) \\}"} />, we will show <Formula profile="math454" tex={"E"} /> is a null set. or <Formula profile="math454" tex={"p,q \\in \\mathbb{Q}"} /> and <Formula profile="math454" tex={"p < q"} />, set</p>
+
+<Formula profile="math454" display tex={"E_{p,q} = \\{ x \\in [a,b] : \\overline{D_r} F(x) > q , \\underline{D_r} F(x) < p \\}"} />
+
+<p>Then observe that</p>
+
+<Formula profile="math454" display tex={"E = \\bigcup_{p,q \\in \\mathbb{Q}, p < q} E_{p,q}, \\text{and it is countable}"} />
+
+<p>So we will show for each <Formula profile="math454" tex={"E_{p,q}"} />, it's a null set. Now we will use Vitali's covering theorem to prove that <Formula profile="math454" tex={"m(E_{p,q}) = 0"} />. Assume otherwise, then</p>
+
+<Formula profile="math454" display tex={"m(E_{p,q}) = \\delta > 0"} />
+
+<p>Fix any <Formula profile="math454" tex={"0 < \\epsilon < \\frac{\\delta}{2}"} />, choose an open set <Formula profile="math454" tex={"E_{p,q} \\subset G"} /> such that</p>
+
+<Formula profile="math454" display tex={"m(G) \\leq m(E_{p,q}) + \\epsilon = \\delta + \\epsilon"} />
+
+<p>Consider</p>
+
+<Formula profile="math454" display tex={"\\mathcal{J} :=\\left\\{ I = [x,x+h] \\subset G, \\frac{F(x+h) - F(x)}{h} < p\\right\\}"} />
+
+<p>Then for every <Formula profile="math454" tex={"x \\in E_{p,q}"} />, <Formula profile="math454" tex={"x \\in G"} /> open, we have</p>
+
+<Formula profile="math454" display tex={"\\underline{D_r} F(x) < p, \\text{ie} \\hspace{0.3cm} \\liminf_{h \\to 0} \\frac{F(x+h) - F(x)}{h} < p"} />
+
+<p>That means <Formula profile="math454" tex={"\\exists I = [x , x+h] \\in \\mathcal{J}"} />, for arbitrarily small <Formula profile="math454" tex={"h"} />, then <Formula profile="math454" tex={"\\mathcal{J}"} /> is a Vitali covering of <Formula profile="math454" tex={"E_{p,q}"} />. Then there exist disjoint sets <Formula profile="math454" tex={"I_1,I_2,\\cdots,I_N \\in \\mathcal{J}"} />, such that</p>
+
+<Formula profile="math454" display tex={"m \\left( E_{p,q} \\Bigg\\backslash \\bigcup_{n=1}^N I_n \\right) \\leq \\epsilon"} />
+
+<p>Assume <Formula profile="math454" tex={"I_i = [x_i,x_i+h_i], i = 1,2,\\cdots, N"} /> and define</p>
+
+<Formula profile="math454" display tex={"\\widetilde{G}:= \\bigcup_{n=1}^N (x_i,x_i+h_i) ; \\widetilde{E_{p,q}} := E_{p,q} \\cap \\widetilde{G}"} />
+
+<p>thus we have</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}m(\\widetilde{E_{p,q}}) &= m(E_{p,q} \\cap \\widetilde{G}) \\\\\n& = m (E_{p,q} \\cap (\\bigcup I_n))\\\\\n&= m(E_{p,q}) - m \\left( E_{p,q} \\Bigg\\backslash \\bigcup_{n=1}^N I_n \\right) \\geq \\delta - \\epsilon\\end{aligned}"} />
+
+<p>So since <Formula profile="math454" tex={"\\widetilde{E}_{p,q} \\subset \\widetilde{G}"} /> and <Formula profile="math454" tex={"G"} /> is open, then define</p>
+
+<Formula profile="math454" display tex={"\\widetilde{\\mathcal{J}} := \\left\\{ \\widetilde{I} = [y-r,y] \\subset \\widetilde{G} , \\frac{F(y) - F(y-r)}{r} > q \\right\\}"} />
+
+<p>Following the same argument, we know that <Formula profile="math454" tex={"\\widetilde{\\mathcal{J}}"} /> is a Vitali covering of <Formula profile="math454" tex={"\\widetilde{E}_{p,q}"} />, so there are again disjoint sets <Formula profile="math454" tex={"\\widetilde{I}_1, \\cdots,\\widetilde{I}_M \\in \\widetilde{\\mathcal{J}}"} /> such that</p>
+
+<Formula profile="math454" display tex={"m \\left( \\widetilde{E}_{p,q} \\Bigg\\backslash \\bigcup_{j=1}^M \\widetilde{I}_j \\right) \\leq \\epsilon"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"m\\left( \\bigcup_{j=1}^M \\widetilde{I}_j \\right)= m(\\widetilde{E}_{p,q}) - m \\left( \\widetilde{E}_{p,q} \\Bigg\\backslash \\bigcup_{j=1}^M \\widetilde{I}_j \\right)geq \\delta - 2\\epsilon"} />
+
+<p>Now assume <Formula profile="math454" tex={"\\widetilde{I}_j := [y_j - r-j, y_j]"} /> then we know that those are sub-intervals of <Formula profile="math454" tex={"I_1, I_2,\\cdots, I_n"} /> respectively. Since <Formula profile="math454" tex={"F"} /> is increasing, it means that</p>
+
+<Formula profile="math454" display tex={"\\underbrace{\\sum_{j=1}^M (F(y_j) - F(y_j - r_j))}_\\text{L.H.S} \\leq \\underbrace{\\sum_{j=1}^N (F(x_i+h_i) - F(x_i))}_\\text{R.H.S}"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"R.H.S \\leq p \\sum h_i = p \\cdot m \\left( \\bigcup_{i=1}^N I_i\\right) \\leq p \\cdot m(G) \\leq p(\\delta+\\epsilon)"} />
+
+<Formula profile="math454" display tex={"L.H.S \\geq q \\sum r_j = q \\cdot m \\left( \\bigcup_{j=1}^M I_j \\right) \\geq q(\\delta - 2\\epsilon)"} />
+
+<p>which implies that</p>
+
+<Formula profile="math454" display tex={"q(\\delta -2\\epsilon) \\leq p(\\epsilon+\\delta)"} />
+
+<p>and thus</p>
+
+<Formula profile="math454" display tex={"q\\delta \\leq p \\delta,"} />
+
+<p>a contradiction.<br/></p>
+
+<p>The same idea may be applied for showing <Formula profile="math454" tex={"\\overline{D_r}F(x) \\leq \\underline{D_l}F(x)"} />, and that finishes the proof.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.5">
+<span slot="title">Proposition 4.5</span>
+
+<p>Assume <Formula profile="math454" tex={"F:[a,b] \\to \\mathbb{R}"} /> is increasing, then <Formula profile="math454" tex={"F' \\in \\mathcal{L}([a,b])"} /> and <Formula profile="math454" tex={"F'(x) >0"} /> a.e on <Formula profile="math454" tex={"[a,b]"} /> and</p>
+
+<Formula profile="math454" display tex={"\\int_a^b F'(t) dt \\leq F(b) - F(a)"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Clearly, <Formula profile="math454" tex={"F'(x) \\geq 0"} /> a.e on <Formula profile="math454" tex={"[a,b]"} /> follows from the previous proposition. For a.e <Formula profile="math454" tex={"x \\in [a,b]"} />, we have</p>
+
+<Formula profile="math454" display tex={"F'(x) = \\lim_{n \\to +\\infty} G_n(x) \\hspace{0.2cm} \\text{where} \\hspace{0.2cm} G_n(x) = \\frac{F\\left( x+\\frac{1}{n} \\right) - F(x)}{\\frac{1}{n}}"} />
+
+<p>We can expand <Formula profile="math454" tex={"F"} /> to <Formula profile="math454" tex={"\\mathbb{R}"} /> if needed (followed by the previous construction), and by Fatou's lemma,</p>
+
+<Formula profile="math454" display tex={"\\int_a^b F'(x) dx \\leq \\liminf_n \\int_a^b G_n(x)dx"} />
+
+<p>and</p>
+
+<Formula profile="math454" display tex={"\\begin{aligned}\\lim_{n \\to +\\infty} G_n(x) &= \\liminf_n \\left( n \\left( \\int_a^b F\\left( x+\\frac{1}{n} \\right) dx - \\int_a^b F(x) dx \\right) \\right)\\\\\n&= \\liminf_n \\left( n \\left( \\int_{a+1/n}^{b+1/n} F(t) dt - \\int_a^b F(t) dt \\right) \\right)\\\\\n&= \\liminf_n \\left( n \\left( \\int_b^{b+1/n} F(t) dt - \\int_a^{a+1/n} F(t) dt \\right) \\right)\\\\\n&\\leq \\liminf_n \\left( n \\left( F(b) \\cdot \\frac{1}{n} - F(a) \\cdot \\frac{1}{n} \\right) \\right) \\\\\n&= F(b) - F(a).\\end{aligned}"} />
+
+</details>
+
+<aside>
+
+<p>Remark</p>
+
+<p>The inequality <Formula profile="math454" tex={"\\displaystyle{\\int_a^b F'(t) dt \\leq F(b) - F(a)}"} /> can be a strict inequality. Think of <Formula profile="math454" tex={"f : [0,1] \\to \\mathbb{R}"} /> to be the Cantor-Lebesgue function, then we know that <Formula profile="math454" tex={"f'(x) \\equiv 0"} /> a.e on <Formula profile="math454" tex={"[0,1]"} />, since <Formula profile="math454" tex={"\\forall x \\in [0,1] \\backslash \\mathcal{C}"} />, <Formula profile="math454" tex={"f(x)"} /> is just constant, and such set has full measure. So</p>
+
+<Formula profile="math454" display tex={"\\int_0^1 f'(t) dt = 0 < f(1) - f(0) = 1"} />
+
+</aside>
+</Chapter>

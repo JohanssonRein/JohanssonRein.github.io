@@ -1,0 +1,278 @@
+---
+title: "5.4 Martingales"
+description: "Probability Theory I · Conditioning and Martingales · 5.4 Martingales"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+slug: probability-5-04
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter title="Conditioning and Martingales" slug="martingales" total="7" index="4" previous={{"title": "5.3 Conditional independence", "href": "/posts/probability-5-03/"}} next={{"title": "5.5 Stopping times", "href": "/posts/probability-5-05/"}}>
+<Statement kind="definition" id="definition-5.6">
+<span slot="title">Definition 5.6 | <strong>Filtration</strong></span>
+
+<p>Given a probability space <Formula tex={"(\\Omega,\\H,\\P)"} />, if <Formula tex={"\\{\\F_n\\}_{n\\geq 0}"} /> is a sequence of sub-<Formula tex={"\\sigma"} />-algebras of <Formula tex={"\\H"} /> such that <Formula tex={"\\F_0\\subset\\F_1\\subset\\cdots\\H"} />. Then</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"\\{\\F_n\\}_{n\\geq 0}"} /> is called a <strong>filtration</strong>, and <Formula tex={"(\\Omega,\\H,\\{\\F_n\\},\\P)"} /> is called a <strong>filtered space</strong>;</p>
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"\\{X_n\\}_{n\\geq 0}"} /> is a sequence of random variables on a filtered space <Formula tex={"(\\Omega,\\H,\\{\\F_n\\},\\P)"} /> such that for each <Formula tex={"n\\geq 0"} />, <Formula tex={"X_n"} /> is <Formula tex={"\\F_n"} /> measurable, then we say <Formula tex={"\\{X_n\\}"} /> is <strong>adapted with respect to the filtration <Formula tex={"\\{\\F_n\\}"} /></strong>.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="definition" id="definition-5.7">
+<span slot="title">Definition 5.7 | <strong>Martingale</strong></span>
+
+<p>Given a filtered space <Formula tex={"(\\Omega,\\H,\\{F_n\\},\\P)"} /> and a sequence of random variables (also called a process) <Formula tex={"\\{X_n\\}_{n\\geq 0}"} />, we say <Formula tex={"\\{X_n\\}"} /> is a <strong>martingale</strong> with respect to the filtration <Formula tex={"\\{\\F_n\\}"} /> if</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\{X_n\\}"} /> is adapted with respect to <Formula tex={"\\{\\F_n\\}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"X_n \\in L^1(\\P)"} /> for all <Formula tex={"n\\geq 0"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"\\E[X_{n+1} | \\F_n] = X_n"} /> for all <Formula tex={"n\\geq 0"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> We say <Formula tex={"\\{X_n\\}"} /> is a</p>
+
+<ul>
+
+<li>
+
+<p><strong>Supermartingale</strong>: If 1 and 2 hold for <Formula tex={"\\{X_n\\}"} />, and</p>
+
+<Formula display tex={"\\E[X_{n+1}|\\F_n] \\leq X_n, \\quad \\forall n\\geq 0;"} />
+
+</li>
+
+<li>
+
+<p><strong>Submartingale</strong>: If 1 and 2 hold for <Formula tex={"\\{X_n\\}"} />, and</p>
+
+<Formula display tex={"\\E[X_{n+1}|\\F_n] \\geq X_n, \\quad \\forall n\\geq 0;"} />
+
+</li>
+</ul>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-5.8">
+<span slot="title">Proposition 5.8</span>
+
+<p>If <Formula tex={"\\{X_n\\}_{n\\geq 0}"} /> is a martingale with respect to the filtration <Formula tex={"\\{\\F_n\\}_{n\\geq 0}"} />, then for all <Formula tex={"m\\geq n"} />,</p>
+
+<Formula display tex={"\\E[X_m |\\F_n]=X_n."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is immediate by applying the tower property repeatedly.</p>
+
+</details>
+
+<p>As a direct consequence, take expectation on both sides and apply the tower property, we have</p>
+
+<Formula display tex={"\\E[\\E[X_m|\\F_n]] = \\E[X_m] = \\E[X_n],\\quad\\forall m\\geq n."} />
+
+<p>By taking <Formula tex={"n=0"} />, we have that <Formula tex={"\\E[X_m]=\\E[X_0]"} /> for all <Formula tex={"m\\geq 0"} />, i.e., <strong>every martingale has constant expectation</strong>.</p>
+
+<Statement kind="example" id="example-5.2">
+<span slot="title">Example 5.2</span>
+
+<p>Let <Formula tex={"\\{Y_n\\}"} /> be a sequence of independent random variables on <Formula tex={"(\\Omega,\\H,\\P)"} /> such that <Formula tex={"\\E[Y_n]=0"} /> for all <Formula tex={"n\\in\\N"} />. Let <Formula tex={"S_0\\equiv0, S_n:=\\sum_{j=1}^n Y_j"} />. Set <Formula tex={"\\F_0=\\{\\varnothing,\\Omega\\}"} /> and <Formula tex={"\\F_n=\\sigma(\\{Y_1,\\cdots,Y_n\\})"} />. Then we claim that <Formula tex={"S_n"} /> is a martingale with respect to <Formula tex={"\\{\\F_n\\}"} />.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We will individually verify the <Formula tex={"3"} /> properties a martingale have:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>Clearly, <Formula tex={"0\\in m\\F_0"} />, for each <Formula tex={"n\\geq 1"} />, <Formula tex={"S_n=Y_1+\\cdots+Y_n"} /> is <Formula tex={"\\F_n"} /> measurable;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>Since <Formula tex={"\\E[Y_n]=0"} />, clearly <Formula tex={"X_n \\in L^1(\\P)"} />, hence <Formula tex={"S_n\\in L^1(\\P)"} /> for all <Formula tex={"n\\in\\N"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>By independence,</p>
+
+<Formula display tex={"\\E[S_{n+1}|\\F_n]=\\E[S_n+Y_{n+1}|\\F_n]=\\E[S_n|\\F_n]+\\E[Y_{n+1}|\\F_n] = S_n+0"} />
+
+</li>
+</ul>
+
+<p>Hence <Formula tex={"\\{S_n\\}"} /> is a martingale.</p>
+
+</details>
+
+</Statement>
+
+<Statement kind="example" id="example-5.3">
+<span slot="title">Example 5.3</span>
+
+<p>Let <Formula tex={"\\{Y_n\\}"} /> be a sequence of independent random variables on <Formula tex={"(\\Omega,\\H,\\P)"} /> such that <Formula tex={"\\E[y_N]=0"} />, <Formula tex={"\\E[Y_n^2]=1"} /> for all <Formula tex={"n\\in\\N"} />. Let <Formula tex={"S_0\\equiv0, S_n:=\\sum_{j=1}^n Y_j"} />. Set <Formula tex={"\\F_0=\\{\\varnothing,\\Omega\\}"} /> and <Formula tex={"\\F_n=\\sigma(\\{Y_1,\\cdots,Y_n\\})"} />. Then we claim that <Formula tex={"\\{S_n^2-n\\}"} /> is a martingale with respect to <Formula tex={"\\{\\F_n\\}"} />.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Again, we will verify the <Formula tex={"3"} /> properties:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>Clearly, <Formula tex={"0\\in m\\F_0"} />, and <Formula tex={"S_n^2-n"} /> is <Formula tex={"\\F_n"} /> measurable;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>Since <Formula tex={"\\E[Y_n^2]=1"} />, hence <Formula tex={"Y_n\\in L^1(\\P)"} />, then</p>
+
+<Formula display tex={"S_n^2 = \\left(\\sum_{j=1}^n Y_j\\right)^2 <\\infty"} />
+
+<p>hence <Formula tex={"S_n^2\\in L^1(\\P)"} />.</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>By direct computation,</p>
+
+<Formula display tex={"\\begin{aligned}\\E[S_{n+1}^2-(n+1)|\\F_n] &=\\E[(S_n^2+Y_{n+1})^2|\\F_n] -(n+1)\\\\\n&=\\E[S_n^2|\\F_n]+2\\E[S_nY_n|\\F_n]+\\E[Y_{n+1}^2|\\F_{n}]-(n+1)\\\\\n&=S_n^2+2S_{n}\\E[Y_{n+1}]+\\E[Y_{n+1}^2]-(n+1)\\\\\n&=S_n^2-n.\\end{aligned}"} />
+
+</li>
+</ul>
+
+</details>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-5.10">
+<span slot="title">Theorem 5.10</span>
+
+<p>Given a filtered space <Formula tex={"(\\Omega,\\H,\\{\\F_n\\},\\P)"} /> and a process <Formula tex={"\\{X_n\\}"} /> adapted with respect to <Formula tex={"\\{\\F_n\\}"} />. Let <Formula tex={"f:\\R\\to\\R"} /> be a convex function such that <Formula tex={"f(X_n)\\in L^1(\\P)"} /> for all <Formula tex={"n\\geq 0"} />.If either <Formula tex={"\\{X_n\\}"} /> is a martingale or <Formula tex={"\\{X_n\\}"} /> is a submartingale and <Formula tex={"f"} /> is increasing, then <Formula tex={"\\{f(X_n)\\}"} /> is a submartingale.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>It is easy to verify that <Formula tex={"\\{ f(X_n)\\}"} /> is adapted to <Formula tex={"\\{\\F_n\\}"} />. By Jensen's inequality,</p>
+
+<Formula display tex={"\\E[f(X_{n+1})|\\F_n] \\geq f(\\E[X_{n+1}|\\F_n]) = \\begin{cases} = f(X_n) &\\text{if $\\{X_n\\}$ is a martingale} \\\\ \\geq f(X_n) & \\text{ if $\\{X_n\\}$ is a submartingale} \\end{cases},"} />
+
+<p>and in either case <Formula tex={"\\{f(X_n)\\}"} /> is a submartingale.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> From the theorem above, we know that</p>
+
+<ul>
+
+<li>
+
+<p>If <Formula tex={"\\{X_n\\}"} /> is a martingale and <Formula tex={"X_n\\in L^p(\\P)"} />, then <Formula tex={"\\{X_n|^p\\}"} /> is a submartingale for all <Formula tex={"p\\geq 1"} />;</p>
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"\\{X_n\\}"} /> is a submartingale, then <Formula tex={"\\{|X_n|^p\\}"} /> is a submartingale given that <Formula tex={"X_n\\geq 0"} />;</p>
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"\\{X_n\\}"} /> is a submartingale, then <Formula tex={"X_n^+"} /> is a submartingale.</p>
+
+</li>
+</ul>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-5.11">
+<span slot="title">Theorem 5.11 | <strong>Doob's decomposition theorem</strong></span>
+
+<p>Given <Formula tex={"(\\Omega,\\H,\\{\\F_n\\},\\P)"} /> and a submartingale <Formula tex={"\\{X_n\\}"} />, there exists a (almost surely unique) process <Formula tex={"\\{Y_n\\}_{n\\geq 0}"} /> such that the following hold:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"Y_0\\equiv 0"} />, <Formula tex={"Y_n \\in L^1(\\P)"} />, <Formula tex={"Y_{n+1}\\in m\\F_n"} /> for all <Formula tex={"n\\geq 0"} />. We say <Formula tex={"\\{Y_n\\}"} /> is <strong>previsible</strong> with respect to the filtration <Formula tex={"\\{\\F_n\\}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"Y_{n+1}\\geq Y_n"} /> for all <Formula tex={"n\\geq 0"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"M_n:= X_n-Y_n"} /> is a martingale with respect to <Formula tex={"\\{\\F_n\\}"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For uniqueness, assume the processes <Formula tex={"\\{Y_n\\},\\{W_n\\}"} /> both satisfy the three properties above. Set <Formula tex={"\\Delta_n=Y_n-W_n"} />, then by construction <Formula tex={"\\Delta_n=0,\\Delta_{n+1}\\in m\\F_n"} />. Also, <Formula tex={"\\Delta_n = (X_n-W_n) - (X_n-Y_n)"} />, so <Formula tex={"\\{\\Delta_n\\}"} /> is a martingale with respect to <Formula tex={"\\{\\F_n\\}"} />. Thus <Formula tex={"\\Delta_{n+1} = \\E[\\Delta_{n+1}|\\F_n]=\\Delta_n"} /> for all <Formula tex={"n\\geq 0"} />, therefore <Formula tex={"\\Delta\\equiv 0"} /> a.s., proving uniqueness.<br/></p>
+
+<p>Set <Formula tex={"Y_0\\equiv 0"} />, and</p>
+
+<Formula display tex={"Y_n := \\sum_{j=0}^{n-1} (\\E[X_{j+1}|\\F_j] - X_j )\\quad,\\forall n\\geq 1."} />
+
+<p>By construction <Formula tex={"Y_n\\geq 0, Y_{n+1}\\geq Y_n"} />, <Formula tex={"Y_{n+1}\\in m\\F_n"} />. Furthermore,</p>
+
+<Formula display tex={"\\begin{aligned}\\E[M_{n+1}|\\F_n] &= \\E[X_{n+1} - Y_{n+1}|\\F_n]\\\\\n&=\\E[X_{n+1}|\\F_n] - Y_{n+1}\\\\\n&=\\E[X_{n+1}|\\F_n] - (\\E[X_{n+1}|\\F_n] - X_n ) - Y_n\\\\\n&=X_n-Y_n := M_n.\\end{aligned}"} />
+
+</details>
+</Chapter>

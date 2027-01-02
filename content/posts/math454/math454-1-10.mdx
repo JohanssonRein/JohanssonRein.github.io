@@ -1,0 +1,152 @@
+---
+title: "1.10 A subset of ℝ that is non-measurable : Vitali Set"
+description: "MATH 454 · Measure Theory"
+publishDate: "2026-11-28T10:50:00-08:00"
+lectureNote: true
+slug: math454-1-10
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/realanalysis/#chapter-1" title="Measure Theory" slug="math454" index="10" total="11" previous={{"title": "1.9 An uncountable set with measure 0 : Cantor Set", "href": "/posts/math454-1-09/"}} next={{"title": "1.11 A measurable set that is not a Borel set", "href": "/posts/math454-1-11/"}}>
+<p>Then, we have another question: Is there an <Formula profile="math454" tex={"A \\subset \\mathbb{R}"} />, such that <Formula profile="math454" tex={"A"} /> is non-measurable?<br/></p>
+
+<p>The answer is still yes. To see this, we will state the <em>Axioms of Choice</em>.<br/></p>
+
+<Statement kind="theorem" id="theorem-1.7">
+<span slot="title">Theorem 1.7</span>
+
+<p>(Axioms of Choice (AC)):</p>
+
+<p>If <Formula profile="math454" tex={"\\Omega"} /> is a collection of non-empty sets, then there exists a function</p>
+
+<Formula profile="math454" display tex={"\\mathcal{S} : \\Omega \\longrightarrow \\bigcup_{A \\in \\Omega} A"} />
+
+<p>such that</p>
+
+<Formula profile="math454" display tex={"\\forall A \\in \\Omega, \\mathcal{S}(A) \\in A"} />
+
+<p>and we call <Formula profile="math454" tex={"\\mathcal{S}"} /> to be a <em>selection function</em>. We refer to <Formula profile="math454" tex={"\\mathcal{S}(A)"} /> as a representative of <Formula profile="math454" tex={"A"} />.<br/></p>
+
+</Statement>
+
+<p>Now we will construct a non-measurable set:<br/></p>
+
+<p>Consider <Formula profile="math454" tex={"[0,1]"} /> again, define an equivalence relation <Formula profile="math454" tex={"\\sim"} /> on <Formula profile="math454" tex={"[0,1]"} /> given by</p>
+
+<Formula profile="math454" display tex={"\\forall a,b \\in [0,1] : a \\sim b \\Longleftrightarrow a - b \\in \\mathbb{Q}"} />
+
+<p>Denote by <Formula profile="math454" tex={"E_a"} />, to be the equivalent class containing <Formula profile="math454" tex={"a"} />, set <Formula profile="math454" tex={"\\Omega"} /> to be the collection of all equivalence classes, of course <Formula profile="math454" tex={"\\forall E_a \\in \\Omega, E_a \\neq \\varnothing"} />.<br/></p>
+
+<p>By <em>Axioms of Choice</em>, we can select <strong>EXACTLY ONE</strong> element <Formula profile="math454" tex={"S_a"} /> from <Formula profile="math454" tex={"E_a"} /> for each <Formula profile="math454" tex={"E_a \\in \\Omega"} />, and set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{N} := \\lbrace S_a : \\text{$S_a$ is a representative of $E_a$}, E_a \\in \\Omega \\rbrace"} />
+
+<Statement kind="proposition" id="proposition-1.30">
+<span slot="title">Proposition 1.30</span>
+
+<p>We claim that <Formula profile="math454" tex={"\\mathcal{N}"} /> is not measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula profile="math454" tex={"\\mathcal{N}"} /> is measurable instead, then consider <Formula profile="math454" tex={"[-1,1] \\bigcap \\mathbb{Q}"} />, and <Formula profile="math454" tex={"\\lbrace q_k : k \\geq 1 \\rbrace"} /> is an enumeration of <Formula profile="math454" tex={"[-1,1] \\bigcap \\mathbb{Q}"} />. For each <Formula profile="math454" tex={"k \\geq 1"} />, set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{N}_k = \\mathcal{N} + q_k"} />
+
+<p>thus, <Formula profile="math454" tex={"\\mathcal{N}_k \\in \\mathcal{M}"} /> and <Formula profile="math454" tex={"m(\\mathcal{N}) = m(\\mathcal{N}_k)"} />.<br/></p>
+
+<p><em>Claim 1 :</em> <Formula profile="math454" tex={"\\mathcal{N}_k"} /> are disjoint.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume not, the <Formula profile="math454" tex={"\\exists q_k,q_l \\in \\mathbb{Q} ,(q_k \\neq q_l) ; S_a, S_b \\in \\mathcal{N}"} /> such that <Formula profile="math454" tex={"S_a + q_k = S_b + q_l"} />, meaning</p>
+
+<Formula profile="math454" display tex={"S_a - S_b = q_l - q_k \\in \\mathbb{Q}"} />
+
+<p>which yields <Formula profile="math454" tex={"S_a \\sim S_b, q_k = q_l"} />, a contradiction.</p>
+
+</details>
+
+<p><em>Claim 2 :</em> <Formula profile="math454" tex={"\\displaystyle{[0,1] \\subset \\bigcup_{k=1}^{\\infty} \\mathcal{N}_k}"} />.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Take any <Formula profile="math454" tex={"x \\in [0,1]"} />, then <Formula profile="math454" tex={"x \\sim S_a"} /> for some <Formula profile="math454" tex={"S_a \\in \\mathcal{N}"} />, meaning <Formula profile="math454" tex={"x - S_a \\in \\mathbb{Q}"} />. Since <Formula profile="math454" tex={"x - S_a \\in [-1,1]"} />, then there exists a <Formula profile="math454" tex={"k"} />, such that <Formula profile="math454" tex={"x - S_a = q_k"} />, so <Formula profile="math454" tex={"x \\in \\mathcal{N}_k"} />.<br/></p>
+
+<p>On the other hand, <Formula profile="math454" tex={"\\displaystyle{\\bigcup_{k=1}^{\\infty} \\mathcal{N}_k \\subset [-1,2]}"} />, since <Formula profile="math454" tex={"\\mathcal{N}_k"} /> are disjoint, then</p>
+
+<Formula profile="math454" display tex={"[0,1] \\subset \\bigcup_{k=1}^{\\infty} \\mathcal{N}_k \\subset [-1,2]"} />
+
+<p>meaning</p>
+
+<Formula profile="math454" display tex={"1 \\leq m \\left( \\bigcup_{k=1}^{\\infty} \\mathcal{N}_k \\right) \\leq 3"} />
+
+<p>meaning while, we have</p>
+
+<Formula profile="math454" display tex={"m \\left( \\bigcup_{k=1}^{\\infty} \\mathcal{N}_k \\right) = \\sum_{k=1}^{\\infty} m(\\mathcal{N}_k)"} />
+
+<p>Since each <Formula profile="math454" tex={"\\mathcal{N}_k"} /> has the same measure, it yields a contradiction.</p>
+
+</details>
+
+<p>That is, <Formula profile="math454" tex={"\\mathcal{N}"} /> is not measurable.</p>
+
+</details>
+
+<p>We call the set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{N} := \\lbrace S_a : \\text{$S_a$ is a representative of $E_a$}, E_a \\in \\Omega \\rbrace"} />
+
+<p>the <em>Vitali Set</em>.<br/></p>
+
+<Statement kind="theorem" id="theorem-1.8">
+<span slot="title">Theorem 1.8</span>
+
+<p><Formula profile="math454" tex={"\\forall A \\in \\mathcal{M}"} /> with <Formula profile="math454" tex={"m(A) > 0"} />, there exists a subset <Formula profile="math454" tex={"B \\subset A"} /> such that <Formula profile="math454" tex={"B"} /> is not measurable.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume otherwise, that is, there exists an <Formula profile="math454" tex={"A \\in \\mathcal{M}"} /> such that <Formula profile="math454" tex={"\\forall B \\subset A"} />, <Formula profile="math454" tex={"B"} /> is measurable. Let</p>
+
+<Formula profile="math454" display tex={"A \\subset \\bigcup_{n \\in \\mathbb{Z}}( A \\cap [n,n+1] )"} />
+
+<p>so there exists <Formula profile="math454" tex={"n"} /> such that <Formula profile="math454" tex={"m(A \\bigcap [n,n+1]) > 0"} />, and <Formula profile="math454" tex={"m(A \\bigcap [n,n+1] - n) >0"} /> because of translation invariant. Let</p>
+
+<Formula profile="math454" display tex={"A' := A \\cap [n,n+1] - n"} />
+
+<p>thus <Formula profile="math454" tex={"A' \\subset [0,1]"} /> and <Formula profile="math454" tex={"m(A') > 0"} />.<br/></p>
+
+<p>Now consider <Formula profile="math454" tex={"\\forall B' \\subset A'"} />, <Formula profile="math454" tex={"B' + n \\subset A"} /> and we know that <Formula profile="math454" tex={"B' \\in \\mathcal{M}"} />. Let <Formula profile="math454" tex={"\\mathcal{N},q_k,\\mathcal{N}_k"} /> be the same as earlier defined, let <Formula profile="math454" tex={"A'_k = A' \\bigcap \\mathcal{N}_k"} /> where <Formula profile="math454" tex={"A'_k"} /> are disjoint and</p>
+
+<Formula profile="math454" display tex={"A' = [0,1] \\cap A' \\subset \\bigcup_{k=1}^{\\infty} (\\mathcal{N}_k \\cap A') = \\bigcup_{k=1}^{\\infty} A'_k."} />
+
+<p>Since <Formula profile="math454" tex={"m(A')>0"} />, so there exists a <Formula profile="math454" tex={"k"} /> such that <Formula profile="math454" tex={"m(A'_k) > 0"} />, by fixing <Formula profile="math454" tex={"k"} />, set</p>
+
+<Formula profile="math454" display tex={"\\mathcal{L} := \\lbrace l \\geq 1 : q_l + q_k \\in [-1.1] \\rbrace"} />
+
+<p>where <Formula profile="math454" tex={"\\mathcal{L}"} /> is countably infinite. Consider the set <Formula profile="math454" tex={"\\lbrace q_l + A'_k, l \\in \\mathcal{L} \\rbrace"} />:<br/></p>
+
+<p>Since <Formula profile="math454" tex={"q_l + q_k \\in \\mathbb{Q}"} />, it means that <Formula profile="math454" tex={"q_l+q_k =q_m"} /> for some unique <Formula profile="math454" tex={"m"} />, then</p>
+
+<Formula profile="math454" display tex={"q_l + A'_k = q_l + A' \\cap (\\mathcal{N} + q_k) \\subset \\mathcal{N}_m"} />
+
+<p>also <Formula profile="math454" tex={"\\lbrace q_l + A'_k, l \\in \\mathcal{L} \\rbrace"} /> is a family of disjoint sets. Again,</p>
+
+<Formula profile="math454" display tex={"\\bigcup_{l \\in \\mathcal{L}} q_l + A'_k \\subset [-1,2]"} />
+
+<Formula profile="math454" display tex={"\\sum_{l \\in \\mathcal{L}} m(q_l + A'_k) \\leq 3"} />
+
+<p>meaning that <Formula profile="math454" tex={"m(q_l + A'_k) = 0"} />, that is, <Formula profile="math454" tex={"m(A'_k) = 0"} />, a contradiction.</p>
+
+</details>
+</Chapter>

@@ -1,0 +1,87 @@
+---
+title: "1.1 An Introduction"
+description: "MATH 533 · Linear Regression and Regression Analysis"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+slug: math533-1-01
+---
+
+import Chapter from "../../../src/components/probability/Chapter.astro";
+import Statement from "../../../src/components/probability/Statement.astro";
+import Formula from "../../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c1" title="Linear Regression and Regression Analysis" slug="math533" index="1" total="5" next={{"title": "1.2 Least Square Loss", "href": "/posts/math533-1-02/"}}>
+<p>Our basic set up: Let <Formula profile="math533" tex={"(\\vec x, y) \\in \\mathbb{R}^p \\times \\mathbb{R}"} /> be a random vector defined on the probability space <Formula profile="math533" tex={"(\\Omega,\\mathcal{F},\\P)"} />, let <Formula profile="math533" tex={"\\P_{\\vec x, y}"} /> denote the joint distribution of <Formula profile="math533" tex={"\\vec x, y"} />. Without specification, all random variables are square-integrable, that is, <Formula profile="math533" tex={"\\E|X|^2<\\infty"} />.<br/></p>
+
+<Statement kind="definition" id="definition-1.1">
+<span slot="title">Definition 1.1</span>
+
+<p>The coordinates of <Formula profile="math533" tex={"\\vec x"} />, denoted <Formula profile="math533" tex={"\\{ x_j \\}_{j \\in [p]}"} /> is called the <strong>covariates</strong>, or independent variables; <Formula profile="math533" tex={"y"} /> is called the dependent variable, or the <strong>response</strong>, or the variable of interest; <Formula profile="math533" tex={"p"} /> is the dimension of the covariates.</p>
+
+</Statement>
+
+<p>In this course, we will consider all response <Formula profile="math533" tex={"y"} /> are continuous. Recall that a numeric variable is said to be discrete if its support is at most countable; otherwise it is said to be continuous. The continuous response we can think of are income, weight. For covariates <Formula profile="math533" tex={"\\vec x"} />, it normally has the following types:<br/></p>
+
+<p>(i) Quantitative continuous covariates, like income, weight, etc.<br/></p>
+
+<p>(ii) Transformations of quantitative inputs, like different functions of a original covariate. Say <Formula profile="math533" tex={"x_2=x_1^2,x_3=\\log(x_1)"} />, etc.<br/></p>
+
+<p>(iii) Functions of original covariates, say <Formula profile="math533" tex={"x_3 = x_1+x_2"} />.<br/></p>
+
+<p>(iv) Categorical covariates, usually coded as dummy variables. Like for gender, we use <Formula profile="math533" tex={"X=1"} /> for male and <Formula profile="math533" tex={"X=0"} /> for female, for example.<br/></p>
+
+<p>The goal of regression is to analysis and find the relation between the covariates <Formula profile="math533" tex={"\\vec x"} /> and the response <Formula profile="math533" tex={"y"} />. We recall that <Formula profile="math533" tex={"\\P_{\\vec x,y}"} /> is the joint distribution of <Formula profile="math533" tex={"\\vec x,y"} />, which can be written as</p>
+
+<Formula profile="math533" display tex={"\\P_{\\vec x,y} = \\P_{\\vec x} \\cdot \\P_{\\vec y| \\vec x}"} />
+
+<p>through a conditional probability argument, in above <Formula profile="math533" tex={"\\P_{\\vec x}"} /> is the marginal distribution of all covariates and <Formula profile="math533" tex={"\\P_{y|\\vec x}"} /> is the conditional distribution of <Formula profile="math533" tex={"y"} /> given <Formula profile="math533" tex={"\\vec x"} />. It is not easy to find the conditional distribution, but we can work with conditional expectation <Formula profile="math533" tex={"\\E[y|\\vec x]"} /> instead.</p>
+
+<Statement kind="theorem" id="theorem-1.1">
+<span slot="title">Theorem 1.1</span>
+
+<p>Let <Formula profile="math533" tex={"\\mathcal{M}"} /> denote the set of measurable functions from <Formula profile="math533" tex={"\\mathbb{R}^p"} /> to <Formula profile="math533" tex={"\\mathbb{R}"} /> and denote by <Formula profile="math533" tex={"m"} /> the function <Formula profile="math533" tex={"m: \\vec u \\to \\E[\\vec y | \\vec x = \\vec u] \\in \\mathcal{M}"} />, then</p>
+
+<Formula profile="math533" display tex={"m = \\arg\\min_{f \\in \\mathcal{M}} \\E\\Big[ \\{ y - f(\\vec x) \\}^2 \\Big]."} />
+
+</Statement>
+
+<p>This is known as the best prediction property under the <Formula profile="math533" tex={"L^2"} /> risk.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We have</p>
+
+<Formula profile="math533" display tex={"\\begin{aligned}\\E\\Big[ \\{ y - f(\\vec x) \\}^2 \\Big] &= \\E\\Big[ \\{ y - m(\\vec x) + m(\\vec x) - f(\\vec x) \\}^2 \\Big]\\\\\n&=\\E\\Big[\\{y-m(\\vec x)\\}^2\\Big] +\\E\\Big[ \\{ m(\\vec x) - f(\\vec x) \\}^2\\Big] + 2\\E\\Big[ \\{y -m(\\vec x)\\} \\cdot \\{ m(\\vec x) - f(\\vec x) \\} \\Big],\\end{aligned}"} />
+
+<p>where</p>
+
+<Formula profile="math533" display tex={"\\begin{aligned}\\E\\Big[ \\{ y-m(\\vec x) \\}\\cdot \\{ m(\\vec x) - f(\\vec x) \\} \\Big] &= \\E\\Big[ \\E\\Big[ \\{ y-m(\\vec x) \\}\\cdot \\{ m(\\vec x) - f(\\vec x) \\} \\Big|  \\vec x \\Big] \\Big]\\\\\n&=\\E\\Big[ \\{ m(\\vec x) - f(\\vec x)\\} \\cdot \\E\\Big[ \\{ y - m(\\vec x) \\} \\Big| \\vec x \\Big] \\Big]\\\\\n&=\\E\\Big[ \\{ m(\\vec x) - f(\\vec x) \\} \\cdot \\Big( \\E\\Big[y \\Big| \\vec x\\Big] - m(\\vec x) \\Big) \\Big]\\end{aligned}"} />
+
+<p>and by definition, <Formula profile="math533" tex={"m(\\vec x) = \\E[ y | \\vec x]"} /> so the above term will become zero. Hence now we have</p>
+
+<Formula profile="math533" display tex={"\\E\\Big[ \\{ y - f(\\vec x) \\}^2 \\Big] =\\E\\Big[ \\{ y - m(\\vec x) \\}^2 \\Big] + \\E\\Big[ \\{ m(\\vec x) - f(\\vec x) \\}^2 \\Big]"} />
+
+<p>as a function of <Formula profile="math533" tex={"f"} />, so it is easy to see it will attain the minimum when <Formula profile="math533" tex={"f(\\vec x) = m(\\vec x) = \\E[y|\\vec x]"} />.</p>
+
+</details>
+
+<p>We can also prove the theorem using projection theorem:</p>
+
+<Statement kind="theorem" id="theorem-1.2">
+<span slot="title">Theorem 1.2</span>
+
+<p>Let <Formula profile="math533" tex={"\\mathcal{H}"} /> be a Hilbert space, <Formula profile="math533" tex={"\\mathcal{W} \\subset\\mathcal{H}"} /> closed, and <Formula profile="math533" tex={"\\forall x \\in \\mathcal{H}"} /> there is a unique <Formula profile="math533" tex={"P_{\\mathcal{W}}(x) \\in \\mathcal{W}"} /> such that</p>
+
+<Formula profile="math533" display tex={"||x-P_{\\mathcal{W}}(x)|| = \\inf_{y \\in \\mathcal{W}}||x-y||."} />
+
+</Statement>
+
+<p>Then consider <Formula profile="math533" tex={"\\mathcal{M}"} /> denote the set of all measurable functions from <Formula profile="math533" tex={"\\mathbb{R}^p"} /> to <Formula profile="math533" tex={"\\mathbb{R}"} />, and <Formula profile="math533" tex={"L^2(\\mathcal{M}):=\\{z = f(x), f:\\mathbb{R}^p \\to \\mathbb{R} \\} \\subset L^2"} />, we know <Formula profile="math533" tex={"L^2"} /> is a Hilbert space with inner product defined by <Formula profile="math533" tex={"\\lbrace Z_1,Z_2 \\rbrace = \\E[Z_1Z_2 ]"} /> and then using projection theorem <Formula profile="math533" tex={"\\E[(y-P_{\\mathcal{M}}(y))f(x)]=0"} /> for all <Formula profile="math533" tex={"f"} />, and we choose such <Formula profile="math533" tex={"g"} /> and <Formula profile="math533" tex={"m"} /> then <Formula profile="math533" tex={"\\E[(m(x) - g(x))f(x)]=0"} />, which is <Formula profile="math533" tex={"\\E[(m(x)-g(x))^2]=0"} /> which implies <Formula profile="math533" tex={"m(x)=g(x)"} /> a.e.<br/></p>
+
+<p>We may also write <Formula profile="math533" tex={"y=m(\\vec x) + (y-m(\\vec x)) = m(\\vec x) + \\epsilon"} /> as a derivation, and <Formula profile="math533" tex={"\\epsilon"} /> is defined as the noise term, <Formula profile="math533" tex={"m(\\vec x)"} /> is the regression function, if <Formula profile="math533" tex={"\\epsilon=0"} /> almost surely, the model is said to be noiseless.<br/></p>
+
+<p>In practice, we do not have access to the true conditional distribution <Formula profile="math533" tex={"\\P_{y|\\vec x}"} />, what we have is an observable sample <Formula profile="math533" tex={"D_n = \\{ (\\vec x_1,y_1),\\cdots,(\\vec x_n,y_n)\\}"} /> of <Formula profile="math533" tex={"n"} /> i.i.d random variables with joint distribution <Formula profile="math533" tex={"\\P_{\\vec x,y}"} />. We say <Formula profile="math533" tex={"D_n"} /> is the observed sample, and <Formula profile="math533" tex={"n"} /> is the sample size. (Unless stated, we will assume <Formula profile="math533" tex={"p<n"} />). The goal of regression is to estimate and understand the relationship between <Formula profile="math533" tex={"\\vec x"} /> and <Formula profile="math533" tex={"y"} />, using only the observed sample.<br/></p>
+
+<p>The covariates can choose to be either fixed or random. For fixed design the covariates are constant and they do not change; while in a random design the covariates are random. Both methods are valid in different contexts: Fixed design regression is especially appropriate when the data has been generated rather than observed; while random design regression allows for a more general treatment and is especially suitable for non-experimental sciences such as econometrics. A example is that, suppose we want to study the relationship between the person's age (covariate) and salary (the response <Formula profile="math533" tex={"y"} />), then a fixed covariate design would be choose people from different ages by design; however a random design would be choose people at random and then we have accesss to their age. This selection process is treated as random.<br/></p>
+</Chapter>
