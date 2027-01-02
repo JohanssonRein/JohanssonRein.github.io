@@ -1,7 +1,7 @@
 ---
 title: Generalized Linear Models
 description: An introduction to generalized linear models
-publishDate: "2026-11-28T18:37:00-08:00"
+publishDate: "2026-04-15T18:37:00-08:00"
 category: "Statistics"
 ---
 
