@@ -1,0 +1,240 @@
+\section{Holomorphic functions}
+
+\subsection{Cauchy-Riemann equations}
+\begin{definition}
+A function $f(z):\mathbb{C} \to \mathbb{C}$ is holomorphic if it has a well defined derivative, i.e.,
+\[
+\lim_{h \to 0} \frac{f(z+h)-f(z)}{h} \text{ exists and is well defined}.
+\]
+\end{definition}
+
+Let $f(z)=f(x+iy) = u(x,y)+iv(x,y)$, and suppose $f$ is holomorphic. We compute the derivative $f'(z)$ in two ways: First, let $h \in \mathbb{R}$:
+\begin{align*}
+\lim_{h \to 0} \frac{f(z+h)-f(z)}{h} &= \lim_{h \to 0} \frac{u(x+h,y) +iv(x+h,y) - u(x,y)-iv(x,y)}{h}\\
+&=\lim_{h\to 0}\frac{u(x+h,y)-u(x,y)}{h}+i\lim_{h \to 0} \frac{v(x+h,y)-v(x,y)}{h}\\
+&=\frac{\pl u}{\pl x}+i \frac{\pl v}{\pl x}. \eqtag{eq:2.1}
+\end{align*}
+
+Second, let $h \in \mathbb{R}$:
+\begin{align*}
+\lim_{h \to 0} \frac{f(z+ih)-f(z)}{ih} &=\lim_{h \to 0} \frac{u(x,y+ih)+iv(x,y+ih)-u(x,y)-iv(x,y)}{ih}\\
+&=\lim_{h \to 0} \frac{u(x,y+ih) - u(x,y)}{ih}+i\lim_{h \to 0} \frac{v(x,y+ih) - v(x,y)}{ih}\\
+&=\frac{1}{i}\frac{\pl u}{\pl y}+\frac{\pl v}{\pl y}. \eqtag{eq:2.2}
+\end{align*}
+
+Since $f$ is holomophic, by \eqref{eq:2.1} and \eqref{eq:2.2}, we have the \textit{Cauchy-Riemann equation}:
+\[
+\boxed{\frac{\pl u}{\pl x} = \frac{\pl v}{\pl y},\quad\frac{\pl v}{\pl x} = -\frac{\pl u}{\pl y}} .\eqtag{eq:cauchyriemann}
+\]
+
+
+If $f=(u,v):\mathbb{R}^2 \to \mathbb{R}^2$, the Jacobian of $f$ is defined as
+\[
+\mathcal{J}_f = \begin{pmatrix} \displaystyle{\frac{\pl u}{\pl x}} & &\displaystyle{\frac{\pl u}{\pl y}} \\ 
+& &\\\displaystyle{\frac{\pl v}{\pl x}}& & \displaystyle{\frac{\pl v}{\pl y}}\end{pmatrix} \overset{\eqref{eq:cauchyriemann}}{=} \begin{pmatrix} a & -b \\ b & a \end{pmatrix}, \quad a,b \in \mathbb{R}.
+\]
+
+Note that if we let $z=a+bi$ and define a map $T$ by $w \mapsto (a+bi)w$ where $w\in \mathbb{C}$. Take the basis of $\mathbb{C}$ as $(1,0),(0,i)$, then the transformation matrix is given by
+\[
+T(w) = \begin{pmatrix} a & -b \\ b & a\end{pmatrix}w.
+\]
+
+Think of $z = \cos\theta+i\sin\theta$, we hence have the transformation matrix:
+\[
+\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix},
+\]
+which is the counter-clockwise rotation by $\theta$.
+
+\begin{theorem}
+If a function $f(z):\mathbb{C} \to \mathbb{C}$ satisfies the Cauchy-Riemann equation, then $f(z)$ is holomorphic.
+\end{theorem}
+
+\begin{proof}
+Let $h=h_1+ih_2$, $f(z)=u(x,y)+iv(x,y)$. By linear approximation, we have
+\[
+u(x+h_1,y+h_2) = u(x,y)+\frac{\pl u}{\pl x} h_1+\frac{\pl u}{\pl y} h_2+||h||\cdot \psi_1(h),\eqtag{eq:cr1}
+\]
+where $\psi_1(h) \to 0$ as $h \to 0$. Likewise,
+\[
+v(x+h_1,y+h_2) = v(x,y)+\frac{\pl v}{\pl x} h_1+\frac{\pl v}{\pl y} h_2+||h||\cdot \psi_2(h),\eqtag{eq:cr2}
+\]
+where $\psi_2(h) \to 0$ as $h \to 0$. Then combine \eqref{eq:cr1} and \eqref{eq:cr2} and use Cauchy-Riemann equation, we have
+\[
+f(z+h) = f(z) +\left( \frac{\pl u}{\pl x}-i \frac{\pl u}{\pl y} \right) (h_1+ih_2) + ||h||\cdot \psi(h),
+\]
+where $\psi(h) \to 0$ as $h \to 0$, hence $f'(z)$ exists.
+\end{proof}
+
+\subsection{Examples of holomorphic functions}
+
+We investigate some holomorphic functions:\\
+
+\textcircled{1} $f(z)=z^n$. We have that
+\begin{align*}
+\lim_{h \to 0} \frac{f(z+h)-f(z)}{h} &=\lim_{h \to 0} \frac{(z+h)^n - z^n}{h}\\
+&=\lim_{h \to 0} \frac{\sum_{k=0}^n \binom{n}{k}z^{n-k} h^k}{h}\\
+&=\lim_{h \to 0} nz^{n-1}+\binom{n}{2}hz^{n-2}+\cdots+h^{n-1}\\
+&=nz^{n-1}.
+\end{align*}
+
+We have $f'(z)=nz^{n-1}$.\\
+
+\textcircled{2} If $f(z),g(z)$ are holomorphic, then so is
+\[
+\lambda_1 f(z)+\lambda_2g(z), \quad \lambda_1,\lambda_2\in\mathbb{C},
+\]
+and
+\[
+(\lambda_1f(z)+\lambda_2g(z))'=\lambda_1f'(z)+\lambda_2 g'(z).
+\]
+
+Based on this property, $f(z) \in \mathbb{C}[z]$ is holomorphic.\\
+
+\textcircled{3} Power series: A power series is an infinite sum
+\[
+\sum_{n=0}^\infty a_n z^n,\quad a_n \in \mathbb{C},
+\]
+we say the series converges at $z_0 \in \mathbb{C}$ if
+\[
+\lim_{N \to \infty}\sum_{n=0}^N a_n z_0^n\quad\text{exists}.
+\]
+
+We will see later that, if the power series converges absolutely in $\Omega \subset \mathbb{C}$, then it defines a holomorphic function.\\
+
+\textcircled{4} A function that is not holomorphic: $f(z) = \bar{z}$. Derivative differ if you approach from real and imaginary axis.
+
+
+\subsection{Power series}
+
+As we have shown, polynomials are holomorphic. Indeed, holomorphic functions form a ring.
+
+\begin{definition}
+A power series is a formal expression of the form
+\[
+\sum_{n=0}^\infty a_n z^n, a_n \in \mathbb{C}.
+\]
+
+If $z \in \mathbb{C}$, we say that the series $\sum a_n z^n$ converges if
+\[
+\lim_{N \to \infty} \sum_{n=0}^N a_n z^n \text{ converges}.
+\]
+
+We say $\sum a_n z^n$ converges absolutely, if
+\[
+\sum_{n=1}^\infty |a_n| \cdot |z^n| \text{ converges}.
+\]
+\end{definition}
+
+\begin{theorem}
+If $\sum a_n z^n$ convergence absolutely, then $\sum a_n z^n$ converges.
+\end{theorem}
+
+\begin{proof}
+Note that for sufficiently large $N$, 
+\[
+\Bigg| \sum_{n=N}^\infty a_n z^n \Bigg| \leq \sum_{n=N}^\infty|a_n|\cdot|z^n| <\epsilon.
+\]
+\end{proof}
+
+\begin{theorem}
+Given a power series $\sum a_n z^n$, $\exists 0 \leq R \leq \infty$, such that the following properties hold:
+
+(\romannumeral 1) If $|z|<R$, then $\sum a_n z^n$ converges absolutely;
+
+(\romannumeral 2) If $|z|>R$, then $\sum a_n z^n$ diverges.
+
+Furthermore, $L=\frac{1}{R}=\lim\sup |a_n|^{1/n}$. $R$ is called the radius of convergence.
+\end{theorem}
+
+\begin{proof}
+Let $L=\frac{1}{R}$, suppose $|z|<R$, then $\exists \epsilon>0$, such that $r:=(L+\epsilon)\cdot|z| < LR<1$, and $\exists N$ such that $L+\epsilon>|a_n|^{1/n}$, $\forall n \geq N$. Hence
+\[
+|a_n|^{1/n}\cdot|z| < (L+\epsilon)\cdot|z| <1 \implies |a_n|\cdot |z|^n < r^n.
+\]
+
+Hence $\sum |a_n| \cdot|z|^n$ converges by comparing test with $\sum r^n, r<1$. On the other hand, if $|z|>R$, then there are infinitely many $n$ for which $|a_n|^{1/n} > \frac{1}{R}-\epsilon$, so
+\[
+|a_n|^{1/n}\cdot |z| >1\implies |a_n|\cdot|z|^n > r^n,
+\]
+and $\sum |a_n|\cdot|z|^n$ diverges by comparing test.
+\end{proof}
+
+\begin{example}
+Consider the radius of convergence for the following series:
+\end{example}
+(\romannumeral 1) $\sum n! z^n$, $R=0$.
+
+(\romannumeral 2) $\sum \frac{z^n}{n!}$, $R=\infty$.
+
+(\romannumeral 3) $\sum z^n$, $R=1$.\\
+
+\begin{theorem}
+A power series $f(z)=\sum a_n z^n$ admits a derivative on its disc of convergence, and $f'(z)=\sum na_n z^{n-1}$ with the same radius of convergence.
+\end{theorem}
+
+\begin{proof}
+Let $f(z)=\sum_{n=0}^\infty a_n z^n, g(z)=\sum_{n=0}^\infty n a_n z^{n-1}$, and write
+\[
+f(z)=\underbrace{\sum_{n=0}^N a_n z^n}_\text{$S_N(z)$} +\underbrace{\sum_{n=N+1}^\infty a_n z^n}_\text{$E_N(z)$}.
+\]
+
+Fix $z_0 \in D_R(0)$,
+\begin{align*}
+\Bigg|\frac{f(z_0)+h)-f(z_0)}{h} - g(z_0)\Bigg| &=\Bigg| \frac{S_N(z_0+h)-S_N(z_0)}{h}-S'_N(z_0) + S'_N(z_0) -g(z_0) + \frac{E_N(z_0+h)-E_N(z_0)}{h}\Bigg|\\
+&\leq |A|+|B|+|C|,
+\end{align*}
+where
+\[
+|A| = \Bigg| \frac{S_N(z_0+h)-S_N(z_0)}{h}-S'_N(z_0)\Bigg|,
+\]
+\[
+|B| = |S'_N(z_0) -g(z_0)|,\quad |C|=\Bigg|\frac{E_N(z_0+h)-E_N(z_0)}{h}\Bigg|.
+\]
+
+Note that $\forall \epsilon>0,\exists N_1$, such that
+\[
+|S_N'(z_0) - g(z_0)| = \Bigg| \sum_{n=N}^\infty n a_n z^n \Bigg|<\epsilon, \forall N \geq N_1,\eqtag{eq:2.3.1}
+\]
+
+and moreover
+\begin{align*}
+\Bigg| \frac{E_N(z_0+h)-E_N(z_0)}{h} \Bigg| &\leq \sum_{n=N+1}^\infty |a_n| \cdot \frac{(z_0+h)^n-z_0^n}{h}\\
+&=\sum_{n=N+1}^\infty |a_n| \cdot \frac{h( (z_0+h)^{n-1}+z_0(z_0+h)^{n-2}+\cdots+z_0^{n-1})}{h}\\
+&\leq\sum_{n=N+1}^\infty |a_n| \cdot n\cdot R^{n-1}.
+\end{align*}
+
+Hence $\exists N_2$, such that
+\[
+\Bigg| \frac{E_N(z_0+h)-E_N(z_0)}{h} \Bigg| < \epsilon, \forall N\geq N_2.
+\]
+
+Note that $\exists \delta$, such that $\forall|h|<\delta$, $|A|<\epsilon$ by the definition of derivative. Hence take $N \geq \max\{ N_1,N_2\}$, one have
+\[
+\Bigg| \frac{f(z_0+h)-f(z_0)}{h}-g(z_0)\Bigg|<3\epsilon.
+\]
+
+\end{proof}
+
+
+\begin{corollary}
+$f(z) = \sum a_n z^n \in C^\infty(D_R(0))$.
+\end{corollary}
+
+More generally, we write $\sum a_n(z-z_0)^n$ converges for $z \in D_R(z_0)$.
+
+\begin{definition}
+A function $f:\Omega \to \mathbb{C}$, where $\Omega$ is a region, is analytic, if it admits a power series on $D_R(z_0)$ for all $z_0 \in \Omega$.
+\end{definition}
+
+We shall see that,
+$f$ is holomorphic $\Longleftrightarrow$ $f$ is analytic.
+
+
+
+
+
+
+
+
+
+\

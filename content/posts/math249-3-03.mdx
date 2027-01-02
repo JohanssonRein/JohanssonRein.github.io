@@ -1,0 +1,67 @@
+---
+title: "3.3 Cauchy's theorem and the Fourier transform"
+description: "MATH 249 · Complex integrals"
+publishDate: "2026-11-28T11:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/complex/#section3" title="Complex integrals" slug="math249" index="3" total="4" previous={{"title": "3.2 Cauchy's theorem", "href": "/posts/math249-3-02/"}} next={{"title": "3.4 Cauchy's Integral Formula", "href": "/posts/math249-3-04/"}}>
+<p>Consider the Gaussian function</p>
+
+<Formula profile="math249" display tex={"f(x) = e^{-\\pi x^2},"} />
+
+<p>it is easy to see that <Formula profile="math249" tex={"\\int_{-\\infty}^\\infty f(x)dx = 1"} />.</p>
+
+<Statement kind="definition" id="definition-3.7">
+<span slot="title">Definition 3.7</span>
+
+<p>The Fourier transform of a function <Formula profile="math249" tex={"f(x)"} /> is given by</p>
+
+<Formula profile="math249" display tex={"\\hat{f(t)} = \\int_{-\\infty}^\\infty f(x) \\cdot e^{-2\\pi i t x} dx."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-3.5">
+<span slot="title">Theorem 3.5</span>
+
+<p>If <Formula profile="math249" tex={"f(x)=e^{-\\pi x^2}"} />, then <Formula profile="math249" tex={"\\hat{f(t)} = e^{-\\pi t^2}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Consider <Formula profile="math249" tex={"f(x)"} /> as a function of a complex variable <Formula profile="math249" tex={"f(z)=e^{-\\pi z^2}"} />, let <Formula profile="math249" tex={"\\gamma_R"} /> be the following contour:</p>
+
+<figure id="figure-2"><img src="/math249/contour.jpeg" alt="Figure 2"/><figcaption>Figure 2. The rectangular contour used in the Fourier transform calculation.</figcaption></figure>
+
+<p>Let <Formula profile="math249" tex={"\\gamma_R=\\gamma_1+\\gamma_2+\\gamma_3+\\gamma_4"} />. By Cauchy's theorem,</p>
+
+<Formula profile="math249" display tex={"\\left( \\int_{\\gamma_1} + \\int_{\\gamma_2}+\\int_{\\gamma_3}+\\int_{\\gamma_4} \\right) e^{-\\pi z^2} dz = 0."} />
+
+<p>Note that</p>
+
+<Formula profile="math249" display tex={"\\int_{\\gamma_1} f(z) dz = \\int_{-R}^R e^{-\\pi x^2} dx \\to 1, \\quad \\text{as $R \\to \\infty$}."} />
+
+<p>Let <Formula profile="math249" tex={"\\gamma_2:[0,t] \\to \\mathbb{C}, z \\mapsto R+iw"} />, we then have</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\Bigg|\\int_{\\gamma_2} f(z) dz \\Bigg|&= \\Bigg|\\int_0^t e^{-\\pi(R+iw)^2} idw\\Bigg|\\\\\n&=\\Bigg|e^{-\\pi R^2}\\int_0^t e^{\\pi w^2} \\cdot e^{-2\\pi i R w} i dw\\Bigg|\\\\\n&\\leq e^{-\\pi R^2} \\int_0^t e^{\\pi w^2} dw,\\end{aligned}"} />
+
+<p>hence</p>
+
+<Formula profile="math249" display tex={"\\lim_{R \\to \\infty} \\int_{\\gamma_2} f(z) dz = 0,"} />
+
+<p>and same idea applies for <Formula profile="math249" tex={"\\gamma_4"} />. Finally</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\int_{\\gamma_3} e^{-\\pi z^2} dz &= \\int_{R}^{-R} e^{-\\pi(w+it)^2}dw\\\\\n&=-e^{\\pi t^2}\\int_{-R}^{R} e^{-\\pi w^2} \\cdot e^{-2\\pi i w t} dw,\\end{aligned}"} />
+
+<p>hence</p>
+
+<Formula profile="math249" display tex={"\\lim_{R\\to \\infty}\\int_{\\gamma_3} f(z) dz = -e^{\\pi t^2} \\cdot \\hat{f(t)}."} />
+
+</details>
+</Chapter>

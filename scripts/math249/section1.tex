@@ -1,0 +1,224 @@
+\newpage
+\section{Introduction to complex numbers}
+
+\subsection{Basic definitions}
+
+\begin{definition}
+The set of complex numbers, $\mathbb{C}$, is defined by
+\[
+\mathbb{C}:=\{ x+yi| x,y \in \mathbb{R}\},
+\]
+where $i^2=-1$.
+\end{definition}
+
+Like real numbers, $\mathbb{C}$ is equipped with basic operations. Let $z=a+bi, w=c+di$, then
+\begin{itemize}
+\item $z+w=(a+bi)+(c+di)=(a+c)+(b+d)i$,
+\item $zw=(a+bi)(c+di)=(ac-bd)+(bc+ad)i$.
+\item We have $|z\cdot w|=|z|\cdot|w|$. Verify it yourself.
+\item Suppose $(a,b)\neq(0,0)$, then the \textit{inverse} of $z$ is defined by
+\[
+z^{-1}=\frac{1}{z}=\frac{1}{a+bi}=\frac{(a-bi)}{(a+bi)(a-bi)}=\frac{1}{a^2+b^2}(a-bi).
+\]
+\item The \textit{complex conjugate} of $z=a+bi$ is denoted by $\con{z}=a-bi$, the \textit{norm} of $z=a+bi$ is defined by $|z|=\sqrt{a^2+b^2}$, hence
+\[
+z\cdot \con{z} = |z|^2.
+\]
+\end{itemize}
+
+We may also represent a complex number using polar coordinates:
+\[
+z=a+bi=r(\cos\theta+i\sin\theta),
+\]
+where $r=\sqrt{a^2+b^2}$, $\theta=\arctan(b/a)$. We define $\arg(z)=\theta$.
+
+Polar representation is useful when multiplying complex numbers. Suppose $z_1=r_1 (\cos\theta_1+i\sin\theta_1)$, $z_2=r_2(\cos\theta_2+i\sin\theta_2)$, then
+\begin{align*}
+z_1\cdot z_2 &= r_1r_2(\cos\theta_1+i\sin\theta_1)(\cos\theta_2+i\sin\theta_2)\\
+&=r_1r_2\Big((\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2 )+i(\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2)\Big)\\
+&=r_1r_2\Big(\cos(\theta_1+\theta_2) +i\sin(\theta_1+\theta_2)\Big).
+\end{align*}
+
+That is, we have
+\[
+\arg(z_1\cdot z_2) = \arg(z_1)\cdot \arg(z_2).
+\]
+
+\begin{theorem}
+$\cos\theta+i\sin\theta=e^{i\theta}$.
+\end{theorem}
+
+When $\theta=\pi$, then we have the famous Euler's formula:
+\[
+e^{i\pi}+1=0.
+\]
+
+The number $e\approx 2.7182818\cdots$ is an irrational number defined through the limit
+\[
+e = \lim_{N\to\infty} \left(1+\frac{1}{N}\right)^N.
+\]
+
+One can also show that
+\begin{align*}
+e^x &= \left(\lim_{N \to \infty} \left(1+\frac{1}{N}\right)\right)^{x}\\
+&=\lim_{N \to \infty} \left(1+\frac{1}{N}\right)^{Nx} \text{by Monotone convergence theorem,}\\
+&=\lim_{n\to\infty} \left(1+\frac{x}{N}\right)^N \text{by Bernoulli inequality.}
+\end{align*}
+
+Hence we have
+\[
+e^{i\theta} = \lim_{N\to \infty} \left(1+\frac{i\theta}{N}\right)^N.
+\]
+
+As $N\to \infty$, small angle approximation yields
+\[
+1+i\frac{\theta}{N} \approx \cos\left(\frac{\theta}{n}\right)+i\sin\left(\frac{\theta}{N}\right),
+\]
+\[
+\left(1+i\frac{\theta}{N}\right)^N \approx \left(\cos\left(\frac{\theta}{N}\right)+i\sin\left(\frac{\theta}{N}\right)\right)^N. 
+\]
+
+\subsection{Fundamental theorem of algebra}
+
+\begin{theorem}
+If $f(z)=a_nz^n+\cdots+a_1z+a_0$ is a polynomial with complex coefficients, then $\exists z \in \mathbb{C}$ such that $f(z)=0$.
+\end{theorem}
+
+\begin{proof}[First proof]
+If $|z|>>0,|z|=R >1$, then $|a_nz^n|=|a_n|\cdot R^n$,
+\begin{align*}
+|a_{n-1}z^{n-1}+\cdots+a_1z+a_0| &\leq |a_{n-1}|\cdot R^{n-1}+\cdots+|a_1|\cdot R+|a_0|\\
+&\leq R^{n-1}\cdot(|a_0|+|a_1|+\cdots+|a_{n-1}|).
+\end{align*}
+Let $z_0$ be a point inside the open disc $|z|=R$ such that $|f(z_0)|$ is minimized. By transforming $z_0$ to $0$, we may assume $|f(0)|$ is the minimum, and $|f(0)|=|a_0|$. Now suppose after transformation, the polynomial is
+\[
+f(z)=a_0+a_kz^k+\cdots+a_nz^n=a_0+a_kz^k(1+a_{k+1}z+\cdots+a_nz^{n-k})
+\]
+where $a_k$ is the first non-zero coefficients. Choose $z=\left(-\frac{a_0}{a_k} \right)^{1/k}\epsilon$ for some small $\epsilon>0$, then
+\begin{align*}
+f(z) &=a_0-a_0\epsilon^k\left(1+\frac{a_{k+1}}{a_k} z+\cdots+\frac{a_n}{a_k} z^{n-k} \right)\\
+&\approx a_0(1-\epsilon k),
+\end{align*}
+which implies $|f(z)| < |f(0)|$, a contradiction to the minimality of $|f(0)|$, unless $a_0=0$. Hence in original polynomial $f(z_0)=0$, which is a root.
+\end{proof}
+
+\begin{proof}[Topological proof]
+Wlog, suppose $f(z) = z^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0$. When $|z|$ is large, $f(z)$ is dominated by $z^n$, and
+\[
+|f(z) - z^n| = |a_{n-1} z^{n-1}+\cdots+a_1z+a_0| < C\cdot |z|^{n-1},
+\]
+where $C$ is some constant not depending on $z$. Let $|z|=R$ be the circle with radius $R$, then $z^n$ is the circle with radius $R^n$ and winding $n$ times. The remaining term $a_{n-1}z^{n-1}+\cdots+a_0$ will perturbate around $z^n=R^n$. When $R=0$, the path is concentrated around $a_0$. For some $R$, the path must cross $0$, indicating a root.
+\end{proof}
+
+\begin{proof}[Using Liouville's theorem]
+We claim that any bounded differentiable function $f:\mathbb{C} \to \mathbb{C}$ is constant (Liouville's theorem). Suppose $p(z) \in \mathbb{C}[z]$ is a polynomial with no roots, then let $f(z)=\frac{1}{p(z)}$, then
+\[
+\frac{d}{dz} \frac{1}{p(z)} = -\frac{p'(z)}{p^2(z)},
+\]
+and by Liouville's theorem, $f(z)$ is a constant, so is $p(z)$.
+\end{proof}
+
+\subsection{Topological structures of $\mathbb{C}$}
+
+
+\begin{definition}
+A sequence of complex numbers $\{ z_n \} \subset \mathbb{C}$ is said to converge to $ z \in \mathbb{C}$, if $\forall \epsilon>0$, $\exists N \in \mathbb{N}$, such that $d(z_n,z)<\epsilon$ for all $ n \geq N$.
+\end{definition}
+
+The distance is the norm of the difference: $d(z_n,z) = |z_n-z|$, since $\mathbb{C}$ is a metric space.
+
+\begin{definition}
+A sequence $\{z_n\} \subset \mathbb{C}$ is Cauchy, if $\forall \epsilon>0, \exists N \subset \mathbb{N}$, such that $|z_k-z_l|<\epsilon, \forall k,l\geq\mathbb{N}$.
+\end{definition}
+
+Note that $\mathbb{C}$ is complete, meaning every Cauchy sequence in $\mathbb{C}$ converges.
+
+\begin{definition}
+We define the following sets in $\mathbb{C}$:
+\begin{itemize}
+\item The open disc with radius $r$ centered at $z_0$: $D_r(z_0) := \{ z \in \mathbb{C}, |z-z_0|<r\}$.
+\item The closed disc with radius $r$ centered at $z_0$: $\bar{D}_r(z_0) := \{ z \in \mathbb{C}, |z-z_0| \leq r\}$.
+\item The boundary of a closed disc: $C_r(z_0) := \{ z \in \mathbb{C}, |z-z_0|=r\}$.
+\end{itemize}
+\end{definition}
+
+For special notation, the unit disc is denoted by $\mathbb{D}:=D_1(0)$.
+
+\begin{definition}
+Given $\Omega \subset \mathbb{C}$, a point $z_0 \in \Omega$ is an interior point if $\exists r>0$, such that $D_r(z_0) \subset \Omega$. A set $\Omega \subset \mathbb{C}$ is open, if $\forall z \in \Omega$, $z$ is an interior point. A set $\Omega \subset \mathbb{C}$ is closed if its compliment, $\bar{\Omega}$, is open.
+\end{definition}
+
+
+The collection of all open sets in $\mathbb{C}$, $\{\mathcal{U}_i\}$ forms a \textit{topology} on $\mathbb{C}$, i.e.,
+\begin{itemize}
+\item $\varnothing, \mathbb{C}$ are open;
+\item $\displaystyle{\bigcap_{i=1}^n \mathcal{U}_i}$ is open. We say it is closed under finite intersection;
+\item $\displaystyle{\bigcup_{\mathcal{I}} \mathcal{U}_i}$ is open. We say it is closed under arbitrary union.
+\end{itemize}
+
+\begin{definition}
+A point $z \in \mathbb{C}$ is a limit point for $\Omega \subset \mathbb{C}$, if there exists a sequence $\{z_n\} \subset \Omega$, and 
+\[
+\lim_{n \to \infty} z_n = z.
+\]
+\end{definition}
+
+\begin{proposition}
+If $\Omega$ is closed, then every limit point of $\Omega$ lies in $\Omega$.
+\end{proposition}
+
+\begin{proof}
+Let $z \in \mathbb{C}, z = \lim_{n \to \infty} z_n$ where $z_n \in \Omega$. Suppose $z \notin \Omega$, then $z \in \bar{\Omega}$ open, so $\exists r>0$, such that $D_r(z) \subset \bar{\Omega}$. But choose $\epsilon<r$, we get a contradiction.
+\end{proof}
+
+\begin{definition}
+Given $\Omega \subset \mathbb{C}$, define $Int(\Omega)$ as the set of interior points of $\Omega$, $\bar{\Omega}$ is defined as the closure of $\Omega$, which is the set of limit points of $\Omega$. We have
+\[
+Int(\Omega) \subset \Omega \subset \bar{\Omega}.
+\]
+
+Finally, the boundary of $\Omega$, denote as $\pl \Omega$, is defined by $\pl \Omega:= \bar{\Omega} - Int(\Omega)$.
+\end{definition}
+
+\begin{definition}
+A set $\Omega \subset \mathbb{C}$ is bounded, if $\exists R>0$, such that $\Omega \subset D_R(0)$.
+\end{definition}
+
+\begin{definition}
+A set $\Omega \subset \mathbb{C}$ is compact, if it is both closed and bounded.
+\label{def:compact}
+\end{definition}
+
+Here definition \ref{def:compact} is not rigorous. The formal definition of compactness says that a set is compact if every open cover has a finite subcover. We use the Heine-Borel theorem to conclude $\Omega \subset \mathbb{R}^n$ is compact iff it is closed and bounded, and use $\mathbb{R}^2 \simeq \mathbb{C}$.
+
+\begin{definition}
+A set $\Omega \subset \mathbb{C}$ is sequentially compact, if every sequence $\{z_n \} \subset \mathbb{C}$ has a convergent subsequence.
+\end{definition}
+
+\begin{proposition}
+If a set $\Omega \subset \mathbb{C}$ is compact, then $\Omega$ is sequentially compact.
+\end{proposition}
+
+\begin{proof}
+Since $\Omega$ is compact, every open cover has a finite subcover. For each $ k\geq 1, k \in \mathbb{N}$, consider the families of open covers defined by $\{ B_{2^{-k}}(w), w \in \Omega\}$. Then, for each $ k$, we have a finite collection of complex numbers $w_{k_1},\cdots,w_{k_{m_k}}$ such that
+\[
+\Omega \subset \bigcup_{i=1}^{m_k} B_{2^{-k}}(w_{k_i}).
+\]
+
+Let $\{z_n\} \subset \Omega$ be any sequence. When $k=1$, $\Omega$ is covered by a finitely many balls of radius $1/2$. At least one of those balls contains infinitely many terms in $\{z_n\}$, so let $z^{(1)}_{n_1} \subset z_n$ be a subsequence such that $z^{(1)}_{n_1} \in B_{1/2}(\cdot)$, i.e., all terms in $\{z^{(1)}_{n_1}\}$ lie in the same ball with radius $1/2$. Using the induction idea, suppose we have $\{z_{n_k}^{(k)}\}$ chosen, then we can construct a subsequence $z_{n_{k+1}}^{(k+1)} \subset z_{n_k}^{(k)}$, such that all terms of $z_{n_{k+1}}^{(k+1)}$ lie in the same ball with radius $2^{-(k+1)}$. Now define $y_k = z_{k}^{(k)}$, by our construction for all $k$, when $m \geq k$ $y_m \in B_{2^{-k}}(\cdot)$. Hence
+\[
+|y_m-y_n| <2\cdot 2^{-k} \to0, \quad \forall m,n \geq k.
+\]
+
+Hence we conclude $\{y_k\}$ is Cauchy. Since $\mathbb{C}$ is complete, so denote
+\[
+\lim_{k \to \infty}y_k = y.
+\]
+
+Finally since $\Omega$ is closed and bounded, $y \in \Omega$. Hence every sequence has a convergent subsequence.
+\end{proof}
+
+\begin{definition}
+A set $\Omega \subset \mathbb{C}$ is connected, if $\Omega$ cannot be written as the union of open sets. $\Omega \subset \mathbb{C}$ is called a region if it is open and connected.
+\end{definition}
+

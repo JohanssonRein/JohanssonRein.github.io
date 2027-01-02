@@ -1,0 +1,182 @@
+---
+title: "3.2 Cauchy's theorem"
+description: "MATH 249 · Complex integrals"
+publishDate: "2026-11-28T11:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/complex/#section3" title="Complex integrals" slug="math249" index="2" total="4" previous={{"title": "3.1 Integration along curves", "href": "/posts/math249-3-01/"}} next={{"title": "3.3 An application to Cauchy's theorem: The Fourier transform", "href": "/posts/math249-3-03/"}}>
+<Statement kind="definition" id="definition-3.4">
+<span slot="title">Definition 3.4</span>
+
+<p>A function <Formula profile="math249" tex={"f:\\mathbb{C} \\to \\mathbb{C}"} /> has a primitive,, if there exists a holomorphic function <Formula profile="math249" tex={"F"} />, such that <Formula profile="math249" tex={"f(z)=F'(z)"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-3.1">
+<span slot="title">Theorem 3.1 | Fundamental theorem of calculus</span>
+
+<p>If <Formula profile="math249" tex={"f(z)"} /> has a primitive, let <Formula profile="math249" tex={"\\gamma"} /> be a curve such that <Formula profile="math249" tex={"\\gamma(1)=Q,\\gamma(0)=P"} />, then</p>
+
+<Formula profile="math249" display tex={"\\int_\\gamma f(z) dz = F(Q)-F(P)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\int_\\gamma f(z) dz &= \\int_0^1 f'(\\gamma(t)) \\cdot \\gamma'(t) dt\\\\\n&=\\int_0^1 \\frac{d}{dt} F(\\gamma(t))dt\\\\\n&=F(\\gamma(1)) - F(\\gamma(0)).\\end{aligned}"} />
+
+</details>
+
+<Statement kind="definition" id="definition-3.5">
+<span slot="title">Definition 3.5</span>
+
+<p>A curve <Formula profile="math249" tex={"\\gamma"} /> is closed, if <Formula profile="math249" tex={"\\gamma(0)=\\gamma(1)"} />.</p>
+
+</Statement>
+
+<Statement kind="corollary" id="corollary-3.1">
+<span slot="title">Corollary 3.1</span>
+
+<p>If <Formula profile="math249" tex={"f(z)"} /> has a primitive and <Formula profile="math249" tex={"\\gamma"} /> is closed, then</p>
+
+<Formula profile="math249" display tex={"\\int_\\gamma f(z) dz = 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>This proof is trivial.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.2">
+<span slot="title">Theorem 3.2 | Cauchy's theorem</span>
+
+<p>If <Formula profile="math249" tex={"\\gamma"} /> is a closed curve contained in <Formula profile="math249" tex={"\\Omega \\subset \\mathbb{C}"} />, where <Formula profile="math249" tex={"Int(\\gamma) \\subset \\Omega"} /> as well. Suppose <Formula profile="math249" tex={"f(z)"} /> is holomorphic on <Formula profile="math249" tex={"\\Omega"} />, then</p>
+
+<Formula profile="math249" display tex={"\\int_\\gamma f(z) dz = 0."} />
+
+</Statement>
+
+<p>In Cauchy's theorem, we do not assume any primitive on <Formula profile="math249" tex={"f"} />! We need to establish some key ideas and definitions first. We first define piecewise smooth curves.</p>
+
+<Statement kind="definition" id="definition-3.6">
+<span slot="title">Definition 3.6</span>
+
+<p>A curve <Formula profile="math249" tex={"\\gamma"} /> is piecewise smooth, if <Formula profile="math249" tex={"\\exists t_0<t_1<\\cdots<t_n"} /> such that <Formula profile="math249" tex={"\\gamma"} /> is smooth on each <Formula profile="math249" tex={"(t_j,t_{j+1})"} />. In this case,</p>
+
+<Formula profile="math249" display tex={"\\int_\\gamma f(z) dz =\\left( \\int_0^{t_0} +\\cdots+\\int_{t_n}^1 \\right) f(\\gamma(t))\\cdot\\gamma'(t) dt."} />
+
+</Statement>
+
+<Statement kind="lemma" id="lemma-3.1">
+<span slot="title">Lemma 3.1 | Goursat's lemma</span>
+
+<p>Let <Formula profile="math249" tex={"T \\subset\\mathbb{C}"} /> be the boundary of a closed triangle, <Formula profile="math249" tex={"\\mathbb{T}"} /> be the region bounded by <Formula profile="math249" tex={"T"} />. Suppose <Formula profile="math249" tex={"f(z)"} /> is holomorphic on <Formula profile="math249" tex={"\\Omega \\supseteq \\mathbb{T}"} />, then</p>
+
+<Formula profile="math249" display tex={"\\int_T f(z) dz = 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We may decompose <Formula profile="math249" tex={"\\mathbb{T}"} /> into four parts by connecting the midpoints on each side (as in shown in the figure).</p>
+
+<figure id="figure-1"><img src="/math249/Goursat.jpeg" alt="Figure 1"/><figcaption>Figure 1. Successive subdivisions of a triangle in the proof of Goursat’s theorem.</figcaption></figure>
+
+<p>We denote <Formula profile="math249" tex={"T_1,T_2,T_3,T_4"} /> as the boundaries of the new triangles and <Formula profile="math249" tex={"\\mathbb{T}_1,\\mathbb{T}_2,\\mathbb{T}_3,\\mathbb{T}_4"} /> be the corresponding interiors. It is easy to see that</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\bigg|\\int_T f(z) dz \\Bigg|&= \\Bigg|\\left( \\int_{T_1}+\\int_{T_2}+\\int_{T_3}+\\int_{T_4} \\right) f(z)dz\\Bigg|\\\\\n&\\leq \\Bigg| \\int_{T_1} f(z) dz \\Bigg|+\\Bigg| \\int_{T_2} f(z) dz \\Bigg|+\\Bigg| \\int_{T_3} f(z) dz \\Bigg|+\\Bigg| \\int_{T_4} f(z) dz \\Bigg|\\\\\n&\\leq 4 \\cdot\\Bigg| \\int_{T^{(1)}} f(z)dz \\Bigg|,\\end{aligned}"} />
+
+<p>where <Formula profile="math249" tex={"T^{(1)}"} /> denotes the largest triangle among <Formula profile="math249" tex={"T_1,T_2,T_3,T_4"} />. We may repeat this process (the right figure) and get a nested triangles <Formula profile="math249" tex={"\\mathbb{T} \\supseteq \\mathbb{T}^{(1)} \\supseteq \\mathbb{T}^{(2)}\\supseteq \\cdots"} />, and <Formula profile="math249" tex={"\\lim_{N \\to \\infty} \\bigcap_{n=1}^N \\mathbb{T}^{(n)} := \\{z_0\\} \\subset \\mathbb{C}"} />, and</p>
+
+<Formula profile="math249" display tex={"\\Bigg| \\int_T f(z) dz \\Bigg| \\leq 4^n \\cdot \\Bigg| \\int_{T^{(n)}} f(z)dz \\Bigg|."} />
+
+<p>Since <Formula profile="math249" tex={"f(z)"} /> is holomorphic at <Formula profile="math249" tex={"z_0 \\in \\Omega"} />, then</p>
+
+<Formula profile="math249" display tex={"f(z) = f(z_0)+f'(z_0) \\cdot(z-z_0) + \\epsilon(z)(z-z_0),"} />
+
+<p>where <Formula profile="math249" tex={"\\epsilon(z) \\to 0"} /> as <Formula profile="math249" tex={"z \\to z_0"} />. Then</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\Bigg| \\int_{T^{(n)}} f(z) dz \\Bigg| & = \\Bigg| \\int_{T^{(n)}} f(z_0) + f'(z_0)\\cdot(z-z_0) + \\epsilon(z)(z-z_0) dz \\Bigg|\\\\\n&=\\Bigg| \\int_{T^{(n)}}\\epsilon(z) (z-z_0) dz \\Bigg|, \\text{ since $f'(z)$ has a primitive}\\\\\n&\\leq \\int_{T^{(n)}} |\\epsilon(z)| \\cdot|z-z_0| dz\\\\\n&\\leq \\sup_z |\\epsilon(z)| \\cdot \\int_{T^{(n)}} |z-z_0| dz \\\\\n&\\leq \\epsilon_0 \\cdot \\int_{T^{(n)}} \\text{diam}(T^{(n)}) dz \\\\\n&\\leq \\epsilon_0 \\cdot \\frac{1}{2^n} \\text{length}(T) \\cdot \\frac{1}{2^n} \\text{diam}(T).\\end{aligned}"} />
+
+<p>Hence</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\Bigg| \\int_{T^{(n)}} f(z)dz \\Bigg| &\\leq 4^{-n} \\cdot \\epsilon_n \\cdot \\text{diam}(T)\\cdot \\text{length}(T),\\end{aligned}"} />
+
+<p>and it implies that</p>
+
+<Formula profile="math249" display tex={"\\Bigg| \\int_T f(z)dz \\Bigg| \\leq \\epsilon_n \\cdot \\text{diam}(T)\\cdot\\text{length}(T),"} />
+
+<p>for all <Formula profile="math249" tex={"n \\geq 1"} />.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-3.2">
+<span slot="title">Corollary 3.2</span>
+
+<p>If <Formula profile="math249" tex={"P"} /> is a closed polygon and <Formula profile="math249" tex={"f"} /> is holomorphic on <Formula profile="math249" tex={"\\Omega \\supseteq P"} />, then</p>
+
+<Formula profile="math249" display tex={"\\int_P f(z) dz = 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is trivial, subdivide the polygon into triangles.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.3">
+<span slot="title">Theorem 3.3</span>
+
+<p>If <Formula profile="math249" tex={"f(z)"} /> is holomorphic on a disc <Formula profile="math249" tex={"D_R(z_0)"} />, then there exists a function <Formula profile="math249" tex={"F(z)"} /> defined on <Formula profile="math249" tex={"D_R(z_0)"} /> such that <Formula profile="math249" tex={"F'(z) = f(z)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math249" tex={"\\gamma(z_0,z)"} /> be the straight line from <Formula profile="math249" tex={"z_0"} /> to <Formula profile="math249" tex={"z"} />, consider</p>
+
+<Formula profile="math249" display tex={"F(z):= \\int_{\\gamma(z_0,z)} f(w)dw,"} />
+
+<p>then</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}F'(z) &= \\lim_{h \\to 0} \\frac{f(z+h)-f(z)}{h}\\\\\n&=\\lim_{h \\to 0} \\frac{\\int_{\\gamma(z_0,z+h)} f(w)dw - \\int_{\\gamma(z_0,z)} f(w)dw}{h}\\\\\n&=\\lim_{h \\to 0} \\frac{\\int_{\\gamma(z,z+h)} f(w) dw}{h}, \\text{ by Goursat's lemma}.\\end{aligned}"} />
+
+<p>Now</p>
+
+<Formula profile="math249" display tex={"\\begin{aligned}\\int_{\\gamma(z,z+h)} f(w)dw &= \\int_{\\gamma(z,z+h)} f(z)+f'(z)\\cdot(z-w)+\\epsilon(w)\\cdot(z-w)dw\\\\\n&=\\int_{\\gamma(z,z+h)} f(z)+g(w)\\cdot(z-w) dw, \\text{ where $g$ is bounded as $z \\to w$.}\\\\\n&= h\\cdot f(z) + \\int_{\\gamma(z,z+h)} g(w)\\cdot(z-w) dw\\\\\n\\leq h\\cdot f(z) + \\int_{\\gamma(z,z+h)} |g(w)| \\cdot|z-w| dw\\\\\n&\\leq h\\cdot f(z)+C||h||^2.\\end{aligned}"} />
+
+<p>Hence</p>
+
+<Formula profile="math249" display tex={"\\lim_{h \\to 0} \\frac{F(z+h)-F(z)}{h} = f(z)."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.4">
+<span slot="title">Theorem 3.4</span>
+
+<p>If <Formula profile="math249" tex={"f"} /> is holomorphic in a disc <Formula profile="math249" tex={"\\Omega"} /> and <Formula profile="math249" tex={"\\gamma"} /> is a closed path in <Formula profile="math249" tex={"\\Omega"} />, then</p>
+
+<Formula profile="math249" display tex={"\\int_\\gamma f(z) dz = 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By the previous theorem, it is trivial.</p>
+
+</details>
+</Chapter>

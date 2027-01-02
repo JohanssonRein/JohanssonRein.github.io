@@ -1,4 +1,4 @@
-"""Regenerate MATH 325 (--math325), MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
+"""Regenerate MATH 249 (--math249), MATH 325 (--math325), MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
 import json, re, html, sys
@@ -13,6 +13,10 @@ date = "2026-11-28T10:55:00-08:00" if functional else "2026-11-27T22:30:00-08:00
 regression = "--math533" in sys.argv
 ode = "--math325" in sys.argv
 honors = "--math357" in sys.argv
+complex_analysis = "--math249" in sys.argv
+if complex_analysis:
+    series,home,course,date="math249","complex","MATH 249","2026-11-28T11:00:00-08:00"
+    here=root/"scripts/math249"
 if honors:
     series,home,course,date="math357","stats","MATH 357","2026-12-31T12:00:00Z"
     here=root/"scripts/math357"
@@ -35,6 +39,10 @@ def roman(m):
 
 def convert(i,body):
     tokens, blocks, stack = [], [], []
+    if complex_analysis:
+        body=re.sub(r'\\textcircled{([1-4])}',lambda m:chr(9311+int(m[1])),body)
+        # Section 2 ends with a lone backslash on its own line.
+        body=re.sub(r'\n\\\s*\Z','',body)
     if honors:
         body=body.replace(r'\begin{center}','').replace(r'\end{center}','')
         body=body.replace(r'\begin{tcolorbox}','').replace(r'\end{tcolorbox}','')
@@ -92,8 +100,13 @@ def convert(i,body):
         n=''
         if tag:
             n=number('equation')
-            labels[tag[1]]=(pages[i-1]['href'],n)
+            labels[tag[1]]=(pages[i-1]['href'],'eq-'+n,n)
             tex=tex.replace(tag[0],r'\tag{'+n+'}')
+        def local_reference(ref):
+            url,anchor,num=labels[ref[1]]
+            assert url==pages[i-1]['href']
+            return rf'\href{{#{anchor}}}{{({num})}}'
+        tex=re.sub(r'\\eqref{([^}]+)}',local_reference,tex)
         return formula(tex,m[4] is None,n)
     body=re.sub(r'\\romannumeral\s*(\d)',roman,body)
     body=re.sub(r'\\\[(.*?)\\\]|\\begin{align}(.*?)\\end{align}|\\begin{align\*}(.*?)\\end{align\*}|\$((?:\\text\{(?:[^{}]|\{[^{}]*\})*\}|[^$])*?)\$',math,body,flags=re.S)
@@ -125,12 +138,20 @@ def convert(i,body):
             global figure
             figure+=1
             file=re.search(r'\\includegraphics.*?{(?:figures/)?([^}]+)}',cmd)[1].replace(' ','%20')
-            caption=inline(re.search(r'\\caption{(.*?)}\s*\\(?:label|end{figure})',cmd,re.S)[1])
+            if complex_analysis:
+                caption={
+                    'Goursat.jpeg': 'Successive subdivisions of a triangle in the proof of Goursat’s theorem.',
+                    'contour.jpeg': 'The rectangular contour used in the Fourier transform calculation.',
+                    'cauchyintegral.jpeg': 'Two circular paths joined by a narrow cut in the proof of Cauchy’s integral formula.',
+                }[file]
+            else: caption=inline(re.search(r'\\caption{(.*?)}\s*\\(?:label|end{figure})',cmd,re.S)[1])
             figure_num=f"{chapter}.{figure}" if functional else str(figure)
             blocks.append(f'<figure id="figure-{figure}"><img src="/{series}/{file}" alt="Figure {figure_num}"/><figcaption>Figure {figure_num}. {caption}</figcaption></figure>')
             continue
         op,arg,opt=re.fullmatch(r'\\(\w+)(?:\{(.*?)\})?(?:\[(.*)\])?',cmd).groups()
-        if op=='subsubsection':
+        if op=='label':
+            labels[arg]=(pages[i-1]['href'],anchor,num)
+        elif op=='subsubsection':
             sub+=1
             num=f'{chapter}.{i}.{sub}'
             anchor='sec-'+num
@@ -182,15 +203,22 @@ def convert(i,body):
 
 
 def link(m):
-    url,num=labels[m[1]]
-    return f'<a href="{url}#eq-{num}">{num}</a>'
+    url,anchor,num=labels[m[1]]
+    return f'<a href="{url}#{anchor}">{num}</a>'
 
 figure=0
 chapters=[]
 labels={}
 posts=[]
 def sources():
-    if honors:
+    if complex_analysis:
+        for path in sorted(here.glob('section*.tex')):
+            source=re.sub(r'(?<!\\)%.*','',path.read_text(encoding='utf8'))
+            heading=re.search(r'\\section{([^}]+)}',source)
+            source=source[heading.end():]
+            source=source.replace(r'Topological structures of $\mathbb{C}$','Topological structures of ℂ')
+            yield path.stem,heading[1],re.split(r'\\subsection{([^}]+)}',source)
+    elif honors:
         for n in range(1,6):
             source=re.sub(r'(?<!\\)%.*','',(here/f'C{n}.tex').read_text(encoding='utf8'))
             title=re.search(r'\\section{([^}]+)}',source)
@@ -258,6 +286,8 @@ for chapter,(key,heading,parts) in enumerate(sources(),1):
 for j,(page,heading,key,i,total,body) in enumerate(posts):
     nav=' '.join(k+'={'+json.dumps(posts[n][0],ensure_ascii=False)+'}' for k,n in [('previous',j-1),('next',j+1)] if 0<=n<len(posts))
     title=json.dumps(page['title'].replace('Corresponding to Different','for Different'),ensure_ascii=False)
+    if complex_analysis:
+        title=title.replace("An application to Cauchy's theorem: The Fourier transform", "Cauchy's theorem and the Fourier transform")
     if honors:
         title=title.replace('Two More Methods for UMVUE: ', 'UMVUE: ')
     text=f"""---

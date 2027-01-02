@@ -1,0 +1,309 @@
+\section{Complex integrals}
+
+\subsection{Integration along curves}
+
+\begin{definition}
+A parametrized curve is a function $\gamma:[0,1]\to\mathbb{C}$, where $\gamma$ is differentiable with continuous non-zero derivative.
+\end{definition}
+
+\begin{definition}
+$2$ parametrization $\gamma_1,\gamma_2:[0,1] \to \mathbb{C}$ are equivalent if $\exists s:[0,1] \to [0,1]$ smooth, $s(0)=0,s(1)=1$, such that $\gamma_2=\gamma_1 \circ s$.
+\end{definition}
+
+\begin{definition}
+If $\gamma$ is a parametrized curve, then
+\[
+\int_\gamma f(z)dz = \int_0^1 f(\gamma(t)) \cdot\gamma'(t) dt.
+\]
+\end{definition}
+
+The complex line integral has the following properties:\\ 
+
+\textcircled{1} Linearity: If $f,g : \mathbb{C} \to \mathbb{C}$ and $\gamma$ is a curve, $a,b \in \mathbb{C}$ constant, then
+\[
+\int_\gamma af+bg =a\int_\gamma f+b \int_\gamma g.
+\]
+
+\textcircled{2} If $\gamma:[0,1] \to \mathbb{C}$, define $\gamma^{-1}(t)=\gamma(1-t)$, then
+\[
+\int_\gamma f(z) dz = -\int_{\gamma'} f(z)dz.
+\]
+
+\textcircled{3} Invariance about parametrization: Suppose $\gamma,\gamma':[0,1] \to \mathbb{C}$ are two smooth curves such that $\gamma(0)=\gamma'(0); \gamma(1)=\gamma'(1)$, then
+\[
+\int_\gamma f(z) dz = \int_{\gamma'} f(z)dz.
+\]
+
+\begin{proof}
+Suppose $\gamma(t): [0,1] \to\mathbb{C}$ and $\tilde{\gamma}(s):[0,1] \to \mathbb{C}$ are two parameterizations with same end points, and we assume that $\tilde{\gamma}(s)=\gamma(t(s))$. We have that
+\begin{align*}
+\int_{\tilde{\gamma}} f(z) dz &= \int_0^1 f(\tilde{\gamma} (s)) \cdot \tilde{\gamma}'(s) ds\\
+&=\int_0^1 f(\gamma(t(s)) \cdot \tilde{\gamma}'(s) ds\\
+&=\int_0^1 f(\gamma(t)) \cdot \gamma'(t) \frac{dt}{ds} ds\\
+&=\int_0^1 f(\gamma(t)) \cdot \gamma'(t) dt.
+\end{align*}
+\end{proof}
+
+\textcircled{4} 
+\[
+\Bigg| \int_\gamma f(z) dz \Bigg| \leq \int_\gamma |f(z)| dz.
+\]
+
+\begin{proof}
+We have that
+\begin{align*}
+\Bigg| \int_\gamma f(z) dz \Bigg| &= \Bigg| \int_0^1 f(\gamma(t)) \cdot\gamma'(t) dt \Bigg|\\
+&\leq\int_0^1 |f(\gamma(t)) | \cdot |\gamma'(t)| dt \\
+&\leq \int_0^1 \sup |f(\gamma(t))| \cdot |\gamma'(t)| dt\\
+&=\sup_{z \in \gamma} |f(z)| \cdot \int_0^1 |\gamma'(t)| dt\\
+&:=\sup_{z \in \gamma} |f(z)| \cdot \text{length}(\gamma).
+\end{align*}
+\end{proof}
+
+\subsection{Cauchy's theorem}
+
+\begin{definition}
+A function $f:\mathbb{C} \to \mathbb{C}$ has a primitive,, if there exists a holomorphic function $F$, such that $f(z)=F'(z)$.
+\end{definition}
+
+\begin{theorem}[Fundamental theorem of calculus]
+If $f(z)$ has a primitive, let $\gamma$ be a curve such that $\gamma(1)=Q,\gamma(0)=P$, then
+\[
+\int_\gamma f(z) dz = F(Q)-F(P).
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{align*}
+\int_\gamma f(z) dz &= \int_0^1 f'(\gamma(t)) \cdot \gamma'(t) dt\\
+&=\int_0^1 \frac{d}{dt} F(\gamma(t))dt\\
+&=F(\gamma(1)) - F(\gamma(0)).
+\end{align*}
+\end{proof}
+
+\begin{definition}
+A curve $\gamma$ is closed, if $\gamma(0)=\gamma(1)$.
+\end{definition}
+
+
+\begin{corollary}
+If $f(z)$ has a primitive and $\gamma$ is closed, then
+\[
+\int_\gamma f(z) dz = 0.
+\]
+\end{corollary}
+
+\begin{proof}
+This proof is trivial.
+\end{proof}
+
+\begin{theorem}[Cauchy's theorem]
+If $\gamma$ is a closed curve contained in $\Omega \subset \mathbb{C}$, where $Int(\gamma) \subset \Omega$ as well. Suppose $f(z)$ is holomorphic on $\Omega$, then
+\[
+\int_\gamma f(z) dz = 0.
+\]
+\end{theorem}
+
+In Cauchy's theorem, we do not assume any primitive on $f$! We need to establish some key ideas and definitions first. We first define piecewise smooth curves.
+
+\begin{definition}
+A curve $\gamma$ is piecewise smooth, if $\exists t_0<t_1<\cdots<t_n$ such that $\gamma$ is smooth on each $(t_j,t_{j+1})$. In this case,
+\[
+\int_\gamma f(z) dz =\left( \int_0^{t_0} +\cdots+\int_{t_n}^1 \right) f(\gamma(t))\cdot\gamma'(t) dt.
+\]
+\end{definition}
+
+\begin{lemma}[Goursat's lemma]
+Let $T \subset\mathbb{C}$ be the boundary of a closed triangle, $\mathbb{T}$ be the region bounded by $T$. Suppose $f(z)$ is holomorphic on $\Omega \supseteq \mathbb{T}$, then
+\[
+\int_T f(z) dz = 0.
+\]
+\end{lemma}
+
+\begin{proof}
+We may decompose $\mathbb{T}$ into four parts by connecting the midpoints on each side (as in shown in the figure). 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/Goursat.jpeg}
+    \label{fig:3.1}
+\end{figure}
+
+We denote $T_1,T_2,T_3,T_4$ as the boundaries of the new triangles and $\mathbb{T}_1,\mathbb{T}_2,\mathbb{T}_3,\mathbb{T}_4$ be the corresponding interiors. It is easy to see that
+\begin{align*}
+\bigg|\int_T f(z) dz \Bigg|&= \Bigg|\left( \int_{T_1}+\int_{T_2}+\int_{T_3}+\int_{T_4} \right) f(z)dz\Bigg|\\
+&\leq \Bigg| \int_{T_1} f(z) dz \Bigg|+\Bigg| \int_{T_2} f(z) dz \Bigg|+\Bigg| \int_{T_3} f(z) dz \Bigg|+\Bigg| \int_{T_4} f(z) dz \Bigg|\\
+&\leq 4 \cdot\Bigg| \int_{T^{(1)}} f(z)dz \Bigg|,
+\end{align*}
+where $T^{(1)}$ denotes the largest triangle among $T_1,T_2,T_3,T_4$. We may repeat this process (the right figure) and get a nested triangles $\mathbb{T} \supseteq \mathbb{T}^{(1)} \supseteq \mathbb{T}^{(2)}\supseteq \cdots$, and $\lim_{N \to \infty} \bigcap_{n=1}^N \mathbb{T}^{(n)} := \{z_0\} \subset \mathbb{C}$, and
+\[
+\Bigg| \int_T f(z) dz \Bigg| \leq 4^n \cdot \Bigg| \int_{T^{(n)}} f(z)dz \Bigg|.
+\]
+
+Since $f(z)$ is holomorphic at $z_0 \in \Omega$, then
+\[
+f(z) = f(z_0)+f'(z_0) \cdot(z-z_0) + \epsilon(z)(z-z_0),
+\]
+where $\epsilon(z) \to 0$ as $z \to z_0$. Then
+\begin{align*}
+\Bigg| \int_{T^{(n)}} f(z) dz \Bigg| & = \Bigg| \int_{T^{(n)}} f(z_0) + f'(z_0)\cdot(z-z_0) + \epsilon(z)(z-z_0) dz \Bigg|\\
+&=\Bigg| \int_{T^{(n)}}\epsilon(z) (z-z_0) dz \Bigg|, \text{ since $f'(z)$ has a primitive}\\
+&\leq \int_{T^{(n)}} |\epsilon(z)| \cdot|z-z_0| dz\\
+&\leq \sup_z |\epsilon(z)| \cdot \int_{T^{(n)}} |z-z_0| dz \\
+&\leq \epsilon_0 \cdot \int_{T^{(n)}} \text{diam}(T^{(n)}) dz \\
+&\leq \epsilon_0 \cdot \frac{1}{2^n} \text{length}(T) \cdot \frac{1}{2^n} \text{diam}(T).
+\end{align*}
+
+Hence
+\begin{align*}
+\Bigg| \int_{T^{(n)}} f(z)dz \Bigg| &\leq 4^{-n} \cdot \epsilon_n \cdot \text{diam}(T)\cdot \text{length}(T),
+\end{align*}
+and it implies that
+\[
+\Bigg| \int_T f(z)dz \Bigg| \leq \epsilon_n \cdot \text{diam}(T)\cdot\text{length}(T),
+\]
+for all $n \geq 1$.
+\end{proof}
+
+\begin{corollary}
+If $P$ is a closed polygon and $f$ is holomorphic on $\Omega \supseteq P$, then
+\[
+\int_P f(z) dz = 0.
+\]
+\end{corollary}
+
+\begin{proof}
+The proof is trivial, subdivide the polygon into triangles.
+\end{proof}
+
+\begin{theorem}
+If $f(z)$ is holomorphic on a disc $D_R(z_0)$, then there exists a function $F(z)$ defined on $D_R(z_0)$ such that $F'(z) = f(z)$.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma(z_0,z)$ be the straight line from $z_0$ to $z$, consider 
+\[
+F(z):= \int_{\gamma(z_0,z)} f(w)dw,
+\]
+then
+\begin{align*}
+F'(z) &= \lim_{h \to 0} \frac{f(z+h)-f(z)}{h}\\
+&=\lim_{h \to 0} \frac{\int_{\gamma(z_0,z+h)} f(w)dw - \int_{\gamma(z_0,z)} f(w)dw}{h}\\
+&=\lim_{h \to 0} \frac{\int_{\gamma(z,z+h)} f(w) dw}{h}, \text{ by Goursat's lemma}.
+\end{align*}
+
+Now
+\begin{align*}
+\int_{\gamma(z,z+h)} f(w)dw &= \int_{\gamma(z,z+h)} f(z)+f'(z)\cdot(z-w)+\epsilon(w)\cdot(z-w)dw\\
+&=\int_{\gamma(z,z+h)} f(z)+g(w)\cdot(z-w) dw, \text{ where $g$ is bounded as $z \to w$.}\\
+&= h\cdot f(z) + \int_{\gamma(z,z+h)} g(w)\cdot(z-w) dw\\
+\leq h\cdot f(z) + \int_{\gamma(z,z+h)} |g(w)| \cdot|z-w| dw\\
+&\leq h\cdot f(z)+C||h||^2. 
+\end{align*}
+
+
+Hence
+\[
+\lim_{h \to 0} \frac{F(z+h)-F(z)}{h} = f(z).
+\]
+
+\end{proof}
+
+\begin{theorem}
+If $f$ is holomorphic in a disc $\Omega$ and $\gamma$ is a closed path in $\Omega$, then
+\[
+\int_\gamma f(z) dz = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+By the previous theorem, it is trivial.
+\end{proof}
+
+\subsection{An application to Cauchy's theorem: The Fourier transform}
+
+Consider the Gaussian function
+\[
+f(x) = e^{-\pi x^2},
+\]
+it is easy to see that $\int_{-\infty}^\infty f(x)dx = 1$.
+
+\begin{definition}
+The Fourier transform of a function $f(x)$ is given by
+\[
+\hat{f(t)} = \int_{-\infty}^\infty f(x) \cdot e^{-2\pi i t x} dx.
+\]
+\end{definition}
+
+\begin{theorem}
+If $f(x)=e^{-\pi x^2}$, then $\hat{f(t)} = e^{-\pi t^2}$.
+\end{theorem}
+
+\begin{proof}
+Consider $f(x)$ as a function of a complex variable $f(z)=e^{-\pi z^2}$, let $\gamma_R$ be the following contour:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/contour.jpeg}
+    \label{fig:3.2}
+\end{figure}
+
+Let $\gamma_R=\gamma_1+\gamma_2+\gamma_3+\gamma_4$. By Cauchy's theorem,
+\[
+\left( \int_{\gamma_1} + \int_{\gamma_2}+\int_{\gamma_3}+\int_{\gamma_4} \right) e^{-\pi z^2} dz = 0.
+\]
+
+Note that
+\[
+\int_{\gamma_1} f(z) dz = \int_{-R}^R e^{-\pi x^2} dx \to 1, \quad \text{as $R \to \infty$}.
+\]
+
+Let $\gamma_2:[0,t] \to \mathbb{C}, z \mapsto R+iw$, we then have
+\begin{align*}
+\Bigg|\int_{\gamma_2} f(z) dz \Bigg|&= \Bigg|\int_0^t e^{-\pi(R+iw)^2} idw\Bigg|\\
+&=\Bigg|e^{-\pi R^2}\int_0^t e^{\pi w^2} \cdot e^{-2\pi i R w} i dw\Bigg|\\
+&\leq e^{-\pi R^2} \int_0^t e^{\pi w^2} dw,
+\end{align*}
+hence
+\[
+\lim_{R \to \infty} \int_{\gamma_2} f(z) dz = 0,
+\]
+and same idea applies for $\gamma_4$. Finally
+\begin{align*}
+\int_{\gamma_3} e^{-\pi z^2} dz &= \int_{R}^{-R} e^{-\pi(w+it)^2}dw\\
+&=-e^{\pi t^2}\int_{-R}^{R} e^{-\pi w^2} \cdot e^{-2\pi i w t} dw,
+\end{align*}
+hence
+\[
+\lim_{R\to \infty}\int_{\gamma_3} f(z) dz = -e^{\pi t^2} \cdot \hat{f(t)}.
+\]
+
+
+
+
+
+\end{proof}
+
+
+\subsection{Cauchy's Integral Formula}
+
+\begin{theorem}
+Let $f(z)$ be holomorphic at $z_0 \in \Omega$, let $C_r$ be the circle of radius $r$ centered at $z_0$, assume $D_r(z_0) \subset \Omega$, then
+\[
+\oint_{C_r} \frac{f(z)}{z-z_0} dz = 2\pi i f(z_0).\eqtag{eq:3.4.1}
+\]
+\end{theorem}
+
+\begin{corollary}
+The integral defined in \eqref{eq:3.4.1} is independent of $r$.
+\end{corollary}
+
+\begin{proof}
+Choose two circles $C_{r_1}, C_{r_2}$, and we construct the following contour:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/cauchyintegral.jpeg}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\end{proof}
