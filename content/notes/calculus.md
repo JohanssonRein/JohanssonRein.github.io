@@ -1,7 +1,7 @@
 ---
 title: Calculus
 description: Some notes on calculus 1,2,3
-publishDate: "2026-12-31"
+publishDate: "2026-08-31"
 category: "Applied Mathematics"
 ---
 
