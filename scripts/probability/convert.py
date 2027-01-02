@@ -166,8 +166,7 @@ def link(m):
     href,anchor,n=labels[m[1]]
     return '<a href="'+href+'#'+anchor+'">'+n+'</a>'
 
-index=root/'content/notes/probability2.md'
-intro=index.read_text(encoding='utf8')
+chapters=[]
 labels,files,figures={},{},0
 for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces'),(3,'Law of Large Numbers','law-of-large-numbers')]:
     source = (here/f'section{chapter}.tex').read_text(encoding='utf8')
@@ -207,12 +206,9 @@ import Formula from "../../src/components/probability/Formula.astro";
 {body}
 </Chapter>
 """
-    marker=f'<!-- probability-{chapter} -->'
-    toc='\n'.join("- [{title}]({href})".format(**p) for p in pages)
-    section=marker+f'\n<a id="{slug}"></a>\n## Chapter {chapter} · {title}\n\n'+toc+'\n'+marker
-    intro=re.sub(marker+'.*?'+marker,section,intro,flags=re.S) if marker in intro else intro.rstrip()+'\n\n'+section+'\n'
+    chapters.append(dict(slug=slug, title=f"Chapter {chapter} · {title}", sections=pages))
     figures=counts["figure"]
     print(chapter,counts)
-files[index]=intro
+files[root/"src/components/probability/chapters.json"]=json.dumps(chapters,ensure_ascii=False,indent=2)+"\n"
 for path,value in files.items():
     path.write_text(value,encoding='utf8',newline='\n')
