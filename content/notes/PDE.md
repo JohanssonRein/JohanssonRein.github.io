@@ -1,7 +1,7 @@
 ---
-title: Partial Differential Equations (PDES)
-description: An introduction to partial differential equations, a beginner's guide
-publishDate: "2026-11-27T22:30:00-08:00"
+title: Partial Differential Equations (PDEs)
+description: An introduction to partial differential equations
+publishDate: "2025-12-17T22:30:00-08:00"
 category: "Applied Mathematics"
 ---
 
