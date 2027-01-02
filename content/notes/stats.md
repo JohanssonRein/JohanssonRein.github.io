@@ -1,7 +1,7 @@
 ---
 title: Introductory Statistics
 description: An introduction to statistics
-publishDate: "2026-12-31"
+publishDate: "2025-04-17"
 category: "Statistics"
 ---
 
