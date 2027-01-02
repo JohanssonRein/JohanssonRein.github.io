@@ -7,7 +7,6 @@ category: "General"
 
 What books to read? Well, based on my experience, I am listing them as follow:
 
-*Free PDFs are marked below. Other publisher links may require university access or a purchase. Available editions may differ from the covers shown.*
 
 ## Calculus
 
