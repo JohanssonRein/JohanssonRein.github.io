@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import BookFeature from "@/components/note/BookFeature.astro";
 import SocialList from "@/components/SocialList.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
@@ -19,7 +18,6 @@ const sections = [
 		<h1>Hello, bonjour, guten Tag, hola!</h1>
 		<SocialList />
 	</section>
-	<BookFeature />
 	<div class="directory">
 		{sections.map(({ title, href, entries }) => (
 			<section>
