@@ -4,7 +4,9 @@ import pde from "../../../scripts/pde/chapters.json";
 import functional from "../../../scripts/math565/chapters.json";
 import inference from "../../../scripts/stat560/chapters.json";
 import regression from "../../../scripts/math533/chapters.json";
+import ode from "../../../scripts/math325/chapters.json";
 const courses = {
+  ode: { chapters: ode, label: "MATH 325" },
   regression: { chapters: regression, label: "MATH 533" },
   probability2: { chapters: probability, label: "STAT 547" },
   pde: { chapters: pde, label: "MATH 475" },
@@ -23,7 +25,7 @@ const overview = Astro.url.pathname === home;
     <ol>
       {chapters.map(({ slug, title, sections }) => (
         <li id={overview ? slug : undefined}>
-          <a id={overview ? title.toLowerCase().replace("·", "").replaceAll(" ", "-") : undefined} class="mt-3 hover:text-accent" href={`${home}#${slug}`}>{title}</a>
+          {sections.length > 0 ? <a id={overview ? title.toLowerCase().replace("·", "").replaceAll(" ", "-") : undefined} class="mt-3 hover:text-accent" href={`${home}#${slug}`}>{title}</a> : <p class="pending"><strong>{title}</strong><small>Coming soon</small></p>}
           <ol class="ms-2">
             {sections.map(({ title, href }) => (
               <li>{href ? <a class="mt-2 hover:text-accent" href={href}

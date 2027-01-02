@@ -1,0 +1,26 @@
+---
+title: "3.1 Higher order Equations and Systems"
+description: "MATH 325 · Systems of Linear ODEs"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-3" title="Systems of Linear ODEs" slug="math325" index="1" total="5" previous={{"title": "2.3 Exact Equations", "href": "/posts/math325-2-03/"}} next={{"title": "3.2 Theory of Linear Systems", "href": "/posts/math325-3-02/"}}>
+<p>We denote <Formula profile="math325" tex={"M_n(\\mathbb{R})"} /> to be the set of all <Formula profile="math325" tex={"n \\times n"} /> real matrix, and we would like to study the systems of linear ODEs like</p>
+
+<Formula profile="math325" display tex={"y'(t) = A(t)y(t)+r(t)"} />
+
+<p>Here,</p>
+
+<Formula profile="math325" display tex={"y'(t) = \\begin{pmatrix} y_1(t) \\\\ y_2(t) \\\\ \\vdots \\\\ y_n(t) \\end{pmatrix}, y: J \\mapsto \\mathbb{R}^n, n > 1"} />
+
+<p>and for each <Formula profile="math325" tex={"t \\in J"} />, <Formula profile="math325" tex={"a(t)"} /> is an <Formula profile="math325" tex={"n \\times n"} /> matrix, <Formula profile="math325" tex={"r(t)"} /> is defined by</p>
+
+<Formula profile="math325" display tex={"r(t) = \\begin{pmatrix} r_1(t) \\\\ \\vdots \\\\ r_n(t) \\end{pmatrix} \\in \\mathbb{R}^n, n > 1"} />
+
+<p>in the case when <Formula profile="math325" tex={"r(t) = 0"} />, we say the system <Formula profile="math325" tex={"y'(t) = A(t)y(t) + r(t)"} /> is homogeneous, if not we then say it is non-homogeneous.<br/></p>
+</Chapter>

@@ -1,0 +1,27 @@
+---
+title: "3.5 Exponential of Matrices"
+description: "MATH 325 · Systems of Linear ODEs"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-3" title="Systems of Linear ODEs" slug="math325" index="5" total="5" previous={{"title": "3.4 Non-Diagonalizable Matrices", "href": "/posts/math325-3-04/"}} next={{"title": "5.1 Definition and Examples", "href": "/posts/math325-5-01/"}}>
+<p>In this chapter, we will define the exponential of a matrix, and we will see how can we solve an ODE using matrix exponential.<br/></p>
+
+<Statement kind="definition" id="definition-3.10">
+<span slot="title">Definition 3.10</span>
+
+<p>For a matrix <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} />, we define the exponential of <Formula profile="math325" tex={"A"} /> by</p>
+
+<Formula profile="math325" display tex={"e^A \\equiv \\sum_{k=0}^{\\infty} \\frac{A^k}{k!}"} />
+
+</Statement>
+
+<p>If <Formula profile="math325" tex={"AB=BA"} />, then <Formula profile="math325" tex={"e^{A+B} = e^A \\cdot e^B"} />. Also we define a map <Formula profile="math325" tex={"t \\mapsto e^{At}"} /> by</p>
+
+<Formula profile="math325" display tex={"e^{At} = \\sum_{k=0}^\\infty \\frac{A^k}{k!}t^k, t\\in\\mathbb{R}."} />
+</Chapter>

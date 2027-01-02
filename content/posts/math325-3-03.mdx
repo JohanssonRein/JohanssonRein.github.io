@@ -1,0 +1,209 @@
+---
+title: "3.3 Constant Coefficient Homogeneous Linear Systems"
+description: "MATH 325 · Systems of Linear ODEs"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-3" title="Systems of Linear ODEs" slug="math325" index="3" total="5" previous={{"title": "3.2 Theory of Linear Systems", "href": "/posts/math325-3-02/"}} next={{"title": "3.4 Non-Diagonalizable Matrices", "href": "/posts/math325-3-04/"}}>
+<p>In this section, suppose we have <Formula profile="math325" tex={"y' =Ay"} /> where <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> does not depend on <Formula profile="math325" tex={"t"} />. In the case <Formula profile="math325" tex={"n=1"} />, <Formula profile="math325" tex={"y'= ay"} /> is separable, and has a solution of the general form <Formula profile="math325" tex={"y(t) = Ce^{at}"} />. In general, for <Formula profile="math325" tex={"n>a"} />, it is natural to look for solutions of <Formula profile="math325" tex={"y'=Ay"} /> of the form <Formula profile="math325" tex={"y(t) = e^{\\lambda t}  u"} /> where <Formula profile="math325" tex={"u"} /> is a vector, so we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}y'(t) = \\frac{d}{dt} e^{\\lambda t} u &=\\lambda e^{\\lambda t} u \\\\\n&= e^{\\lambda t} (\\lambda u)\\\\\n&= Ay(t) = e^{\\lambda t} (Au)\\end{aligned}"} />
+
+<p>Meaning we have <Formula profile="math325" tex={"Au = \\lambda u"} />, and <Formula profile="math325" tex={"\\lambda"} /> is an eigenvalue with associated eigenvector <Formula profile="math325" tex={"u"} />.<br/></p>
+
+<Statement kind="definition" id="definition-3.3">
+<span slot="title">Definition 3.3</span>
+
+<p>For <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} />, its kernel is defined by</p>
+
+<Formula profile="math325" display tex={"\\ker(A) = \\{ u \\in \\mathbb{C}^n \\Big\\vert Au = 0\\}"} />
+
+<p>here <Formula profile="math325" tex={"\\mathbb{C}"} /> is the set of complex numbers.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-3.4">
+<span slot="title">Definition 3.4</span>
+
+<p>The spectrum of a matrix <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> is</p>
+
+<Formula profile="math325" display tex={"\\sigma(A):=\\{ \\lambda \\in \\mathbb{C} \\Big\\vert \\dim \\ker(A - \\lambda I) > 0 \\}"} />
+
+<p>i.e, the set of all eigenvalues of <Formula profile="math325" tex={"A"} />.</p>
+
+</Statement>
+
+<p><strong>Example: </strong> Consider the ODE given by <Formula profile="math325" tex={"y' = Ay"} /> where <Formula profile="math325" tex={"A = \\begin{pmatrix} 1 & 3 \\\\ 3 & 1 \\end{pmatrix}"} />. Find the general solution <Formula profile="math325" tex={"y = \\begin{pmatrix} y_1 \\\\ y_2 \\end{pmatrix}"} />.<br/></p>
+
+<p>We first find the eigenvalues of <Formula profile="math325" tex={"A"} />, we have</p>
+
+<Formula profile="math325" display tex={"p(\\lambda) = \\det(A - \\lambda I) = \\det\\begin{pmatrix} 1-\\lambda & 3 \\\\ 3 & 1-\\lambda \\end{pmatrix} = (\\lambda-4)(\\lambda+2)"} />
+
+<p>Thus we have <Formula profile="math325" tex={"2"} /> eigenvalues, <Formula profile="math325" tex={"\\lambda_1 = -2"} />, <Formula profile="math325" tex={"\\lambda_2 = 4"} />. Then, the corresponding eigenvectors for <Formula profile="math325" tex={"u_1"} /> is given by <Formula profile="math325" tex={"u_1 \\in \\ker(A - \\lambda_1 I)"} />, thus</p>
+
+<Formula profile="math325" display tex={"\\ker(A - \\lambda_1 I) = Span\\left\\{ \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix} \\right\\}, u = \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}."} />
+
+<p>Similarly,</p>
+
+<Formula profile="math325" display tex={"\\ker(A - \\lambda_2 I) = Span\\left\\{ \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} \\right\\}, u_2 = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}."} />
+
+<p>So we have two solutions, namely</p>
+
+<Formula profile="math325" display tex={"y_1(t)= e^{-2t} \\begin{pmatrix} 1 \\\\-1 \\end{pmatrix}; y_2(t) = e^{4t}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}"} />
+
+<p>And they are linearly independent, thus by the principle of super position, the general solution is given by</p>
+
+<Formula profile="math325" display tex={"y(t) = a_1y_1(t) + a_2y_2(t)"} />
+
+<p>where <Formula profile="math325" tex={"a_1,a_2 \\in \\mathbb{R}"} /> are constants.<br/></p>
+
+<Statement kind="definition" id="definition-3.5">
+<span slot="title">Definition 3.5</span>
+
+<p><Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> is diagonalizable if their exists an invertible matrix <Formula profile="math325" tex={"P"} /> such that <Formula profile="math325" tex={"P^{-1}A P = Q"} /> where <Formula profile="math325" tex={"Q"} /> is diagonal.</p>
+
+</Statement>
+
+<Statement kind="lemma" id="lemma-3.2">
+<span slot="title">Lemma 3.2</span>
+
+<p>If <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> has <Formula profile="math325" tex={"n"} /> distinct real eigenvalues, then <Formula profile="math325" tex={"A"} /> is diagonalizable.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-3.3">
+<span slot="title">Theorem 3.3</span>
+
+<p><Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> is diagonalizable iff it has <Formula profile="math325" tex={"n"} /> linearly independent eigenvectors.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-3.2">
+<span slot="title">Proposition 3.2</span>
+
+<p>Assume <Formula profile="math325" tex={"A"} /> is a <Formula profile="math325" tex={"n\\times n"} /> matrix, and <Formula profile="math325" tex={"\\sigma(A) = \\{\\lambda_1,\\cdots,\\lambda_n\\}"} /> are distinct, real eigenvalues and <Formula profile="math325" tex={"u_1,\\cdots,u_n"} /> to be the corresponding eigenvectors, then the general solution to the ODE <Formula profile="math325" tex={"y' = Ay"} /> is given by</p>
+
+<Formula profile="math325" display tex={"y(t) = c_1 e^{\\lambda_1 t} u_1 + \\cdots + c_n e^{\\lambda_n t }u_n"} />
+
+<p>where <Formula profile="math325" tex={"c_i \\in \\mathbb{R}"} />.</p>
+
+</Statement>
+
+<p>This leaves two cases open for us: What if we have complex eigenvalues? What if the matrix is not diagonalizable?<br/></p>
+
+<p>We first investigate complex eigenvalues:<br/></p>
+
+<Statement kind="theorem" id="theorem-3.4">
+<span slot="title">Theorem 3.4</span>
+
+<p>If <Formula profile="math325" tex={"A \\in M_n(\\mathbb{R})"} /> is diagonalizable with eigenvalues <Formula profile="math325" tex={"\\lambda_1,\\cdots,\\lambda_n"} /> (possibly complex) and corresponding eigenvectors <Formula profile="math325" tex={"\\vec u_1,\\cdots,\\vec u_n"} />, then the set</p>
+
+<Formula profile="math325" display tex={"\\{ e^{\\lambda_i t} \\vec u_i | i=1,\\cdots,n\\}"} />
+
+<p>is a basis for the solution set <Formula profile="math325" tex={"y' = Ay"} />.</p>
+
+</Statement>
+
+<p>If we have a complex eigenvalue. i.e a complex root fo the characteristic polynomial, then according to the fundamental theorem of algebra, complex solutions appear in conjugate pairs, thus if <Formula profile="math325" tex={"\\lambda = \\alpha+i\\beta"} /> is a eigenvalue of <Formula profile="math325" tex={"A"} />, then <Formula profile="math325" tex={"\\overline{\\lambda}=\\alpha-i\\beta"} /> is also an eigenvalue of <Formula profile="math325" tex={"A"} />. Similarly, if <Formula profile="math325" tex={"\\vec u+i\\vec v"} /> is the corresponding eigenvector for <Formula profile="math325" tex={"\\lambda"} />, then <Formula profile="math325" tex={"\\vec u-i\\vec v"} /> is the corresponding eigenvector for <Formula profile="math325" tex={"\\overline{\\lambda}"} />. By the previous theorem, we may assume that</p>
+
+<Formula profile="math325" display tex={"y(t) = e^{(\\alpha+i\\beta)t}(\\vec u+i\\vec v)"} />
+
+<p>is a solution of <Formula profile="math325" tex={"y'=Ay"} />. Our goal now is to find a real polynomial to represent this complex solution. To achieve this, we first introduce Euler's formula:</p>
+
+<Statement kind="lemma" id="lemma-3.3">
+<span slot="title">Lemma 3.3</span>
+
+<p>(Euler's Formula)</p>
+
+<Formula profile="math325" display tex={"e^{ix} = \\cos(x)+i\\sin(x) \\hspace{0.3cm} \\forall x\\in\\mathbb{R}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Via Taylor Expansion.<br/></p>
+
+</details>
+
+<p>Thus by Euler's formula, if <Formula profile="math325" tex={"\\alpha+i\\beta"} /> is an eigenvalue of <Formula profile="math325" tex={"A"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}y(t) &= e^{\\alpha t} e^{i \\beta t}(\\vec u+i\\vec v)\\\\\n&= e^{\\alpha t}(\\cos(\\beta t) +i\\sin(\\beta t))(\\vec u+i\\vec v)\\\\\n&=e^{\\alpha t}((\\vec u\\cos(\\beta t) - \\vec v\\sin(\\beta t)) +ie^{\\alpha t}(\\vec u\\sin(\\beta t) +\\vec v\\cos(\\beta t))\\end{aligned}"} />
+
+<p>If we let</p>
+
+<Formula profile="math325" display tex={"y_1(t) = Re(y(t)) = e^{\\alpha t}(\\vec u\\cos(\\beta t)-\\vec v\\sin(\\beta t))\\hspace{0.3cm} y_2(t) = Im(y(t)) = e^{\\alpha t}(\\vec u \\sin(\\beta t) + \\vec v\\cos(\\beta t))"} />
+
+<p>Then, <Formula profile="math325" tex={"y(t) = y_1(t)+iy_2(t)"} /> and also <Formula profile="math325" tex={"y'=Ay"} />, which means</p>
+
+<Formula profile="math325" display tex={"y_1'(t)+iy_2'(t) = Ay(t) = Ay_1(t)+iAy_2(t)"} />
+
+<p>This tells us <Formula profile="math325" tex={"y_1'(t)=Ay_1(t)"} /> and <Formula profile="math325" tex={"y_2'(t) = Ay_2(t)"} />, so <Formula profile="math325" tex={"y_1(t),y_2(t)"} /> are two real valued solutions of <Formula profile="math325" tex={"y'=Ay"} /> associated to a complex eigenvalue.<br/></p>
+
+<Statement kind="proposition" id="proposition-3.3">
+<span slot="title">Proposition 3.3</span>
+
+<p>If <Formula profile="math325" tex={"\\beta \\neq 0"} />, then the two solutions <Formula profile="math325" tex={"y_1(t),y_2(t)"} /> are linearly independent.</p>
+
+</Statement>
+
+<p><strong>Example: </strong> Consider <Formula profile="math325" tex={"\\alpha,\\beta,\\gamma \\in \\mathbb{R}"} /> and the matrix given by <Formula profile="math325" tex={"A = \\begin{pmatrix} \\alpha &-\\beta &0 \\\\ \\beta & \\alpha & 0 \\\\ 0 & 0 & \\gamma \\end{pmatrix}"} />, find the general solutions to <Formula profile="math325" tex={"y'=Ay"} />.<br/></p>
+
+<p>We first find all the eigenvalues and eigenvectors. Its characteristic polynomial is given by</p>
+
+<Formula profile="math325" display tex={"p(\\lambda) = \\det(A-\\lambda I) = \\det\\begin{pmatrix} \\alpha-\\lambda & - \\beta & 0 \\\\ \\beta & \\alpha-\\lambda & 0 \\\\ 0 & 0 & \\gamma-\\lambda \\end{pmatrix} = (r-\\lambda)[(\\alpha-\\lambda)^2+\\beta^2]"} />
+
+<p>By solving <Formula profile="math325" tex={"p(\\lambda)=0"} />, we obtain three roots:</p>
+
+<Formula profile="math325" display tex={"\\lambda_1=\\alpha+i\\beta, \\hspace{0.2cm} \\lambda_2=\\alpha-i\\beta, \\hspace{0.2cm} \\lambda_3=\\gamma"} />
+
+<p>Then clearly <Formula profile="math325" tex={"A"} /> is diagonalizable, the corresponding eigenvectors are given by:<br/></p>
+
+<Formula profile="math325" display tex={"\\vec u_1 \\in \\ker(A-\\lambda_1 I) = \\ker\\begin{pmatrix} -i\\beta & -\\beta & 0 \\\\ \\beta & -i\\beta & 0 \\\\ 0 & 0 & \\gamma-\\alpha-i\\beta \\end{pmatrix} \\in span\\begin{pmatrix} 1 \\\\ -i \\\\ 0 \\end{pmatrix} \\implies \\text{ choose $\\vec u_1 = \\begin{pmatrix} 1 \\\\ -i \\\\ 0 \\end{pmatrix}$}"} />
+
+<p>For <Formula profile="math325" tex={"\\vec u_2"} />, since we know that complex solutions appear in conjugate pairs, so we automatically have a choice for <Formula profile="math325" tex={"\\vec u_2"} />, namely <Formula profile="math325" tex={"\\vec u_2 = \\begin{pmatrix} 1 \\\\ i \\\\ 0 \\end{pmatrix}"} />. Also</p>
+
+<Formula profile="math325" display tex={"\\vec u_3 \\in \\ker(A-\\lambda_3 I) = span\\begin{pmatrix} 0 \\\\ 0\\\\ 1 \\end{pmatrix} \\implies \\text{ choose $\\vec u_3 = \\begin{pmatrix} 0 \\\\ 0\\\\ 1 \\end{pmatrix}$}"} />
+
+<p>Thus for the complex conjugate pairs, since we have <Formula profile="math325" tex={"\\alpha+i\\beta"} /> as the complex eigenvalue, then we have the real valued solution given by</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}y(t) &= e^{\\alpha t}\\left(\\cos(\\beta t) + i\\sin(\\beta t) \\right)\\cdot \\left( \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix} +i\\begin{pmatrix} 0\\\\-1 \\\\ 0 \\end{pmatrix} \\right)\\\\\n&=e^{\\alpha t} \\left[ \\cos(\\beta t)\\begin{pmatrix} 1 \\\\ 0 \\\\ 0\\end{pmatrix} -\\sin(\\beta t) \\begin{pmatrix} 0 \\\\ -1 \\\\0 \\end{pmatrix} \\right]+ie^{\\alpha t}\\left[ \\sin(\\beta t)\\begin{pmatrix} 1\\\\0\\\\0\\end{pmatrix} + \\cos(\\beta t) \\begin{pmatrix} 0 \\\\ -1 \\\\0 \\end{pmatrix} \\right]\\end{aligned}"} />
+
+<p>Thus we have two real-valued solution gien by</p>
+
+<Formula profile="math325" display tex={"y_1(t) = e^{\\alpha t} \\begin{pmatrix} \\cos(\\beta t) \\\\ \\sin(\\beta t) \\\\ 0 \\end{pmatrix} \\hspace{0.4cm} y_2(t) = e^{\\alpha t} \\begin{pmatrix} \\sin(\\beta t) \\\\ -\\cos(\\beta t) \\\\ 0 \\end{pmatrix}"} />
+
+<p>Also for a real eigenvalue <Formula profile="math325" tex={"\\lambda_3=\\gamma"} />, we have <Formula profile="math325" tex={"y_3 = e^{\\gamma t} \\vec u_3"} />. So our general solution to this ODE is given by</p>
+
+<Formula profile="math325" display tex={"y(t) = c_1e^{\\alpha t} \\begin{pmatrix} \\cos(\\beta t) \\\\ \\sin(\\beta t) \\\\ 0 \\end{pmatrix}+c_2y_2(t) + e^{\\alpha t} \\begin{pmatrix} \\sin(\\beta t) \\\\ -\\cos(\\beta t) \\\\ 0 \\end{pmatrix}+c_3e^{\\gamma t}\\begin{pmatrix} 1 \\\\0\\\\0\\end{pmatrix}"} />
+
+<p>where <Formula profile="math325" tex={"c_1,c_2,c_3\\in\\mathbb{R}"} />.<br/></p>
+
+<p><strong>Example: </strong> Find the general solution to the ODE given by <Formula profile="math325" tex={"\\begin{pmatrix} y_1'(t) \\\\ y_2'(t) \\end{pmatrix} = \\begin{pmatrix} 6 & -13 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} y_1(t) \\\\ y_2(t) \\end{pmatrix}"} /></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.1</summary>
+
+<p>The characteristic polynomial of the matrix is given by</p>
+
+<Formula profile="math325" display tex={"p(\\lambda) = \\det\\begin{pmatrix} 6-\\lambda & -13 \\\\ 1 & -\\lambda \\end{pmatrix}= -\\lambda(6-\\lambda)+13=0"} />
+
+<p>which means we have <Formula profile="math325" tex={"2"} /> complex solutions, given by <Formula profile="math325" tex={"\\lambda_1=3+2i, \\lambda_2=3-2i"} />, then the eigenvector for <Formula profile="math325" tex={"\\lambda_1"} />, denoted by <Formula profile="math325" tex={"\\vec u_1"} /> is given by</p>
+
+<Formula profile="math325" display tex={"\\vec u_1 = \\ker\\begin{pmatrix} 3-2i & -13 \\\\ 1 & -3-2i \\end{pmatrix} = \\ker\\begin{pmatrix} 1 & -3-2i \\\\ 1 & -3-2i \\end{pmatrix} = Span\\begin{pmatrix} 3+2i \\\\ 1 \\end{pmatrix}"} />
+
+<p>Let <Formula profile="math325" tex={"\\vec u_1 = \\vec v + i\\vec w"} />, where <Formula profile="math325" tex={"\\vec v = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}"} /> and <Formula profile="math325" tex={"\\vec w = \\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}"} />. Since complex solutions appear in conjugate pairs, so we already know that <Formula profile="math325" tex={"\\vec u_2 = \\vec v - i\\vec w"} />. Then, recall the eigenvalues, where <Formula profile="math325" tex={"Re(\\lambda_1)=3, Im(\\lambda_1)=2"} />, so the general solution takes the form</p>
+
+<Formula profile="math325" display tex={"\\vec y(t) = c_1e^{3t} (\\vec u \\cos(2t) - \\vec v\\sin(2t)) +c_2e^{3t}(\\vec u \\sin(2t) + \\vec v\\cos(2t))"} />
+
+<p>which is,</p>
+
+<Formula profile="math325" display tex={"\\vec y(t) = c_1e^{3t}\\begin{pmatrix} 3\\cos(2t)-2\\sin(2t) \\\\ \\cos(2t) \\end{pmatrix} +c_2e^{3t} \\begin{pmatrix} 2\\cos(2t) +3\\sin(2t) \\\\ \\sin(2t) \\end{pmatrix}."} />
+
+</details>
+</Chapter>

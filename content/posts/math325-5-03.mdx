@@ -1,0 +1,179 @@
+---
+title: "5.3 Step Functions and Translation Theorems"
+description: "MATH 325 · Laplace Transform"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-5" title="Laplace Transform" slug="math325" index="3" total="4" previous={{"title": "5.2 Using Laplace Transform to Solve ODEs", "href": "/posts/math325-5-02/"}} next={{"title": "5.4 Impulse Functions", "href": "/posts/math325-5-04/"}}>
+<p>In this section, we will deal with piecewise continuous functions, where there will be discontinuity. We start by defining step functions:</p>
+
+<Statement kind="definition" id="definition-5.4">
+<span slot="title">Definition 5.4</span>
+
+<p>We define the tep function <Formula profile="math325" tex={"u_c : [0,\\infty) \\to \\mathbb{R}"} /> by</p>
+
+<Formula profile="math325" display tex={"u_c(t)=\\begin{cases} 0 & t \\in [0,c) \\\\ 1 & t\\geq c \\end{cases}"} />
+
+</Statement>
+
+<p>When <Formula profile="math325" tex={"c=0"} /> we denote <Formula profile="math325" tex={"u_0(t) = H_0(t)"} /> as the Heaviside function.<br/></p>
+
+<p><strong>Example:</strong> Suppose we have</p>
+
+<Formula profile="math325" display tex={"f(t) = \\begin{cases} 2 & t\\in[0,4) \\\\ 5 & t \\in [4,7) \\\\ -1 & t \\in [7,9) \\\\ 1 & t \\geq 9 \\end{cases}"} />
+
+<p>then, we may actually rewrite <Formula profile="math325" tex={"f"} /> in terms of a linear combination of step functions. Namely,</p>
+
+<Formula profile="math325" display tex={"f(t) = 2 + 3u_4(t) -6u_7(t) +2u_9(t)."} />
+
+<Statement kind="proposition" id="proposition-5.7">
+<span slot="title">Proposition 5.7</span>
+
+<p>If we have a function <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> defined by</p>
+
+<Formula profile="math325" display tex={"f(x) = \\begin{cases} K & x \\in [a,b) \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>where <Formula profile="math325" tex={"K"} /> is a constant, then we may write <Formula profile="math325" tex={"f(x) = u_a(t) - u_b(t)"} />.</p>
+
+</Statement>
+
+<p>Now we introduce the first translation theorem:</p>
+
+<Statement kind="theorem" id="theorem-5.3">
+<span slot="title">Theorem 5.3</span>
+
+<p>(Translation Theorem (1))<br/></p>
+
+<Formula profile="math325" display tex={"\\L[u_c](s) = \\frac{1}{s}e^{-cs}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is very straight-forward, we just apply the definition of Laplace transform, we have</p>
+
+<Formula profile="math325" display tex={"\\L[u_c](s) = \\int_0^\\infty e^{-st} u_c(t) dt = \\int_c^\\infty e^{-st} dt = \\frac{1}{s}e^{-cs}."} />
+
+</details>
+
+<p>The first translation theorem gives us the Laplace transform of a step function, while the second translation theorem will deal with the step function acting on a function. We first define a translation operator:</p>
+
+<Statement kind="definition" id="definition-5.5">
+<span slot="title">Definition 5.5</span>
+
+<p>Given a function <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> whose graph is in the half-right plane, and <Formula profile="math325" tex={"c>0"} />, we define the function <Formula profile="math325" tex={"g(t) = u_c(t) f(t-c)"} /> by translating on the right of the graph <Formula profile="math325" tex={"f"} /> at distance <Formula profile="math325" tex={"c"} />, denote by</p>
+
+<Formula profile="math325" display tex={"t_c(f) \\equiv u_c (t) f(t-c)."} />
+
+</Statement>
+
+<figure id="figure-6"><img src="/math325/IMG_5748FABD136C-1.jpeg" alt="Figure 6"/><figcaption>Figure 6. A graphical illustration of <Formula profile="math325" tex={"t_c(f)"} /></figcaption></figure>
+
+<Statement kind="theorem" id="theorem-5.4">
+<span slot="title">Theorem 5.4</span>
+
+<p>(Translation Theorem (2))<br/></p>
+
+<p>Let <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> be PCEO of order <Formula profile="math325" tex={"a\\in \\mathbb{R}"} />, also let <Formula profile="math325" tex={"c>0"} />, then</p>
+
+<Formula profile="math325" display tex={"\\L[t_c (f)](s) = e^{-cs} \\L[f](s), s>a"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Now, we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[t_c(f)](s) & = \\int_0^\\infty u_c(t) f(t-c)e^{-st} dt\\\\\n&=\\int_0^\\infty f(t-c) e^{-st} dt\\\\\n&=\\int_0^\\infty f(u) e^{-s(u+c)}du\\\\\n&= e^{-sc} \\int_0^\\infty e^{-su} du = e^{-sc} \\L[f](s), s>a.\\end{aligned}"} />
+
+</details>
+
+<p><strong>Example: </strong> Find the Laplace transform of the function defined by</p>
+
+<Formula profile="math325" display tex={"f(t)=\\begin{cases} 2 & t\\in [0,1) \\\\ 1+t &t\\in [1,4) \\\\ t^2 & t\\geq 4 \\end{cases}."} />
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 5.1</summary>
+
+<p>First we express <Formula profile="math325" tex={"f"} /> in terms of step functions, namely</p>
+
+<Formula profile="math325" display tex={"f(t) = 2(u_0 - u_1) + (1+t)(u_1-u_4) + t^2 u_4 = 2u_0+(t-1)u_1+(t^2-t+1)u_4"} />
+
+<p>so now by linearity of Laplace transform,</p>
+
+<Formula profile="math325" display tex={"\\L[f(t)](s) = 2\\L[u_0] + \\L[(t-1)u_1]+\\L[(t^2-t+1)u_4]"} />
+
+<p>Note that by translation theorem (1), <Formula profile="math325" tex={"\\displaystyle{2\\L[u_0] = 2\\L[1] \\equiv \\frac{2}{s}}"} />; also using translation theorem (2), we may consider <Formula profile="math325" tex={"(t-1)u_1"} /> as a right shift of <Formula profile="math325" tex={"g(t) = t"} /> by one unit, hence</p>
+
+<Formula profile="math325" display tex={"\\L[(t-1)u_1] = e^{-s} \\L[t](s) = e^{-s} \\cdot\\frac{1}{s^2}."} />
+
+<p>Finally, we will modify the last part so that it looks like a “right shift by <Formula profile="math325" tex={"4"} />" function. We do</p>
+
+<Formula profile="math325" display tex={"\\L[(t^2-t+1) u_4] = \\L[ ((t-4)^2 +7(t-4)+11) u_4](s) = e^{-4s}\\L[t^2+7t+11]"} />
+
+<p>Hence</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[f(t)](s) &= \\frac{2}{s} +e^{-s} \\frac{1}{s^2} + e^{-4s} \\left[ \\frac{2}{s^3} + \\frac{7}{s^2} + \\frac{11}{s} \\right].\\end{aligned}"} />
+
+</details>
+
+<p><strong>Example: </strong> Find <Formula profile="math325" tex={"\\displaystyle{\\L^{-1}\\left[ \\frac{1-e^{-2s}}{s^2}\\right]}"} />.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 5.2</summary>
+
+<p>By linearity, we can easily see that <Formula profile="math325" tex={"\\displaystyle{\\L^{-1}\\left[ \\frac{1-e^{-2s}}{s^2}\\right] = \\L^{-1} \\left[ \\frac{1}{s^2} \\right] - \\L^{-1}\\left[\\frac{e^{-2s}}{s^2}\\right]}"} />, then we apply translation theorem <Formula profile="math325" tex={"(2)"} />, and we will have</p>
+
+<Formula profile="math325" display tex={"\\L^{-1} \\left[ \\frac{1}{s^2} \\right] - \\L^{-1}\\left[\\frac{e^{-2s}}{s^2}\\right] = t-\\L^{-1}(e^{-2s} F(s)) = t - t_2(f) = t - u_2(t) (t-2)."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-5.5">
+<span slot="title">Theorem 5.5</span>
+
+<p>(Translation Theorem <Formula profile="math325" tex={"(3)"} />)<br/></p>
+
+<p>Let <Formula profile="math325" tex={"f"} /> be PCEO, <Formula profile="math325" tex={"f: [0,\\infty) \\to \\mathbb{R}"} /> with order <Formula profile="math325" tex={"a"} />, let <Formula profile="math325" tex={"c \\in \\mathbb{R}"} />, then</p>
+
+<Formula profile="math325" display tex={"\\L[f](s-c) = \\L[e^{ct} f(t)](s), s>a+c,"} />
+
+<p>or equivalently,</p>
+
+<Formula profile="math325" display tex={"\\L^{-1}(F(s-c)) = e^{ct} \\L^{-1}(F(s))"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[e^{ct} f(t)](s) &= \\int_0^\\infty e^{-st} e^{ct} f(t) dt\\\\\n&=\\int_0^\\infty e^{t(c-s)}f(t) dt\\\\\n&=\\L[f](s-c), s>a+c.\\end{aligned}"} />
+
+</details>
+
+<p><strong>Example: </strong> Solve the ODE with IVP</p>
+
+<Formula profile="math325" display tex={"y''+4y'+3y = e^{-3t} \\cos(t), y(0)=y'(0) =0."} />
+
+<p>Of course, we can solve it using the standard technique from second order ODEs, but now let's try it by using Laplace transform:</p>
+
+<Formula profile="math325" display tex={"\\L[y'' +4y'+3y] = \\L[e^{-3t} \\cos(t)]"} />
+
+<p>The L.H.S is trivially <Formula profile="math325" tex={"(s^2 +4s+3)\\L[y]"} />, while the Laplace transform of the R.H.S can be viewed as a shift of <Formula profile="math325" tex={"3"} /> unit. After the shift the function is <Formula profile="math325" tex={"\\cos(t)"} />, so before the shift we would have <Formula profile="math325" tex={"\\cos(3+t)"} />, and hence by translation theorem <Formula profile="math325" tex={"(3)"} /> we have</p>
+
+<Formula profile="math325" display tex={"\\L[e^{-3t} \\cos(t)] = \\L[\\cos(t+3)](s) = \\frac{s+3}{(s+3)^2+1}"} />
+
+<p>Hence, we have</p>
+
+<Formula profile="math325" display tex={"y = \\L^{-1}\\left[\\frac{1}{(s+1)(s+3)} \\cdot \\frac{s+3}{(s+3)^2+1} \\right]= \\L^{-1} \\left[\\frac{1}{[(s+3)-2][(s+3)^2+1]} \\right]\\overset{\\text{Translation $2$}}{=} e^{-3t} \\L[G(s)]"} />
+
+<p>where <Formula profile="math325" tex={"G(s) = \\displaystyle{\\frac{1}{(s-2)(s^2+1)}}"} />, then</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}y &= e^{-3t}\\L^{-1}\\left[ \\frac{1}{(s-2)(s^2+1)}\\right]\\\\\n&= e^{-3t} \\L^{-1} \\left[ \\frac{1}{5} \\frac{1}{s-2} -\\frac{1}{5} \\frac{s}{s^2+1}-\\frac{2}{5}\\frac{1}{s^2+1} \\right]\\\\\n&=e^{-3t} \\left( \\frac{1}{5}e^{2t} - \\frac{1}{5}\\cos(t) - \\frac{2}{5}\\sin(t) \\right).\\end{aligned}"} />
+</Chapter>

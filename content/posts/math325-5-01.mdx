@@ -1,0 +1,136 @@
+---
+title: "5.1 Definition and Examples"
+description: "MATH 325 · Laplace Transform"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-5" title="Laplace Transform" slug="math325" index="1" total="4" previous={{"title": "3.5 Exponential of Matrices", "href": "/posts/math325-3-05/"}} next={{"title": "5.2 Using Laplace Transform to Solve ODEs", "href": "/posts/math325-5-02/"}}>
+<Statement kind="definition" id="definition-5.1">
+<span slot="title">Definition 5.1</span>
+
+<p>We say that a function <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> is piecewise continuous, if there exists partitions of <Formula profile="math325" tex={"\\mathbb{R}"} /> : <Formula profile="math325" tex={"I_1,\\cdots,I_n"} /> such that <Formula profile="math325" tex={"f : I_i^o \\to \\mathbb{R}"} /> is continuous and the limit of L.H.S, R.H.S both exist for all <Formula profile="math325" tex={"i=1,\\cdots,n"} />.</p>
+
+</Statement>
+
+<p>Another definition follows:</p>
+
+<Statement kind="definition" id="definition-5.2">
+<span slot="title">Definition 5.2</span>
+
+<p>We say that a function <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> is of exponential order, if there exists constants <Formula profile="math325" tex={"a,K,M"} /> such that</p>
+
+<Formula profile="math325" display tex={"|f(t)| \\leq Ke^{at}"} />
+
+<p>for all <Formula profile="math325" tex={"t\\geq M"} /></p>
+
+</Statement>
+
+<p>We denote the smallest possible <Formula profile="math325" tex={"a"} /> to be the order of <Formula profile="math325" tex={"f(t)"} />, and we say that <Formula profile="math325" tex={"f"} /> is PCEO if it is piecewise continuous and of exponential order.<br/></p>
+
+<p>For PCEO functions, we define the notion of Laplace transform:</p>
+
+<Statement kind="definition" id="definition-5.3">
+<span slot="title">Definition 5.3</span>
+
+<p>Let a PCEO function, then the Laplace transform of <Formula profile="math325" tex={"f"} />, denoted by <Formula profile="math325" tex={"\\L[f]"} />, is a map such that</p>
+
+<Formula profile="math325" display tex={"f:[0,\\infty) \\to \\mathbb{R} \\overset{\\L}{\\to} F:(a,\\infty) \\to\\mathbb{R}"} />
+
+<p>defined by</p>
+
+<Formula profile="math325" display tex={"\\L[f](s) = F(s) = \\int_a^\\infty e^{-st} f(t)dt"} />
+
+<p>where <Formula profile="math325" tex={"a"} /> is the order of <Formula profile="math325" tex={"f(t)"} />.</p>
+
+</Statement>
+
+<p><strong>Examples :</strong> <br/></p>
+
+<p>Consider <Formula profile="math325" tex={"f(t) = K"} />, a constant function, then</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[f](s) &= \\int_0^{\\infty} e^{-st} f(t)dt \\\\\n&= \\int_0^\\infty e^{-st} K dt\\\\\n&= \\frac{K}{s}, s>0.\\end{aligned}"} />
+
+<p>Also, consider <Formula profile="math325" tex={"f(t) = t^n"} />, then</p>
+
+<Formula profile="math325" display tex={"\\L[t^n](s) = \\int_0^\\infty e^{-st} t^n dt = \\frac{n!}{s^{n+1}}, s>0"} />
+
+<p>by Euler-Gamma function.<br/></p>
+
+<p>Consider <Formula profile="math325" tex={"f(t) = e^{at}"} />, then</p>
+
+<Formula profile="math325" display tex={"\\L[e^{at}](s) = \\int_0^\\infty e^{-st} e^{at} dt = \\frac{1}{s-a}, s>a"} />
+
+<p>Consider <Formula profile="math325" tex={"f(t) = \\begin{cases} t & t\\in[0,1) \\\\ K & t=1 \\\\ 0 & t>1 \\end{cases}"} />, then</p>
+
+<Formula profile="math325" display tex={"\\L[f(t)](s) = \\int_0^1 e^{-st} \\cdot 1dt = \\frac{1}{s}(1-e^{-s}), s>0."} />
+
+<Statement kind="proposition" id="proposition-5.1">
+<span slot="title">Proposition 5.1</span>
+
+<p>Let <Formula profile="math325" tex={"f"} /> be PCEO with order <Formula profile="math325" tex={"a"} />, then the function <Formula profile="math325" tex={"F:(a,\\infty)\\to\\mathbb{R}"} /> defined by</p>
+
+<Formula profile="math325" display tex={"F(s) = \\L[f](s)"} />
+
+<p>is smooth, and furthermore</p>
+
+<Formula profile="math325" display tex={"\\frac{d^k}{ds^k}F(s) = (-1)^k \\L[t^k f(t)](s), s>a."} />
+
+</Statement>
+
+<p>We introduce another proposition:</p>
+
+<Statement kind="proposition" id="proposition-5.2">
+<span slot="title">Proposition 5.2</span>
+
+<p>The Laplace transform <Formula profile="math325" tex={"\\L"} /> is a linear operator, i.e</p>
+
+<Formula profile="math325" display tex={"\\L[af+bg] = a\\L[f] +b\\L[g]"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math325" tex={"f,g"} /> be PCEO with order <Formula profile="math325" tex={"m_1,m_2"} />, then denote <Formula profile="math325" tex={"s := \\max\\{ m_1,m_2\\}"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[af+bg](s) &= \\int_0^\\infty e^{-st}(af(t)+bg(t))dt\\\\\n&=a\\int_0^\\infty e^{-st} f(t) dt + b \\int_0^\\infty e^{-st} g(t) dt\\\\\n&= a\\L[f](s) + b\\L[g](s).\\end{aligned}"} />
+
+</details>
+
+<p>We can use this proposition to find the Laplace transform for more complicated functions.<br/></p>
+
+<p><strong>Example :</strong> Consider <Formula profile="math325" tex={"f(t) = \\cosh(\\alpha t)"} />, then we have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[f](s) &= \\L\\left[ \\frac{e^{\\alpha t} + e^{-\\alpha t}}{2} \\right]\\\\\n&= \\frac{1}{2} \\L[e^{\\alpha t}](s) + \\frac{1}{2}\\L[e^{-\\alpha t}](s)\\\\\n&=\\frac{1}{2} \\frac{1}{s-a} + \\frac{1}{2}\\frac{1}{s+a}, s>a\\end{aligned}"} />
+
+<p>Laplace transform is also defined for complex valued PCEO functions, so we can combine with Euler's formula to show the Laplace transform of trigonometric functions:</p>
+
+<Formula profile="math325" display tex={"\\L[\\cos(\\omega t)] = \\frac{s}{s^2+\\omega^2}, s>0."} />
+
+<Formula profile="math325" display tex={"\\L[\\sin(\\omega t)] = \\frac{\\omega}{s^2+\\omega^2}, s>0."} />
+
+<Statement kind="proposition" id="proposition-5.3">
+<span slot="title">Proposition 5.3</span>
+
+<p>(Uniqueness of Laplace Transform)<br/></p>
+
+<p>Assume <Formula profile="math325" tex={"f,g :[0,\\infty) \\to \\mathbb{R}"} /> are PCEO, with <Formula profile="math325" tex={"\\L[f](s) = \\L[g](s)"} /> for all <Formula profile="math325" tex={"s>a"} />, then <Formula profile="math325" tex={"f \\equiv g"} />. In other words, the Laplace transform is injective on the space of PCEO functions.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is not easy. We will use Stone-Weierstrass Theorem and Dominated Convergence Theorem.</p>
+
+</details>
+
+<p>Because of the uniqueness, we introduce the inverse Laplace transform, for example,</p>
+
+<Formula profile="math325" display tex={"\\L\\left[\\frac{s}{s^2+\\omega^2}\\right](t) = \\cos(\\omega t)"} />
+</Chapter>

@@ -1,0 +1,203 @@
+---
+title: "5.2 Using Laplace Transform to Solve ODEs"
+description: "MATH 325 · Laplace Transform"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-5" title="Laplace Transform" slug="math325" index="2" total="4" previous={{"title": "5.1 Definition and Examples", "href": "/posts/math325-5-01/"}} next={{"title": "5.3 Step Functions and Translation Theorems", "href": "/posts/math325-5-03/"}}>
+<Statement kind="theorem" id="theorem-5.1">
+<span slot="title">Theorem 5.1</span>
+
+<p>Assume <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> is PCEO, and <Formula profile="math325" tex={"f':[0,\\infty)\\to\\mathbb{R}"} /> is piecewise continuous, then <Formula profile="math325" tex={"\\L[f']"} /> exists, and</p>
+
+<Formula profile="math325" display tex={"\\L[f'](s) = s\\L[f] - f(0)"} />
+
+</Statement>
+
+<p>The proof can be done integration by parts. We can also further show that</p>
+
+<Formula profile="math325" display tex={"\\L[f''](s) = s^2\\L[f] -sf(0) - f'(0)."} />
+
+<Statement kind="proposition" id="proposition-5.4">
+<span slot="title">Proposition 5.4</span>
+
+<p>Let <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> be <Formula profile="math325" tex={"C^n"} /> and is PCEO, with order <Formula profile="math325" tex={"a"} />. Then for every <Formula profile="math325" tex={"k=1,\\cdots,n"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\L[f^{(k)}](s) = s^k\\L[f] - \\sum_{j=0}^{k-1} f^{(j)}(0) \\cdot s^{k-1-j}, s>a"} />
+
+</Statement>
+
+<p>Now, given a general ODE</p>
+
+<Formula profile="math325" display tex={"ay''+by'+cy = f(t), y(0) = y_0, y'(0) = y_0'"} />
+
+<p>Then applying Laplace transform on both sides,</p>
+
+<Formula profile="math325" display tex={"\\L[ay''+by'+cy] = \\L[f(t)],"} />
+
+<p>apply linearity, we have</p>
+
+<Formula profile="math325" display tex={"a\\L[y''] + b\\L[y'] + c\\L[y] = \\L[f(t)],"} />
+
+<p>using the proposition stated before, we have</p>
+
+<Formula profile="math325" display tex={"\\L[y'] = s\\L[y] - y(0) , \\L[y''] = s^2\\L[y] - sy(0) - y'(0),"} />
+
+<p>then let <Formula profile="math325" tex={"Y(s) = \\L[y](s)"} />, then we have</p>
+
+<Formula profile="math325" display tex={"a[s^2 Y(s) - sy_0 - y_0']+b[sY(s)-y_0]+cY(s) = F(s)."} />
+
+<p>Also we let <Formula profile="math325" tex={"y(t) = \\L^{-1}[Y(s)]"} />, then we have</p>
+
+<Formula profile="math325" display tex={"(as^2+bs+c)Y(s) = F(s) +asy_0 +ay_0'+by_0,"} />
+
+<p>and hence</p>
+
+<Formula profile="math325" display tex={"Y(s) = \\frac{1}{as^2+bs+c} (F(s)+asy_0+ay_0'+by_0),"} />
+
+<p>and hence</p>
+
+<Formula profile="math325" display tex={"\\boxed{y(t) = \\L^{-1}\\left[ \\frac{F(s)+asy_0+ay_0'+by_0}{as^2+bs+c} \\right]}."} />
+
+<p>and we have a general formula for the IVP. Then, it suffies to find the inverse Laplace transform, and we will develop some techniques to solve the inverse Laplace transform.<br/></p>
+
+<Statement kind="proposition" id="proposition-5.5">
+<span slot="title">Proposition 5.5</span>
+
+<p>Let <Formula profile="math325" tex={"f:[0,\\infty) \\to \\mathbb{R}"} /> be PCEO, let <Formula profile="math325" tex={"F(s) = \\L[f](s)"} />, then we have</p>
+
+<Formula profile="math325" display tex={"\\L\\left[ \\int_0^t f(u)du \\right] = \\frac{1}{s}F(s),"} />
+
+<p>or equivalently,</p>
+
+<Formula profile="math325" display tex={"\\L^{-1}\\left[ \\frac{1}{s}F(s) \\right] = \\int_0^t f(u)du"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="math325" tex={"g(t) = \\displaystyle{\\int_0^t f(u)du}"} />, one can show that <Formula profile="math325" tex={"g(t)"} /> is PCEO, also since <Formula profile="math325" tex={"g'(t) = f(t)"} />, then by the previous result</p>
+
+<Formula profile="math325" display tex={"\\L[g'(t)] = s\\L[g] - g(0) = s\\L\\left[ \\int_0^t f(u)du \\right] - 0 = F(s)."} />
+
+</details>
+
+<p><strong>Example :</strong> Consider <Formula profile="math325" tex={"\\displaystyle{G(s) = \\frac{1}{s(s^2+1)}}"} />. To find the inverse Laplace transform, we first write</p>
+
+<Formula profile="math325" display tex={"G(s) = \\frac{1}{s}F(s), F(s) = \\frac{1}{s^2+1},"} />
+
+<p>then by the above proposition, we have</p>
+
+<Formula profile="math325" display tex={"\\L^{-1}[G(s)] = \\L^{-1}\\left[ \\frac{1}{s} F(s) \\right] = \\int_0^t f(u)du"} />
+
+<p>where</p>
+
+<Formula profile="math325" display tex={"F(s) = \\frac{1}{s^2+1} = \\L[f](s) \\implies f(t) = \\sin(t),"} />
+
+<p>so we would have</p>
+
+<Formula profile="math325" display tex={"\\L^{-1}[G(s)] = \\int_0^t \\sin(u)du = 1-\\cos(t)."} />
+
+<p>Also, we can use another approach, by partial fractions:</p>
+
+<Formula profile="math325" display tex={"G(s) = \\frac{1}{s(s^2+1)} = \\frac{1}{s} - \\frac{s}{s^2+1},"} />
+
+<p>and now we apply linearity of the Laplace transform:</p>
+
+<Formula profile="math325" display tex={"\\L^{-1}[G(s)] = \\L^{-1}\\left[ \\frac{1}{s} \\right] + \\L^{-1}\\left[ \\frac{s}{s^2+1} \\right] = 1-\\cos(t)."} />
+
+<p>So as we see, knowing Laplace transform table is very important! We will give the table here, which contains the Laplace transform for elementary functions:<br/></p>
+
+<figure id="figure-5"><img src="/math325/Screen%20Shot%202025-03-27%20at%203.05.40%20PM.png" alt="Figure 5"/><figcaption>Figure 5. The Laplace Transform for Elementary Functions</figcaption></figure>
+
+<p>Now, we see that Laplace transform satisfies linearity, but it is absolutely <strong>not</strong> true that <Formula profile="math325" tex={"\\L[f_1 f_2] = \\L[f_1]\\L[f_2]"} />!, but there is a similar form, which is the convolution of functions:<br/></p>
+
+<Statement kind="theorem" id="theorem-5.2">
+<span slot="title">Theorem 5.2</span>
+
+<p>The convolution operator of functions <Formula profile="math325" tex={"f_1,f_2"} /> is defined by <Formula profile="math325" tex={"f_1 * f_2"} />, given by</p>
+
+<Formula profile="math325" display tex={"(f_1 * f_2) (t) = \\int_0^t f_1(t-\\tau) \\cdot f_2(\\tau) d\\tau"} />
+
+<p>furthermore, we have</p>
+
+<Formula profile="math325" display tex={"\\L[f_1 * f_2] = \\L[f_1] \\cdot \\L[f_2]"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We assume <Formula profile="math325" tex={"f_1,f_2"} /> are PCEO, furthermore it can be shown that <Formula profile="math325" tex={"f_1 * f_2"} /> is PCEO. Now</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[f_1] \\cdot \\L[f_2] &= F_1(s) \\cdot F_2(s)\\\\\n&= \\left( \\int_0^\\infty f_1(\\xi) e^{-s\\xi} d\\xi \\right) \\cdot\\left( \\int_0^\\infty f_2(\\tau) e^{-s\\tau} d\\tau \\right)\\\\\n&= \\int_0^\\infty f_2(\\tau) \\int_0^\\infty f_1(\\xi) e^{-s(\\xi+\\tau)} d\\xi d\\tau\\end{aligned}"} />
+
+<p>Now we let <Formula profile="math325" tex={"t = \\xi +\\tau"} />, we now have</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L[f_1] \\L[f_2] &= \\int_0^\\infty f_2(\\tau) \\int_\\tau^\\infty f_1(t-\\tau)e^{-st} dt d\\tau\\\\\n&=\\int_0^\\infty \\int_0^t f_2(\\tau)f_1(t-\\tau)e^{-st} d\\tau dt\\\\\n&=\\int_0^\\infty e^{-st} \\int_0^t f_1(t-\\tau) f_2(\\tau) d\\tau dt\\\\\n&=\\int_0^\\infty e^{-st} (f_1 * f_2) dt\\\\\n&= \\L[f_1 * f_2](s).\\end{aligned}"} />
+
+</details>
+
+<p>Also, we have</p>
+
+<Formula profile="math325" display tex={"\\L^{-1}[ F_1(s) \\cdot F_2(s)] = f_1 * f_2"} />
+
+<p><strong>Example: </strong> Consider <Formula profile="math325" tex={"\\displaystyle{H(s) = \\frac{a}{s^2(s^2+a^2)}, a\\in\\mathbb{R}}"} />, then we let <Formula profile="math325" tex={"\\displaystyle{F_1(s) = \\frac{1}{s^2}}"} /> and <Formula profile="math325" tex={"\\displaystyle{F_2(s) = \\frac{a}{s^2+a^2}}"} />, and from the Laplace transform table we would have</p>
+
+<Formula profile="math325" display tex={"f_1(t) \\equiv \\L^{-1}[F_1(s)] = t, f_2(t) \\equiv \\L^{-1}[F_2(s)] = \\sin(at)."} />
+
+<p>Hence</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L^{-1}[H(s)] &= \\L^{-1} [ F_1(s) \\cdot F_2(s)]\\\\\n&= f_1(t) * f_2(t)\\\\\n&= \\int_0^t (t-\\tau) \\sin(a\\tau) d\\tau\\\\\n&= \\frac{at-\\sin(at)}{a^2}.\\end{aligned}"} />
+
+<Statement kind="proposition" id="proposition-5.6">
+<span slot="title">Proposition 5.6</span>
+
+<p>(Properties of Convolutions)<br/></p>
+
+<p>(i) (Commutative) <Formula profile="math325" tex={"f * g = g * f"} /><br/></p>
+
+<p>(ii) (Associativity) <Formula profile="math325" tex={"(f * g) * h = f * ( g * h)"} /><br/></p>
+
+<p>(iii) (Distributivity) <Formula profile="math325" tex={"f * (g + h) = f * g + f * h"} /><br/></p>
+
+<p>(iv) <Formula profile="math325" tex={"f * 0 \\equiv 0"} />.</p>
+
+</Statement>
+
+<p><strong>Example: </strong> Consider <Formula profile="math325" tex={"\\displaystyle{\\L^{-1} \\left[ \\frac{1}{(s-a)^2} \\right]}"} /> for some <Formula profile="math325" tex={"a\\in\\mathbb{R}"} />, then we would have</p>
+
+<Formula profile="math325" display tex={"\\L^{-1} = \\L^{-1}\\left[ \\frac{1}{s-a} \\cdot \\frac{1}{s-a} \\right] = f_1 * f_2"} />
+
+<p>where we have</p>
+
+<Formula profile="math325" display tex={"f_1(t) = f_2(t)= \\L^{-1} \\left[ \\frac{1}{s-a} \\right] = e^{at}"} />
+
+<p>and thus</p>
+
+<Formula profile="math325" display tex={"f_1 * f_2 = \\int_0^t e^{a(t-\\tau)} e^{a\\tau} d\\tau = te^{at}."} />
+
+<p><strong>Example: </strong> Solve the integral-differential equations given by</p>
+
+<Formula profile="math325" display tex={"y'+2y+\\int_0^t y(\\tau)d\\tau = \\sin(t) , y(0)=1"} />
+
+<p>We first define <Formula profile="math325" tex={"Y(s) = \\L[y]"} />, then we know that</p>
+
+<Formula profile="math325" display tex={"\\L\\left[ \\int_0^t y(\\tau) d\\tau \\right] = \\frac{1}{s}Y(s)"} />
+
+<p>then we apply Laplace transform on both sides:</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}&\\implies \\L\\left[y' +2y+\\int_0^t y(\\tau)d\\tau\\right] = \\L[\\sin(t)]\\\\\n&\\implies s\\L[y] - y(0) +2\\L[y] +\\L\\left[ \\int_0^t y(\\tau)d\\tau \\right] = \\frac{1}{s^2+1}\\\\\n&\\implies sY(s)-1+2Y(s) +\\frac{1}{s}Y(s) = \\frac{1}{s^2+1}\\\\\n&\\implies \\left( s+2 +\\frac{1}{s}\\right) Y(s) = 1+\\frac{1}{s^2+1}\\\\\n&\\implies Y(s) = \\frac{s(s^2+2)}{(s+1)^2(s^2+1)} = \\frac{1}{s+1} -\\frac{3}{2}\\cdot\\frac{1}{(s+1)^2}+\\frac{1}{2}\\cdot\\frac{1}{s^2+1}\\end{aligned}"} />
+
+<p>So finally we apply the inverse Laplace transform, and we get</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\L^{-1}[Y(s)] &= \\L^{-1}\\left[\\frac{1}{1+s}\\right] -\\frac{3}{2}\\L^{-1}\\left[ \\frac{1}{(1+s)^2}\\right] +\\frac{1}{2}\\L^{-1}\\left[ \\frac{1}{s^2+1}\\right]\\\\\n&=e^{-t} -\\frac{3}{2} te^{-t} + \\frac{1}{2}\\sin(t).\\end{aligned}"} />
+
+<p>which is the solution to the IVP!<br/></p>
+</Chapter>

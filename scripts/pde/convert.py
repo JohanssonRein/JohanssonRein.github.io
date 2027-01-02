@@ -1,4 +1,4 @@
-"""Regenerate MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
+"""Regenerate MATH 325 (--math325), MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
 import json, re, html, sys
@@ -11,6 +11,10 @@ home = "functional" if functional else "pde"
 course = "MATH 565" if functional else "MATH 475"
 date = "2026-11-28T10:55:00-08:00" if functional else "2026-11-27T22:30:00-08:00"
 regression = "--math533" in sys.argv
+ode = "--math325" in sys.argv
+if ode:
+    series,home,course,date="math325","ode","MATH 325","2026-11-28T10:30:00-08:00"
+    here=root/"scripts/math325"
 if regression:
     series,home,course,date="math533","regression","MATH 533","2026-11-27T23:00:00-08:00"
     here=root/"scripts/math533"
@@ -27,6 +31,14 @@ def roman(m):
 
 def convert(i,body):
     tokens, blocks, stack = [], [], []
+    if ode:
+        # The source marks worked solutions with bold prose, not environments.
+        body=re.sub(r'\\textbf{Solution\s*:\s*}(.*?)(?=\\textbf{Example|\\vspace|\\begin{theorem}|\Z)',
+                    r'\\begin{solution}\1\\end{solution}',body,flags=re.S)
+        body=re.sub(r'\\textcircled{([1-4])}',lambda m:chr(9311+int(m[1])),body)
+        body=re.sub(r'\\vspace{[^}]*}','',body)
+        body=re.sub(r'\\begin{center}\s*\\begin{circuitikz}.*?\\end{circuitikz}\s*\\end{center}',r'\\minor{RC circuit}',body,flags=re.S)
+        body=body.replace("``",'“')
     def token(value):
         tokens.append(value)
         return f'§{len(tokens)-1}§'
@@ -38,6 +50,10 @@ def convert(i,body):
         tex=next(g for g in m.groups() if g is not None).strip()
         tex=re.sub(r'\\textit{ for all \$([^$]+)\$}',lambda x:r'\textit{ for all }'+x[1],tex)
         # MATH 565 section 1.2 has an accidental line break before lim.
+        if ode:
+            tex=tex.replace(r'\vline',r'\vert')
+            # The complex eigenvector display ends with a stray equals and backslash.
+            if tex.startswith(r'\vec u_1 = \ker'): tex=tex.removesuffix('= \\').rstrip()
         if functional: tex=tex.replace(r'= \\lim_',r'= \lim_')
         if m[1]: tex=tex.removesuffix(r'\\')
         if m[2]:
@@ -103,6 +119,8 @@ def convert(i,body):
             anchor='sec-'+num
             prefix='' if arg.startswith('Exercises') else num+' '
             blocks.append(f'<h2 id="{anchor}">{prefix}{inline(arg)}</h2>')
+        elif op=='minor' and ode and arg=='RC circuit':
+            blocks.append('<figure><img src="/math325/circuit.svg" alt="A battery, resistor R and capacitor C connected in series." width="340"/></figure>')
         elif op=='minor':
             blocks.append('<h3>'+inline(arg)+'</h3>')
         elif op=='item':
@@ -155,7 +173,16 @@ chapters=[]
 labels={}
 posts=[]
 def sources():
-    if regression:
+    if ode:
+        source=re.sub(r'(?<!\\)%.*','',(here/'main.tex').read_text(encoding='utf8'))
+        source=source.split(r'\begin{document}')[1].split(r'\end{document}')[0]
+        source=source.replace(r'\hrulefill\\','').replace(r'\newpage','')
+        source=re.sub(r'\\begin{proof}\s*\\end{proof}','',source)
+        for n,block in enumerate(source.split(r'\section{')[1:],1):
+            heading,body=block.split('}',1)
+            heading=heading.strip().replace(r'\&','and')
+            yield f'chapter-{n}',heading,re.split(r'\\subsection{([^}]+)}',body)
+    elif regression:
         for key in ('c1','c2','c3','c4','c5'):
             source=re.sub(r'(?<!\\)%.*','',(here/(key+'.tex')).read_text(encoding='utf8'))
             title=re.search(r'\\section{([^}]+)}',source)
@@ -187,6 +214,9 @@ def sources():
 counts=Counter()
 for chapter,(key,heading,parts) in enumerate(sources(),1):
     intro,*parts=parts
+    if not parts and not intro.strip():
+        chapters.append(dict(slug=key,title=f'Chapter {chapter} · {heading}',sections=[]))
+        continue
     parts[1]=intro+'\n'+parts[1]
     pages=[dict(title=f'{chapter}.{i} {t}',href=f'/posts/{series}-{chapter}-{i:02}/') for i,t in enumerate(parts[::2],1)]
     chapters.append(dict(slug=key,title=f'Chapter {chapter} · {heading}',sections=pages))

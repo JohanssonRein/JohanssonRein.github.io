@@ -1,0 +1,169 @@
+---
+title: "2.1 First Order Linear Equations"
+description: "MATH 325 · First Order Scalar Equations"
+publishDate: "2026-11-28T10:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/ode/#chapter-2" title="First Order Scalar Equations" slug="math325" index="1" total="3" previous={{"title": "1.2 Existence and Uniqueness Theorem", "href": "/posts/math325-1-02/"}} next={{"title": "2.2 Separable Equations", "href": "/posts/math325-2-02/"}}>
+<p>In this section we consider the ODE of the form</p>
+
+<Formula profile="math325" display tex={"a_0(t) y' + a_1(t)y = g(t)"} />
+
+<p>where <Formula profile="math325" tex={"a_0,a_1,g"} /> are all continuous functions in <Formula profile="math325" tex={"\\mathbb{R}"} />. If <Formula profile="math325" tex={"a_0(t) \\neq 0"} /> then we have an ODE of a better form:</p>
+
+<Formula profile="math325" display tex={"y'(t) + p(t)y = q(t)"} />
+
+<p>and this is the type of equation we will be solving.<br/></p>
+
+<Statement kind="theorem" id="theorem-2.1">
+<span slot="title">Theorem 2.1</span>
+
+<p>If <Formula profile="math325" tex={"p,q : (a,b) \\to \\mathbb{R}"} /> are continuous, <Formula profile="math325" tex={"t_0 \\in (a,b)"} />, then the unique solution to the IVP</p>
+
+<Formula profile="math325" display tex={"\\begin{cases} y' = f(y,t) \\\\ \\\\ y(t_0) = y_0 \\end{cases}"} />
+
+<p>is such that <Formula profile="math325" tex={"J_{\\max} = (a,b)"} />.</p>
+
+</Statement>
+
+<p>To solve this ODE, we will use the notation of integrating factors. We multiply the ODE by a non-zero function <Formula profile="math325" tex={"\\mu(t)"} />, chosen in such a way that we can solve the ODE given by</p>
+
+<Formula profile="math325" display tex={"\\mu(t)y'(t) + \\mu(t)p(t)y(t) = \\mu(t)q(t), \\mu(t) \\neq 0."} />
+
+<p>Using the product rule, we chose <Formula profile="math325" tex={"\\mu(t)"} /> such that</p>
+
+<Formula profile="math325" display tex={"\\mu(t) y' + \\mu(t)p(t)y = (\\mu(t)\\cdot y)'"} />
+
+<p>thus</p>
+
+<Formula profile="math325" display tex={"\\frac{d}{dt}(\\mu(t) y(t)) = \\mu(t)q(t),"} />
+
+<p>then integrating both sides,</p>
+
+<Formula profile="math325" display tex={"\\mu(t)y(t) = \\int \\mu(t)q(t) dt+C,"} />
+
+<p>Hence we have a solution</p>
+
+<Formula profile="math325" display tex={"y(t) = \\frac{1}{\\mu(t)} \\left[ \\int \\mu(t)q(t) dt + C \\right]."} />
+
+<p>To find <Formula profile="math325" tex={"\\mu(t)"} />, we have</p>
+
+<Formula profile="math325" display tex={"\\frac{\\mu'(t)}{\\mu(t)} = p(t),"} />
+
+<p>by chain rule, we have</p>
+
+<Formula profile="math325" display tex={"\\frac{d}{dt} \\ln |\\mu(t)| = \\frac{\\mu'(t)}{\\mu(t)} = p(t),"} />
+
+<p>thus</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}\\ln| \\mu(t) | &= \\int p(t)dt \\\\\n\\mu(t) &= e^{\\int p(t)dt}\n.\\end{aligned}"} />
+
+<p>Note that without loss of generosity, we may omit the constant <Formula profile="math325" tex={"+C"} /> for <Formula profile="math325" tex={"\\displaystyle{\\int p(t)dt}"} />, the reason is that the constant on the exponential will result in a <Formula profile="math325" tex={"e^C"} /> term, and since we finally divide the whole equation by <Formula profile="math325" tex={"\\mu(t)"} />, so the two constants will cancel out.<br/></p>
+
+<p>So for the ODE <Formula profile="math325" tex={"y'+p(t)y=q(t)"} />, we have a general formula:</p>
+
+<aside>
+
+<Formula profile="math325" display tex={"y(t) = \\frac{1}{\\mu(t)} \\left[ \\int \\mu(t)q(t) dt +C \\right]"} />
+
+<p>where</p>
+
+<Formula profile="math325" display tex={"\\mu(t) = e^{\\int p(t) dt}."} />
+
+</aside>
+
+<p><strong>Example :</strong> Solve the ODE <Formula profile="math325" tex={"y' - 2y = 3e^t"} />.<br/></p>
+
+<p>Here we have <Formula profile="math325" tex={"p(t) = -2,q(t) = 3e^t"} />, so the integrating factor <Formula profile="math325" tex={"\\mu(t)"} /> is given by</p>
+
+<Formula profile="math325" display tex={"\\mu(t) = e^{\\int -2dt} = e^{-2t},"} />
+
+<p>and thus</p>
+
+<Formula profile="math325" display tex={"\\begin{aligned}y(t) &= \\frac{1}{e^{-2t}} \\left[ \\int e^{-2t} 3e^{t}dt +C \\right]\\\\\n&= e^{2t} \\left[ 3\\int e^{-t} dt + C \\right]\\\\\n& = e^{2t} [-3e^{-t} +C]\\\\\n& = -3e^{t} + Ce^{2t},\\end{aligned}"} />
+
+<p>where <Formula profile="math325" tex={"C \\in \\mathbb{R}"} /> is a constant.<br/></p>
+
+<p><strong>Remark: </strong> In general, if the initial condition is given, we can then solve for <Formula profile="math325" tex={"C"} /> and get an exact solution.<br/></p>
+
+<p>Let's consider some applications of this type of ODE, and how do we solve them.<br/></p>
+
+<p><strong>Example : (Tank Mixing Problem)</strong> A tank with capacity <Formula profile="math325" tex={"120L"} /> contains originally <Formula profile="math325" tex={"90L"} /> of brine water in which <Formula profile="math325" tex={"90g"} /> of salt is dissolved. A brine of concentration <Formula profile="math325" tex={"2g"} /> of salt per liter enters the tank at a constant rate of <Formula profile="math325" tex={"4L"} /> per-minute. Assume that the salt water is well-mixed, and it also exists the tank at a rate of <Formula profile="math325" tex={"3L"} /> per-minute. Then what is the quantity of salt in the tank when the tank is full?<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.1</summary>
+
+<p>We denote <Formula profile="math325" tex={"y(t)"} /> to be the quantity of salt at time <Formula profile="math325" tex={"t"} /> (minute), then <Formula profile="math325" tex={"\\displaystyle{y ' = \\frac{dy}{dt}}"} /> would be the rate of change of the quantity of salt at time <Formula profile="math325" tex={"t"} />, measured in minute. The rate of change can be described by</p>
+
+<Formula profile="math325" display tex={"y' = R_{in} - R_{out},"} />
+
+<p>where <Formula profile="math325" tex={"R_{in}"} /> is the rate of the quantity of salt that enters the tank, which is given by</p>
+
+<Formula profile="math325" display tex={"R_{in} = 4L/min \\times2g/L = 8g/min."} />
+
+<p>For <Formula profile="math325" tex={"R_{out}"} />, we first wish to find the quantity of salt at time <Formula profile="math325" tex={"t"} />, which is given by <Formula profile="math325" tex={"y(t)"} /> (measured in gram) as the assumption gives. Also at time <Formula profile="math325" tex={"t"} /> there will be <Formula profile="math325" tex={"90 + (4L/min - 3L/min) t = 90 +t"} /> liters of water, thus we can also get the concentration of the salt at time <Formula profile="math325" tex={"t"} />, given by <Formula profile="math325" tex={"\\displaystyle{\\frac{y(t)}{90+(4-3)t}}"} />. Hence</p>
+
+<Formula profile="math325" display tex={"R_{out} = 3L/min \\times \\frac{y(t)}{90+t}g/L."} />
+
+<p>So finally we get an ODE with IVP of the form</p>
+
+<Formula profile="math325" display tex={"\\begin{cases} \\displaystyle{y'(t) + \\frac{1}{90+t}y(t) = 8} \\\\ \\\\ y(0) = 90 \\end{cases}."} />
+
+<p>So by solving this equation we get</p>
+
+<Formula profile="math325" display tex={"y(t) = 180 + 2t - \\frac{90^4}{(90+t)^3},"} />
+
+<p>where <Formula profile="math325" tex={"t \\in [0,30]"} />, hence <Formula profile="math325" tex={"y(30) \\approx 202"} /> grams of salt.<br/></p>
+
+</details>
+
+<p><strong>Example: (Newton's Law of Cooling)</strong> The temperature of an object changes at a rate proportional to the difference between its temperature and that of its surroundings. When a hot object is placed in a water bath whose temperature is <Formula profile="math325" tex={"25^\\circ"} />C, it cools from <Formula profile="math325" tex={"100^\\circ"} />C to <Formula profile="math325" tex={"50^\\circ"} />C in <Formula profile="math325" tex={"160"} />s. the same cooling occurs in <Formula profile="math325" tex={"140"} />s in another bath. Determine the initial temperature of the second bath. (Assume the water bath is large enough that its temperature is stationary.)<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 2.2</summary>
+
+<p>We assume <Formula profile="math325" tex={"T(t)"} /> is the temperature of the object at time <Formula profile="math325" tex={"t"} />, <Formula profile="math325" tex={"A"} /> be the temperature of the water bath, and <Formula profile="math325" tex={"K"} /> to be the cooling constant. Thus in the first bath we have <Formula profile="math325" tex={"A_1 = 25"} />, and the IVP</p>
+
+<Formula profile="math325" display tex={"\\begin{cases}\n\\displaystyle{\\frac{dT}{dt} = K(T - 25)}\\\\\n\\\\\nT(0) = 100\\\\\n\\\\\nT(160) = 50\n\\end{cases}"} />
+
+<p>where the ODE is first order linear, and we obtain a general solution</p>
+
+<Formula profile="math325" display tex={"T(t) = 25+Ce^{Kt}."} />
+
+<p>Also we have <Formula profile="math325" tex={"T(0) = 100"} />, thus <Formula profile="math325" tex={"C = 75"} />, <Formula profile="math325" tex={"T(160) = 50"} />, so the cooling constant <Formula profile="math325" tex={"K = \\displaystyle{\\frac{-\\ln 3}{160}}"} />.<br/></p>
+
+<p>Now, in the second bath, we assume the temperature of the water bath is <Formula profile="math325" tex={"A_2"} />, and we have the following IVP:</p>
+
+<Formula profile="math325" display tex={"\\begin{cases}\n\\displaystyle{\\frac{dT}{dt} = K(T-A_2)}\\\\\n\\\\\nT(0) =100\\\\\n\\\\\nT(140)=50\n\\end{cases}"} />
+
+<p>Where the general solution is</p>
+
+<Formula profile="math325" display tex={"T(t) = A_2+Ce^{Kt}"} />
+
+<p>where <Formula profile="math325" tex={"\\displaystyle{K = \\frac{-\\ln3}{160}}"} />, and <Formula profile="math325" tex={"T(0) = 100"} />, thus <Formula profile="math325" tex={"C = 100 - A_2"} />, also <Formula profile="math325" tex={"T(140) = 50"} />, so we get</p>
+
+<Formula profile="math325" display tex={"50 = A_2 +(100-A_2)e^{-140 \\ln(3)/160},"} />
+
+<p>and we can solve for <Formula profile="math325" tex={"A_2"} />, given by</p>
+
+<Formula profile="math325" display tex={"A_2 = \\frac{100\\times3^{-7/8} - 50}{3^{-7/8} - 1}."} />
+
+</details>
+
+<p><strong>Example: (Circuits with a charging capacitor)</strong><br/></p>
+
+<p>Consider the following circuit which has one battery with constant voltage <Formula profile="math325" tex={"\\epsilon"} /> and its resistance can be negligible; one resistor with resistance <Formula profile="math325" tex={"R"} />, as well as a capacitor. At time <Formula profile="math325" tex={"t = 0"} /> the circuit is turned on, and let <Formula profile="math325" tex={"Q(t)"} /> denote the amount of charge on the capacitor, find <Formula profile="math325" tex={"Q(t)"} /> at <Formula profile="math325" tex={"t = t_0"} /> using the ODE</p>
+
+<Formula profile="math325" display tex={"\\frac{dQ}{dt} + \\frac{Q}{RC} = \\frac{\\epsilon}{R}"} />
+
+<figure><img src="/math325/circuit.svg" alt="A battery, resistor R and capacitor C connected in series." width="340"/></figure>
+
+<p>This ODE is a first order scalar linear ODE, and the integrating factor is given by</p>
+
+<Formula profile="math325" display tex={"\\mu(t) = e^{\\int \\frac{1}{RC}dt} = e^{\\frac{t}{RC}}."} />
+</Chapter>

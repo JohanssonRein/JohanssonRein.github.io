@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 235">
+<title>Series RC charging circuit</title>
+<rect width="340" height="235" rx="7" fill="white"/>
+<g fill="none" stroke="#162231" stroke-width="2.3" stroke-linejoin="round">
+<path d="M58 115V53H121l7 -13 14 26 14 -26 14 26 14 -26 14 26 14 -26 7 13H278V121M278 132V205H58V142"/>
+<path d="M34 115h48m-36 9h24m-36 9h48m-36 9h24M252 121h52m-52 11h52"/>
+</g><g fill="#162231" font-family="serif" font-size="23" font-style="italic">
+<text x="163" y="29">R</text><text x="309" y="134">C</text><text x="15" y="134">ε</text></g>
+</svg>
