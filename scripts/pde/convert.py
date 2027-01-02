@@ -1,12 +1,21 @@
-"""Regenerate MATH 475 with Python 3.10+ from any directory."""
+"""Regenerate MATH 475 or MATH 565 (--math565) with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
-import json, re, html
+import json, re, html, sys
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
+functional = "--math565" in sys.argv
+series = "math565" if functional else "pde"
+home = "functional" if functional else "pde"
+course = "MATH 565" if functional else "MATH 475"
+date = "2026-11-28T10:55:00-08:00" if functional else "2026-11-27T22:30:00-08:00"
+if functional:
+    here = root/"scripts/math565"
+
 def number(kind):
     counts[kind]+=1
+    if functional: return str(counts[kind])
     return f'{chapter}.{counts[kind]}'
 
 def roman(m):
@@ -18,12 +27,14 @@ def convert(i,body):
         tokens.append(value)
         return f'§{len(tokens)-1}§'
     def formula(tex,display,anchor=''):
-        value='<Formula profile="pde" '+('display ' if display else '')+'tex={'+json.dumps(tex.strip(),ensure_ascii=False)+'} />'
+        value=f'<Formula profile="{series}" '+('display ' if display else '')+'tex={'+json.dumps(tex.strip(),ensure_ascii=False)+'} />'
         if anchor:value=f'<span id="eq-{anchor}">{value}</span>'
         return '\n\n'+token(value)+'\n\n' if display else token(value)
     def math(m):
         tex=next(g for g in m.groups() if g is not None).strip()
         tex=re.sub(r'\\textit{ for all \$([^$]+)\$}',lambda x:r'\textit{ for all }'+x[1],tex)
+        # MATH 565 section 1.2 has an accidental line break before lim.
+        if functional: tex=tex.replace(r'= \\lim_',r'= \lim_')
         if m[1]: tex=tex.removesuffix(r'\\')
         if m[2]:
             # Number only the rows that LaTeX numbers.
@@ -62,7 +73,7 @@ def convert(i,body):
         for p in re.split(r'\n\s*\n',s.strip()):
             if p.strip():
                 p=inline(' '.join(p.split()))
-                blocks.append(p if p.startswith(('<Formula profile="pde" display','<span id="eq-')) else '<p>'+p+'</p>')
+                blocks.append(p if p.startswith((f'<Formula profile="{series}" display','<span id="eq-')) else '<p>'+p+'</p>')
     body=body.replace(r'\newpage','')
     pattern=r'\\begin\{figure\}.*?\\end\{figure\}|\\(?:begin|end|label|subsubsection|minor)\{[^}]*\}(?:\[[^\]]*\])?|\\item(?:\[[^\]]*\])?'
     pos=sub=0
@@ -74,9 +85,10 @@ def convert(i,body):
         if cmd.startswith(r'\begin{figure}'):
             global figure
             figure+=1
-            file=re.search(r'\\includegraphics.*?{figures/([^}]+)}',cmd)[1].replace(' ','%20')
+            file=re.search(r'\\includegraphics.*?{(?:figures/)?([^}]+)}',cmd)[1].replace(' ','%20')
             caption=inline(re.search(r'\\caption{(.*)}\s*\\label',cmd,re.S)[1])
-            blocks.append(f'<figure id="figure-{figure}"><img src="/pde/{file}" alt="Figure {figure}"/><figcaption>Figure {figure}. {caption}</figcaption></figure>')
+            figure_num=f"{chapter}.{figure}" if functional else str(figure)
+            blocks.append(f'<figure id="figure-{figure}"><img src="/{series}/{file}" alt="Figure {figure_num}"/><figcaption>Figure {figure_num}. {caption}</figcaption></figure>')
             continue
         op,arg,opt=re.fullmatch(r'\\(\w+)(?:\{(.*?)\})?(?:\[(.*)\])?',cmd).groups()
         if op=='subsubsection':
@@ -108,6 +120,8 @@ def convert(i,body):
                 close='</details>'
             elif arg=='proof':
                 suffix=' · '+inline(opt) if opt else ''
+                if body[pos:].split(r'\end{proof}',1)[0].rstrip().endswith('and this implies'):
+                    suffix+=' <span class="unfinished">(incomplete)</span>'
                 start=('<details class="proof">\n<summary class="proof-title">'
                        '<span class="show-proof">See the proof</span>'
                        '<span class="hide-proof">Hide the proof</span>'+suffix+'</summary>')
@@ -134,15 +148,33 @@ figure=0
 chapters=[]
 labels={}
 posts=[]
-for chapter,key in enumerate('c1 c2 c3 heat laplace boundary fourier'.split(),1):
-    source=re.sub(r'(?<!\\)%.*','',(here/(key+'.tex')).read_text(encoding='utf8'))
-    heading=re.search(r'\\section{([^}]+)}',source)[1]
-    intro,*parts=re.split(r'\\subsection{([^}]+)}',re.sub(r'\\section{[^}]+}','',source))
+def sources():
+    if functional:
+        source=re.sub(r'(?<!\\)%.*','',(here/'main.tex').read_text(encoding='utf8'))
+        source=source.split(r'\end{document}')[0]
+        source=re.sub(r'\\begin{proof}\s*\\end{proof}','',source)
+        source=source.replace(r'\hrulefill\\','').replace(r'\newpage','')
+        source=source.replace(r'\begin{center}','').replace(r'\end{center}','')
+        for n,block in enumerate(source.split(r'\chapter{')[1:],1):
+            heading,body=block.split('}',1)
+            yield f'chapter-{n}',heading,re.split(r'\\section{([^}]+)}',body)
+    else:
+        for key in 'c1 c2 c3 heat laplace boundary fourier'.split():
+            source=re.sub(r'(?<!\\)%.*','',(here/(key+'.tex')).read_text(encoding='utf8'))
+            heading=re.search(r'\\section{([^}]+)}',source)[1]
+            yield key,heading,re.split(r'\\subsection{([^}]+)}',re.sub(r'\\section{[^}]+}','',source))
+
+counts=Counter()
+for chapter,(key,heading,parts) in enumerate(sources(),1):
+    intro,*parts=parts
     parts[1]=intro+'\n'+parts[1]
-    pages=[dict(title=f'{chapter}.{i} {t}',href=f'/posts/pde-{chapter}-{i:02}/') for i,t in enumerate(parts[::2],1)]
+    pages=[dict(title=f'{chapter}.{i} {t}',href=f'/posts/{series}-{chapter}-{i:02}/') for i,t in enumerate(parts[::2],1)]
     chapters.append(dict(slug=key,title=f'Chapter {chapter} · {heading}',sections=pages))
-    counts=Counter()
+    if not functional:counts=Counter()
     for i,body in enumerate(parts[1::2],1):
+        if not body.strip():
+            pages[i-1]['href']=''
+            continue
         posts.append((pages[i-1],heading,key,i,len(pages),convert(i,body)))
 
 for j,(page,heading,key,i,total,body) in enumerate(posts):
@@ -150,8 +182,8 @@ for j,(page,heading,key,i,total,body) in enumerate(posts):
     title=json.dumps(page['title'].replace('Corresponding to Different','for Different'),ensure_ascii=False)
     text=f"""---
 title: {title}
-description: "MATH 475 · {heading}"
-publishDate: "2026-11-27T22:30:00-08:00"
+description: "{course} · {heading}"
+publishDate: "{date}"
 lectureNote: true
 ---
 
@@ -159,7 +191,7 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter home="/notes/pde/#{key}" title="{heading}" slug="pde" index="{i}" total="{total}" {nav}>
+<Chapter home="/notes/{home}/#{key}" title="{heading}" slug="{series}" index="{i}" total="{total}" {nav}>
 {body}
 </Chapter>
 """

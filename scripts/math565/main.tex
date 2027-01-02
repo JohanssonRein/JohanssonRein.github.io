@@ -1,0 +1,963 @@
+\documentclass[12 pt]{book}
+\let\cleardoublepage\clearpage
+\usepackage[dvipsnames]{xcolor}
+\usepackage{palatino}
+\usepackage{mathpazo}
+\usepackage{graphicx} 
+\usepackage{amsmath, amssymb, amsthm,bm}
+\usepackage{setspace, lipsum}
+\usepackage[margin=2cm, headheight=15pt]{geometry}
+\usepackage{chemfig}
+\usepackage{circuitikz}
+\usepackage{esdiff} 
+\usepackage{fixdif}
+\usepackage{extarrows}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{polynom}
+\usepackage{blindtext}
+%\usepackage{mathptmx}
+%\usepackage{times}
+%\usepackage{background}
+\usepackage{mhchem}
+\usepackage{textcomp}
+\usepackage{placeins}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[all]{xy}
+\usepackage{bm}
+\usepackage{lipsum}
+\usepackage{tcolorbox}
+
+%\usepackage{biblatex}
+
+\usepackage{tikz-3dplot}
+\tdplotsetmaincoords{70}{110}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+\setlength{\parindent}{0pt}
+\let\oldepsilon\epsilon
+
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+\renewcommand{\vec}[1]{\boldsymbol{#1}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\bmathbb}[1]{\bm{\mathbb{#1}}}
+\renewcommand{\subset}{\subseteq}
+\renewcommand{\P}{\bm{\mathbb{P}}}
+
+\newcommand{\E}{\bm{\mathbb{E}}}
+
+
+% Redefine chapter and section marks
+\renewcommand{\chaptermark}[1]{\markboth{\scshape#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\scshape#1}}
+
+% Customize headers to include chapter and section names
+\fancyhead[LE]{\scshape\leftmark}  % Left-side on even pages (chapter)
+\fancyhead[RO]{\scshape\rightmark} % Right-side on odd pages (section)
+\fancyhead[RE,LO]{} % Clear the other headers
+
+
+\DeclareMathOperator{\Span}{\mathbf{Span}}
+\DeclareMathOperator{\rank}{\mathbf{rank}}
+\DeclareMathOperator{\Ker}{\mathbf{Ker}}
+\DeclareMathOperator{\image}{\mathbf{Im}}
+\DeclareMathOperator{\intd}{d}
+\DeclareMathOperator{\trace}{tr}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\nul}{\mathbf{Null}}
+\DeclareMathOperator{\RREF}{\mathbf{RREF}}
+\DeclareMathOperator{\mc}{\mathcal}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\proj}{\mathbf{proj}}
+%\DeclareMathOperator{\mod}{\mathbf{mod}}
+\DeclareMathOperator{\card}{\mathbf{Card}}
+\DeclareMathOperator{\Var}{\mathbf{Var}}
+\DeclareMathOperator{\Cov}{\mathbf{Cov}}
+
+
+\tcolorboxenvironment{theorem}{
+  colframe=Mulberry!100!white!25, colback=Mulberry!5, coltitle=black, fonttitle=\bfseries, coltitle=Mulberry!50!black,
+  boxrule=1mm, title=Theorem
+}
+\tcolorboxenvironment{definition}{
+  colframe=Rhodamine!100!white!20, colback=Rhodamine!5, coltitle=black, fonttitle=\bfseries, coltitle=Rhodamine!50!black,
+  boxrule=1mm, title=Definition
+}
+\tcolorboxenvironment{proposition}{
+  colframe=Lavender!90!white!30, colback=Lavender!10, coltitle=black, fonttitle=\bfseries, coltitle=Lavender!50!black,
+  boxrule=1mm, title=Proposition
+}
+\tcolorboxenvironment{lemma}{
+  colframe=Orchid!90!white!20, colback=Orchid!5, coltitle=black, fonttitle=\bfseries, coltitle=Orchid!50!black,
+  boxrule=1mm, title=Lemma
+}
+
+
+
+
+
+
+
+
+
+\titleformat{\section}
+  {\normalfont\Huge\bfseries}
+  {}
+  {0pt}
+  {\color{black}}[\vspace{1cm}]
+
+
+\begin{document}
+
+
+\begin{titlepage}
+    \begin{center}
+        
+        % Title
+        \vspace*{4cm}
+        {\fontsize{36pt}{40pt}\selectfont \textbf{\Huge{Functional Analysis}}} \\
+        \vspace{1cm}
+
+        % University Name
+        {\fontsize{20pt}{28pt}\selectfont Winter 2025, Math 565 Course Notes\\ \hspace{0.3cm} \\ McGill University} \\
+        \vspace{2cm}
+
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.5\linewidth]{Screen Shot 2025-01-06 at 11.26.34 AM.png}
+            %\caption{Enter Caption}
+            \label{fig:enter-label}
+        \end{figure}
+
+        
+        \noindent\rule{0.6\textwidth}{1.2pt} \\ 
+
+        \vspace{0.5cm}
+        {\fontsize{20pt}{24pt}\selectfont Jiajun Zhang} \\
+        
+        \vfill
+
+        % Add more decorative elements (optional)
+        \vspace{1cm}
+        {\small \today}
+
+         % Copyright Notice
+        \vfill
+        {\small \copyright\ 2025 Jiajun Zhang. All rights reserved.\\
+        This book may not be reproduced, in whole or in part,\\
+        without permission from the author.}
+    \end{center}
+
+    
+\end{titlepage}
+
+\newpage
+\thispagestyle{empty} % To avoid headers or footers on this page
+\begin{center}
+    \vspace*{8cm}
+    {\fontsize{20pt}{24pt}\selectfont \textbf{Acknowledgments}} \\
+    \vspace{1.5cm}
+    {\fontsize{12pt}{16pt}\selectfont
+    I would like to extend my deepest thanks and appreciation to the following people,\\
+    without whose support this note would not have been possible:}\\
+    \vspace{1cm}
+    {\fontsize{12pt}{16pt}\selectfont 
+    \textbf{[John Toth]}, \textit{ Professor, McGill University }  \\I would like to express my deepest gratitude to Professor Toth,\\
+    the instructor for this course, whose guidance and expertise\\
+    were invaluable throughout the development of my notes.}\\
+    \vspace{0.5cm}
+
+    \vspace{2cm}
+    Despite all efforts, there may still be some typos, unclear explanations, etc. If you find potential mistakes, or any suggestions regarding concepts or formats, etc., feel free to reach out to the author at \textit{zhangjohnson729@gmail.com}.     
+    %{\fontsize{12pt}{16pt}\selectfont 
+    %\textbf{[Person 2]}, for their unwavering support and encouragement.}\\
+    %\vspace{0.5cm}
+    %{\fontsize{12pt}{16pt}\selectfont 
+    %\textbf{[Person 3]}, for providing invaluable feedback and advice.}\\
+    \vfill
+\end{center}
+
+
+
+
+\newpage
+\tableofcontents
+
+\newpage
+
+\chapter{Differentiation of Measures}
+
+
+\hrulefill\\
+
+\section{Signed Measures}
+
+\begin{definition}
+Let $(X,\mathcal{M})$ be a measurable space, then $\nu : \mathcal{M} \to \mathbb{R}$ is a signed measure if\\
+
+(\romannumeral 1) $\nu(\varnothing) = 0$;\\
+
+(\romannumeral 2) The range of $\nu$ is $\mathbb{R} / \{ +\infty\}$ or $\mathbb{R} / \{ -\infty \}$, not both.\\
+
+(\romannumeral 3) For a sequence of disjoint sets $\{ E_j \}_{j=1}^{\infty} \subset \mathcal{M}$, we have
+\[
+\nu \left( \bigcup_{j=1}^{+\infty} E_j \right) = \sum_{j=1}^{+\infty} \nu(E_j).
+\]
+where $R.H.S$ converges absolutely if $\displaystyle{\nu\left( \bigcup_{j=1}^{\infty} E_j \right) < +\infty}$.
+\end{definition}
+
+
+\textbf{Examples:}\\
+
+(\romannumeral 1) Given two standard measures $\mu_1,\mu_2$ on $(X,\mathcal{M})$, then $\nu = \mu_1 - \mu_2$ is a signed measure.\\
+
+(\romannumeral 2) Suppose $f : X \to (-\infty,+\infty]$ is $\mu-$measurable and either $\displaystyle{\int_X f^+ d\mu < +\infty}$ or $\displaystyle{\int_X f^- d\mu < +\infty}$. Let $f = f^+ - f^-$, then 
+\[
+\nu(E) = \int_E f d \mu
+\]
+is a signed measure. Where $d\nu$ means that the integral is with respect to an arbitrarily measure, not necessarily the Lebesgue measure.\\
+
+\begin{tcolorbox}
+\begin{center}
+\textbf{Remark}
+\end{center}
+
+We will see that all signed measures are of this form. In the following, we'll assume that $\nu : \mathcal{M} \to (-\infty,+\infty]$.
+\end{tcolorbox}
+
+
+\begin{corollary}
+(\textbf{Continuity})\\
+
+Let $\nu : \mathcal{M} \to (-\infty,+\infty]$ be a signed measure on $(X,\mathcal{M})$.\\
+
+(\romannumeral 1) If a sequence $\{ E_j \}_{j=1}^{+\infty} $ is increasing and $E_j \in \mathcal{M}$, then
+\[
+\nu \left( \bigcup_{j=1}^{\infty} E_j \right) = \lim_{j \to \infty} \nu(E_j).
+\]
+
+(\romannumeral 2)  If a sequence $\{ E_j \}_{j=1}^{+\infty} $ is decreasing and $E_j \in \mathcal{M}$, $\nu(E_1) < +\infty$, then
+\[
+\nu \left( \bigcap_{j=1}^{\infty} E_j \right) = \lim_{j \to \infty} \nu(E_j).
+\]
+\end{corollary}
+
+\begin{proof}
+For (\romannumeral 1): If we set $\displaystyle{N_j = E_j \Bigg\backslash \bigcup_{i=1}^{j-1} E_i}$, then we claim that the sequence of sets $\{ N_j \}_{n=1}^{\infty}$ are disjoint, and also $\displaystyle{\bigcup_{j=1}^{\infty} E_j = \bigcup_{j=1}^{\infty} N_j}$, $\displaystyle{E_j = \bigcup_{i=1}^j N_i}$. So we have 
+\begin{align*}
+\nu\left( \bigcup_{j=1}^{\infty} E_j \right) = \nu\left( \bigcup_{j=1}^{\infty} N_j \right) &= \sum_{j=1}^{\infty} \nu(N_j) &\text{by countable additivity} \\
+& = \lim_{N \to \infty} \sum_{j=1}^N \nu(N_j) \\
+& = \lim_{N \to \infty} \nu \left( \bigcup_{j=1}^N N_j \right) \\
+& = \lim_{N \to \infty} \nu(E_N).
+\end{align*}
+
+For (\romannumeral 2), set $N_j = E_1 \backslash E_j$, then the sequence of sets $\{ N_j \}_{j=1}^{\infty}$ is increasing, and 
+\[
+\bigcup_{j=1}^M N_j = \bigcup_{j=1}^M E_1 \backslash E_j = E_1 \Bigg\backslash \bigcap_{j=1}^M E_j.
+\]
+Given the fact that $\nu(E_1) <+\infty$, we have
+\[
+\nu \left(E_1 \Bigg\backslash \bigcap_{j=1}^{\infty} E_j\right) = \nu(E_1) - \nu \left( \bigcup_{j=1}^{\infty} E_j \right)
+\]
+Also
+\[
+\nu \left( E_1 \Bigg\backslash \bigcap_{j=1}^{\infty} E_j \right)= \nu \left( \bigcup_{j=1}^{\infty} N_j \right)
+= \lim_{j \rightarrow \infty} \nu(N_j) = \lim_{j \rightarrow \infty} \nu(E \backslash E_j).
+\]
+Thus we have
+\[
+\nu(E_1) - \nu\left( \bigcap_{j=1}^{\infty} E_j\right) = \lim_{j \to +\infty}(\nu(E_1) - \nu(E_j)),
+\]
+and thus
+\[
+\nu \left( \bigcap_{j=1}^{\infty} E_j \right) = \lim_{j \to \infty} \nu(E_j).
+\]
+
+\end{proof}
+
+\begin{definition}
+Let $\nu : \mathcal{M} \to (-\infty,+\infty]$ be a signed measure, then $E \in \mathcal{M}$ is positive, written as $E \geq 0$, if $\forall F \subset E, F \in \mathcal{M}$, $\nu(F) \geq 0$; and $E \in \mathcal{M}$ is negative, written as $E \leq 0$, if $\forall F \subset E, F \in \mathcal{M}, \nu(F) \leq 0$; $E \in \mathcal{M}$ is null if $\nu(F) = 0$ for all $F \subset E$.
+\end{definition}
+
+\begin{lemma}
+Let $F\geq 0$, $E \subset F, E \in \mathcal{M}$, then\\
+
+(\romannumeral 1) $E \geq 0$;\\
+
+(\romannumeral 2) If a sequence $\{ E_j \}_{n=1}^{\infty} \subset \mathcal{M}$, $E_j \geq 0$, then
+\[
+\bigcup_{j=1}^{+\infty} E_j \geq 0.
+\]
+\end{lemma}
+
+\begin{proof}
+(\romannumeral 1)\\
+
+This proof is obvious from the definition of positivity.\\
+\end{proof}
+
+\begin{proof}
+(\romannumeral 2)\\
+
+Set
+\[
+Q_n = E_n \Big\backslash \bigcup_{j=1}^{n-1} E_j,
+\]
+then $\bigcup E_j = \bigcup Q_n$ and $\{ Q_n \}_{n=1}^{\infty}$ are disjoint, moreover since $Q_n \subset E_n$, $E_n \geq 0$, then by (\romannumeral 1) we have $Q_n \geq 0$. Let $\widetilde{E} \subset \bigcup E_j = \bigcup Q_n$, then by countable additivity of $\nu$, we have 
+\[
+\nu(\widetilde{E}) = \sum_{k=1}^{\infty} \nu(Q_k \cap \widetilde{E}) .
+\]
+Since $Q_k \cap \widetilde{E} \subset Q_k$ and $Q_k \geq 0$, so $\nu(Q_k \cap \widetilde{E}) \geq 0$.\\
+
+\end{proof}
+
+\begin{theorem}
+(Hahn Decomposition)\\
+
+Let $\nu : (X,\mathcal{M}) \to (-\infty,+\infty]$ be a signed measure, then $\exists P \geq 0, N \leq 0$ where $P, N \in \mathcal{M}$ such that $P \bigcup N = X$ and $P \bigcap N = \varnothing$.\\
+\end{theorem}
+
+\begin{proof}
+$W.L.O.G$, we may assume that $\nu$ does not assign the value $-\infty$. Let $m$ be the supremum of $\nu(E)$ as $E$ ranges over all positive sets, thus there is a sequence $\{ P_j \}_{j=1}^{\infty}$ such that $\lim_{j \to \infty} \nu(P_j) = m$. Now let $P = \bigcup_{j=1}^{\infty} P_j$, we know that $P \geq 0$, $\nu(P) = m$; in particular $m <+\infty$. We claim that $N \ X/P$ is negative, to see this we assume it's not negative and derive a contradiction.\\
+
+Notice that $N$ cannot contain any non-null positive sets, that is because if $E \subset N$ is positive and $\nu(E) >0$, then $E \bigcup P$ is positive and $\nu(E \bigcup P) = \nu(E) + \nu(P) > m$ which is impossible.\\
+
+If $N$ is not non-negative, then we can specify a sequence of subsets $\{ A_j \}$ of $N$ and a sequence $\{ n_j \}$ of positive integers as follows: $n_1$ is the smallest integer for which $\exists B \subset N$ such that $\nu(B) > \frac{1}{n_1}$ and $A_1$ is such a set. Proceeding inductively, $n_j$ is the smallest integer for which $\exists$ $B \subset A_{j-1}$ with $\nu(B) > \nu(A_{j-1}) + \frac{1}{n_j}$, and $A_j$ is such a set.\\
+
+Then let $A = \bigcap_{n=1}^{\infty} A_j$, then 
+\[
+\infty > \nu(A) = \lim_{j \to \infty} \nu(A_j) > \sum_{j=1}^{\infty} \frac{1}{n_j}
+\]
+and $n_j \to \infty$ as $j \to \infty$. But since $\exists B \subset A$ with $\nu(B) > \nu(A) + \frac{1}{n}$ for some $n$, for $j$ sufficiently large we have $n < n_j$ and $B \subset A_{j-1}$, which contradicts the construction of $n_j$ and $A_j$.
+
+
+
+
+\end{proof}
+
+
+
+
+
+
+\begin{definition}
+Let $\nu,\mu : (X,\mathcal{M}) \to (-\infty,+\infty]$ be two signed measures, then $\nu$ is singular relative to $\mu$, written as $\nu \perp \mu$, if $\exists E,F \in \mathcal{M}, E \bigcup F =X$, such that
+\[
+\nu(E) = 0 
+\hspace{0.2cm} \text{and $\mu(F) = 0$}.
+\]
+\end{definition}
+
+
+\begin{theorem}
+(Jordan)\\
+
+Let $\nu : (X, \mathcal{M}) \to (-\infty,+\infty]$ be a signed measure. Then there exists unique standard measures  $\nu^+, \nu^-$ such that $\nu = \nu^+ - \nu^-$ and $\nu^+ \perp \nu^-$. Here $\nu^{\pm} \geq 0$.\\
+\end{theorem}
+
+
+\begin{proof}
+By Hahn, $X = P \bigcup N; P \cap N = \varnothing; P ,N \in \mathcal{M}$. Given $E \in \mathcal{M}$, define
+\[
+\nu^+(E) := \nu(E \cap P) ; \nu^-(E) = -\nu(E \cap N).
+\]
+Then $\nu^{\pm} \geq 0$ and
+\[
+\nu(E) = \nu(E \cap P) + \nu(E \cap N) = \nu^+(E) - \nu^-(E).
+\]
+
+\end{proof}
+
+
+\begin{tcolorbox}
+\begin{center}
+\textbf{Remark}
+\end{center}
+
+(\romannumeral 1) The decomposition in Jordan is unique.\\
+
+(\romannumeral 2) If $\nu$ is a signed measure, the associated total variation measure is defined by $\vert \nu \vert = \nu^+ + \nu^-$, which is a standard measure. Let $\mu$ to be another standard measure, then 
+\[
+\nu \perp \mu \Longleftrightarrow \vert \nu \vert \perp \mu \Longleftrightarrow \nu^{\pm} \perp \mu.
+\]
+
+
+\end{tcolorbox}
+
+\begin{definition}
+Given a signed measure $\nu : (X,\mathcal{M}) \to (-\infty,+\infty]$, then $L^1(\nu) := L^1(\nu^+) \bigcap L^1(\nu^-)$ and for any $f \in L^1(\nu)$, 
+\[
+\int_X f d\nu = \int_X f d\nu^+ - \int_X f d\nu^-.
+\]
+\end{definition}
+
+
+\begin{definition}
+Given signed measures $\mu,\nu : (X,\mathcal{M}) \to (-\infty,+\infty]$, we say $\nu << \mu$, (meaning $\nu$ is absolutely continuous with respect to $\mu$) if $\mu(E) = 0 \implies \nu(E) = 0 , E \in \mathcal{M}$.
+\end{definition}
+
+\begin{tcolorbox}
+\begin{center}
+\textbf{Remark}
+\end{center}
+
+Fix a measure $\mu$, then if $\nu \perp \mu$ and $\nu << \mu$, then $\nu = 0$.
+\end{tcolorbox}
+
+
+\begin{theorem}
+\textbf{(Absolute Continuity of Measure)}
+
+Let $\nu$ be a finite signed measure, $\nu : (X ,\mathcal{M}) \to (-\infty,+\infty)$ and $\nu \geq 0$ is a standard finite measure. Then $\nu << \mu$ if and only if $\forall \epsilon >0, \exists \delta > 0$, such that $\mu(E) < \delta \implies \vert \nu \vert (E) < \epsilon$.
+\end{theorem}
+
+
+\begin{proof}
+($\Longleftarrow$) Suppose $\epsilon-\delta$ condition is satisfied, then $\vert \nu \vert (E) = 0$ since the choice of $\epsilon$ is arbitrarily small. So by definition $5$ we say that $\nu << \mu$.\\
+
+($\Longrightarrow$) Suppose $\nu << \mu$, then we prove by contradiction, that is $\exists \epsilon > 0$, and a sequence $\{ E_n \}_{n=1}^{\infty} \subset \mathcal{M}$ with $\mu(E_n) < 2^{-n}$, $\vert \nu \vert (E_n) \geq \epsilon$. Set
+\[
+F  = \limsup_{n} E_n = \bigcup_{k=1}^{\infty} F_k
+\]
+where $\displaystyle{F_k = \bigcup_{n=k}^{\infty} E_n}$. Then we have
+\[
+\mu(F_k) \leq \sum_{n=k}^{\infty} 2^{-n} = 2^{-k+1},
+\]
+and by assumption $\mu(F_1) <+\infty$. Thus
+\[
+\mu(F) = \mu \left( \bigcap_{k=1}^{\infty} F_k \right) = \lim_{k \to +\infty} \mu(F_k) = 0.
+\]
+Furthermore, we have
+\[
+\vert \nu \vert(F_k) = \vert \nu \vert \left( \bigcup_{n=k}^{\infty} E_n \right) \geq \vert \nu \vert (E_k) \geq \epsilon, k =1,2,\cdots
+\]
+\[
+\vert \nu \vert (F) = \vert \nu \vert \left( \bigcap_{k=1}^{\infty} F_k \right) = \lim_k \vert \nu \vert (F_k) \geq \epsilon.
+\]
+Which is a contradiction.
+\end{proof}
+
+
+\section{Radon-Nikodym Theorem}
+
+\begin{definition}
+If a function $f \in L^1(\mu)$ and $\displaystyle{\nu(E) = \int_E f d\mu}$ is a finite signed measure, then we define the Radon-Nikodym derivative of $\nu$ with respect to $\mu$, given by
+\[
+f:=\frac{d \nu}{d\mu} \hspace{0.3cm} \text{or $d\nu = f d\mu$}.
+\]
+\end{definition}
+
+\begin{lemma}
+Let $\mu,\nu : (X,\mathcal{M}) \to [0,+\infty)$, then either $\nu \perp \mu$, or there exist $\epsilon >0$ and $E \in \mathcal{M}$ such that $\mu(E) \geq 0$ and $\nu \geq \epsilon \mu$ on $E$ ($E$ is a positive set for $\nu - \epsilon \mu$).
+\end{lemma}
+
+\begin{proof}
+Let $X=P_n \bigcup N_n$ be a Hahn decomposition for $\nu - \frac{1}{n} \mu$, $P_n \geq 0, N_n \leq 0$ and let $P = \bigcup P_n, N = \bigcap N_n$. Then $n$ is a negative set for $\nu - \frac{1}{n}\mu$ for all $n$, i.e $0 \leq \nu(N) \leq \frac{1}{n} \mu(N)$ for all $n$, so $\nu(N) = 0$. If $\mu(P) = 0$ then $\nu \perp \mu$. If $\mu(P) >0$ the $\mu(P_n) >0$ for some $n$ and $P_n$ is a positive set for $\nu - \frac{1}{n} \mu$.
+\end{proof}
+
+\begin{theorem}
+(\textbf{Radon-Nikodym})\\
+
+Let $\nu$ be a $\sigma$-finite signed measure, $\mu$ be a $\sigma$-finite measure ($\mu \geq 0$) on $(X,\mathcal{M})$. Then there exists unique $\sigma$-finite measures $\lambda,\rho$ such that
+\[
+\lambda \perp \mu, \hspace{0.2cm} \rho << \mu,\hspace{0.2cm} \nu = \rho+\lambda
+\]
+Moreover, there exists $f \in L^1(\mu)$ such that $d\rho = f d\mu$, i.e
+\[
+\rho(E) = \int_E f d\mu, \hspace{0.5cm} d\nu = d\lambda + fd\mu.
+\]
+\end{theorem}
+
+
+\begin{proof}
+Suppose $\nu,\mu \geq 0$ and finite, $\nu(X) < +\infty$, $\mu(X) < \infty$. Let $E \in \mathcal{M}$, we write $\nu(E) = \lambda(E) + \displaystyle{\int_E f d\mu}$, and we maximizes the choice of $f$, although we don't know $\lambda$ at this moment, we must have
+\[
+\int_E fd\mu \leq \nu(E).
+\]
+Now consider
+\[
+\mathcal{F} := \left\{ f: X \to [0,+\infty] ; f \in L^1 (\mu); \int_E f d \mu \leq \nu(E) \right\},
+\]
+
+
+clearly $0 \in \mathcal{F}$. Now set 
+\[
+0 \leq a := \sup_{f \in \mathcal{F}} \int_X f d\mu < +\infty,
+\]
+and we introduce a technical lemma:
+
+\begin{lemma}
+Suppose $f_1,f_2,\cdots,f_n \in \mathcal{F}$ and set $g_n = \max\{ f_1,f_2,\cdots,f_n \}$, then $g_n \in \mathcal{F}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $f,g \in \mathcal{F}$, set $h = \max\{ f,g\}$, let $E \bigcap A = \{ f \geq g \} \bigcap E$ and $E / A = \{ f < g \} \bigcap E$, where
+\[
+E = (A \cap E) \cup (E / A).
+\]
+Then
+\begin{align*}
+\int_E h d\mu &= \int_{A \cap E} h d \mu + \int_{E/A} h d\mu \\
+& \equiv \int_{A \cap E} f d\mu + \int_{E/A} g d\mu \\
+ \text{Since $f,g \in \mathcal{F}$, thus} \\
+&\leq \nu(A \cap E) + \nu(E/A) = \nu(E).
+\end{align*}
+Therefore, $h = \max\{ f, g\} \in \mathcal{F}$ and by induction, $g_n = \max\{ f_1,\cdots,f_n \} \in \mathcal{F}$.
+\end{proof}
+
+Choose $\{ f_n \}_{n=1}^{\infty} \subset \mathbb{F}$ with $\displaystyle{\lim_{n \to \infty} \int_X f_n d\mu =a}$. Since this is not monotone is general, the idea is to replace $f_n$ by $g_n$. Set $F = \sup_{n \geq 1} f_n$, since $g_n = \max\{ f_1,f_2,\cdots,f_n\} \implies g_n \in \mathcal{F}$ by lemma and $g_n$ is increasing by construction.\\
+
+Note that
+\[
+\int_E g_n d\mu = \int_E \max\{ f_1,\cdots,f_n)d\mu \geq \int_E f_n d\mu,
+\]
+so
+\[
+\lim_{n \to \infty} \int_X g_n d\mu \geq \lim_{n \to \infty} \int_X f_n d\mu =a.
+\]
+Also note that $g_n \in \mathcal{F}$, this automatically guarantees that $\displaystyle{\lim_{n \to \infty} \int_x g_n d\mu \leq a}$.\\
+
+Here is the key-point: We have a sequence $\{ g_n \}_{n=1}^{\infty}$ where $g_n \in L^1(\mu)$, and $g_n$ is increasing, also $\displaystyle{\lim_{n \to +\infty} \int_X g_n d\mu =a}$, so Monotone Convergence Theorem may apply:\\
+\[
+\lim_{n \to \infty} \int_X g_n d\mu \overset{MCT}{=} \int_X \lim_{n \to \infty} g_n d\mu \overset{\text{def}}{=} \int_X Fd\mu.
+\]
+Recall. $F = \sup_{n \geq 1} f_n$ measurable, moreover $\forall E \in \mathcal{M}$,
+\[
+\int_E F d\mu = \\lim_{n \to \infty} \int_E g_n d\mu \leq \lim_{n \to \infty} \nu(E) = \nu(E),
+\]
+and thus $F \in \mathcal{F}$. We write $d\nu = d \lambda + Fd\mu$, and since $d\nu \geq Fd\mu$, so $d\lambda \geq 0$, i.e $\lambda$ is a (finite) measure.\\
+
+Hence it remains to show that $d\lambda \perp d\mu$, we argue this by contradiction. Suppose not, there exists $\epsilon >0$ and $E \in \mathcal{M}$ with $\mu(E) \geq 0$ and $\lambda(E) \geq \epsilon\mu(E)$, and $d\nu = d\lambda +Fd\mu$. Then $d\nu \geq (\epsilon \chi_E + F)d\mu$, choosing $\widetilde{F} = \epsilon \chi_E + F \geq F$ on $E$, we get that $\widetilde{F} \in \mathcal{F}$ and $\widetilde{F} > F$ which is impossible. So $\lambda \perp \mu$. That proves the Radon-Nikodym for finite measure space, by standard argument, the proof extends for $\sigma$-finite measure and signed measure.\\
+\end{proof}
+
+\begin{corollary}
+Let $\nu$ be a $\sigma$-finite signed measure on $(X,\mathcal{M})$, $\mu$ be a $\sigma$-finite measure. Then if $\nu << \mu$, there exists $f \in L^1(\mu)$ such that
+\[
+d\nu = f d\mu, \hspace{0.4cm} \text{i.e $\displaystyle{\nu(E) = \int_E fd\mu, \forall E \in \mathcal{M}.}$}
+\]
+\end{corollary}
+
+If $d\nu = fd\mu$, we write $\displaystyle{f = \frac{d\nu}{d\mu}}$ to be the Radom-Nikodym derivative of $\nu$ with respect to $\mu$.\\
+
+\begin{corollary}
+Let $\nu$ be a $\sigma$-finite signed measure, $\mu,\lambda$ are $\sigma$-finite measures such that $\nu << \mu, \mu <<\lambda$, then $\nu <<\lambda$ and
+\[
+\frac{d\nu}{d\lambda} = \frac{d\nu}{d\mu} \cdot \frac{d\mu}{d\lambda}
+\]
+\end{corollary}
+
+\begin{proof}
+Exercise.\\
+\end{proof}
+
+
+
+\newpage
+\section{Lebesgue Differentiation Theorem}
+
+Let's give some motivation before starting this section.\\
+
+Consider $I = [a,b] \subset \mathbb{R}^2, x_0 \in I, I_{x_0}(h) = [x_0,x_0+h], h>0$. Then by fundamental theorem of calculus we have
+\[
+f \in C^0(I),  F(x) = \int_{x_0}^x f(t)dt, F \in C^1.
+\]
+and $F'(x) = f(x)$ in $I$. We further have
+\[
+\frac{F(x_0 +h) - F(x_0)}{h} = \frac{1}{h} \int_{x_0}^{x_0+h} f(t)dt,
+\]
+by taking $h \to 0^+$, we have
+\begin{align*}
+F'(x_0) &= \lim_{h \to 0} \frac{1}{h} \int_{x_0}^{x_0+h} f(t)dt \\
+& = \lim_{h \to 0} \frac{1}{\vert I_{x_0}(h) \vert} \int_{I_{x_0}(h)} f(t)dt \\
+(\text{in $\mathbb{R}^n$}) & = \lim_{h \to 0} \frac{1}{\vert B_{x_0}(h) \vert} \int_{B_{x_0}(h)} f dx, f \in L^1(\mathbb{R}^n).
+\end{align*}
+
+Suppose we have $(X,\mathcal{M}) = (\mathbb{R}^n,\mathfrak{B}(\mathbb{R}^n))$, $\mu = m$ to be the Lebesgue measure, given $\nu$ as a Borel measure, let $\nu <<m$, also 
+\[
+B(x,r) = \{ y\in \mathbb{R}^n | \Vert y-x \Vert < r \}, r>0,
+\]
+then we are interested in the ratio $\displaystyle{\lim_{r \to 0^+} \frac{\nu(B(x,r))}{\vert B(x,r) \vert}}$ where $\vert B(x,r) \vert = m(B(x,r))$.\\
+
+\begin{theorem}
+(General Version of Lebesgue Differentiation Theorem (LDT))\\
+
+If $\nu << m$, then
+\[
+F(x) := \lim_{r \to 0^+} \frac{\nu(B(x,r))}{| B(x,r) |} \hspace{0.3cm} \text{ exists $a.e$},
+\]
+and moreover $F(x) = f(x)$ $a.e$, where $f$ is the density of $\nu$ in Radom-Nikodym, i.e
+\[
+\nu(E) = \int_E f dm, \forall E \in \mathfrak{B}(\mathbb{R}^n).
+\]
+\end{theorem}
+
+Note that by Radon-Nikodym theorem,
+\[
+\frac{\nu(B(x,r))}{|B(x,r)|} = \frac{1}{|B(x,r)|} \int_{B(x,r)} f(y)dy, f \in \mathcal{L}^1(\mathbb{R}^n).
+\]
+and
+\[
+F(x) = \lim_{r \to 0^+} \frac{1}{|B(x,r)|} \int_{B(x,r)} f(y)dy.
+\]
+This is the classical setting of LDT. We would like to show that
+\[
+\lim_{r \to 0^+} \frac{1}{|B(x,r)|} \int_{B(x,r)} f(y)dy = f(x) \hspace{0.4cm} \text{for a.e $x \in \mathbb{R}^n$.}
+\]
+
+\begin{lemma}
+(Covering Lemma)\\
+
+Let $\displaystyle{U = \bigcup_{B \in \mathcal{C}}B}$ where $B$ are open balls in $\mathbb{R}^n$, and assume that $m(U) >C>0$ where $C$ is a constant. Then there exists a sub-collection $\{ B_1,B_2,\cdots,B_k \} \subset \mathcal{C}$, such that
+\[
+\sum_{j=1}^k m(B_j) > 3^{-n} \cdot C
+\]
+\end{lemma}
+
+\begin{proof}
+By regularity of a measure, we can find compact $K \subset U$ such that $m(K) > c$, but $K \subset \displaystyle{\bigcup_{B \in \mathcal{C}} B}$ is compact, then we may find a sub-collection $\{ A_1,A_2,\cdots,A_m \} \subset \mathcal{C}$ such that $K \subset \displaystyle{\bigcup_{i=1}^m A_i}$. We may then define $\{ B_i \}$ as follows:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{IMG_4A93607E4142-1.jpeg}
+    \caption{A graph of $A_1,A_2$ and the construction of $B_i$}
+    \label{fig:enter-label}
+\end{figure}
+
+\[
+B_1 = \max\{ A_j \}_{j=1}^m ; B_2 = \max_{A_j \cap B_1 = \varnothing} \{A_j \}_{j=1}^m ; B_3 = \max_{A_j \cap (B_1 \cap B_2) = \varnothing} \{A_j\}_{j=1}^m ,\cdots
+\]
+
+The main point is that to start with $3A_1=3B_1$, by triple the size we may cover all of them.\\
+
+If $A_i$ is not one of $B_j$'s, pick minimal $j$ such that $A_i \cap B_j = \varnothing$, and $radius(A_i) < 3radius(B_j)$, and $|A_1| < 3^n |B_j|$, setting $B_j^* = 3B_j$, we have
+\[
+c < m(K) \leq \sum_{j=1}^k m(B_j^*) = 3^n \sum_{j=1}^k m(B_j).
+\]
+\end{proof}
+
+\begin{definition}
+We define
+\[
+L^1_{loc} (\mathbb{R}^n) := \left\{ f \in \mathcal{M}(\mathbb{R}^n) ; \int_K \vert f \vert dx < +\infty, \forall K \subset \mathbb{R}^n \hspace{0.2cm} \text{bounded} \right\}.
+\]
+If $f \in L^1_{loc}$, then we define
+\[
+A_r f(x) := \frac{1}{| B(x,r) |} \int_{B(x,r)} f(y)dy.
+\]
+\end{definition}
+
+The first lemma will discuss the continuity of the function
+\[
+(x,r) \in \mathbb{R}^n \times \mathbb{R}^+ \to A_rf(x).
+\]
+
+\begin{lemma}
+If $f \in L^1_{loc}(\mathbb{R}^n)$, then the function
+\[
+(x,r) \in \mathbb{R}^n \times \mathbb{R}^+ \to A_rf(x)
+\]
+is continuous.
+\end{lemma}
+
+
+\begin{proof}
+By translation invariant, we have $|B(x,r)| = |B(0,r)| = |B(0,1)| \cdot r^n$, then 
+\[
+(x,r) \to \frac{1}{|B(x,r)|} = \frac{1}{|B(0,1)|} \cdot \frac{1}{r^n}
+\]
+is continuous for $r>0$. As for
+\[
+(x,r) \to \int_{B(x,r)} f(y) dy = \int_{\mathbb{R}^n} \chi_{B(x,r)} (y) f(y) dy,
+\]
+we fix $(x_0,r_0) \in \mathbb{R}^n \times \mathbb{R}^+$, then if we set
+\[
+S(x,r) = \{ y \in \mathbb{R}^n \Big| |y -x | = r \} = \partial \overline{B(x,r)},
+\]
+then we claim that
+\[
+\lim_{(x,r) \to (x_0,r_0)} \chi_{B(x,r)}(y) = \chi_{B(x_0,r_0)} \cdot \vert y \vert, \forall y \notin S(x_0,r_0).
+\]
+Since $f \in L^1_{loc}$, then $\chi_{B(x,r)} \cdot f \in L^1$ and
+\[
+\int_{\mathbb{R}^n} \Bigg\vert \chi_{B(x,r)} \cdot f \Bigg\vert = \int_{B(x,r)} | f(y) | < +\infty.
+\]
+Then by dominated convergence theorem,
+\[
+\lim_{(x,r) \to (x_0,r_0)} \int_{B(x,r)} f(y) dy = \int_{B(x_0,r_0)} f(y) dy,
+\]
+which implies that
+\[
+\lim_{(x,r) \to (x_0,r_0)} A_r f(x) = A_{r_0} f(x_0).
+\]
+
+
+
+
+
+\end{proof}
+
+
+
+\begin{definition}
+(Maximal Function)\\
+
+Let $f \in L^1_{loc}(\mathbb{R}^n)$ and we define
+\begin{align*}
+Hf(x) &:= \sup_{r>0} A_r |f|(x)\\
+& = \sup_{r>0} \frac{1}{|B(x,r)|} \cdot \int_{B(x,r)} |f(y)| dy.
+\end{align*}
+\end{definition}
+
+\begin{theorem}
+(Maximal Theorem)\\
+
+There exists some $C>0$ such that $\forall f \in L^1_{loc}(\mathbb{R}^n)$,
+\[
+m(\{ x : Hf(x) > \alpha \}) \leq \frac{C}{\alpha} \int_{\mathbb{R}^n} |f| dx.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $E_{\alpha} = \{ x \in \mathbb{R}^n | Hf(x) > \alpha \}$, since $Hf(x) = \sup_{r>0} A_r|f|(x)$, then $x \in E_{\alpha} \implies \sup_{r>0} A_r |f|(x) > \alpha$. Then $\forall x \in E_{\alpha}, \exists r_x >0$, such that $A_{r_x} |f|(x) >\alpha$. Clearly,
+\[
+E_{\alpha} \subset \bigcup_{x \in E_{\alpha}} B(x,r_x), m(E_{\alpha})>C>0.
+\]
+Then by applying the covering lemma, we have
+\[
+\sum_{j=1}^k |b_j| > 3^{-n} C.
+\]
+Note that we have $A_{r_j} |f| (x_j) > \alpha, \forall j = 1,2,\cdots,k, r_j = r_{x_j}$, this means $\displaystyle{\frac{1}{|B_j|} \int_{B_j} |f| >\alpha}$, so $\displaystyle{\frac{1}{\alpha} \int_{B_j} |f| > |B_j|}$, hence
+\[
+c < 3^n \sum_{j=1}^k |B_j| < \frac{3^n}{\alpha} \sum_{=1}^k \int_{B_j} |f| \leq \frac{3^n}{\alpha} \int_{\mathbb{R}^n} |f|.
+\]
+
+
+\end{proof}
+
+
+
+\newpage
+
+\chapter{Metric and Topological Space}
+
+\hrulefill\\
+
+
+\section{Introduction to Metric Spaces}
+
+\begin{definition}
+A metric on a set $X$ is a set function $\rho: X \times X \to \mathbb{R}$, such that $\forall x,y,z \in X$, we have following properties:\\
+
+(\romannumeral 1) (Positivity) $\rho(x,y) \geq 0$;\\
+
+(\romannumeral 2) (Definiteness) $\rho(x,y) = 0 \iff x = y$;\\
+
+(\romannumeral 3) (Symmetric) $\rho(x,y) = \rho(y,x)$;\\
+
+(\romannumeral 4) (Triangle Inequality) $\rho(x,y) \leq \rho(x,z) + \rho(z,y)$.
+
+
+\end{definition}
+
+If $\rho$ is a metric on $X$, we call the double $(X,\rho)$ a metric space. For example, the absolute value defines a metric on $\mathbb{R}$, and it is hard to show that using the properties of absolute value.\\
+
+\begin{definition}
+Let $X$ be a linear space, a function $\Vert \cdot \Vert : X \to [0,+\infty)$ is a norm if $\forall u,v \in X, \alpha \in \mathbb{R}$, we have\\
+
+(\romannumeral 1) $\Vert u \Vert = 0 \iff u = 0$;\\
+
+(\romannumeral 2) $\Vert u+v \Vert \leq \Vert u \Vert + \Vert v \Vert$;\\
+
+(\romannumeral 3) $\Vert \alpha u \Vert = \vert \alpha \vert \Vert u \Vert$.
+\end{definition}
+
+If we have a norm on a space $X$, we may then extend it to a metric space $(X,\rho)$ by defining $\rho(x,y) = \Vert x - y \Vert$.\\
+
+\begin{definition}
+Given two metric spaces $\rho,\sigma$ on $X$, we say the norms are equivalent if $\exists C>0$ such that
+\[
+\frac{1}{C} \sigma(x,y) \leq \rho(x,y) \leq C\sigma(x,y)
+\]
+$\forall x,y \in X$.
+\end{definition}
+
+Now we would like to discuss the convergence of a metric space.\\
+
+
+\begin{definition}
+Let $(X,\rho)$ be a metric space, we say that a sequence $\{x_n \} \subset X$ converges to $x \in X$ if $\lim_{n \to \infty} \rho(x_n,x) = 0$.
+\end{definition}
+
+
+For continuity between two metric spaces, we give the notation of the uniform continuity:\\
+
+\begin{definition}
+Let $(X,\rho),(Y,\sigma)$ be two metric spaces, a function $f : (X,\rho) \to (Y,\sigma)$ is uniformly continuous if there exists a continuous function $\omega : [0,+\infty) \to [0,+\infty)$ such that
+\[
+\sigma(f(x_1),f(x_2)) \leq \omega(\rho(x_1,x_2))
+\]
+$\forall x_1,x_2 \in X$.
+\end{definition}
+
+
+
+\newpage
+\section{Compactness and Separability}
+
+We first define a complete metric space.\\
+
+\begin{definition}
+Let $(X,\rho)$ be a metric space, we say $(X,\rho)$ is complete if every Cauchy sequence in $(X,\rho)$ converges to a point in $X$.
+\end{definition}
+
+\begin{proposition}
+If $(X,\rho)$ is complete and $E\subset X$, then $(E,\rho)$ is complete iff $E$ is closed in $X$.
+\end{proposition}
+
+\begin{proof}
+
+\end{proof}
+
+\begin{definition}
+Let $X$ be a set, $\Omega$ be an arbitrary index set with $X_n$ open, $\{ X_{n} \}_{n \in\Omega} \subset 2^X$, and we say that $\{ X_{n} \}_{n \in \Omega}$ is an open cover of $X$ if $\forall x \in X$, $\exists n \in \Omega$ such that $x \in X_n$.
+\end{definition}
+
+We define $X$ is compact, if every open cover has a compact subcover. We say that $(X,\rho)$ is totally bounded if $\forall \epsilon>0$, there is a finite cover of $X$ of balls of radius $\epsilon$. If $E \subset X$, an $\epsilon$-net of $E$ is a collection $\{ B(x_i,\epsilon)\}_{i=1}^N$ such that $E \subset \bigcup_{i=1}^N B(x_i,\epsilon)$ and $x_i \in X$.\\
+
+\begin{definition}
+We say $(X,\rho)$ is sequentially compact if every sequence in $X$ has a convergent subsequence whose limit is in $X$, a set $E \subset X$ is relatively compact if $\overline{E}$ is compact.
+\end{definition}
+
+\begin{proposition}
+$E \subset X$ is relatively compact if every sequence in $E$ has a convergent sub-sequence.
+\end{proposition}
+
+
+\begin{theorem}
+The following statements are equivalent:\\
+
+(\romannumeral 1) $X$ is complete and totally bounded;\\
+
+(\romannumeral 2) $X$ is compact;\\
+
+(\romannumeral 3) $X$ is sequentially compact.
+\end{theorem}
+
+\begin{proof}
+
+\end{proof}
+
+
+\newpage
+\section{Arzelà-Ascoli Theorem}
+
+\begin{theorem}
+Let $C(X):= \{ f: X \to \mathbb{R} , \text{$f$ is continuous}\}$ and we define $\Vert f \Vert_{\infty} := \max_{x \in X} \vert f(x) \vert$, then if $(X,\rho)$ is compact, then $(C(X),\Vert \cdot \Vert_{\infty})$ is complete.
+\end{theorem}
+
+\begin{proof}
+
+\end{proof}
+
+\begin{proposition}
+Any Cauchy sequence coverges if it has a convergent subsequence.
+\end{proposition}
+
+\begin{proof}
+
+\end{proof}
+
+\begin{definition}
+A family $\mathcal{F} \subset C(X)$ is called equicontinuous at $x \in X$ if $\forall \epsilon>0$ there exists $\delta >0$ such that if $\rho(x,x') < \delta$ then $| f(x) - f(x') | < \epsilon$ for every $f \in \mathcal{F}$.
+\end{definition}
+
+
+
+
+\newpage
+
+\chapter{Functional Analysis}
+
+\hrulefill\\
+
+\section{Banach Spaces}
+
+\newpage
+
+\section{Bounded Linear Operators}
+
+\newpage
+
+\section{Hahn-Banach Theorem}
+
+\newpage
+
+\section{Baire Category Theorem}
+
+\newpage
+
+\section{Open Mapping Theorem}
+
+\begin{theorem}
+(Open Mapping Theorem)\\
+
+Let $(X,\Vert \cdot \Vert_X), (Y,\Vert \cdot \Vert_Y)$ be Banach and $T \in \mathcal{L}(X,Y)$ be surjective, then $T$ is open.
+\end{theorem}
+
+\begin{proof}
+Let $B_r^X:= \{ x \in X : \Vert x \Vert < r, B_s^Y:= \{ y \in Y : \Vert y \Vert < s\}$. It suffices to show that there exists $r>0$ such that $B_r^Y \subset T(B_1^X)$. Write $X = \bigcup_{n=1}^{\infty} B_n^X, B_n^X :=\{ x\in X, \Vert x \Vert < n \}$. Since $T$ is surjective, thus
+\[
+Y = \bigcup_{n=1}^{\infty} TB_n^X = \bigcup_{n=1}^{\infty} \overline{TB_n^X}
+\]
+since $Y$ is complete. By Baire category theorem, $\exists n_0 \in z^+$ with $Int(\overline{TB_{n_0}^X}) \neq \varnothing$, and by linearity, we have 
+\[
+\overline{TB_1^X} = \frac{1}{n_0}\overline{TB_{n_0}^X},
+\]
+and this implies 
+
+
+
+
+
+
+
+
+
+
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

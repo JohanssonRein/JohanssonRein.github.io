@@ -15,7 +15,8 @@ interface Props {
 
 const { post } = Astro.props;
 const isPde = post.id.startsWith("pde-");
-const course = isPde || post.id.startsWith("probability-");
+const isFunctional = post.id.startsWith("math565-");
+const course = isFunctional || isPde || post.id.startsWith("probability-");
 const { ogImage, title, description, updatedDate, publishDate } = post.data;
 const socialImage = ogImage ?? `/og-image/${post.id}.png`;
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
@@ -34,7 +35,7 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 	<article class="grow break-words" data-pagefind-body>
 		<div id="blog-hero" class="mb-12"><Masthead content={post} readingTime={readingTime} /></div>
 	      <div class={course ? "reading-list" : "flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between"}>
-			{course ? <CourseMenu isPde={isPde} /> : !!headings.length && <TOC headings={headings} />}
+			{course ? <CourseMenu isFunctional={isFunctional} isPde={isPde} /> : !!headings.length && <TOC headings={headings} />}
 			<div
 				class="prose max-w-4xl min-w-0 prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-muted prose-headings:hover:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
 			>

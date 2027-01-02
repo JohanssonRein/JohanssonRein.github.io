@@ -1,0 +1,36 @@
+---
+title: "3.5 Open Mapping Theorem"
+description: "MATH 565 · Functional Analysis"
+publishDate: "2026-11-28T10:55:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/functional/#chapter-3" title="Functional Analysis" slug="math565" index="5" total="5" previous={{"title": "2.3 Arzelà-Ascoli Theorem", "href": "/posts/math565-2-03/"}}>
+<Statement kind="theorem" id="theorem-9">
+<span slot="title">Theorem 9</span>
+
+<p>(Open Mapping Theorem)<br/></p>
+
+<p>Let <Formula profile="math565" tex={"(X,\\Vert \\cdot \\Vert_X), (Y,\\Vert \\cdot \\Vert_Y)"} /> be Banach and <Formula profile="math565" tex={"T \\in \\mathcal{L}(X,Y)"} /> be surjective, then <Formula profile="math565" tex={"T"} /> is open.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> <span class="unfinished">(incomplete)</span></summary>
+
+<p>Let <Formula profile="math565" tex={"B_r^X:= \\{ x \\in X : \\Vert x \\Vert < r, B_s^Y:= \\{ y \\in Y : \\Vert y \\Vert < s\\}"} />. It suffices to show that there exists <Formula profile="math565" tex={"r>0"} /> such that <Formula profile="math565" tex={"B_r^Y \\subset T(B_1^X)"} />. Write <Formula profile="math565" tex={"X = \\bigcup_{n=1}^{\\infty} B_n^X, B_n^X :=\\{ x\\in X, \\Vert x \\Vert < n \\}"} />. Since <Formula profile="math565" tex={"T"} /> is surjective, thus</p>
+
+<Formula profile="math565" display tex={"Y = \\bigcup_{n=1}^{\\infty} TB_n^X = \\bigcup_{n=1}^{\\infty} \\overline{TB_n^X}"} />
+
+<p>since <Formula profile="math565" tex={"Y"} /> is complete. By Baire category theorem, <Formula profile="math565" tex={"\\exists n_0 \\in z^+"} /> with <Formula profile="math565" tex={"Int(\\overline{TB_{n_0}^X}) \\neq \\varnothing"} />, and by linearity, we have</p>
+
+<Formula profile="math565" display tex={"\\overline{TB_1^X} = \\frac{1}{n_0}\\overline{TB_{n_0}^X},"} />
+
+<p>and this implies</p>
+
+</details>
+</Chapter>

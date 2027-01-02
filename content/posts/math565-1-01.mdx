@@ -1,0 +1,268 @@
+---
+title: "1.1 Signed Measures"
+description: "MATH 565 · Differentiation of Measures"
+publishDate: "2026-11-28T10:55:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/functional/#chapter-1" title="Differentiation of Measures" slug="math565" index="1" total="3" next={{"title": "1.2 Radon-Nikodym Theorem", "href": "/posts/math565-1-02/"}}>
+<Statement kind="definition" id="definition-1">
+<span slot="title">Definition 1</span>
+
+<p>Let <Formula profile="math565" tex={"(X,\\mathcal{M})"} /> be a measurable space, then <Formula profile="math565" tex={"\\nu : \\mathcal{M} \\to \\mathbb{R}"} /> is a signed measure if<br/></p>
+
+<p>(i) <Formula profile="math565" tex={"\\nu(\\varnothing) = 0"} />;<br/></p>
+
+<p>(ii) The range of <Formula profile="math565" tex={"\\nu"} /> is <Formula profile="math565" tex={"\\mathbb{R} / \\{ +\\infty\\}"} /> or <Formula profile="math565" tex={"\\mathbb{R} / \\{ -\\infty \\}"} />, not both.<br/></p>
+
+<p>(iii) For a sequence of disjoint sets <Formula profile="math565" tex={"\\{ E_j \\}_{j=1}^{\\infty} \\subset \\mathcal{M}"} />, we have</p>
+
+<Formula profile="math565" display tex={"\\nu \\left( \\bigcup_{j=1}^{+\\infty} E_j \\right) = \\sum_{j=1}^{+\\infty} \\nu(E_j)."} />
+
+<p>where <Formula profile="math565" tex={"R.H.S"} /> converges absolutely if <Formula profile="math565" tex={"\\displaystyle{\\nu\\left( \\bigcup_{j=1}^{\\infty} E_j \\right) < +\\infty}"} />.</p>
+
+</Statement>
+
+<p><strong>Examples:</strong><br/></p>
+
+<p>(i) Given two standard measures <Formula profile="math565" tex={"\\mu_1,\\mu_2"} /> on <Formula profile="math565" tex={"(X,\\mathcal{M})"} />, then <Formula profile="math565" tex={"\\nu = \\mu_1 - \\mu_2"} /> is a signed measure.<br/></p>
+
+<p>(ii) Suppose <Formula profile="math565" tex={"f : X \\to (-\\infty,+\\infty]"} /> is <Formula profile="math565" tex={"\\mu-"} />measurable and either <Formula profile="math565" tex={"\\displaystyle{\\int_X f^+ d\\mu < +\\infty}"} /> or <Formula profile="math565" tex={"\\displaystyle{\\int_X f^- d\\mu < +\\infty}"} />. Let <Formula profile="math565" tex={"f = f^+ - f^-"} />, then</p>
+
+<Formula profile="math565" display tex={"\\nu(E) = \\int_E f d \\mu"} />
+
+<p>is a signed measure. Where <Formula profile="math565" tex={"d\\nu"} /> means that the integral is with respect to an arbitrarily measure, not necessarily the Lebesgue measure.<br/></p>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>We will see that all signed measures are of this form. In the following, we'll assume that <Formula profile="math565" tex={"\\nu : \\mathcal{M} \\to (-\\infty,+\\infty]"} />.</p>
+
+</aside>
+
+<Statement kind="corollary" id="corollary-1">
+<span slot="title">Corollary 1</span>
+
+<p>(<strong>Continuity</strong>)<br/></p>
+
+<p>Let <Formula profile="math565" tex={"\\nu : \\mathcal{M} \\to (-\\infty,+\\infty]"} /> be a signed measure on <Formula profile="math565" tex={"(X,\\mathcal{M})"} />.<br/></p>
+
+<p>(i) If a sequence <Formula profile="math565" tex={"\\{ E_j \\}_{j=1}^{+\\infty}"} /> is increasing and <Formula profile="math565" tex={"E_j \\in \\mathcal{M}"} />, then</p>
+
+<Formula profile="math565" display tex={"\\nu \\left( \\bigcup_{j=1}^{\\infty} E_j \\right) = \\lim_{j \\to \\infty} \\nu(E_j)."} />
+
+<p>(ii) If a sequence <Formula profile="math565" tex={"\\{ E_j \\}_{j=1}^{+\\infty}"} /> is decreasing and <Formula profile="math565" tex={"E_j \\in \\mathcal{M}"} />, <Formula profile="math565" tex={"\\nu(E_1) < +\\infty"} />, then</p>
+
+<Formula profile="math565" display tex={"\\nu \\left( \\bigcap_{j=1}^{\\infty} E_j \\right) = \\lim_{j \\to \\infty} \\nu(E_j)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For (i): If we set <Formula profile="math565" tex={"\\displaystyle{N_j = E_j \\Bigg\\backslash \\bigcup_{i=1}^{j-1} E_i}"} />, then we claim that the sequence of sets <Formula profile="math565" tex={"\\{ N_j \\}_{n=1}^{\\infty}"} /> are disjoint, and also <Formula profile="math565" tex={"\\displaystyle{\\bigcup_{j=1}^{\\infty} E_j = \\bigcup_{j=1}^{\\infty} N_j}"} />, <Formula profile="math565" tex={"\\displaystyle{E_j = \\bigcup_{i=1}^j N_i}"} />. So we have</p>
+
+<Formula profile="math565" display tex={"\\begin{aligned}\\nu\\left( \\bigcup_{j=1}^{\\infty} E_j \\right) = \\nu\\left( \\bigcup_{j=1}^{\\infty} N_j \\right) &= \\sum_{j=1}^{\\infty} \\nu(N_j) &\\text{by countable additivity} \\\\\n& = \\lim_{N \\to \\infty} \\sum_{j=1}^N \\nu(N_j) \\\\\n& = \\lim_{N \\to \\infty} \\nu \\left( \\bigcup_{j=1}^N N_j \\right) \\\\\n& = \\lim_{N \\to \\infty} \\nu(E_N).\\end{aligned}"} />
+
+<p>For (ii), set <Formula profile="math565" tex={"N_j = E_1 \\backslash E_j"} />, then the sequence of sets <Formula profile="math565" tex={"\\{ N_j \\}_{j=1}^{\\infty}"} /> is increasing, and</p>
+
+<Formula profile="math565" display tex={"\\bigcup_{j=1}^M N_j = \\bigcup_{j=1}^M E_1 \\backslash E_j = E_1 \\Bigg\\backslash \\bigcap_{j=1}^M E_j."} />
+
+<p>Given the fact that <Formula profile="math565" tex={"\\nu(E_1) <+\\infty"} />, we have</p>
+
+<Formula profile="math565" display tex={"\\nu \\left(E_1 \\Bigg\\backslash \\bigcap_{j=1}^{\\infty} E_j\\right) = \\nu(E_1) - \\nu \\left( \\bigcup_{j=1}^{\\infty} E_j \\right)"} />
+
+<p>Also</p>
+
+<Formula profile="math565" display tex={"\\nu \\left( E_1 \\Bigg\\backslash \\bigcap_{j=1}^{\\infty} E_j \\right)= \\nu \\left( \\bigcup_{j=1}^{\\infty} N_j \\right)\n= \\lim_{j \\rightarrow \\infty} \\nu(N_j) = \\lim_{j \\rightarrow \\infty} \\nu(E \\backslash E_j)."} />
+
+<p>Thus we have</p>
+
+<Formula profile="math565" display tex={"\\nu(E_1) - \\nu\\left( \\bigcap_{j=1}^{\\infty} E_j\\right) = \\lim_{j \\to +\\infty}(\\nu(E_1) - \\nu(E_j)),"} />
+
+<p>and thus</p>
+
+<Formula profile="math565" display tex={"\\nu \\left( \\bigcap_{j=1}^{\\infty} E_j \\right) = \\lim_{j \\to \\infty} \\nu(E_j)."} />
+
+</details>
+
+<Statement kind="definition" id="definition-2">
+<span slot="title">Definition 2</span>
+
+<p>Let <Formula profile="math565" tex={"\\nu : \\mathcal{M} \\to (-\\infty,+\\infty]"} /> be a signed measure, then <Formula profile="math565" tex={"E \\in \\mathcal{M}"} /> is positive, written as <Formula profile="math565" tex={"E \\geq 0"} />, if <Formula profile="math565" tex={"\\forall F \\subset E, F \\in \\mathcal{M}"} />, <Formula profile="math565" tex={"\\nu(F) \\geq 0"} />; and <Formula profile="math565" tex={"E \\in \\mathcal{M}"} /> is negative, written as <Formula profile="math565" tex={"E \\leq 0"} />, if <Formula profile="math565" tex={"\\forall F \\subset E, F \\in \\mathcal{M}, \\nu(F) \\leq 0"} />; <Formula profile="math565" tex={"E \\in \\mathcal{M}"} /> is null if <Formula profile="math565" tex={"\\nu(F) = 0"} /> for all <Formula profile="math565" tex={"F \\subset E"} />.</p>
+
+</Statement>
+
+<Statement kind="lemma" id="lemma-1">
+<span slot="title">Lemma 1</span>
+
+<p>Let <Formula profile="math565" tex={"F\\geq 0"} />, <Formula profile="math565" tex={"E \\subset F, E \\in \\mathcal{M}"} />, then<br/></p>
+
+<p>(i) <Formula profile="math565" tex={"E \\geq 0"} />;<br/></p>
+
+<p>(ii) If a sequence <Formula profile="math565" tex={"\\{ E_j \\}_{n=1}^{\\infty} \\subset \\mathcal{M}"} />, <Formula profile="math565" tex={"E_j \\geq 0"} />, then</p>
+
+<Formula profile="math565" display tex={"\\bigcup_{j=1}^{+\\infty} E_j \\geq 0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(i)<br/></p>
+
+<p>This proof is obvious from the definition of positivity.<br/></p>
+
+</details>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(ii)<br/></p>
+
+<p>Set</p>
+
+<Formula profile="math565" display tex={"Q_n = E_n \\Big\\backslash \\bigcup_{j=1}^{n-1} E_j,"} />
+
+<p>then <Formula profile="math565" tex={"\\bigcup E_j = \\bigcup Q_n"} /> and <Formula profile="math565" tex={"\\{ Q_n \\}_{n=1}^{\\infty}"} /> are disjoint, moreover since <Formula profile="math565" tex={"Q_n \\subset E_n"} />, <Formula profile="math565" tex={"E_n \\geq 0"} />, then by (i) we have <Formula profile="math565" tex={"Q_n \\geq 0"} />. Let <Formula profile="math565" tex={"\\widetilde{E} \\subset \\bigcup E_j = \\bigcup Q_n"} />, then by countable additivity of <Formula profile="math565" tex={"\\nu"} />, we have</p>
+
+<Formula profile="math565" display tex={"\\nu(\\widetilde{E}) = \\sum_{k=1}^{\\infty} \\nu(Q_k \\cap \\widetilde{E}) ."} />
+
+<p>Since <Formula profile="math565" tex={"Q_k \\cap \\widetilde{E} \\subset Q_k"} /> and <Formula profile="math565" tex={"Q_k \\geq 0"} />, so <Formula profile="math565" tex={"\\nu(Q_k \\cap \\widetilde{E}) \\geq 0"} />.<br/></p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-1">
+<span slot="title">Theorem 1</span>
+
+<p>(Hahn Decomposition)<br/></p>
+
+<p>Let <Formula profile="math565" tex={"\\nu : (X,\\mathcal{M}) \\to (-\\infty,+\\infty]"} /> be a signed measure, then <Formula profile="math565" tex={"\\exists P \\geq 0, N \\leq 0"} /> where <Formula profile="math565" tex={"P, N \\in \\mathcal{M}"} /> such that <Formula profile="math565" tex={"P \\bigcup N = X"} /> and <Formula profile="math565" tex={"P \\bigcap N = \\varnothing"} />.<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p><Formula profile="math565" tex={"W.L.O.G"} />, we may assume that <Formula profile="math565" tex={"\\nu"} /> does not assign the value <Formula profile="math565" tex={"-\\infty"} />. Let <Formula profile="math565" tex={"m"} /> be the supremum of <Formula profile="math565" tex={"\\nu(E)"} /> as <Formula profile="math565" tex={"E"} /> ranges over all positive sets, thus there is a sequence <Formula profile="math565" tex={"\\{ P_j \\}_{j=1}^{\\infty}"} /> such that <Formula profile="math565" tex={"\\lim_{j \\to \\infty} \\nu(P_j) = m"} />. Now let <Formula profile="math565" tex={"P = \\bigcup_{j=1}^{\\infty} P_j"} />, we know that <Formula profile="math565" tex={"P \\geq 0"} />, <Formula profile="math565" tex={"\\nu(P) = m"} />; in particular <Formula profile="math565" tex={"m <+\\infty"} />. We claim that <Formula profile="math565" tex={"N \\ X/P"} /> is negative, to see this we assume it's not negative and derive a contradiction.<br/></p>
+
+<p>Notice that <Formula profile="math565" tex={"N"} /> cannot contain any non-null positive sets, that is because if <Formula profile="math565" tex={"E \\subset N"} /> is positive and <Formula profile="math565" tex={"\\nu(E) >0"} />, then <Formula profile="math565" tex={"E \\bigcup P"} /> is positive and <Formula profile="math565" tex={"\\nu(E \\bigcup P) = \\nu(E) + \\nu(P) > m"} /> which is impossible.<br/></p>
+
+<p>If <Formula profile="math565" tex={"N"} /> is not non-negative, then we can specify a sequence of subsets <Formula profile="math565" tex={"\\{ A_j \\}"} /> of <Formula profile="math565" tex={"N"} /> and a sequence <Formula profile="math565" tex={"\\{ n_j \\}"} /> of positive integers as follows: <Formula profile="math565" tex={"n_1"} /> is the smallest integer for which <Formula profile="math565" tex={"\\exists B \\subset N"} /> such that <Formula profile="math565" tex={"\\nu(B) > \\frac{1}{n_1}"} /> and <Formula profile="math565" tex={"A_1"} /> is such a set. Proceeding inductively, <Formula profile="math565" tex={"n_j"} /> is the smallest integer for which <Formula profile="math565" tex={"\\exists"} /> <Formula profile="math565" tex={"B \\subset A_{j-1}"} /> with <Formula profile="math565" tex={"\\nu(B) > \\nu(A_{j-1}) + \\frac{1}{n_j}"} />, and <Formula profile="math565" tex={"A_j"} /> is such a set.<br/></p>
+
+<p>Then let <Formula profile="math565" tex={"A = \\bigcap_{n=1}^{\\infty} A_j"} />, then</p>
+
+<Formula profile="math565" display tex={"\\infty > \\nu(A) = \\lim_{j \\to \\infty} \\nu(A_j) > \\sum_{j=1}^{\\infty} \\frac{1}{n_j}"} />
+
+<p>and <Formula profile="math565" tex={"n_j \\to \\infty"} /> as <Formula profile="math565" tex={"j \\to \\infty"} />. But since <Formula profile="math565" tex={"\\exists B \\subset A"} /> with <Formula profile="math565" tex={"\\nu(B) > \\nu(A) + \\frac{1}{n}"} /> for some <Formula profile="math565" tex={"n"} />, for <Formula profile="math565" tex={"j"} /> sufficiently large we have <Formula profile="math565" tex={"n < n_j"} /> and <Formula profile="math565" tex={"B \\subset A_{j-1}"} />, which contradicts the construction of <Formula profile="math565" tex={"n_j"} /> and <Formula profile="math565" tex={"A_j"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-3">
+<span slot="title">Definition 3</span>
+
+<p>Let <Formula profile="math565" tex={"\\nu,\\mu : (X,\\mathcal{M}) \\to (-\\infty,+\\infty]"} /> be two signed measures, then <Formula profile="math565" tex={"\\nu"} /> is singular relative to <Formula profile="math565" tex={"\\mu"} />, written as <Formula profile="math565" tex={"\\nu \\perp \\mu"} />, if <Formula profile="math565" tex={"\\exists E,F \\in \\mathcal{M}, E \\bigcup F =X"} />, such that</p>
+
+<Formula profile="math565" display tex={"\\nu(E) = 0 \n\\hspace{0.2cm} \\text{and $\\mu(F) = 0$}."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2">
+<span slot="title">Theorem 2</span>
+
+<p>(Jordan)<br/></p>
+
+<p>Let <Formula profile="math565" tex={"\\nu : (X, \\mathcal{M}) \\to (-\\infty,+\\infty]"} /> be a signed measure. Then there exists unique standard measures <Formula profile="math565" tex={"\\nu^+, \\nu^-"} /> such that <Formula profile="math565" tex={"\\nu = \\nu^+ - \\nu^-"} /> and <Formula profile="math565" tex={"\\nu^+ \\perp \\nu^-"} />. Here <Formula profile="math565" tex={"\\nu^{\\pm} \\geq 0"} />.<br/></p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Hahn, <Formula profile="math565" tex={"X = P \\bigcup N; P \\cap N = \\varnothing; P ,N \\in \\mathcal{M}"} />. Given <Formula profile="math565" tex={"E \\in \\mathcal{M}"} />, define</p>
+
+<Formula profile="math565" display tex={"\\nu^+(E) := \\nu(E \\cap P) ; \\nu^-(E) = -\\nu(E \\cap N)."} />
+
+<p>Then <Formula profile="math565" tex={"\\nu^{\\pm} \\geq 0"} /> and</p>
+
+<Formula profile="math565" display tex={"\\nu(E) = \\nu(E \\cap P) + \\nu(E \\cap N) = \\nu^+(E) - \\nu^-(E)."} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>(i) The decomposition in Jordan is unique.<br/></p>
+
+<p>(ii) If <Formula profile="math565" tex={"\\nu"} /> is a signed measure, the associated total variation measure is defined by <Formula profile="math565" tex={"\\vert \\nu \\vert = \\nu^+ + \\nu^-"} />, which is a standard measure. Let <Formula profile="math565" tex={"\\mu"} /> to be another standard measure, then</p>
+
+<Formula profile="math565" display tex={"\\nu \\perp \\mu \\Longleftrightarrow \\vert \\nu \\vert \\perp \\mu \\Longleftrightarrow \\nu^{\\pm} \\perp \\mu."} />
+
+</aside>
+
+<Statement kind="definition" id="definition-4">
+<span slot="title">Definition 4</span>
+
+<p>Given a signed measure <Formula profile="math565" tex={"\\nu : (X,\\mathcal{M}) \\to (-\\infty,+\\infty]"} />, then <Formula profile="math565" tex={"L^1(\\nu) := L^1(\\nu^+) \\bigcap L^1(\\nu^-)"} /> and for any <Formula profile="math565" tex={"f \\in L^1(\\nu)"} />,</p>
+
+<Formula profile="math565" display tex={"\\int_X f d\\nu = \\int_X f d\\nu^+ - \\int_X f d\\nu^-."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-5">
+<span slot="title">Definition 5</span>
+
+<p>Given signed measures <Formula profile="math565" tex={"\\mu,\\nu : (X,\\mathcal{M}) \\to (-\\infty,+\\infty]"} />, we say <Formula profile="math565" tex={"\\nu << \\mu"} />, (meaning <Formula profile="math565" tex={"\\nu"} /> is absolutely continuous with respect to <Formula profile="math565" tex={"\\mu"} />) if <Formula profile="math565" tex={"\\mu(E) = 0 \\implies \\nu(E) = 0 , E \\in \\mathcal{M}"} />.</p>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>Fix a measure <Formula profile="math565" tex={"\\mu"} />, then if <Formula profile="math565" tex={"\\nu \\perp \\mu"} /> and <Formula profile="math565" tex={"\\nu << \\mu"} />, then <Formula profile="math565" tex={"\\nu = 0"} />.</p>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-3">
+<span slot="title">Theorem 3</span>
+
+<p><strong>(Absolute Continuity of Measure)</strong></p>
+
+<p>Let <Formula profile="math565" tex={"\\nu"} /> be a finite signed measure, <Formula profile="math565" tex={"\\nu : (X ,\\mathcal{M}) \\to (-\\infty,+\\infty)"} /> and <Formula profile="math565" tex={"\\nu \\geq 0"} /> is a standard finite measure. Then <Formula profile="math565" tex={"\\nu << \\mu"} /> if and only if <Formula profile="math565" tex={"\\forall \\epsilon >0, \\exists \\delta > 0"} />, such that <Formula profile="math565" tex={"\\mu(E) < \\delta \\implies \\vert \\nu \\vert (E) < \\epsilon"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula profile="math565" tex={"\\Longleftarrow"} />) Suppose <Formula profile="math565" tex={"\\epsilon-\\delta"} /> condition is satisfied, then <Formula profile="math565" tex={"\\vert \\nu \\vert (E) = 0"} /> since the choice of <Formula profile="math565" tex={"\\epsilon"} /> is arbitrarily small. So by definition <Formula profile="math565" tex={"5"} /> we say that <Formula profile="math565" tex={"\\nu << \\mu"} />.<br/></p>
+
+<p>(<Formula profile="math565" tex={"\\Longrightarrow"} />) Suppose <Formula profile="math565" tex={"\\nu << \\mu"} />, then we prove by contradiction, that is <Formula profile="math565" tex={"\\exists \\epsilon > 0"} />, and a sequence <Formula profile="math565" tex={"\\{ E_n \\}_{n=1}^{\\infty} \\subset \\mathcal{M}"} /> with <Formula profile="math565" tex={"\\mu(E_n) < 2^{-n}"} />, <Formula profile="math565" tex={"\\vert \\nu \\vert (E_n) \\geq \\epsilon"} />. Set</p>
+
+<Formula profile="math565" display tex={"F  = \\limsup_{n} E_n = \\bigcup_{k=1}^{\\infty} F_k"} />
+
+<p>where <Formula profile="math565" tex={"\\displaystyle{F_k = \\bigcup_{n=k}^{\\infty} E_n}"} />. Then we have</p>
+
+<Formula profile="math565" display tex={"\\mu(F_k) \\leq \\sum_{n=k}^{\\infty} 2^{-n} = 2^{-k+1},"} />
+
+<p>and by assumption <Formula profile="math565" tex={"\\mu(F_1) <+\\infty"} />. Thus</p>
+
+<Formula profile="math565" display tex={"\\mu(F) = \\mu \\left( \\bigcap_{k=1}^{\\infty} F_k \\right) = \\lim_{k \\to +\\infty} \\mu(F_k) = 0."} />
+
+<p>Furthermore, we have</p>
+
+<Formula profile="math565" display tex={"\\vert \\nu \\vert(F_k) = \\vert \\nu \\vert \\left( \\bigcup_{n=k}^{\\infty} E_n \\right) \\geq \\vert \\nu \\vert (E_k) \\geq \\epsilon, k =1,2,\\cdots"} />
+
+<Formula profile="math565" display tex={"\\vert \\nu \\vert (F) = \\vert \\nu \\vert \\left( \\bigcap_{k=1}^{\\infty} F_k \\right) = \\lim_k \\vert \\nu \\vert (F_k) \\geq \\epsilon."} />
+
+<p>Which is a contradiction.</p>
+
+</details>
+</Chapter>
