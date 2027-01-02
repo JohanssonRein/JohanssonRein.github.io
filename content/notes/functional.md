@@ -1,7 +1,7 @@
 ---
 title: Functional Analysis
 description: An introductory course to functional analysis
-publishDate: "2026-11-28T10:55:00-08:00"
+publishDate: "2025-04-12T10:55:00-08:00"
 category: "Applied Mathematics"
 ---
 
@@ -11,6 +11,6 @@ This is my notes for a graduate-level functional analysis (MATH 565 Functional A
 
 A PDF copy of my note is available [here](/notes/MATH_565_Notes.pdf)
 
-Use the Table of Contents to browse the available sections. Sections marked *Coming soon* have no written notes yet.
 
 Due to time constraint, this note is poorly typed and skipped many important topics. I am fully aware of this, and will try to type up all the missing materials in my free time.
+The topic I will include later are some results on topology, Banach and Hilbert space theory, spectral theory and spectrum theorem.
