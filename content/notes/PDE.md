@@ -9,12 +9,4 @@ This is my notes for a first course on partial differential equations (MATH 475)
 
 A PDF copy of my note is available [here](/notes/MATH_475_Notes.pdf)
 
-A brief summary of my note is as follow:
-
-* Chapter 1: First-order Linear PDEs
-* Chapter 2: Wave Equations
-* Chapter 3: Dirac Delta Function and Distributions
-* Chapter 4: Heat Equations
-* Chapter 5: Laplace Equations
-* Chapter 6: Boundary Problems
-* Chapter 7: Fourier Series
+Use the Table of Contents to browse all seven chapters. Open each proof or worked solution when you are ready.

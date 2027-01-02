@@ -1,0 +1,755 @@
+\newpage
+\section{Laplace Equations}
+
+\subsection{Properties of Harmonic Functions}
+
+
+\begin{definition}
+	Let $u : \Omega \subset \mathbb{R}^n \to \mathbb{R}$, $u$ is said to be harmonic if $\Delta u = 0$, where
+	\[
+	\Delta u = \sum_{n=1}^n u_{x_i x_i}
+	\]
+\end{definition}
+
+In this section, we study the PDE
+\[
+\begin{cases} \Delta u = 0 & \text{in $\Omega$} \\  u = g & \text{on $\pl\Omega$} 
+\end{cases}
+\]
+
+and we will mainly focus on $u : \Omega \subset \mathbb{R}^3 \to \mathbb{R}$.\\
+
+\begin{proposition}[Mean Value Property]
+	Let $u$ be a $C^2$ harmonic function on $\Omega \subset \mathbb{R}^3$, let $x_0 \in \Omega$, $B(x_0,r) \subset \Omega$, then
+	\[
+	u(x_0) = \frac{1}{4\pi r^2} \iint_{\pl B(x_0,r)} u(x) dS(x)
+	\]	
+\end{proposition}
+
+\begin{proof}
+	We define a function
+	\[
+	\phi(r) = \frac{1}{4\pi r^2} \iint_{\pl B(x_0,r)} u(x)dS(x)
+	\]
+	
+	since $u \in C^2$, by averaging lemma
+	\[
+	\lim_{r \to 0} \phi(r) = \lim_{r \to 0} \frac{1}{4\pi r^2} \iint_{\pl B(x_0,r)} u(x)dS(x) = u(x_0)
+	\]
+	
+	and we now show $\phi(r)$ is constant in $\Omega$ by taking the derivative. Let $y = \frac{x-x_0}{r}$, then $dS(y) = \frac{1}{r^2} dS(x)$ hence we have
+	\[
+	\phi(r) = \lim_{r \to 0} \frac{1}{4\pi r^2} \iint_{\pl B(x_0,r)} u(x)dS(x) = \frac{1}{4\pi} \iint_{\pl B(0,1)} u(x_0+ry)dS(y)
+	\]
+	
+	now we have
+	\begin{align}
+	\phi'(r) = \frac{1}{4\pi} \iint_{\pl B(0,1)} \frac{d}{dr} u(x_0+ry)dS(y) &= \frac{1}{4\pi} \iint_{\pl B(0,1)} \nabla u(x_0+ry) y dS(y)\\
+	\text{(revert back to original coordinates)}&=\frac{1}{4\pi r^2}\iint_{\pl B(x_0,r)} \nabla u(x) \cdot \frac{x-x_0}{r} dS(x)
+	\end{align}
+	
+	and note that $\frac{x-x_0}{r}$ is the outer unit normal to $\pl B(x_0,r)$ hence by divergence theorem, we have
+	\[
+	\frac{1}{4\pi r^2} \iint_{\pl B(x_0,r)} \nabla u(x) \cdot \frac{x-x_0}{r} dS(x) = \frac{1}{4\pi r^2} \iiint_{B(x_0,r)} \Delta u(x) dx \equiv 0
+	\]
+	
+	since $u$ is harmonic. Hence $\phi(r)$ is a constant and is equal to $\phi(0) = u(x_0)$.
+\end{proof}
+
+We may also averaging around a ball $B(x_0,r) \subset \Omega$, and we have
+\[
+u(x_0) = \frac{1}{\frac{4}{3}\pi r^3} \iiint_{B(x_0,r)} u(x) dx.
+\]
+
+\begin{corollary}[Mean Value Property in $\mathbb{R}^2$]
+	Let $u$ be a $C^1$ harmonic function on $\Omega \subset \mathbb{R}^2$, let $x_0 \in \Omega$, $B(x_0,r) \subset \Omega$, then
+	\[
+	u(x_0) = \frac{1}{2\pi r} \int_{\pl B(x_0,r)} u(x) dx
+	\]	
+\end{corollary}
+
+
+\begin{proof}
+	Similarly define
+	\[
+	\phi(r) = \frac{1}{2\pi r} \int_{\pl B(x_0,r)} u(x)dx \quad \phi(0) = u(x_0)
+	\]
+	and by change of variable
+	\[
+	y=\frac{x-x_0}{r}, \quad \phi(r) = \frac{1}{2\pi} \int_{\pl B(0,1)} u\left( x_0+ry\right)dy
+	\]
+	now by taking derivative
+	\begin{align*}
+		\phi'(r) &= \frac{1}{2\pi}\frac{d}{dr} \int_{\pl B(0,1)}u(x_0+ry) dy\\
+		&=\frac{1}{2\pi} \int_{\pl B(0,1)} y \nabla u(x_0+ry)dy\\
+		&=\frac{1}{2\pi r} \int_{\pl B(x_0,r)} \frac{x-x_0}{r} \nabla u(x)dx\\
+		&=\frac{1}{2\pi r} \iint_{B(x_0,r)} \Delta u(x)dx = 0.
+	\end{align*}
+\end{proof}
+
+\begin{proposition}[Maximum Principle]
+	Let $u$ be a $C^2$ harmonic function on a bounded domain $\Omega \subset \mathbb{R}^3$ and $u \in C(\bar{\Omega})$. if $u$ attains its maximum at a point in $\Omega$, then $u$ must be identically constant inside $\bar{\Omega}$
+\end{proposition}
+
+
+\begin{proof}
+	Suppose $\exists x_0 \in \Omega$ such that $u(x_0) = \max_{x \in \bar{\Omega}} u(x)$, then by maximum principle, pick $B(x_0,r) \subset \Omega$, we have
+	\[
+	u(x_0) = \frac{1}{\frac{4}{3}\pi r^3} \int_{B(x_0,r)} u(y) dy,
+	\]
+	which implies $u$ must be identically constant in $\Omega$.
+\end{proof}
+
+Maximal principle can also be extended to minimum principle.
+
+\begin{corollary}[Uniqueness]
+	Let $\Omega \subset \mathbb{R}^3$ be bounded, then there exists at most one $u \in C^2(\Omega) \cap C(\bar{\Omega})$ that solves te Dirichlet problem
+	\[
+	\begin{cases} \Delta u = 0 & \text{in $\Omega$} \\ u = g & \text{on $\pl\Omega$}\end{cases}
+	\]
+\end{corollary}
+
+\begin{proof}
+	Suppose$u_1,u_2$ both solves the equation above, let $v=u_1-u_2$, then we know $\Delta v = 0$ in $\Omega$ and $v = g-g\equiv 0$ on $\pl\Omega$. Then using maximum and minimum principle, $v\equiv 0$ in $\Omega$ hence $u_1\equiv u_2$.
+ \end{proof}
+
+\begin{corollary}[Stability]
+	Let $\Omega \subset \mathbb{R}^3$ bounded, $g_1,g_2 \in C(\pl \Omega)$, $u_1,u_2 \in C^2(\Omega) \cup C(\bar{\Omega})$ and they solves
+	\[
+		\begin{cases} \Delta u_1 = 0 & \text{in $\Omega$} \\ u_1 = g_1 & \text{on $\pl\Omega$}\end{cases}
+		\quad
+		\begin{cases} \Delta u_2 = 0 & \text{in $\Omega$} \\ u_2 = g_2 & \text{on $\pl\Omega$}\end{cases}
+	\]
+	then
+	\[
+	\max_{x \in \Omega} | u_1(x) - u_2(x)| \leq \max_{x \in \pl \Omega} |g_1(x) - g_2(x)|.
+	\]
+\end{corollary}
+
+\begin{proof}
+	The proof follows immediately  from maximum and minimum principle.
+\end{proof}
+
+\begin{proposition}[Dirichlet's Principle]
+	Let $\Omega \subset \mathbb{R}^3$, define a class of functions
+	\[
+	A_h = \Big\{ w \in C^2(\Omega) \cap C(\bar{\Omega}) : w = h \text{ on} \pl \Omega \Big\},
+	\]
+	
+	for some function $h$, then define
+	\[
+	E(w) = \frac{1}{2} \iiint_{\Omega} | \nabla w |^2 dx.
+	\]
+	
+	Let $u \in A_h$. $E(u) \leq E(w)$ for all $w \in A_h$ if and only if $u$ solves the PDE
+	\[
+	\begin{cases} \Delta u = 0 & \text{in $\Omega$} \\ u = h & \text{on $\pl\Omega$}\end{cases}.
+	\]
+\end{proposition}
+
+
+
+\begin{proof}
+	$(\Longrightarrow)$: First suppose $u$ is a minimizer over all $w \in A_h$. Let $v \in C^2(\Omega) \cap C(\bar{\Omega})$ such that $v=0$ on $\pl \Omega$, then $u+\epsilon v \in A_h$ for all $\epsilon>0$. Define
+	\[
+	f(\epsilon) = E(u+\epsilon v) = \frac{1}{2} \iiint_{\Omega} |\nabla(u+\epsilon v)|^2 dx.
+	\]
+	
+	Since $f$ is differentiable, we would have
+	\begin{align}
+		f'(\epsilon) &= \frac{1}{2} \iiint_{\Omega} \frac{d}{d\epsilon}( |\nabla u|^2 + 2\epsilon \nabla u \cdot \nabla v + \epsilon^2 | \nabla v|^2) dx\\
+		&=\frac{1}{2} \iiint_{\Omega} (2\nabla u \cdot \nabla v + 2\epsilon | \nabla v|^2)dx\\
+	\end{align}
+	
+	because $u$ is a minimizer so $f'(0)=0$ which implies
+	\[
+	0 = f'(0) = \iiint_{\Omega} \nabla u \cdot \nabla v dx = -\iiint_{\Omega} (\Delta u) v dx
+	\]
+	
+	and hence $\Delta u  = 0$ for all $x \in \Omega$.\\
+	
+	$(\Longleftarrow)$: Suppose $u \in A_h$ solves the Dirichlet's problem, let $w \in A_h$, define $v=u-w$, then
+	\[
+	E(w) = E(u-v) = \frac{1}{2}\iiint_{\Omega} |\nabla (u-v)|^2 dx = E(u) - \iiint_{\Omega} \nabla u \cdot \nabla v dx + E(v)
+	\]
+	use the fact that $v=0$ on $\pl \Omega$, then
+	\[
+	0=\iint_{\pl \Omega} v \cdot \frac{\pl u}{\pl n} dS = \iiint_{\Omega} \nabla u \cdot \nabla v dx + \iiint_{\Omega} v \Delta u dx := \iiint_{\Omega} \nabla u \cdot \nabla v dx
+	\]
+	
+	which implies $E(w) = E(u) + E(v)$, and $E(v) \geq 0$.
+\end{proof}
+
+\begin{corollary}[Dirichlet's principle for Poisson's equation]
+	Define
+	\[
+	E(w) := \iiint_{\Omega} \frac{1}{2}|\nabla w|^2 + wf dx
+	\]
+	then the last theorem still holds for the Poisson's equation
+	\[
+	\begin{cases}
+		\Delta u = f & \text{ in $\Omega$}\\ u = h & \text{ on $\pl \Omega$}.
+	\end{cases}
+	\]
+\end{corollary}
+
+\begin{proof}
+    $(\Longrightarrow)$. First suppose $u$ is the minimizer over $A_h$. Let $v \in C^2(\Omega) \cap C(\bar{\Omega})$ and $v \equiv 0$ on $\pl \Omega$. Then for all $\epsilon >0$, $u+\epsilon v \in A_h$. Define $f(\epsilon) = E(u+\epsilon v)$, then we have
+    \begin{align*}
+    f'(\epsilon) &= \frac{d}{d\epsilon} \iiint_{\Omega} \frac{1}{2}|\nabla (u+\epsilon v)|^2 +(u+\epsilon v) f \\
+    &=\iiint_{\Omega} \epsilon (\nabla v)^2 +\nabla u\nabla v + vf.
+    \end{align*}
+    
+    By definition, $u$ is the minimizer, so $f$ attains a minimum when $\epsilon=0$, hence $f'(0)=0$, which implies
+    \[
+    \iiint_\Omega \nabla u \nabla v + v f = 0.
+    \]
+    
+    Finally by Green's identities, we have
+    \begin{align*}
+    \iiint_\Omega \nabla u \nabla v + vf &= \iint_{\pl \Omega} v\frac{\pl u}{\pl \vec n} - \iiint_\Omega v \Delta u - vf\\
+    &=-\iiint v(\Delta u-f) \quad (\text{since $v \equiv 0$ on $\pl \Omega$}),
+    \end{align*}
+    hence $\Delta u = f$.\\
+    
+    $(\Longleftarrow)$ Now suppose $u \in A_h$, $\Delta u = f$ in $\Omega$. For all $w \in A_h$, consider $v = u-w$, then $v \in C^2(\Omega) \cap C(\bar{\Omega})$, and $v \equiv 0$ on $\pl \Omega$. Now
+    \begin{align}
+    	E(w) &= \iiint_\Omega \frac{1}{2}|\nabla (u-v)|^2+(u-v)f\\
+    	&=E(u)+ \iiint_\Omega -\nabla u \nabla v + \frac{1}{2}(\nabla v)^2 - vf\\
+    	&=E(u) -\iint_{\pl \Omega} v \frac{\pl u}{\pl \vec n} +\iiint_\Omega v \Delta u + \frac{1}{2} (\nabla v)^2-vf\\
+    	&= E(u) + \iiint_\Omega \frac{1}{2}(\nabla v)^2. 
+    \end{align}
+    
+    Hence $E(w) \geq E(u)$.
+\end{proof}
+
+\begin{definition}
+	The fundamental solution for Laplace equation $\Delta u = 0$ in $\mathbb{R}^n$ is given by the form
+	\[
+	\Phi(x) = \begin{cases} \frac{1}{2\pi} \log|x| & n=2\\
+		-\frac{1}{4\pi|x|} & n=3\\
+		-\frac{1}{n(n-2)\omega_n|x|^{n-2}} & n >3
+		\end{cases}
+	\]
+\end{definition}
+
+
+\begin{theorem}
+	Let $n=3$, then $\Delta \left( \frac{1}{|x|} \right) = -4\pi \delta_0$ in distribution. That is,
+	\[
+	-4\pi\phi(0) = \iiint_{\mathbb{R}^3} \frac{1}{|x|} \Delta \phi(x) dx
+	\]
+	for all $\phi \in C_C^\infty(\mathbb{R}^3)$.
+\end{theorem}
+
+
+\begin{proof}
+	Let $B(0,\epsilon)$ be a small $\epsilon$-ball centered at the origin, then
+	\[
+	-4\pi \phi(0) = \iiint_{B(0,\epsilon)} \frac{1}{|x|}\Delta \phi(x) dx + \iiint_{\mathbb{R}^3 \bs B(0,\epsilon)} \frac{1}{|x|}\Delta \phi(x) dx
+	\]
+	Since $\phi \in C_C^\infty$, so we may restrict the region to a compactly support set $\Omega$, such that $\Delta \phi(x) \equiv 0$ for all $x \notin \Omega$ (including $\pl \Omega$), i.e
+	\[
+	-4\pi \phi(0) = \underbrace{\iiint_{B(0,\epsilon)} \frac{1}{|x|}\Delta \phi(x) dx}_\text{equation 1} + \underbrace{\iiint_{\Omega \bs B(0,\epsilon)} \frac{1}{|x|}\Delta \phi(x) dx}_\text{equation 2}
+	\]
+	Now for equation 1, assume $|\Delta\phi(x)| \leq K_1$ for all $x \in B(0,\epsilon)$, we have
+	\begin{align*}
+		\iiint_{B(0,\epsilon)} \frac{1}{|x|} \Delta\phi(x) dx &\leq \iiint_{B(0,\epsilon)} \frac{1}{|x|}\cdot |\Delta \phi(x)| dx\\
+		&\leq K_1 \iiint_{B(0,\epsilon)} \frac{1}{|x|} dx\\
+		&=K_1 \int_0^\epsilon \frac{1}{r} \cdot 4\pi r^2 dr\\
+		&=2K_1 \pi \epsilon^2.
+	\end{align*}
+	hence
+	\[
+	\lim_{\epsilon \to 0} \iiint_{B(0,\epsilon)} \frac{1}{\Delta \phi(x)} dx = 0.
+	\]
+	Now for equation 2, we apply Green's identity on the two boundaries $\pl B(0,\epsilon)$ and $\pl \Omega$ and we have
+	\begin{align*}
+		\iiint_{\Omega \bs B(0,\epsilon)} \left(\frac{1}{|x|} \Delta\phi(x) - \phi(x)\Delta \frac{1}{|x|} \right)dx &= \underbrace{\iint_{\pl \Omega} \left(\frac{1}{|x|} \frac{\pl \phi}{\pl \vec n} - \phi \frac{\pl \frac{1}{|x|}}{\pl \vec n} \right)dS}_\text{equation 3}\\
+		&+\underbrace{\iint_{\pl B(0,\epsilon)} \left(\frac{1}{|x|} \frac{\pl \phi}{\pl \vec n} - \phi \frac{\pl \frac{1}{|x|}}{\pl \vec n}\right)dS}_\text{equation 4}
+	\end{align*}
+	
+	by our choice of $\Omega$, $\phi(x) \equiv 0$ for all $x \in \pl \Omega$ as well as all its derivatives, so equation 3 is identically zero, hence
+	\[
+	\iiint_{\Omega \bs B(0,\epsilon)} \left(\frac{1}{|x|} \Delta\phi(x) - \phi(x)\Delta \frac{1}{|x|} \right)dx= \iint_{\pl B(0,\epsilon)} \left(\frac{1}{|x|} \frac{\pl \phi}{\pl \vec n} - \phi \frac{\pl \frac{1}{|x|}}{\pl \vec n}\right)dS.
+	\]
+	
+	
+	Note that
+	\[
+	\Bigg| \frac{\pl \phi}{\pl \vec n} \Bigg| = |\nabla \Phi \cdot \vec n| \leq | \nabla \phi |,
+	\]
+	
+	assume $|\nabla \phi | \leq K_2$ for all $x \in \pl B(0,\epsilon)$, now we have
+	\begin{align*}
+		\iint_{\pl B(0,\epsilon)} \frac{1}{|x|} \frac{\pl \phi}{\pl\vec n} & \leq \iint_{\pl B(0,\epsilon)} \frac{1}{|x|} \Bigg| \frac{\pl \phi}{\pl\vec n}\Bigg|dS\\
+		&\leq K_2 \iint_{\pl B(0,\epsilon)} \frac{1}{|x|} dS\\
+		&=K_2 \iint_{\pl B(0,\epsilon)} \frac{1}{\epsilon} dS\\
+		&=4K_2\pi \epsilon
+	\end{align*}
+	
+	hence
+	\[
+	\lim_{\epsilon \to 0} \iint_{\pl B(0,\epsilon)} \frac{1}{|x|} \frac{\pl \phi}{\pl \vec n} dS = 0.
+	\]
+	Finally we study
+	\begin{align*}
+		\iint_{\pl B(0,\epsilon)} \phi \frac{\pl}{\pl \vec n} \frac{1}{|x|} dS &=  \iint_{\pl B(0,\epsilon)} -\phi \frac{\pl}{\pl r} \frac{1}{r} dS\\
+		&=\iint_{\pl B(0,\epsilon)} -\frac{\phi(x)}{\epsilon^2} dS\\
+		&=-4\pi \left( \frac{1}{4\pi \epsilon^2} \iint_{\pl B(0,\epsilon)} \phi(x) dS \right).
+	\end{align*}
+	Eventually we put all terms together:
+	\begin{align*}
+		\iiint_{\mathbb{R}^3} \frac{1}{|x|} \Delta \phi(x) dx = \lim_{\epsilon \to 0} -4\pi \left( \frac{1}{4\pi \epsilon^2} \iint_{\pl B(0,\epsilon)} \phi(x) dS \right):=-4\pi \phi(0).
+	\end{align*}
+	
+\end{proof}
+
+Note that the convergence result also applies in $\mathbb{R}^2$:
+
+
+\begin{proposition}
+	Let $u(x) = \frac{1}{2\pi} \log|x|$ be the solution to Laplace equation in $\mathbb{R}^2$, then $\Delta (\log|x|) = 2\pi \delta_0$ in distribution. That is,
+	\[
+	\iint_{\mathbb{R}^2} \log|x| \Delta \phi(x) dx = 2\pi \phi(0),
+	\]
+	for all $\phi(x) \in C_C^\infty(\mathbb{R})$.
+\end{proposition}
+
+\begin{proof}
+	First, note that $\phi(x)\in C_C^\infty(\mathbb{R})$, so we can choose $Supp(\phi(x))=\Omega \subset \mathbb{R}^2$, and then
+	\[
+	\iint_{\mathbb{R}^2} \log|x| \phi(x) dx = \underbrace{\iint_{B(0,\epsilon)} \log|x| \Delta \phi(x) dx}_\text{Equation $1$}+ \underbrace{\iint_{\Omega \setminus B(0,\epsilon)} \log|x| \Delta\phi(x)dx}_\text{Equation $2$}.
+	\]
+	
+	For equation $1$, $\exists K_1 \in \mathbb{R}$ such that $|\Delta\phi(x)|\leq K_1$ for all $x \in B(0,\epsilon)$, so
+	\begin{align*}
+		\iint_{B(0,\epsilon)} \log|x| \Delta\phi(x) dx &\leq K_1 \iint_{B(0,\epsilon)} \log|x| dx\\
+		&=K_1 \int_0^\epsilon 2\pi r \log r dr \quad (dS=2\pi r dr)\\
+		&=K_1\left( \epsilon^2 \log\epsilon -\frac{1}{2}\epsilon^2 \right).
+	\end{align*}
+	
+	Hence
+	\[
+	\lim_{\epsilon \to 0} \iint_{B(0,\epsilon)} \log |x| \Delta\phi(x) dx =0,
+	\]
+	and equation 1 will yield $0$ by taking the limit. As for equation $2$, we apply Green's identity to both boundaries and we get
+	\begin{align*}
+		\iint_{\Omega \setminus B(0,\epsilon)} \log |x| \Delta \phi(x) dx - \phi(x) \Delta(\log|x|) dx&= \underbrace{\iint_{\pl \Omega} \log|x| \frac{\pl \phi(x)}{\pl \vec n} - \phi(x) \frac{\pl \log|x|}{\pl \vec n}}_\text{Equation $3$}\\
+		&+\underbrace{\iint_{\pl B(0,\epsilon)} \log|x| \frac{\pl \phi(x)}{\pl \vec n} - \phi(x) \frac{\pl \log|x|}{\pl \vec n}}_\text{Equation $4$}.
+	\end{align*}
+	
+	Note that by our choice of $\Omega$, $\phi(x) \equiv 0$ on $\pl \Omega$ so equation $3$ wll yield zero, hence we only have equation $4$ left. For the first term in equation $4$, note that
+	\[
+	\Bigg| \frac{\pl \phi(x)}{\pl n} \Bigg| \leq |\nabla \phi(x) \cdot \vec n | \leq K_2,
+	\]
+	using the fact that $\phi(x) \in C_C^\infty(\mathbb{R})$. Hence
+	\begin{align*}
+		\iint_{\pl B(0,\epsilon)} \log|x| \frac{\pl \phi(x)}{\pl \vec n} dx&\leq K_2 \iint_{\pl B(0,\epsilon)} \log |x| dx=K_2 2\pi \epsilon \log \epsilon,
+	\end{align*}
+	by taking the limit $\epsilon \to 0$, this term will also yield zero. The final term can be computed by
+	\begin{align*}
+		\iint_{\pl B(0,\epsilon)} - \phi(x) \frac{\pl \log|x|}{\pl \vec n} dx &= \iint_{\pl B(0,\epsilon)} \phi(r) \cdot \frac{\pl}{\pl r} \log r dr\\
+		&=\iint_{\pl B(0,\epsilon)}  \phi(r) \frac{1}{\epsilon} dr\\
+		&=2\pi \left( \frac{1}{2\pi \epsilon} \iint_{\pl B(0,\epsilon)} \phi(r)dr\right)\\
+		&=2\pi \phi(0) \quad \text{by averaging lemma}.
+	\end{align*}
+	
+	Thus putting all term together and take the limit $\epsilon \to 0$, we conclude that
+	\[
+	\iint_{\mathbb{R}^2} \log|x| \Delta \phi(x) dx = 2\pi \phi(0).
+	\]
+\end{proof}
+
+
+
+
+
+\subsection{Green's Identities}
+
+
+Some remarks on calculus:
+\begin{theorem}[Divergence Theorem]
+	Let $\vec F$ be a smooth vector field on a bounded domain $\Omega$ with outer normal $\vec n$, then
+	\[
+	\iiint_{\Omega} \nabla \cdot\vec F dV = \iint_{\pl \Omega} \vec F \cdot \vec n dS
+	\]
+\end{theorem}
+
+\textbf{Pointwise Divergence Theorem:} Given a smooth function $f(x)$ on a bounded domain $\Omega \subset \mathbb{R}^3$, then
+\[
+\iiint_{\Omega} f_{x_i}(x) dx = \iint_{\pl \Omega} f_{n_i} dS
+\]
+where $n_i$ is the $i$-th component of the outer unit normal $\vec n$.\\
+
+\begin{theorem}[Integration by Parts]
+	\[
+	\iint_{\Omega} \vec u \cdot \nabla v dx = -\iiint (\nabla \cdot \vec u ) v dx + \iint_{\pl \Omega} (v \vec u) \cdot \vec n dS
+	\]
+\end{theorem}
+
+\begin{theorem}[Green's Identities]
+	\[
+	\iiint_{\Omega} v \Delta u = \iint_{\pl \Omega} v \frac{\pl u}{\pl \vec n} - \iiint_{\Omega} \nabla u \cdot \nabla v
+	\]
+	\[
+	\iiint_{\Omega} (v\Delta u - u \Delta v) = \iint_{\pl \Omega} v \frac{\pl u}{\pl \vec n} - u \frac{\pl v}{\pl \vec n}
+	\]
+\end{theorem}
+
+
+In $\mathbb{R}^3$, we can derive the representation formula from Green's identity. The idea is that any harmonic function can be written as an intergal over the boundary.
+
+\begin{theorem}[Representation Formula]
+	Let $u$ be harmonic in $D \subset \mathbb{R}^3$, then for all $\vec x_0 \in D$,
+	\[
+	u(\vec x_0) = \iint_{\pl D} \left[ -u(x) \frac{\pl}{\pl \vec n} \frac{1}{|\vec x-\vec x_0|} + \frac{1}{|\vec x-\vec x_0|} \frac{\pl u}{\pl \vec n} \right] \frac{dS}{4\pi}.
+	\]
+\end{theorem}
+
+\begin{proof}
+	Let $v(x) = -\frac{1}{4\pi} \frac{1}{|\vec x-\vec x_0|}$, then we know $v(\vec x)$ is the fundamental solution of the harmonic equation in $\mathbb{R}^3$ hence $\Delta v = 0$, combine with $\Delta u = 0$ we use Green's second identity to get
+	\[
+	\iint_{\pl D} \left[  -u(\vec x) \frac{\pl}{\pl \vec n} \frac{1}{|\vec x-\vec x_0|} + \frac{1}{|\vec x-\vec x_0|} \frac{\pl u}{\pl \vec n}\right] \frac{dS}{4\pi} = 0.
+	\]
+	
+	For simplicity, let $\vec x_0 = \vec 0$ be the origin, again we consider a $\epsilon$-ball centered around $\vec x_0$, and let $ r = |\vec x|$, $v(\vec x) = -1/(4\pi r)$,  then have
+	\[
+	\iint_{\pl D} \left[ u \frac{\pl}{\pl \vec n}\frac{1}{r} - \frac{\pl u}{\pl \vec n} \frac{1}{r} \right] dS = \iint_{\pl B(x_0,\epsilon)} \left[u \frac{\pl}{\pl r} \frac{1}{r} - \frac{\pl u}{\pl r} \frac{1}{r} \right] dS,
+	\]
+	since $\pl/\pl n = -\pl / \pl r$ on the boundary of the $\epsilon$-ball. Then it can be computed using the same idea as the previous theorems.
+\end{proof}
+
+\begin{proposition}[Representation Formula in 2D]
+	Suppose $u$ is harmonic in $D \subset \mathbb{R}^2$, then for all $\vec x_0 \in D$,
+	\[
+	u(\vec x_0) = \frac{1}{2\pi} \int_{\pl D} \left[ u(\vec x) \frac{\pl}{\pl n} \log|\vec x-\vec x_0| - \frac{\pl u}{\pl n} \log|\vec x-\vec x_0| \right] dS
+	\]
+\end{proposition}
+
+
+\subsection{Green's Functions}
+
+
+
+\begin{definition}
+	The Green's function $G(x)$ for the Laplacian and $x_0 \in D$ is a function defined for $x \in D$ such that:\\
+	
+	(\romannumeral 1) $G(x)$ possesses continuous second derivatives and $\Delta G=0$ in $D$ except at $x=x_0$.\\
+	
+	(\romannumeral 2) $G(x)=0$ for $x \in \pl D$.\\
+	
+	(\romannumeral 3) The function $G(x)+\frac{1}{4\pi} \frac{1}{|x-x_0|}$ is finite at $x_0$ and has continuous second derivatives everywhere and is harmonic at $x_0$.
+\end{definition}
+
+
+We will use the usual notation for Green's function as $G(x,x_0)$.
+
+\begin{theorem}
+	If $G(x,x_0)$ is the Green's function, then the solution of the Dirichlet problem is given by the formula
+	\[
+	u(x_0) = \iint_{\pl D} u(x) \frac{\pl G(x,x_0)}{\pl \vec n}dS.	\]
+\end{theorem}
+
+
+\begin{proof}
+Let $v(\vec x) = -\frac{1}{4\pi} \frac{1}{|\vec x - \vec x_0|}$, by the construction of $G(\vec x,\vec x_0)$, the function $H(\vec x) = -v(\vec x)+G(\vec x,\vec x_0)$ is harmonic. Using Green's second identity, we have
+\[
+0 \equiv\iiint_D u(x) \Delta H(\vec x) - H(\vec x) \Delta u(\vec x) =  \iint_{\pl D} u(\vec x) \frac{\pl H(\vec x)}{\pl \vec n} - H(\vec x) \frac{\pl u(\vec x)}{\pl \vec n} dS\eqtag{eq:5.3.1},
+\]	
+which is because $\Delta H = \Delta u = 0$. Using representation formula, we also have
+\[
+u(\vec x_0) = \iint_{\pl D} u(\vec x) \frac{\pl v}{\pl \vec n} - v(\vec x) \frac{\pl u(\vec x)}{\pl \vec n} dS\eqtag{eq:5.3.2}.
+\]
+Then combine with \eqref{eq:5.3.1}, \eqref{eq:5.3.2} and the fact that $G(\vec x) = v(\vec x) + H(\vec x)$, we have
+\[
+u(\vec x_0) = \iint_{\pl D} u(\vec x) \frac{\pl G(\vec x,\vec x_0)}{\pl \vec n} - G(\vec x, \vec x_0) \frac{\pl \vec u(\vec x)}{\pl \vec n } dS.
+\]
+
+By definition, $G(\vec x, \vec x_0) \equiv 0$ on $\pl D$ so we arrive at
+\[
+u(x_0) = \iint_{\pl D} u(x) \frac{\pl G(x,x_0)}{\pl \vec n}dS.
+\]
+\end{proof}
+
+
+\begin{theorem}
+	For any region $D$, the Green's function is always symmetric, i.e.,
+	\[
+	G(x,x_0) = G(x_0,x),\quad x\neq x_0.
+	\]
+\end{theorem}
+
+\begin{proof}
+	
+\end{proof}
+
+\begin{theorem}[Solution of Poisson's Equation]
+	The solution to the Poisson's equation $\Delta u = f $ in $D$ and $u = h$ on $\pl D$ is given by
+	\[
+	u(x_0) = \iint_{\pl D} h(x) \frac{\pl G(x,x_0)}{\pl \vec n} dS+\iiint_D f(x) G(x,x_0) dx.
+	\]
+\end{theorem}
+
+\begin{proof}
+	
+\end{proof}
+
+\subsection{Green's Function for Halfspace and Sphere}
+
+Finding Green's function is not easy. In this section we will derive the Green's function for two easy cases and hence solve the harmonic functions with those boundary conditions.
+
+\subsubsection{Halfspace}
+
+A halfspace in $\mathbb{R}^3$ can be viewed as the region 
+\[
+D=\{(x,y,z) : z>0 \}.
+\]
+
+So for each $\vec x = (x,y,z) \in D$, we can find its \textit{reflected point} $\vec x^* = (x,y,-z) \notin D$. Recall that the fundamental solution
+\[
+u(\vec x) =- \frac{1}{4\pi} \frac{1}{|\vec x - \vec x_0|}
+\]
+
+is harmoinc in $D$, and it already satisfies (\romannumeral 1), (\romannumeral 3) from the definition of a Green's function. We now propose a new function based on that to make it satisfy (\romannumeral 2) as well.\\
+
+\begin{proposition}
+Define
+\[
+G(\vec x,\vec x_0) = -\frac{1}{4\pi} \frac{1}{|\vec x - \vec x_0|}+\frac{1}{4\pi}  \frac{1}{|\vec x - \vec x_0^*|}.
+\]
+
+Then $G$ is the Green's function on $D:=\{(x,y,z):z>0\}$.
+\end{proposition}
+
+\begin{proof}
+	We will verify all three conditions of a Green's function.\\
+	
+	(\romannumeral 1) Clearly $G$ is finite and differentiable except at $\vec x_0$, and $\Delta G = 0$ since it is a sum of fundamental solutions.\\
+	
+	(\romannumeral 2) Let $\vec x \in \pl D$, i.e., $z=0$, then it is clear that $|\vec x - \vec x_0| = |\vec x - \vec x_0^*|$, hence $G(\vec x, \vec x_0)=0$.\\
+	
+	(\romannumeral 3) Since $\vec x_0^* \notin D$, so the function $\frac{1}{4\pi} \frac{1}{|\vec x - \vec x_0^*|}$ has no singularity in $D$, and hence $G$ has proper singularity at $\vec x_0$.
+\end{proof}
+
+
+Equipped with $G$, we now solve the Dirichlet problem for halfspace:
+\[
+\Delta u = 0 , z>0 \quad u(x,y,0) = h(x,y)
+\]
+
+On the boundary $z=0$, we have $\pl G/ \pl \vec n = -\pl G/ \pl z |_{z=0}$ (we need outward pointing normal and $D$ is the positive part of the halfplane), and we have
+\[
+-\frac{\pl G}{\pl z} = \frac{1}{4\pi} \left( \frac{z+z_0}{|\vec x - \vec x_0^*|^3} - \frac{z-z_0}{|\vec x - \vec x_0^*|^3}\right) = \frac{1}{2\pi} \frac{z_0}{|\vec x - \vec x_0|^3} \quad \text{on $z=0$}.
+\]
+
+Hence the solution is given by
+\[
+u(x_0,y_0,z_0) = \frac{z_0}{2\pi} \iint [(x-x_0)^2+(y-y_0)^2+z_0^2]^{-3/2} h(x,y) dxdy
+\]
+
+which is given by
+\[
+u(\vec x_0) = \frac{z_0}{2\pi} \iint_{\pl D} \frac{h(\vec x)}{|\vec x- \vec x_0|^3} dS.
+\]
+
+\begin{theorem}
+	The formula that solves the Dirichlet problem for the half-space is given by
+	\[
+	u(\vec x_0) = \frac{z_0}{2\pi} \iint_{\pl D} \frac{h(\vec x)}{|\vec x- \vec x_0|^3} dS.
+	\]
+\end{theorem}
+
+\subsubsection{Sphere}
+
+We define the region $D$ as a sphere:
+\[
+D:=\{ \vec x \in \mathbb{R}^3: |\vec x| < a\}.
+\]
+
+For any non-zero point $\vec x_0 \in D$, we may define its reflection point in a similiar way:
+\[
+\vec x_0^* = \frac{a^2 \vec x_0}{|\vec x_0|^2}.
+\]
+
+\begin{definition}
+	The Green's function for the sphere $D$ is given by
+	\[
+	G(\vec x,\vec x_0) = -\frac{1}{4\pi} \frac{1}{|\vec x - \vec x_0|} + \frac{a}{4\pi |\vec x_0|} \frac{1}{|\vec x - \vec x_0^*|}.
+	\]
+\end{definition}
+
+
+In the case $\vec x_0=\vec 0$, we may simplify the formula as
+\[
+G(\vec x,\vec 0) = -\frac{1}{4\pi |\vec x|} + \frac{1}{4\pi a}.
+\]
+
+
+And now we solve the Dirichlet poblem
+\[
+\Delta u = 0, |\vec x|<a \quad u = h, |\vec x| = a
+\]
+
+
+\begin{theorem}
+	The formula that solves the Dirichlet problem for the sphere is given by
+	\[
+	u(\vec x_0) = \frac{a^2-|\vec x_0|^2}{4\pi a} \iint_{\pl D} \frac{h(\vec x)}{|\vec x - \vec x_0|^3}dS.
+	\]
+\end{theorem}
+
+
+
+We can use spherical coordinate to represent the formula above as
+\[
+u(r_0,\theta_0,\phi_0) = \frac{a(a^2-r_0^2)}{4\pi}\int_0^{2\pi} \int_0^\pi \frac{h(\theta,\phi)}{(a^2+r_0^2-2ar_0\cos \phi)^{3/2}}\sin\theta d\theta d \phi.
+\]
+
+In $2D$, we may also derive the Green's function for a Disc: $D:=\{ ( x,y), x^2+y^2<a^2\}$. Consider $\vec x_0 \in D$ and we define its reflected point by $\vec x_0^* := \frac{a^2}{|\vec x_0|^2} \vec x_0 \notin D$. Let
+\[
+G(\vec x,\vec x_0) = \frac{1}{2\pi} \log|\vec x - \vec x_0| - \frac{1}{2\pi} \log\left( \frac{|\vec x_0|}{a}|\vec x - \vec x_0^*|\right)\eqtag{eq:greens2d},
+\]
+where we already can verify condition (\romannumeral 1), (\romannumeral 3) from Green's function. We suffices to show $G(\vec x,\vec x_0) = 0$ on $\pl D$. Choose $\vec x \in \pl D, |\vec x| = a$, then we may use a congruent triangle statement to show that
+\[
+| \vec x - \vec x_0| = \left| \frac{|\vec x_0|}{a} \vec x - \frac{a}{|\vec x_0|} \vec x_0\right|
+\eqtag{eq:5.4.1}
+\]
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.4\linewidth]{figures/greensdisc.jpeg}
+	\caption{The congruent triangles formed by vertices $\vec 0, \vec x, \vec x_0$ and $\vec 0, \frac{a}{|\vec x_0|}\vec x_0, \frac{|\vec x_0|}{a}\vec x$. (\textit{Credit: Strauss PDE, Chapter 7.4, Page 194.})}
+	\label{fig:placeholder}
+\end{figure}
+
+Hence in \eqref{eq:5.4.1}, we have
+\[
+|\vec x - \vec x_0| = \frac{|\vec x_0|}{a} \left| \vec x - \frac{a^2}{|\vec x_0|^2} \vec x_0 \right| = \frac{|\vec x_0|}{a} |\vec x - \vec x_0^*|.
+\eqtag{eq:5.4.2}
+\]
+
+So use the relation in \eqref{eq:5.4.2} and plug into $G(\vec x,\vec x_0)$ defined in \eqref{eq:greens2d}, we see that $G(\vec x,\vec x_0)=0$.\\
+
+Note that the idea is exatly the same when we derive the Green's function for a ball where
+\[
+G(\vec x, \vec x_0) = -\frac{1}{4\pi} |\vec x - \vec x_0| + \frac{1}{4\pi} \frac{a}{|\vec x_0|} |\vec x - \vec x_0^*|.
+\eqtag{eq:greensball}
+\]
+
+The difference in the second term is because the difference in fundamental solution. Now let us prove theorem 23 as well as derive the fundamental solution in a 2D case.\\
+
+First consider the Dirichlet problem in a ball
+\[
+\Delta u = 0 , |\vec x| < a \quad u = h, |\vec x|=a.
+\]
+
+Let $\rho^2 = |\vec x - \vec x_0|^2$, then $2(\vec x - \vec x_0) = 2\rho \nabla \rho$, similarly we have $\nabla \rho^* = (\vec x - \vec x_0^*)/ \rho^*$ where $\rho^* = |\vec x - \vec x_0^*|$. So differentiate \eqref{eq:greensball} yields
+\begin{align*}
+\nabla G(\vec x, \vec x_0) &= \frac{1}{4\pi} \frac{\vec x - \vec x_0}{\rho^3} - \frac{1}{4\pi} \frac{a}{|\vec x_0|} \frac{\vec x - \vec x_0^*}{\rho^{*3}}\\
+&=\frac{1}{4\pi \rho^3} \left[ \vec x - \vec x_0 - \left( \frac{|\vec x_0|}{a} \right)^2 \vec x + \vec x_0 \right].
+\end{align*}
+
+Hence on $\pl D$ we have
+\[
+\frac{\pl G}{\pl \vec n} = \frac{\vec x}{a}\cdot \nabla G(\vec x ,\vec x_0) = \frac{a^2-|\vec x_0|^2}{4\pi a \rho^3},
+\]
+which yields
+\[
+u(\vec x_0) = \frac{a^2-|\vec x_0|^2}{4\pi a}\iint_{\pl D} \frac{h(\vec x)}{|\vec x - \vec x_0|^3}dS.
+\]
+
+
+So we may apply the same idea for the Dirichlet problem in a disc:
+\[
+\Delta u = 0 , | \vec x| < a \quad u = h , |\vec x| = a,
+\]
+
+where the Green's function for a disc is given by
+\[
+G(\vec x, \vec x_0) = \frac{1}{2\pi} \log| \vec x- \vec x_0| - \frac{1}{2\pi} \log \left( \frac{|\vec x_0|}{a} |\vec x - \vec x_0^*| \right).
+\]
+
+We differentiate the equation above, and use $\rho = | \vec x - \vec x_0|, \rho^*=|\vec x - \vec x_0^*|$, we have
+\begin{align*}
+	\nabla G(\vec x, \vec x_0) &=\frac{1}{2\pi} \frac{1}{\rho} \frac{\vec x - \vec x_0}{\rho} - \frac{1}{2\pi} \frac{1}{\rho^*} \frac{\vec x - \vec x_0^*}{\rho^*}\\
+	&=\frac{1}{2\pi \rho^2} \left[ \vec x - \vec x_0 - \left( \frac{|\vec x_0|}{a} \right)^2 \vec x + \vec x_0\right].
+\end{align*}
+
+
+Hence on $\pl D$ where $|\vec x|=1$, we have the out-pointing unit normal vector given by
+\[
+\frac{\pl G}{\pl \vec n} = \frac{\vec x}{a} \cdot \nabla G(\vec x,\vec x_0) = \frac{a^2-|\vec x_0 |^2}{2\pi a \rho^2}\\
+\]
+
+then it follows that
+\[
+u(\vec x_0) = \frac{a^2-|\vec x_0|^2}{2\pi a} \int_{\pl D} \frac{h(\vec x)}{|\vec x - \vec x_0|^2} ds.
+\]
+
+\begin{theorem}[Poisson's Problem]
+	The solution of the Poisson's problem
+	\[
+	\Delta u = f , \vec x \in D \quad u=h , \vec x \in \pl D
+	\]
+	is given by
+	\[
+	u(\vec x_0) = \iint_{\pl D} h(\vec x) \frac{\pl G(\vec x, \vec x_0)}{\pl \vec n} dS + \iiint_{D} f(\vec x) G(\vec x,\vec x_0) d\vec x.
+	\]
+\end{theorem}
+
+
+\begin{proof}
+	First let $G$ be the corresponding Green's function, we have
+	\[
+	\Delta G(\vec x,\vec x_0) = \delta(\vec x-\vec x_0), \vec x \in D, \quad G(\vec x, \vec x_0) = 0, \vec x \in \pl D.
+	\]
+	
+	Then using Green's second identity we have that
+	\[
+	\iiint_D G \Delta u - u \Delta G = \iint_{\pl D} G \frac{\pl u}{\pl \vec n} - u \frac{\pl G}{\pl \vec n} dS,
+	\]
+	use boundary conditions and properties of $G$ we have that
+	\[
+	\iiint_D G(\vec x,\vec x_0) f(\vec x) d\vec x - \iiint_D u(\vec x) \delta(\vec x - \vec x_0) d\vec x= - \iint_{\pl D} h(\vec x) \frac{\pl G(\vec x,\vec x_0)}{\pl \vec n}dS = 0,
+	\]
+	
+	hence
+	\[
+	u(\vec x_0) = \iint_{\pl D} h(\vec x) \frac{\pl G(\vec x, \vec x_0)}{\pl \vec n} dS + \iiint_{D} f(\vec x) G(\vec x,\vec x_0) d\vec x.
+	\]
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,197 @@
+\documentclass[12pt]{article}
+% Compile with pdfLaTeX, Biber, pdfLaTeX, pdfLaTeX.
+% The chapter files and figures/ directory stay beside this file.
+
+% --- Layout -------------------------------------------------------------
+\newif\ifannotated
+\annotatedtrue                   % Use \annotatedfalse for uniform 2 cm margins.
+% All pages have the same physical dimensions within each edition.
+% Centre the title on the full sheet. Shift only the body text to the left.
+\usepackage{geometry}
+\ifannotated
+  \geometry{paperwidth=26cm,paperheight=29.7cm,margin=2cm,headheight=15pt}
+\else
+  \geometry{a4paper,margin=2cm,headheight=15pt}
+\fi
+\newcommand{\StartNotesLayout}{%
+  \ifannotated
+    \newgeometry{left=2cm,right=7cm,top=2cm,bottom=2cm,
+      headheight=15pt,marginparsep=5mm,marginparwidth=5cm}%
+  \else
+    \clearpage
+  \fi
+}
+
+% --- Typography and mathematics ------------------------------------------
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathpazo}
+\usepackage[scaled=.94]{helvet} % Nimbus Sans for headings and emphasis
+\usepackage{mathtools,amssymb,amsthm,bm}
+\usepackage[nolimits]{cmupint}   % Upright integrals with side limits
+\allowdisplaybreaks[3]          % Break between rows of align and align*
+\usepackage{indentfirst,titlesec,microtype}
+\setlength{\emergencystretch}{2em}
+% The source wraps section names in \textsc. Suppress small caps only
+% while typesetting the heading, leaving the title page unchanged.
+\newcommand{\NotesHeading}{\normalfont\sffamily\bfseries\let\textsc\NotesKeepCase}
+\newcommand{\NotesKeepCase}[1]{#1}
+\titleformat{\section}{\NotesHeading\Large\centering}{\thesection}{1em}{}
+\titleformat{\subsection}{\NotesHeading\large}{\thesubsection}{.8em}{}
+\titleformat{\subsubsection}{\NotesHeading\normalsize}{\thesubsubsection}{.8em}{}
+\numberwithin{equation}{section}
+
+% mathpazo sets \mathbb at the start of the document. Its font lacks 2.
+% Handle the two legacy \mathbb{R^2} expressions in section2.tex.
+\AtBeginDocument{%
+  \let\NotesBlackboard\mathbb
+  \renewcommand{\mathbb}[1]{{%
+    \ifstrequal{#1}{R^2}{\NotesBlackboard{R}^{2}}{\NotesBlackboard{#1}}%
+  }}%
+}
+
+% Use Computer Modern for xi and j only.
+\DeclareSymbolFont{cmletters}{OML}{cmm}{m}{it}
+\SetSymbolFont{cmletters}{bold}{OML}{cmm}{b}{it}
+\let\pazoxi\xi
+\let\xi\relax
+\DeclareMathSymbol{\xi}{\mathord}{cmletters}{"18}
+\DeclareMathSymbol{j}{\mathalpha}{cmletters}{"6A}
+
+% --- Figures, boxes, references -----------------------------------------
+\usepackage{graphicx,float}
+\graphicspath{{figures/}}
+\usepackage{etoolbox,xpatch,needspace,tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{references.bib}
+\usepackage[colorlinks=true,linkcolor=Fuchsia,citecolor=blue,
+            urlcolor=magenta]{hyperref}
+
+% --- Chapter-specific emphasis ------------------------------------------
+% Each section already selects its own boldcolor.
+\colorlet{boldcolor}{black}
+\renewcommand{\textbf}[1]{\textcolor{boldcolor}{\textsf{\bfseries #1}}}
+% Style both "Proof" and optional proof titles, preserving amsthm's QED.
+\xpatchcmd{\proof}{\itshape}{\sffamily\bfseries\color{boldcolor}}{}
+  {\PackageWarning{notes}{Could not style the amsthm proof heading}}
+
+% --- Statement boxes ----------------------------------------------------
+% Change a colour here to update every box of that type.
+\definecolor{DefInk}{HTML}{08756F}
+\definecolor{ThmInk}{HTML}{28558D}
+\definecolor{PropInk}{HTML}{495D89}
+\definecolor{LemmaInk}{HTML}{705393}
+\definecolor{CorInk}{HTML}{396E52}
+\definecolor{ExInk}{HTML}{B25B13}
+\definecolor{SolInk}{HTML}{8B4566}
+
+% Plain tcolorbox environments in the chapters contain remarks.
+% Keep footnotes in statement titles readable on the pale body.
+\newcommand{\NotesTitleText}{}
+\newcommand{\NotesTitleFootnote}[1]{%
+  \textsuperscript{*}%
+  \gdef\NotesTitleText{\par\smallskip\noindent
+    {\normalfont\footnotesize\textsuperscript{*}\,#1\par}}%
+}
+\tcbset{
+  enhanced,breakable,lines before break=3,sharp corners,boxrule=0pt,boxsep=0pt,
+  left=9pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=9pt plus 2pt minus 2pt,after skip=8pt plus 2pt minus 2pt,
+  colback=black!3,borderline west={1.6pt}{0pt}{black!40},
+  statement/.style={
+    no borderline,boxrule=0.5pt,colframe=#1,colback=#1!3!white,
+    colbacktitle=#1,coltitle=white,
+    fonttitle={
+    \small
+    \fontfamily{cmss}\bfseries\selectfont
+    \colorlet{boldcolor}{white}
+    \let\textbf\NotesKeepCase
+    \let\footnote\NotesTitleFootnote
+},
+    after upper={\NotesTitleText\global\let\NotesTitleText\empty},
+    toptitle=3.5pt,bottomtitle=3.5pt,lefttitle=8pt,righttitle=8pt
+  }
+}
+
+% Preserve independent section-based counters and optional [title] syntax.
+\newcommand{\DeclareStatement}[3]{%
+  \newcounter{#1}[section]%
+  \expandafter\renewcommand\csname the#1\endcsname{\thesection.\arabic{#1}}%
+  \NewDocumentEnvironment{#1}{O{}}{%
+    \par\Needspace{6\baselineskip}\refstepcounter{#1}%
+    \begin{tcolorbox}[statement=#3,
+      title={#2~\csname the#1\endcsname
+        \ifblank{##1}{}{\enspace\textnormal{\textbar}\enspace ##1}}]%
+    \ignorespaces
+  }{\end{tcolorbox}}%
+}
+\DeclareStatement{definition}{Definition}{DefInk}
+\DeclareStatement{theorem}{Theorem}{ThmInk}
+\DeclareStatement{proposition}{Proposition}{PropInk}
+\DeclareStatement{lemma}{Lemma}{LemmaInk}
+\DeclareStatement{corollary}{Corollary}{CorInk}
+\DeclareStatement{example}{Example}{ExInk}
+\DeclareStatement{solution}{Solution}{SolInk}
+% --- Notation used by the existing chapters -----------------------------
+\newcommand{\deriv}{\mathrm{d}}
+\newcommand{\ind}{\perp\!\!\!\!\perp} 
+\newcommand{\pl}{\partial}
+\renewcommand{\l}{\ell}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Var}{\mathbb{V}\mathbf{ar}}
+\newcommand{\Cov}{\mathbb{C}\mathbf{ov}}
+\newcommand{\eqtag}[1]
+{\stepcounter{equation}\tag{\theequation}\label{#1}}
+\renewcommand{\hat}{\widehat}
+\renewcommand{\tilde}{\widetilde}
+\newcommand{\tr}{\text{trace}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\V}{\Vert}
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\L}{\mathcal{L}}
+\renewcommand{\H}{\mathcal{H}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\loc}{\text{loc}}
+\newcommand{\bs}{\setminus}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Leb}{\text{Leb}}
+\newcommand{\T}{\mathcal{T}}
+\renewcommand{\subset}{\subseteq}
+\renewcommand{\supset}{\supseteq}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\wc}{\Rightarrow}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\S}{\mathcal{S}}
+\renewcommand{\Pr}{\mathbf{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\renewcommand{\phi}{\varphi}
+\renewcommand{\vec}[1]{\boldsymbol{#1}}
+
+% --- Document -----------------------------------------------------------
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{titlepage}
+\StartNotesLayout
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+
+\input{c1}
+\input{c2}
+\input{c3}
+\input{heat}
+\input{laplace}
+\input{boundary}
+\input{fourier}
+
+%\clearpage
+%\section{Bibliography}
+%\nocite{*}
+%\printbibliography[heading=none]
+\end{document}

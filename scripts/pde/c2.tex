@@ -1,0 +1,246 @@
+\newpage
+\section{Wave Equations}
+
+\subsection{Interpretations and Derivations}
+
+Suppose $U \subset \mathbb{R}^n$ is open, and we define a function $u(x,t): \bar{U}\times[0,\infty) \to \mathbb{R}$ where $x \in U$ and $t$ is the time variable.
+
+\begin{definition}
+The wave equation is defined by
+\[
+u_{tt} - \Delta u = 0
+\]
+where $\Delta$ is the Laplacian operator.
+\end{definition}
+
+We first provide some physical interpretations to the wave equation. Suppose we have a smooth subregion $V \subset U$, and we consider the acceleration within $V$. The interpretation is easier for $n=1,2$ or $3$. Let $u(x,t)$ be the displacement in some direction of the point $x$ at time $t\geq 0$, and the acceleration within $V$ is then
+\[
+\frac{d^2}{dt^2} \int_V u dx =\int_V u_{tt} dx 
+\]
+
+while the net force defined on $\pl V$ is given by
+\[
+-\int_{\pl V} \mathbf{F} \cdot \vec\nu dS
+\]
+
+where $\mathbf{F}$ is the force acting on $V$ through $\pl V$, $\nu$ is the outward normal unit vector, then by Newton's second law,
+\[
+\int_V u_{tt} dx = -\int_{\pl V} \mathbf{F} \cdot \vec\nu dS
+\]
+
+where we take the mass of the object to be unit mass, and further this identity obtains for all subregion $V$ so we further have $u_{tt} = -\text{div} \mathbf{F}$. Further for elastic bodies $\mathbf{F}$ is a function of the displacement gradient $Du$, hence we have the system
+\[
+u_{tt} = \text{div} \mathbf{F}(Du) =0
+\]
+
+and for small vibrations we use the approximation formula $\mathbf{F}(Du) =-aDu$
+so we have $u_{tt}-a\Delta u = 0$ and wave equation is the case when $a=1$.
+
+
+\subsection{d'Alembert's Formula}
+
+We first focus on the initial value problem for $u(x,t)$ defined on $\mathbb{R} \times (0,\infty)$. Consider the system
+\[
+\begin{cases} u_{tt} - u_{xx} = 0 &\text{in $\mathbb{R} \times (0,\infty)$}\\ u=g, u_t = h & \text{ on $\mathbb{R} \times \{ t=0\}$}\end{cases}.
+\]
+
+\begin{theorem}
+The general solution to the wave equation $u_{tt} = c^2 u_{xx}$ takes the form
+\[
+u(x,t) = f(x+ct)+g(x-ct)
+\]
+through some functions $f,g$.
+\end{theorem}
+\begin{proof}
+By direct computation, we have
+\[
+u_x=f'(x+ct)+g'(x-ct), u_{xx} = f''(x+ct) +g''(x-ct)
+\]
+and
+\[
+u_t = f'(x+ct)\cdot c+ g'(x-ct)\cdot(-c) , u_{tt} = c^2 f''(x+ct) +c^2g''(x-ct)
+\]
+and the results follows trivially.
+\end{proof}
+
+\begin{theorem}[d'Alembert's Formula for Wave Equation]
+The d'Alembert's formula for wave equation $u_{tt} = u_{xx}$ is given by
+\[
+u(x,t) = \frac{1}{2}[ g(x+t) + g(x-t)] + \frac{1}{2} \int_{x-t}^{x+t} h(y) dy\hspace{0.5cm} \text{for $x\in\mathbb{R},t\geq 0$}.
+\]
+with initial condition $u(x,0) = g, u_x(x,0) = h$
+\end{theorem}
+
+\begin{proof}
+(Evan's) Observe that we can rewrite the PDE as
+\[
+u_{tt}-u_{xx} = \left( \frac{\pl}{\pl t} + \frac{\pl}{\pl x} \right) \left( \frac{\pl}{\pl t} - \frac{\pl}{\pl x} \right) u=0
+\]
+
+we define $v$ as
+\[
+v(x,t) :=\left( \frac{\pl}{\pl t} - \frac{\pl}{\pl x} \right) u(x,t)
+\]
+
+then we have $v_t(x,t) + v_x(x,t) = 0$. This is a transport equation, where we see the directional derivative along $(1,1)$ is zero and the function is constant along this constraint. So we have a general solution defined by $v(x,t) = a(x-t)$ for any function $a$ that defined through $x-t$ and $a(x)=v(x,0)$. Hence we finally have
+\[
+u_t(x,t) - u_x(x,t) = a(x-t) \hspace{1cm} \text{in $\mathbb{R} \times (0,\infty)$}
+\]
+
+which appears to be another transport equation, the general solution takes the form
+\begin{align}
+u(x,t)&=\int_0^t a(x + (t-s)-s)ds+b(x+t)\\
+&=\frac{1}{2}\int_{x-t}^{x+t} a(y)dy + b(x+t)
+\end{align}
+
+with $b(x):=b(x,0)$. With initial conditions $b(x)=g(x)$ when $t=0$, also
+\[
+a(x)=v(x,0)=u_t(x,0)-u_x(x,0)=h(x)-g'(x)
+\]
+
+we finally have
+\[
+u(x,t) =\frac{1}{2}\int_{x-t}^{x+t} \Big(g(y) - g'(y)\Big) dy + g(x+t).
+\]
+
+after simplification we have
+\[
+u(x,t) = \frac{1}{2}[ g(x+t) + g(x-t)] + \frac{1}{2} \int_{x-t}^{x+t} h(y) dy, x\in\mathbb{R},t\geq 0.
+\]
+\end{proof}
+
+And d'Alembert's formula will give us the solution of the PDE equipped with the boundary value problem. If in general we have $u_{tt} - c^2 u_{xx} = 0$ for some $c \in \mathbb{R}$, then d'Alembert's formula will yield
+\[
+u(x,t) = \frac{1}{2}[g(x+ct)+g(x-ct)] + \frac{1}{2c} \int_{x-ct}^{x+ct} h(y)dy.
+\]
+
+\subsection{Energy Conservation}
+
+We go back to the 1D wave equation about a vibrating string:
+\[
+u_{tt} - c^2 u_{xx} = 0
+\]
+
+We first try to derive this formula physically (not via real math). Consider we have an infinity long string with two boundaries fixed, and now we apply a vibration to the string so it will move vertically. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/vs.png}
+    \caption{A vibrating string \textit{(Source: Strauss PDE)}}
+    \label{fig:placeholder}
+\end{figure}
+
+At some moment, the string will look like figure 2. Let $x$ to be a point on the string indicating its position, we denote $u(x,t)$ as the displacement from equilibrium position at time $t$. If we pick two points $x_0<x_1$ close enough, and we zoom in into the string and then that part of the string will look like figure 3:
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.6\linewidth]{figures/vs2.png}
+    \caption{A zoomed vibrating string \textit{(Source: Strauss PDE)}}
+    \label{fig:placeholder}
+\end{figure}
+
+We assume the string is flexible, elastic and homogeneous with density $\rho$, so at each point its tension vector is tangential to the string, and we further assume $\mathbf{T}$ does not depend on time $t$. We use $\mathbf{T}(x_1),\mathbf{T}(x_0)$ to denote the magnitude of the tension vector for the points $x_0,x_1$ at time $t$. At point a point $x$, $u_x$ can be viewed as the tangent line of the string at this point, and the small triangle in figure 2 illustrates this. Since $\mathbf{T}(x)$ is parallel to the tangent line, we can then decompose the  tension vector $\mathbf{T}_x$ into two directions $\mathbf{T}_x$ and $\mathbf{T}_y$. Since we assumed the string only moves vertical, so $\mathbf{T}_x=0$. Then we have
+\[
+\mathbf{T}_y = \mathbf{T}(x)\sin\theta = \mathbf{T}(x) \cdot\frac{u_x}{\sqrt{1+u_x^2}}
+\]
+
+In segment $x_0$ to $x_1$, the net tension is simply the tension on its boundary since inside tension will cancel out, given by $\mathbf{T}( x)\sin\theta \Big|_{x=x_0}^{x=x_1}$, and at each point its mass times acceleration is just $\rho u_{tt}$, then by integrating over the region, and apply Newton's law, we have
+\[
+\frac{\mathbf{T}(x) u_x}{\sqrt{1+u_x^2}} \Bigg|_{x=x_0}^{x=x_1} = \int_{x_0}^{x_1} \rho u_{tt} dx
+\]
+
+when the vibration is small, we immerse the philosophy from the holy engineers and write $\sqrt{1+u_x^2} = 1$, so we have
+\[
+\mathbf{T}(x_1) u_{x_1} - \mathbf{T}{(x_0)} u_{x_0} = \int_{x_0}^{x_1} \rho u_{tt}dx
+\]
+
+if we also assume $\mathbf{T}$ does not depend on $x$, differentiating the term above with respect to $x$ will give us
+\[
+(\mathbf{T} u_x)_x = \rho u_{tt}
+\]
+
+
+where we let $c = \sqrt{\frac{\mathbf{T}}{\rho}}$ and hence we have
+\[
+\boxed{u_{tt} = c^2 u_{xx}}
+\]
+
+
+as the wave equation in one dimension.\\
+
+We now talk about energy conservation in wave equation. Again for simplicity we first consider one-dimensional case.
+
+\begin{definition}
+Let $u_{tt}=c^2u_{xx}$ be the wave equation of a vibrating string, we define the kinetic energy $KE$ and potential energy $PE$ of the string by the following:
+\[
+KE=\frac{1}{2}\rho \int u_{t}^2 dx \hspace{1cm} PE=\frac{1}{2}\mathbf{T}\int u_x^2 dx
+\]
+\end{definition}
+
+\begin{theorem}
+In wave equation the total energy $E_{\text{total}} = KE+PE$ is conserved.
+\end{theorem}
+
+\begin{proof}
+We first differentiate the kinetic energy:
+\begin{align*}
+\frac{d}{dt} KE = \frac{d}{dt} \frac{1}{2}\rho \int u_{t}^2dx
+=\frac{1}{2}\rho\int \frac{d}{dt} u_t^2dx
+=\rho \int u_t u_{tt}dx
+\end{align*}
+
+then we substitute $u_{tt}$ with $c^2 u_{xx}$ and perform an integration by part:
+\[
+\frac{d}{dt}KE=\rho c^2 \int u_t u_{xx} dx= \mathbf{T} \Big( u_t u_x\Big)_{x=-\infty}^{x=\infty} - \mathbf{T}\int u_{x} u_{tx} dx
+\]
+
+where after simplifications we have
+\[
+\frac{d}{dt}KE = -\mathbf{T} \int u_x u_{tx} dx
+\]
+
+finally observe that
+\[
+\frac{d}{dt} PE = \frac{d}{dt}\frac{1}{2}\mathbf{T} \int u_{x}^2 dx=\mathbf{T} \int u_x u_{xt} dx
+\]
+
+it means we have
+\[
+\frac{d}{dt}(KE+PE)=0
+\]
+
+and hence the total energy is conserved.
+
+\end{proof}
+
+
+\begin{example}[Damped String]
+	In a vibrating string, if there are significantly amount of air resistance, then we have the PDE
+	\[
+	u_{tt} - c^2 u_{xx}+ru_t=0 \quad r>0.
+	\]
+	
+	Show that the total energy decreases over time.
+\end{example}
+
+\begin{solution}
+	By definition, let $c = \sqrt{\vec T/\rho}$, $KE$ be the kinetic energy and $PE$ be the potential energy, then
+	\begin{align*}
+		\frac{dKE}{dt} &=\frac{d}{dt} \frac{ \rho}{2} \int u_t^2 dx\\
+		&=\rho \int u_t u_{tt} dx\\
+		&=\rho \int u_t (c^2 u_{xx} - r u_r) dx\\
+		&=\vec T\int u_t u_{xx} dx - r\rho \int u_t^2 dx\\
+		&=-\vec T\int u_{tx} u_x dx - r\rho \int u_t^2 dx\\
+		&= -\frac{d}{dt} \int\frac{\vec T}{2} u_x^2 dx - r\rho \int u_t^2 dx.
+	\end{align*}
+	Hence we have
+	\[
+	\frac{dE_{\text{total}}}{dt} = \frac{dKE}{dt}+\frac{dPE}{dt} = -r\rho \int u_t^2 dx <0,
+	\]
+	which means the energy is decreasing over time.
+\end{solution}
+
+
+
+
+
+

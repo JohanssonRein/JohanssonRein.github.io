@@ -1,0 +1,166 @@
+---
+title: "3.2 Convergence of Functions in Distributions"
+description: "MATH 475 · Dirac Delta Function and Distributions"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#c3" title="Dirac Delta Function and Distributions" slug="pde" index="2" total="2" previous={{"title": "3.1 Basic Definitions and Properties", "href": "/posts/pde-3-01/"}} next={{"title": "4.1 Simple Diffusion Equations", "href": "/posts/pde-4-01/"}}>
+<Statement kind="definition" id="definition-3.5">
+<span slot="title">Definition 3.5</span>
+
+<p>A sequence <Formula profile="pde" tex={"F_n"} /> of distributions converges to a distribution <Formula profile="pde" tex={"F"} /> if</p>
+
+<Formula profile="pde" display tex={"\\lim_{n \\to \\infty}\\la F_n , \\phi \\ra = \\la F,\\phi \\ra \\hspace{0.2cm} \\text{ for all $\\phi \\in C_C^{\\infty}(\\mathbb{R})$}."} />
+
+</Statement>
+
+<p>We may consider a sequence of locally integrable functions <Formula profile="pde" tex={"\\{ f_n \\}"} />, and we can define its convergence in the sense of distribution:</p>
+
+<Statement kind="definition" id="definition-3.6">
+<span slot="title">Definition 3.6</span>
+
+<p>A sequence of locally integrable functions <Formula profile="pde" tex={"\\{ f_n \\}"} /> converges to <Formula profile="pde" tex={"f"} /> in the sense of distributions if</p>
+
+<Formula profile="pde" display tex={"\\lim_{n \\to \\infty} \\la F_{f_n},\\phi \\ra = \\la F_f,\\phi \\ra \\hspace{0.2cm} \\textit{ for all }\\phi \\in C_C^{\\infty}(\\mathbb{R}),"} />
+
+<p>which is,</p>
+
+<Formula profile="pde" display tex={"\\lim_{n\\to\\infty}\\int_{\\mathbb{R}} f_n(x) \\phi(x)dx = \\int_{\\mathbb{R}} f(x)\\phi(x)dx \\hspace{0.2cm} \\textit{ for all }\\phi \\in C_C^{\\infty}(\\mathbb{R})."} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-3.1">
+<span slot="title">Proposition 3.1</span>
+
+<p>Let <Formula profile="pde" tex={"\\{ F_n \\}, F"} /> be distributions, if <Formula profile="pde" tex={"F_n \\to F"} />, then <Formula profile="pde" tex={"F^{(\\alpha)}_n \\to F^{(\\alpha)}"} /> for all higher order derivatives.</p>
+
+</Statement>
+
+<p>The proof is easy since <Formula profile="pde" tex={"\\phi(x) \\in C_C^{\\infty}(\\mathbb{R})"} />.</p>
+
+<Statement kind="proposition" id="proposition-3.2">
+<span slot="title">Proposition 3.2</span>
+
+<p>Let <Formula profile="pde" tex={"\\{ f_n(x)\\} \\subset L^1_{\\loc}"} /> be a sequence of locally integrable functions and <Formula profile="pde" tex={"f_n \\to f"} /> pointwise where <Formula profile="pde" tex={"f \\in L^1_{\\loc}"} />. Further suppose <Formula profile="pde" tex={"\\exists g \\in L^1_{\\loc}"} /> such that <Formula profile="pde" tex={"|f_n(x)| \\leq g(x)"} /> for all <Formula profile="pde" tex={"n"} /> and <Formula profile="pde" tex={"x \\in \\mathbb{R}"} />, then <Formula profile="pde" tex={"f_n \\to f"} /> in the sense of distributions.</p>
+
+</Statement>
+
+<p>The proof follows from monotone convergence theorem and dominated convergence theorem. An application to the proposition above is to consider the sequence</p>
+
+<Formula profile="pde" display tex={"f_n(x) = \\frac{1}{n} e^{-x^2/4n}"} />
+
+<p>and it can be shown that <Formula profile="pde" tex={"f_n(x) \\to 0"} /> pointwise, so <Formula profile="pde" tex={"f_n(x) \\to 0"} /> in the sense of distributions.</p>
+
+<Statement kind="definition" id="definition-3.7">
+<span slot="title">Definition 3.7</span>
+
+<p>A sequence <Formula profile="pde" tex={"\\{ f_n \\} \\subset L^1_{\\loc}"} /> converges in the sense of distributions to <Formula profile="pde" tex={"\\delta_0"} /> (the Dirac delta function), if</p>
+
+<Formula profile="pde" display tex={"\\int_{\\mathbb{R}} f_n(x) \\phi(x)dx \\overset{n \\to \\infty}{\\to} \\phi(0) \\hspace{0.2cm} \\text{ for all $\\phi \\in C_C^\\infty(\\mathbb{R})$}."} />
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-3.3">
+<span slot="title">Proposition 3.3</span>
+
+<p>If a sequence <Formula profile="pde" tex={"\\{ f_n \\}\\subset L_{\\loc}^1"} /> converges to <Formula profile="pde" tex={"\\delta_0"} /> in distribution, then <Formula profile="pde" tex={"f_n(x)"} /> satisfies the following properties:<br/></p>
+
+<p>(1) <strong>Nonnegativity:</strong> <Formula profile="pde" tex={"f_n(x) \\geq 0"} /> for all <Formula profile="pde" tex={"x \\in \\mathbb{R}, n \\in \\mathbb{N}"} />;<br/></p>
+
+<p>(2) <strong>Unit mass:</strong> We have <Formula profile="pde" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_n(x)dx = 1}"} /> for all <Formula profile="pde" tex={"n \\in \\mathbb{N}"} />.<br/></p>
+
+<p>(3) <strong>Concentration at <Formula profile="pde" tex={"0"} />:</strong> For any <Formula profile="pde" tex={"\\epsilon>0"} />, <Formula profile="pde" tex={"f_n(x) \\to 0"} /> uniformly on <Formula profile="pde" tex={"|x| \\geq \\epsilon"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-3.1">
+<span slot="title">Theorem 3.1</span>
+
+<p>Let <Formula profile="pde" tex={"f(x)"} /> be any non-negative integrable function on <Formula profile="pde" tex={"\\mathbb{R}"} /> and <Formula profile="pde" tex={"\\displaystyle{\\int_{\\mathbb{R}} f(x) dx=1}"} />. Define <Formula profile="pde" tex={"f_n := nf(nx)"} />, then <Formula profile="pde" tex={"f_n \\to \\delta_0"} /> in distribution.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We need to show <Formula profile="pde" tex={"\\la f_n , \\phi \\ra \\to \\la \\delta_0 , \\phi \\ra := \\delta_0"} />, i.e <Formula profile="pde" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_n \\phi \\to \\phi(0)}"} /> in distribution. distribution. Using <Formula profile="pde" tex={"\\epsilon-\\delta"} /> definition, <Formula profile="pde" tex={"\\forall \\epsilon >0"} />, since <Formula profile="pde" tex={"f_n"} /> is non-negative, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\left| \\int_{\\mathbb{R}} f_n(x)\\phi(x) dx - \\phi(0) \\right|&=\\left| \\int_{\\mathbb{R}} f_n(x)\\cdot(\\phi(x)-\\phi(0))dx\\right|\\\\\n&\\leq\\int_{\\mathbb{R}}f_n(x)\\cdot \\Big| \\phi(x) - \\phi(0) \\Big|dx\\\\\n&=\\int_{\\mathbb{R}} f(y) \\cdot \\left| \\phi\\left( \\frac{y}{n} \\right) - \\phi(0) \\right|dy\\end{aligned}"} />
+
+<p>By continuity of <Formula profile="pde" tex={"\\phi"} />, <Formula profile="pde" tex={"\\forall \\epsilon>0"} />, one can choose <Formula profile="pde" tex={"\\delta"} />, such that for <Formula profile="pde" tex={"N \\in \\mathbb{N}"} /> sufficiently large, <Formula profile="pde" tex={"\\left|\\frac{y}{n} - 0 \\right|<\\delta"} /> for all <Formula profile="pde" tex={"n \\geq N"} /> would imply <Formula profile="pde" tex={"\\left| \\phi\\left( \\frac{y}{n} \\right) - \\phi(0) \\right| <\\epsilon"} />, hence</p>
+
+<Formula profile="pde" display tex={"\\int_{\\mathbb{R}}f(y) \\cdot \\left| \\phi\\left( \\frac{y}{n} \\right) - \\phi(0) \\right|dy \\leq \\epsilon \\int_{\\mathbb{R}}f(y)dy \\equiv \\epsilon."} />
+
+<p>for all <Formula profile="pde" tex={"n \\geq N"} />, and hence</p>
+
+<Formula profile="pde" display tex={"\\left| \\int_{\\mathbb{R}} f_n(x)\\phi(x) - \\phi(0) \\right| <\\epsilon"} />
+
+<p>for all <Formula profile="pde" tex={"n \\geq N"} /> which means <Formula profile="pde" tex={"f_n(x) \\to \\delta_0"} /> in distribution.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.2">
+<span slot="title">Theorem 3.2</span>
+
+<p><Formula profile="pde" tex={"\\sin(nx) \\to 0"} /> in distribution.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that <Formula profile="pde" tex={"\\phi\\in C_C^\\infty(\\mathbb{R})"} />, so <Formula profile="pde" tex={"\\exists M \\in \\mathbb{R}^+"} /> such that <Formula profile="pde" tex={"\\phi(x)=0"} /> for all <Formula profile="pde" tex={"|x| \\geq M"} />, hence</p>
+
+<Formula profile="pde" display tex={"\\int_{\\mathbb{R}} \\sin(nx)\\phi(x)dx = \\int_{[-M,M]} \\sin(nx)\\phi(x)dx."} />
+
+<p>Then we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\left|\\int_{[-M,M]} \\sin(nx)\\phi(x)dx - 0 \\right| &= \\left| \\int_{[-M,M]} \\left( -\\frac{d}{dx}\\cdot \\frac{\\cos(nx)}{n} \\right) \\phi(x) dx \\right|\\\\\n&=\\left| -\\frac{\\cos(nx)}{n} \\cdot\\phi(x) \\Big|_{x=-M}^{x=M} + \\int_{[-M,M]} \\frac{\\cos(nx)}{n}\\cdot \\phi'(x) dx \\right|\\\\\n&\\leq  \\frac{1}{n} \\int_{[-M,M]} \\Big| \\cos(nx) \\cdot\\phi'(x) \\Big|dx\\\\\n&\\leq \\frac{1}{n} \\int_{[-M,M]} ||\\phi'(x)||_{L^\\infty} dx\\\\\n&=\\frac{2M||\\phi'(x)||_{L^\\infty}}{n}.\\end{aligned}"} />
+
+<p>Simply let <Formula profile="pde" tex={"\\epsilon:= \\frac{2M||\\phi'(x)||_{L^\\infty}}{n}"} />, choose <Formula profile="pde" tex={"N"} /> such that <Formula profile="pde" tex={"N > \\frac{2M||\\phi'(x)||_{L^\\infty}}{\\epsilon}"} /> so for all <Formula profile="pde" tex={"n \\geq N"} />, we have the original equation <Formula profile="pde" tex={"< \\epsilon"} />.</p>
+
+</details>
+
+<Statement kind="example" id="example-3.5">
+<span slot="title">Example 3.5</span>
+
+<p>Show that the sequence of function defined by <Formula profile="pde" tex={"f_n(x)=\\displaystyle{\\frac{1}{\\pi}\\cdot \\frac{n}{n^2x^2+1}}"} /> converges to <Formula profile="pde" tex={"\\delta_0"} /> in distribution.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.5</summary>
+
+<p>By definition we wish to show that <Formula profile="pde" tex={"\\forall \\epsilon>0"} />, <Formula profile="pde" tex={"\\exists N \\in \\mathbb{N}"} /> such that</p>
+
+<Formula profile="pde" display tex={"\\left| \\int_{\\mathbb{R}} f_n(x) \\phi(x) dx - \\phi(0) \\right| <\\epsilon"} />
+
+<p>for all <Formula profile="pde" tex={"n \\geq \\mathbb{N}"} />. By a similar argument in the proof of <strong>theorem 6</strong> we obtain</p>
+
+<Formula profile="pde" display tex={"\\left| \\int_{\\mathbb{R}} f_n(x) \\phi(x) dx - \\phi(0) \\right| \\leq \\int_{\\mathbb{R}} f_n(x) \\cdot \\Big| \\phi(x) - \\phi(0)\\Big|dx."} />
+
+<p>Since <Formula profile="pde" tex={"\\phi \\in C^\\infty_C(\\mathbb{R})"} />, so for the <Formula profile="pde" tex={"\\epsilon"} /> given, <Formula profile="pde" tex={"\\exists \\delta"} /> such that <Formula profile="pde" tex={"|x| < \\delta"} /> implies <Formula profile="pde" tex={"|\\phi(x) - \\phi(0)|<\\epsilon"} />. We then rewrite the right hand side of (3.42) as</p>
+
+<Formula profile="pde" display tex={"\\int_{\\mathbb{R}} f_n(x) \\cdot \\Big| \\phi(x) - \\phi(0) \\Big|dx = \\underbrace{\\int_{[-\\delta,\\delta]} f_n(x) \\cdot \\Big|\\phi(x) - \\phi(0)\\Big| dx}_\\text{$I$} + \\underbrace{\\int_{\\mathbb{R} /[-\\delta,\\delta]} f_n(x) \\cdot \\Big| \\phi(x) - \\phi(0) \\Big|dx}_\\text{$J$}"} />
+
+<p>where we will investigate <Formula profile="pde" tex={"I,J"} /> separately. For <Formula profile="pde" tex={"I"} /> term, use the fact that <Formula profile="pde" tex={"x \\in [-\\delta,\\delta]"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}I < \\epsilon \\int_{[-\\delta,\\delta]} f_n(x) dx\\leq\\epsilon\\tag{3.3}\\end{align}"} />
+
+<p>since we have <Formula profile="pde" tex={"\\displaystyle{\\int_{\\mathbb{R}} f_n(x)dx=1}"} />. For <Formula profile="pde" tex={"J"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}J &\\leq \\int_{\\mathbb{R}/[-\\delta,\\delta]} f_n(x)\\cdot\\Big( |\\phi(x)| + |\\phi(0)|\\Big)dx\\tag{3.4}\\\\\n&\\leq \\int_{\\mathbb{R}/[-\\delta,\\delta]} f_n(x) \\cdot 2||\\phi(x)||_{L^\\infty} dx\\tag{3.5}\\\\\n&:=\\frac{4||\\phi(x)||_{L^\\infty}}{\\pi}\\int_\\delta^\\infty \\frac{n}{n^2x^2+1}dx\\tag{3.6}\\\\\n&=\\frac{4||\\phi(x)||_{L^\\infty}}{\\pi} \\cdot \\left( \\frac{\\pi}{2} - \\arctan\\left( n\\delta \\right) \\right)\\tag{3.7}\\end{align}"} />
+
+<p>by choosing <Formula profile="pde" tex={"N"} /> sufficiently large, we have <Formula profile="pde" tex={"\\frac{\\pi}{2} - \\arctan(n\\delta) < \\epsilon"} /> for all <Formula profile="pde" tex={"n \\geq N"} />. So all combined, we have</p>
+
+<Formula profile="pde" display tex={"\\left| \\int_{\\mathbb{R}} f_n(x) \\phi(x) - \\phi(0) \\right| <2\\epsilon"} />
+
+<p>for any <Formula profile="pde" tex={"\\epsilon>0"} /> and sufficiently large <Formula profile="pde" tex={"n>N"} />. Hence <Formula profile="pde" tex={"f_n(x) \\to \\delta_0"} /> in distribution.</p>
+
+</details>
+</Chapter>

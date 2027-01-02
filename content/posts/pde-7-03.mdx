@@ -1,0 +1,103 @@
+---
+title: "7.3 Fourier Series for Different Boundary Conditions"
+description: "MATH 475 · Fourier Series"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#fourier" title="Fourier Series" slug="pde" index="3" total="4" previous={{"title": "7.2 Orthogonality and General Fourier Series", "href": "/posts/pde-7-02/"}} next={{"title": "7.4 Convergence of Fourier Series", "href": "/posts/pde-7-04/"}}>
+<h2 id="sec-7.3.1">7.3.1 Dirichlet Boundary Condition:</h2>
+
+<p>Let us first consider the eigenvalue problem with Dirichlet boundary condition on <Formula profile="pde" tex={"[0,l]"} /> given by</p>
+
+<Formula profile="pde" display tex={"X''+\\lambda X=0 , \\quad X(0)=X(l)=0"} />
+
+<p>since we know that any symmetric boundary condition has real eigenvalues, hence we consider three conditions:</p>
+
+<ul>
+
+<li>
+
+<p>If <Formula profile="pde" tex={"\\lambda<0"} />: In this case we have a general solution to the ODE given by</p>
+
+<Formula profile="pde" display tex={"X(x) = A e^{\\sqrt{-\\lambda } x}+Be^{-\\sqrt{-\\lambda} x}, \\quad A,B \\in \\mathbb{R}."} />
+
+<p>By imposing the boundary condition, <Formula profile="pde" tex={"X(0)=X(l)=0"} /> we have</p>
+
+<Formula profile="pde" display tex={"A+B=0\\quad Ae^{\\sqrt{-\\lambda} l} + Be^{-\\sqrt{-\\lambda}l} = 0,"} />
+
+<p>which means</p>
+
+<Formula profile="pde" display tex={"B=-A,\\quad A\\left( e^{\\sqrt{-\\lambda}l} - e^{-\\sqrt{-\\lambda}l} \\right)=0,"} />
+
+<p>hence <Formula profile="pde" tex={"A=B=0"} />, which means there are no non-trivial solutions.</p>
+
+</li>
+
+<li>
+
+<p>If <Formula profile="pde" tex={"\\lambda=0"} />, in this case the general solution takes the form <Formula profile="pde" tex={"X(x)=Ax+B, A,B \\in \\mathbb{R}"} /> and the boundary condition will yield <Formula profile="pde" tex={"A=B=0"} />, which is again we do not have non-trivial solution.</p>
+
+</li>
+
+<li>
+
+<p>If <Formula profile="pde" tex={"\\lambda<0"} />, then the general solution is</p>
+
+<Formula profile="pde" display tex={"X(x) = A\\cos\\sqrt{\\lambda} x + B\\sin \\sqrt{\\lambda} x, \\quad A,B \\in \\mathbb{R}."} />
+
+<p>with boundary condition imposed, we have <Formula profile="pde" tex={"A=0"} />. Also <Formula profile="pde" tex={"B=0"} /> or <Formula profile="pde" tex={"\\sin \\sqrt{\\lambda} l =0"} />. We take the latter non-trivial solution, and it holds for <Formula profile="pde" tex={"\\lambda=n^2\\pi^2/l^2"} />, and the corresponding eigenvalues are <Formula profile="pde" tex={"\\sin n\\pi x/l"} />. So we have the following:</p>
+
+<Formula profile="pde" display tex={"\\lambda_n = \\frac{n^2\\pi^2}{l^2}, \\quad X_n(x) = \\sin \\frac{n \\pi x}{l}."} />
+
+</li>
+</ul>
+
+<p>Hence the Fourier series for Dirichlet boundary condition is given by</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{\\la \\phi, X_n \\ra}{||X_n||^2} = \\frac{2}{l} \\int_0^l \\phi(x) \\sin\\left( \\frac{n \\pi x}{l} \\right) dx."} />
+
+<p>The corresponding Fourier series is</p>
+
+<Formula profile="pde" display tex={"\\sum_{n=1}^\\infty A_n \\sin \\frac{n \\pi x}{l}."} />
+
+<h2 id="sec-7.3.2">7.3.2 Neumann Boundary Condition:</h2>
+
+<p>The Neumann Boundary Condition on <Formula profile="pde" tex={"[0,l]"} /> takes the form</p>
+
+<Formula profile="pde" display tex={"X'(0) = X'(l) = 0."} />
+
+<p>It can be computed that the eigenvalues and eigenfunctions are</p>
+
+<Formula profile="pde" display tex={"X_n(x) = \\cos \\frac{n\\pi x}{l} \\quad \\lambda_n = \\frac{n^2\\pi^2}{l^2}."} />
+
+<p>Hence the coefficients of the Fourier series are given by</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{\\la \\phi, X_n \\ra}{||X_n||^2} = \\frac{2}{l} \\int_0^l \\phi(x) \\cos \\frac{n\\pi x}{l} dx"} />
+
+<p>with the Fourier series given by</p>
+
+<Formula profile="pde" display tex={"\\frac{A_0}{2}+\\sum_{n=1}^\\infty A_n \\cos \\frac{n \\pi x}{l}."} />
+
+<h2 id="sec-7.3.3">7.3.3 Periodic Boundary Condition:</h2>
+
+<p>The periodic boundary condition on <Formula profile="pde" tex={"[-l,l]"} /> is given by</p>
+
+<Formula profile="pde" display tex={"X(l)=X(l),\\quad X'(l) = X'(-l)."} />
+
+<p>With this condition, we have two eigenfunctions:</p>
+
+<Formula profile="pde" display tex={"Y_n(x) = \\cos \\frac{n\\pi x}{l}, \\quad, Z_n(x) = \\sin\\frac{n\\pi x}{l},"} />
+
+<p>corresponding to eigenvalues <Formula profile="pde" tex={"\\lambda_n = \\frac{n^2\\pi^2}{l^2}"} />. Hence the Fourier series is</p>
+
+<Formula profile="pde" display tex={"\\frac{1}{2}A_0+\\sum_{n=1}^\\infty \\left( A_n \\cos \\frac{n\\pi x}{l} + B_n \\sin \\frac{n\\pi x}{l} \\right),"} />
+
+<p>where</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{1}{l} \\int_{-l}^{l} \\phi(x) \\cos \\frac{n\\pi x}{l} dx, \\quad B_n = \\frac{1}{l} \\int_{-l}^l \\phi(x)\\sin \\frac{n \\pi x}{l} dx."} />
+</Chapter>

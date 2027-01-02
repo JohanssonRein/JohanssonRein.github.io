@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "c1",
+    "title": "Chapter 1 · First-Order Linear PDEs",
+    "sections": [
+      {
+        "title": "1.1 Constant Coefficient Linear PDEs",
+        "href": "/posts/pde-1-01/"
+      },
+      {
+        "title": "1.2 Nonhomogeneous Problem and Method of Characteristics",
+        "href": "/posts/pde-1-02/"
+      }
+    ]
+  },
+  {
+    "slug": "c2",
+    "title": "Chapter 2 · Wave Equations",
+    "sections": [
+      {
+        "title": "2.1 Interpretations and Derivations",
+        "href": "/posts/pde-2-01/"
+      },
+      {
+        "title": "2.2 d'Alembert's Formula",
+        "href": "/posts/pde-2-02/"
+      },
+      {
+        "title": "2.3 Energy Conservation",
+        "href": "/posts/pde-2-03/"
+      }
+    ]
+  },
+  {
+    "slug": "c3",
+    "title": "Chapter 3 · Dirac Delta Function and Distributions",
+    "sections": [
+      {
+        "title": "3.1 Basic Definitions and Properties",
+        "href": "/posts/pde-3-01/"
+      },
+      {
+        "title": "3.2 Convergence of Functions in Distributions",
+        "href": "/posts/pde-3-02/"
+      }
+    ]
+  },
+  {
+    "slug": "heat",
+    "title": "Chapter 4 · Heat Equations",
+    "sections": [
+      {
+        "title": "4.1 Simple Diffusion Equations",
+        "href": "/posts/pde-4-01/"
+      },
+      {
+        "title": "4.2 Fundamental Solutions",
+        "href": "/posts/pde-4-02/"
+      }
+    ]
+  },
+  {
+    "slug": "laplace",
+    "title": "Chapter 5 · Laplace Equations",
+    "sections": [
+      {
+        "title": "5.1 Properties of Harmonic Functions",
+        "href": "/posts/pde-5-01/"
+      },
+      {
+        "title": "5.2 Green's Identities",
+        "href": "/posts/pde-5-02/"
+      },
+      {
+        "title": "5.3 Green's Functions",
+        "href": "/posts/pde-5-03/"
+      },
+      {
+        "title": "5.4 Green's Function for Halfspace and Sphere",
+        "href": "/posts/pde-5-04/"
+      }
+    ]
+  },
+  {
+    "slug": "boundary",
+    "title": "Chapter 6 · Boundary Problems",
+    "sections": [
+      {
+        "title": "6.1 Separation of Variables and the Dirichlet Condition",
+        "href": "/posts/pde-6-01/"
+      }
+    ]
+  },
+  {
+    "slug": "fourier",
+    "title": "Chapter 7 · Fourier Series",
+    "sections": [
+      {
+        "title": "7.1 The Coefficients for Sine and Cosine Series",
+        "href": "/posts/pde-7-01/"
+      },
+      {
+        "title": "7.2 Orthogonality and General Fourier Series",
+        "href": "/posts/pde-7-02/"
+      },
+      {
+        "title": "7.3 Fourier Series Corresponding to Different Boundary Conditions",
+        "href": "/posts/pde-7-03/"
+      },
+      {
+        "title": "7.4 Convergence of Fourier Series",
+        "href": "/posts/pde-7-04/"
+      }
+    ]
+  }
+]

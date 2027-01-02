@@ -1,0 +1,830 @@
+\newpage
+\section{Fourier Series}
+
+\subsection{The Coefficients for Sine and Cosine Series}
+
+\begin{definition}
+On the interval $(0,l)$, we define the \textit{Fourier sine series} as
+\[
+\phi(x) = \sum_{n=1}^\infty A_n \sin \frac{n \pi x}{l}
+\]
+\end{definition}
+
+Later we will show that for any function defined $\phi(x)$ defined on $(0,l)$ then the Fourier since series converges to $\phi(x)$. Our task is try to find the coefficients $A_n$ first.
+
+\begin{lemma}
+	If $m \neq n$, then
+	\[
+	\int_0^l \sin \frac{n\pi x}{l} \sin \frac{m \pi x}{l} dx = 0
+	\]
+\end{lemma}
+
+\begin{proof}
+	We use the trig-identity that
+	\[
+	\sin(x+y) = \frac{1}{2}\cos(x-y) - \frac{1}{2}\cos(x+y).
+	\]
+\end{proof}
+
+Now fix $m$, we have
+\[
+\int_0^l \phi(x) \sin\frac{m\pi x}{l} dx = \int_0^l \sum_{n=1}^\infty A_n \sin \frac{n \pi x}{l} \sin\frac{m\pi x}{l} dx
+\]
+
+by interchaning sum and integral (we may do that), and use the fact that when $m \neq n$ the integral is indeed zero, we have
+\[
+\int_0^l \phi(x) \sin\frac{m \pi x}{l} dx = A_m \int_0^l \sin^2 \frac{m \pi x}{l} dx
+\]
+
+and by direct computation we have
+\begin{align}
+	\int_0^l \sin^2 \frac{m \pi x}{l} dx &= \int_0^l \frac{1}{2} - \frac{1}{2} \cos \frac{2m\pi x}{l} dx\\
+	&= \left( \frac{1}{2}x - \frac{l}{4m\pi}\sin\frac{2m\pi x}{l} \right)\Bigg|_{x=0}^l\\
+	&=\frac{1}{2}l.
+\end{align}
+
+
+Hence we have the coefficients of Fourier sine series given by
+\[
+\boxed{A_m = \frac{2}{l} \int_0^l \phi(x) \sin \frac{m \pi x}{l} dx.}
+\]
+
+
+Recall the wave equation with Dirichlet conditions:
+\[
+u_{tt} = c^2 u_{xx}, (0<x<l), \quad u(0,t)=u(l,t)=0, \quad u(x,0) = \phi(x), y_t(x,0) = \psi(x),
+\]
+
+if
+\[
+\phi(x) = \sum_n A_n \sin \frac{n\pi x}{l} \quad \psi(x) = \sum_n \frac{n\pi c}{l} B_n \sin \frac{n \pi x}{l}
+\]
+
+then the solution takes the form
+\[
+u(x,t) = \sum_n \left( A_n \cos \frac{n \pi c t}{l} + B_n \sin \frac{n\pi c t}{l} \right) \sin \frac{n \pi x}{l}.
+\]
+
+where now we can use the formula derived to find the coefficients of $A_n,B_n$:
+\[
+A_n = \frac{2}{l} \int_0^l \phi(x) \sin \frac{m\pi x}{l} dx \quad \frac{m\pi c}{l}B_m = \frac{2}{l} \int_0^l \psi(x) \sin \frac{m\pi x}{l} dx.
+\]
+
+\begin{definition}
+We now define the \textit{Fourier cosine series} on the interval $(0,l)$ by
+\[
+\phi(x) = \frac{1}{2} A_0 + \sum_{n=1}^\infty A_n \cos \frac{n \pi x}{l}
+\]
+\end{definition}
+
+Similarly, if $m\neq n$ we also have the property that
+\[
+\int_0^l \cos \frac{n \pi x}{l} \cos \frac{m \pi x}{l} dx = 0
+\]
+
+and we can see that
+\[
+\int_0^l \phi(x) \cos \frac{m\pi x}{l} dx = A_m \int_0^l \cos^2 \frac{m \pi x}{l} dx = \begin{cases} \frac{1}{2}l A_m & m \neq 0 \\ \frac{1}{2}l A_0 & m = 0 \end{cases}
+\]
+
+
+Hence the coefficients for the cosine series are given by
+\[
+\boxed{A_m = \frac{2}{l} \int_0^l \phi(x) \cos\frac{m \pi x}{l} dx}.
+\]
+
+\begin{definition}
+Now, the full Fourier series of $\phi(x)$ on the interval $-l<x<l$ is defined as
+\[
+\phi(x) = \frac{1}{2}A_0 + \sum_{n=1}^\infty \left( A_n \cos \frac{n \pi x}{l} + B_n \sin \frac{n\pi x}{l} \right).
+\]
+
+where 
+\[
+\boxed{A_n = \frac{1}{l} \int_{-l}^l \phi(x) \cos\frac{n \pi x}{l} dx}
+\]
+\[
+\boxed{B_n = \frac{1}{l} \int_{-l}^l \phi(x) \sin \frac{n \pi x}{l} dx}
+\]
+\end{definition}
+
+\begin{example}
+	Let $\phi(x)=1$ in the interval $(0,l)$, we now find its Fourier series:
+\end{example}
+
+\begin{solution}
+First the Fourier sine series of $\phi(x)=1$ is given by
+\[
+1 = \sum_{n=1}^\infty A_n \sin \frac{n\pi x}{l}
+\]
+
+where using the formula for the coefficients, we have
+\[
+A_n = \frac{2}{l} \int_0^l 1 \cdot \sin\frac{ n\pi x}{l} dx = -\frac{2}{n\pi} \cos\frac{n\pi x}{l} \Bigg|_{x=0}^{x=l} = \begin{cases} 0 & \text{$n$ is even} \\ \frac{4}{n\pi} & \text{$n$ is odd} \end{cases}.
+\]
+
+Thus we ca express $\phi(x)=1$ on $(0,l)$ as
+\[
+1 = \frac{4}{\pi} \left( \sin \frac{\pi x}{l} + \frac{1}{3} \sin \frac{3\pi x}{l} + \frac{1}{5} \sin \frac{5\pi x}{l} + \cdots \right).
+\]
+
+we may also compute the coefficients for the Fourier cosine series:
+\[
+A_n = \frac{2}{l} \int_0^l \cos \frac{n \pi x}{l} dx = \frac{2}{m\pi} \sin \frac{m \pi x}{l} \Bigg|_{x=0}^{x=l} \equiv 0, m \neq 0
+\]
+
+hence the Fourier cosine series is trivial:
+\[
+1=1
+\]
+\end{solution}
+
+\begin{example}
+	Let $\phi(x)=x$ in the interval $(0,l)$. We now find its Fourier series:
+\end{example}
+
+\begin{solution}
+First the Fourier sine series is given by
+\[
+x = \sum_{n=1}^\infty A_n \sin \frac{\pi n x}{l}
+\]
+
+where the coefficients are given by
+\[
+A_n = \frac{2}{l} \int_0^l x \sin \frac{\pi n x}{l} dx
+\]
+
+note that using integration by parts we have
+\begin{align}
+	 \int_0^l x \sin \frac{\pi n x}{l} dx &= -\frac{l}{\pi n}x\cos \frac{\pi n x}{l}\Bigg|_0^l + \int_0^l \frac{l}{\pi n} \cos \frac{\pi n x}{l} dx\\
+	 &=(-1)^{n+1}\frac{l^2}{\pi n} + \frac{l^2}{\pi^2n^2} \sin \frac{\pi n x}{l} \Bigg|_{x=0}^{x=l}\\
+	 &=(-1)^{n+1}\frac{l^2}{\pi n}.
+\end{align}
+
+Hence we have
+\[
+A_n = (-1)^{n+1}\frac{2l}{\pi n}
+\]
+
+and we may express $\phi(x)=x$ as its Fourier sine series:
+\[
+x = \frac{2l}{\pi} \left( \sin \frac{\pi x}{l} - \frac{1}{2}\sin\frac{2\pi x}{l} + \frac{1}{3} \sin \frac{3\pi x}{l} - \cdots \right).
+\]
+
+we now express $\phi(x)=x$ as a Fourier cosine series:
+\[
+x = \frac{1}{2}A_0 + \sum_{n=1}^\infty A_n \cos \frac{\pi n x}{l}
+\]
+
+and the formula gives us
+\begin{align}
+	A_0 = \frac{2}{l} \int_0^l x dx = l
+\end{align}
+
+and when $n\geq 1$ we have
+
+\begin{align}
+	A_n &= \frac{2}{l} \int_0^l x \cos \frac{\pi n x}{l} dx\\
+	&=\frac{2}{l} \left[\frac{l}{\pi n} x \sin\frac{\pi n x}{l} \Bigg|_{x=0}^{x=l} - \int_0^l\frac{l}{\pi n} \sin \frac{\pi n x}{l} dx \right]\\
+	&=\frac{2}{l}\left[ \frac{l^2}{\pi^2 n^2} \cos \frac{\pi n x}{l} \Bigg|_{x=0}^{x=l} \right]\\
+	&=\begin{cases} -\frac{4l}{\pi^2 n^2} & \text{$n$ is odd} \\ 0 & \text{$n$ is even} \end{cases}
+\end{align}
+
+so we have the Fourier cosine series of $\phi(x)=x$ given by
+\[
+x = \frac{l}{2} - \frac{4l}{\pi^2}\left( \frac{1}{4}\cos \frac{\pi x}{l} + \frac{1}{9} \cos \frac{3\pi x}{l} + \frac{1}{25} \cos \frac{5\pi x}{l} + \cdots \right).
+\]
+
+Finally we find the full Fourier series of $\phi(x)=x$ on the interval $[-l,l]$. Recall that
+\[
+\phi(x) = \frac{1}{2}A_0 + \sum_{n=1}^\infty \left( A_n \cos \frac{n\pi x}{l}+B_n \sin \frac{n\pi x}{l} \right).
+\]
+
+where
+\[
+A_0 = \frac{1}{l}\int_{-l}^l x dx = 0
+\]
+\[
+A_n = \frac{1}{l} \int_{-l}^l x \cos \frac{n \pi x}{l} dx = 0, \quad \text{since it is odd function.}
+\]
+\begin{align}
+	B_n &= \frac{1}{l }\int_{-l}^l x \sin \frac{n \pi x}{l} dx\\
+		&=\frac{1}{l} \left( -x \frac{l}{m\pi}\cos\frac{m\pi x}{l}\Bigg|_{x=-l}^l + \int_{_l}^l \frac{l}{m\pi} \cos\frac{m\pi x}{l} dx\right)\\
+		&=(-1)^{n+1} \frac{2l}{n\pi}.
+\end{align}
+
+where we see that it is exactly the same as the Fourier sine series on $(0,l)$. This is because sine and its Fourier sine series are odd.
+\end{solution}
+
+\begin{example}
+	We will now use Fourier series to solve the wave equation ($0<x<l$) with boundary conditions :
+	\[
+	u_{tt} = c^2 u_{xx}, \quad u(0,t)=u(l,t)=0,\quad u(x,0)=x, u_t(x,0)=0.
+	\]
+\end{example}
+
+\begin{solution}
+We already know in the previous section (boundary problems), that the solution $u(x,t)$ takes the form
+\[
+u(x,t) = \sum_{n=1}^\infty \left(A_n \cos \frac{n\pi c t}{l} + B_n\sin \frac{n \pi c t}{l} \right) \sin \frac{n \pi x}{l}
+\]
+
+hence we have
+\[
+u_t(x,t) = \sum_{n=1}^\infty \frac{n \pi c }{l}\left( -A_n\sin \frac{n\pi ct}{l} +B_n \cos \frac{n\pi ct}{l} \right) \sin \frac{n\pi x}{l}.
+\]
+
+we equate the above with boundary conditions, let $t=0$ we have
+\[
+u_t(x,0) = \sum_{n=1}^\infty \frac{n\pi c}{l} B_n \sin \frac{n \pi x}{l} = 0
+\]
+
+so $B_n \equiv 0$. Also 
+\[
+u(x,0) = \sum_{n=1}^\infty A_n \sin \frac{n \pi x}{l}
+\]
+
+and we already know the coefficients of $A_n$ given from the previous examples. So
+\[
+u(x,t) = \frac{2l}{\pi} \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\sin \frac{n\pi x}{l} \cos \frac{n\pi c t}{l}.
+\]
+\end{solution}
+
+We now derive the complex form of Fourier series. Recall that by \textit{DeMoivre} formula:
+\[
+\sin\theta = \frac{e^{i\theta}-e^{-i\theta}}{2i} \quad \cos\theta = \frac{e^{i\theta}+e^{-i\theta}}{2}
+\]
+
+so one may use $e^{+in\pi x/l}, e^{-in\pi x/l}$ as an alternative pair of sine and cosine.
+
+\begin{definition}
+The full Fourier series of $\phi(x)$ defined on $(-l,l)$ is given by
+\[
+\phi(x) = \sum_{n=-\infty}^\infty c_n e^{in\pi x/l}
+\]
+
+and the coefficients can be computed by
+\[
+c_n = \frac{1}{2l} \int_{-l}^l \phi(x) e^{-in\pi x/l} dx
+\]
+\end{definition}
+
+\begin{example}
+	A rod has length $l=1$ and $k=1$ as a constant. Its temperature satisfies the heat equation $u_t=u_{xx}$. Its left end is held at temperature $0$ and right end at $1$. Initially the temperature is given by
+	\[
+	\phi(x)=\begin{cases} \frac{5}{2}x & 0<x<\frac{2}{3} \\ 3-2x & \frac{2}{3}<x<1 \end{cases}.
+	\]
+	
+	Then what is the solution $u(x,t)$?
+\end{example}
+
+\begin{solution}
+We first find a \textit{equilibrium solution}, which is the time-independent solution $U(x)$ with the same boundary condition. So in this case $u_t = 0, u_{xx}=0$, and we easily get that $U(x)=Ax+B$, with boundary condition $U(0)=0,U(1)=1$ we have $U(x)=x$ as our equilibrium solution.\\
+
+Now consider a function $v$ with $v_t = v_{xx}$, $v(0,t)=v(1,t)=0$ and $v(x,0)=\phi(x)-U(x)$, then we claim that $u(x,t) = v(x,t)+U(x)$. This is because since $v,U$ both solves the diffusion equation, so does the sum $u=v+U$. The boundary condition is that $u(0,t)=v(0,t)+U(0)=0, u(1,t)=v(1,t)+U(1)=1$, and at $t=0$ we have $u(x,0)=v(x,0)+U(x) = (\phi(x)-U(x))+U(x)=\phi(x)$ as desired.\\
+
+Now it suffices to find $v(x,t)$. Recall in the last section we derived that on the interval $(0,1)$, with $k=1$, we have
+\[
+v(x,t) = \sum_{n=1}^\infty e^{-n^2\pi^2 t} \cdot A_n\sin n\pi x
+\]
+
+where
+\[
+A_n = 2\int_0^1 (\phi(x)-x) \sin (n\pi x) dx, \quad \phi(x)-x = \begin{cases} \frac{3}{2}x & 0<x<\frac{2}{3} \\ 3-3x & \frac{2}{3}<x<1 \end{cases}.
+\]
+
+Hence
+\[
+A_n = 3\int_0^{2/3} x\sin(n\pi x) dx + 6\int_{2/3}^1 \sin(n\pi x) dx -6\int_{2/3}^1 x\sin(n\pi x) dx.
+\]
+
+After some simple algebra, we have that
+\[
+A_n = \frac{9}{n^2\pi^2} \sin \frac{2n\pi}{3}.
+\]
+
+Recall, the sine Fourier series for $\phi(x)=x$ on $(0,1)$ is given by
+\[
+x = \sum_{n=1}^\infty (-1)^{n+1}\frac{2}{\pi n} \sin(n\pi x)
+\]
+
+hence
+\begin{align}
+u(x,t) &= \sum_{n=1}^\infty e^{-n^2\pi^2 t} \cdot A_n\sin(n\pi x) + \sum_{n=1}^\infty (-1)^{n+1} \frac{2}{\pi n} \sin(n\pi x)\\
+&=\sum_{n=1}^\infty \left[ \frac{9}{\pi^2 n^2} \sin\left( \frac{2n\pi}{3} \right) +(-1)^{n+1} \frac{2}{\pi n}\right] \sin(n\pi) \cdot e^{-n^2\pi^2 t}.
+\end{align}
+\end{solution}
+
+
+\subsection{Orthogonality and General Fourier Series}
+
+
+\begin{definition}
+	Let $f,g \in C([a,b])$ be two real-valued functions, their inner product is defined as
+	\[
+	\la f,g \ra \equiv \int_a^b f(x) g(x) dx
+	\]
+	
+	and we say $f(x),g(x)$ are orthogonal if $\la f,g \ra = 0$.
+\end{definition}
+
+\begin{definition}
+	With the inner product defined in the previous definition, we define the $L^2$ norm of a function $f(x)$ as
+	\[
+	||f(x)||^2 := \la f(x), f(x) \ra = \int_a^b f^2(x) dx.
+	\]
+\end{definition}
+We wish to study the linear operator
+\[
+A = -\frac{d^2}{dx^2}
+\]
+
+with some boundary conditions. Some common boundary conditions are as follows:
+
+\begin{itemize}
+	\item \textbf{Dirichlet Boundary Condition:} A function $X(x)$ on $[a,b]$ such that $X(a)=X(b)=0$;
+	\item \textbf{Neumann Boundary Condition:} A function $X(x)$ on $[a,b]$ such that $X'(a)=X'(b)=0$;
+	\item \textbf{Periodic Boundary Condition:} A function $X(x)$ on $[a,b]$ such that
+	$X(a)=X(b); X'(a)=X'(b)$.
+\end{itemize}
+
+To generalize the idea of eigenvalues and eigenvectors, we wish to find a constant $\lambda \in \mathbb{R}$ and a non-zero  function $X$ satisfying the boundary conditions and such that
+\[
+AX=\lambda X.
+\]
+
+We say such a function $X$ is an \textit{eigenfunction} and $\lambda$ is the associated \textit{eigenvalue}. Also, \textbf{the eigenfunctions corresponding to different eigenvalues are orthogonal.} To see this, let $X_1,X_2$ be two different eigenfunctions satisfying the same boundary condition, then
+\[
+-X_1'' = \lambda_1 X_1 \quad -X_2'' = \lambda_2 X_2
+\]
+
+and we assume $\lambda_1 \neq \lambda_2$, then we need to show
+\[
+\int_a^b X_1 X_2 dx = 0
+\]
+
+which is equivalent as showing
+\[
+(\lambda_1-\lambda_2)\int_a^b X_1 X_2 dx = \int_a^b (-X_1''X_2+ X_2''X_1 )dx = 0
+\]
+
+the right hand side of the equation above can be simplified using \textit{Green's second identity}, and equipped with boundary conditions, it will simplify to zero in all three cases.\\
+
+In general, we consider the following boundary conditions:
+\[
+\alpha_1X(a) +\beta_2 X(b) + \gamma_1 X'(a) + \delta_1 X'(b)=0
+\]
+\[
+\alpha_2X(a) +\beta_2 X(b) + \gamma_2X'(a) + \delta_2X'(b)=0
+\]
+
+\begin{definition}
+	Such a set of boundary conditions defined as above is called symmetric if
+	\[
+	f'(x)g(x) - f(x)g'(x) \Bigg|_a^b = 0
+	\]
+	
+	where $f(x),g(x)$ satisfy the boundary condition defined above.
+\end{definition}
+
+\begin{example}
+	On the interval $(0,l)$, is the boundary condition $u(0,t)=0, u_x(l,t)=0$ symmetric?
+\end{example}
+
+\begin{solution}
+	Take $f,g$ be arbitrary test functions such that $f(0)=0, f'(l)=0; g(0)=0, g'(l)=0$, then
+	\begin{align*}
+	f'(x) g(x) - f(x) g'(x) \Bigg|_{a}^b &= f'(l)g(l) - f(l)g'(l) - f'(0)g(0)+f(0)g'(0)\\
+	&\equiv 0.
+	\end{align*}
+	
+	Hence the boundary condition is symmetric.
+\end{solution}
+
+\begin{theorem}
+	With symmetric boundary condtions, any two eigenfunctions that correspond to different eigenvalues are orthogonal.
+\end{theorem}
+
+Now let $\lambda_n$ be the eigenvalue of the eigenfunction $X_n(x)$, we write
+\[
+\phi(x)  = \sum_n A_n X_n(x)
+\]
+
+then
+\[
+\la \phi(x), X_m(x) \ra = \sum_{n} A_n \la X_n , X_m \ra = A_m \la X_m , X_m \ra
+\]
+
+by orthogonality. 
+
+\begin{definition}
+	Suppose we have symmetric boundary conditions, and for a function $\phi(x)$ satisfy the form $\phi(x) = \sum_n A_n X_n(x)$, then 
+	\[
+	A_n = \frac{\la \phi(x), X_n(x) \ra}{||X_n(x)||^2} = \frac{\int_a^b \phi(x) X_n(x) dx}{\int_a^b X_n^2 dx}
+	\]
+	
+	is called the general Fourier series of the function $\phi(x)$.
+\end{definition}
+
+\begin{theorem}
+	All eigenvalues of the eigenvalue problem $-X''=\lambda X=0$ over functions $X(x), x \in [a,b]$ satisfying symmetric boundary conditions are real.
+\end{theorem}
+
+\begin{proof}
+Assume $\lambda \in \mathbb{C}$ is an eigenvalue of $X(x)$, then by complex conjugate, $\bar{\lambda}$ is also an eigenvalue of $\bar{X}$. Hence
+\[
+\la \bar{X}, \lambda X \ra = \la \bar{\lambda} \bar{X}, X \ra 
+\]
+
+which means we have
+\[
+\int_a^b (\lambda-\bar{\lambda})X\bar{X} dx = 0
+\]
+
+hence $\lambda=\bar{\lambda}$.
+\end{proof}
+
+\begin{theorem}
+	Assume for a symmetric boundary condition for $x \in [a,b]$. If $f(x)f'(x) \Bigg|_a^b \leq 0$ for all functions $f(x)$ satisfying the boundary conditions, then all eigenvalues are positive.
+\end{theorem}
+
+\begin{proof}
+Let $X(x)$ be the function satisfying the symmetric boundary conditions as well as the property above, and $-X''(x) = \lambda X(x)$. Then use Green's first identity, we have
+\begin{align*}
+\int_a^b X''(x) X(x) dx &= X'(x) X(x) \Bigg|_a^b - \int_a^b (X'(x))^2 dx
+\end{align*}
+
+which means
+\[
+-\lambda \int_a^b X^2(x) dx = X'(x) X(x) \Bigg|_a^b - \int_a^b (X'(x))^2 dx \leq0
+\]
+
+hence $\lambda \geq 0$. 
+\end{proof}
+
+
+This also explains why earlier we state $\lambda>0$ for the Dirichlet boundary condition for wave equation using separation of variables.
+
+\begin{example}
+	Consider the wave equation $u_{tt}=c^2 u_{xx}$ on $0<x<l$, with initial boundary conidition $u(0,t)=u_x(l,t)=0$ and $u(x,0)=x$, $u_t(x,0)=0$. Find the solution explicity in series form.
+\end{example}
+
+\begin{solution}
+	Note that in this wave equation the boundary condition is a bit different! But we may still use separation of variables to find the solutions of $X,T$ given by $u(x,t) = X(x)T(t)$, and hence
+	\[
+	u_{tt} = X(x)T''(t) = c^2 u_{xx} = c^2 X''(x) T(t) \implies -\frac{T''(t)}{c^2 T(t)} = - \frac{X''(x)}{X(x)}= \lambda
+	\]
+	
+	we claim that we indeed have a symmetric boundary condition, since
+	\[
+   	\Big(f'(l)g(l) - f(l)g'(l)\Big)- \Big( f'(0)g(0) - f(0)g'(0)\Big)=0,
+	\]
+    
+    and by theorem 19,20, all eigenvalues are non-negative. It sufficies to consider positive eigenvalues because otherwise we simply have a trivial solution. We can then solve $X,T$:
+    \[
+    T''(t) + \lambda c^2 T(t) = 0 \implies T(t) = A \sin c\sqrt{\lambda} t + B \cos c \sqrt{\lambda} t.
+    \]
+    \[
+    X''(x) +\lambda X(x) = 0 \implies X(x) =  C\sin \sqrt{\lambda} x + D\cos \sqrt{\lambda} x.
+    \]
+    
+    Now we equate with boundary conditions:
+    \[
+    u(0,t)=0 \implies X(0)=0 \implies D \equiv 0.
+    \]
+    \[
+    u_x(l,t) = 0 \implies X'(x)\Bigg|_{x=l} = \sqrt{\lambda} C \cos \sqrt{\lambda} l= 0 \implies \lambda = \frac{(\frac{\pi}{2}+n\pi)^2}{l^2}.
+    \]
+    
+    So for each $n$, the eigenvalues and eigenfunctions are
+    \[
+    \lambda_n = \frac{(\frac{\pi}{2}+n\pi)^2}{l^2},\quad X_n = \sin  \frac{\frac{\pi}{2}+n\pi}{l}x.
+    \]
+    
+    As for $T$, we now have
+    \[
+    T_n(t) = A_n \sin c \frac{\frac{\pi}{2}+n\pi}{l}t + B_n \cos c \frac{\frac{\pi}{2}+n\pi}{l} t,
+    \]
+    so the solution is
+    \[
+    u(x,t) =\sum_{n=1}^\infty X_n(x)T_n(t) =  \sum_{n=1}^\infty \left( A_n \sin c \frac{\frac{\pi}{2}+n\pi}{l}t + B_n \cos c \frac{\frac{\pi}{2}+n\pi}{l} t\right) \cdot \sin \frac{\frac{\pi}{2}+n\pi}{l}x.
+    \]
+    
+    We now use boundary conditions to find $A_n,B_n$, where
+    \[
+    u(x,0) = \sum_{n=1}^\infty B_n \sin \frac{\frac{\pi}{2}+n\pi}{l}x=x,
+    \]
+    and the coefficients of $B_n$ can be easily computed by
+    \begin{align*}
+    	B_n &=\frac{\la x, \sin \frac{\frac{\pi}{2}+n\pi}{l}x\ra}{\la \sin \frac{\frac{\pi}{2}+n\pi}{l}x, \sin \frac{\frac{\pi}{2}+n\pi}{l}x \ra} = \frac{2}{l}\int_0^l x \sin \frac{\frac{\pi}{2}+n\pi}{l}x dx = (-1)^n \cdot \frac{2l}{(n+\frac{1}{2})^2\pi^2}.
+    \end{align*}
+    
+    For another boundary condition $u_t(x,0)=0$, we have
+    \begin{align*}
+    u_t(x,0) &= \sum_{n=1}^\infty \left( \frac{l}{c(\frac{\pi}{2}+n\pi)} A_n \cos c \frac{\frac{\pi}{2}+n\pi}{l} \times 0-\frac{l}{c(\frac{\pi}{2}+n\pi)} B_n \sin c\frac{\frac{\pi}{2}+n\pi}{l}\times 0 \right) \cdot \sin \frac{\frac{\pi}{2}+n\pi}{l}x\\
+    &=\sum_{n=1}^\infty \frac{l}{c(\frac{\pi}{2}+n\pi)} A_n\sin \frac{\frac{\pi}{2}+n\pi}{l}x,
+    \end{align*}
+    hence $A_n \equiv 0$. So the general solution is given by
+    \[
+    u(x,t) = \sum_{n=1}^\infty (-1)^n \cdot \frac{2l}{(n+\frac{1}{2})^2\pi^2}
+    \cos c \left(\frac{\frac{\pi}{2}+n\pi}{l} t\right)\cdot \sin\left( \frac{\frac{\pi}{2}+n\pi}{l}x\right).
+        \]
+\end{solution}
+
+\begin{theorem}[Gram-Schmidt Orthogonalization]
+	Let $\{X_n\}$ be a sequence of mutually linearly independent vectors in an inner product space $(V, \la \cdot , \cdot \ra)$, then we may get a sequence $\{ Z_n\}$ of mutually  orthonormal vectors by the following procedure:
+	\begin{itemize}
+		\item \textbf{Step 1:} Define 
+		\[
+		Z_1 := \frac{X_1}{||X_1||};
+		\]
+		\item \textbf{Step 2:} For all $X_i, i>1$, define
+		\[
+		Y_i = X_i - \sum_{j=1}^{i-1} \la X_i, Z_j \ra Z_j;
+		\] 
+		where
+		\[
+		Z_j = \frac{Y_i}{||Y_i||},
+		\]
+		and we normalize $Y_i$.
+	\end{itemize}
+\end{theorem}
+
+This theorem is especially useful in linear algebra for constructing ortonormal basis for an inner product space.
+
+\begin{proof}
+	First, it is easy to see that $||Z_i||=1$. By induction, when $n=1$ the result is trivial. For $n>1$, any $k<n$, we have
+	\begin{align*}
+	\la Z_n, Y_k \ra &= \left\langle  Z_n, X_k - \sum_{j=1}^{k-1} \la X_k,Z _j \ra Z_j \right\rangle\\
+	&=\la Z_n , X_k \ra - \sum_{j=1}^{k-1} \la X_k, Z_j \ra\la Z_n, Z_j \ra\\
+	&=\la Z_n, X_k \ra - \la X_n, Z_k\ra \quad (\text{since $\{Z_1,\cdots,Z_{n-1} \}$ are orthonormal})\\
+	&=0.
+	\end{align*}
+\end{proof}
+
+
+\begin{theorem}[Cauchy-Schwarz Inequality]
+	Let $(V,\la \cdot, \cdot \ra)$ be an inner product space, $\vec u, \vec v \in V$, then
+	\[
+	|\la \vec u, \vec v \ra | \leq ||\vec u|| \cdot ||\vec v||.
+	\]
+\end{theorem}
+
+\begin{proof}
+	Consider a function $g(t) = ||\vec u + t\vec v||^2$ where $g(t)\geq 0$, then
+	\begin{align*}
+		g(t) &= ||\vec v||^2 t^2 +2\la \vec u ,\vec v \ra t + ||\vec u ||^2.
+	\end{align*}
+	Note that $g(t)$ is a quadraic equation so the minimizer is obtained at
+	\[
+	t_{\text{min}}= -\frac{b}{2a} = -\frac{2\la \vec u , \vec v \ra}{2||\vec v||^2},
+	\]
+	and by definition $g(t_{\text{min}})\geq0$ so we have
+	\[
+	||\vec v||^2 \cdot \frac{|\la \vec u , \vec v \ra |^2}{||\vec v||^4} -\frac{2|\la \vec u,\vec v \ra |^2}{||\vec v||^2} + ||\vec u||^2 \geq 0,
+	\]
+	which is Cauchy-Schwarz inequality:
+	\[
+	||\vec u||^2 \cdot ||\vec v||^2 \geq | \la \vec u, \vec v \ra |^2.
+	\]
+\end{proof}
+
+\subsection{Fourier Series Corresponding to Different Boundary Conditions}
+
+\subsubsection{Dirichlet Boundary Condition:} Let us first consider the eigenvalue problem with Dirichlet 
+boundary condition on $[0,l]$ given by
+\[
+X''+\lambda X=0 , \quad X(0)=X(l)=0
+\]
+
+since we know that any symmetric boundary condition has real eigenvalues, hence we consider three conditions:
+
+\begin{itemize}
+	\item If $\lambda<0$: In this case we have a general solution to the ODE given by
+	\[
+	X(x) = A e^{\sqrt{-\lambda } x}+Be^{-\sqrt{-\lambda} x}, \quad A,B \in \mathbb{R}.
+	\]
+	By imposing the boundary condition, $X(0)=X(l)=0$ we have
+	\[
+	A+B=0\quad Ae^{\sqrt{-\lambda} l} + Be^{-\sqrt{-\lambda}l} = 0,
+	\]
+	which means 
+	\[
+	B=-A,\quad A\left( e^{\sqrt{-\lambda}l} - e^{-\sqrt{-\lambda}l} \right)=0,
+	\]
+	hence $A=B=0$, which means there are no non-trivial solutions.
+	\item If $\lambda=0$, in this case the general solution takes the form $X(x)=Ax+B, A,B \in \mathbb{R}$ and the boundary condition will yield $A=B=0$, which is again we do not have non-trivial solution.
+	\item If $\lambda<0$, then the general solution is
+	\[
+	X(x) = A\cos\sqrt{\lambda} x + B\sin \sqrt{\lambda} x, \quad A,B \in \mathbb{R}.
+	\]
+	
+	with boundary condition imposed, we have $A=0$. Also $B=0$ or $\sin \sqrt{\lambda} l =0$. We take the latter non-trivial solution, and it holds for $\lambda=n^2\pi^2/l^2$, and the corresponding eigenvalues are $\sin n\pi x/l$. So we have the following:
+	\[
+	\lambda_n = \frac{n^2\pi^2}{l^2}, \quad X_n(x) = \sin \frac{n \pi x}{l}.
+	\]
+\end{itemize}
+
+Hence the Fourier series for Dirichlet boundary condition is given by
+\[
+A_n = \frac{\la \phi, X_n \ra}{||X_n||^2} = \frac{2}{l} \int_0^l \phi(x) \sin\left( \frac{n \pi x}{l} \right) dx.
+\]
+
+The corresponding Fourier series is
+\[
+\sum_{n=1}^\infty A_n \sin \frac{n \pi x}{l}.
+\]
+
+
+\subsubsection{Neumann Boundary Condition:}
+
+The Neumann Boundary Condition on $[0,l]$ takes the form
+\[
+X'(0) = X'(l) = 0.
+\]
+
+It can be computed that the eigenvalues and eigenfunctions are
+\[
+X_n(x) = \cos \frac{n\pi x}{l} \quad \lambda_n = \frac{n^2\pi^2}{l^2}.
+\]
+
+Hence the coefficients of the Fourier series are given by
+\[
+A_n = \frac{\la \phi, X_n \ra}{||X_n||^2} = \frac{2}{l} \int_0^l \phi(x) \cos \frac{n\pi x}{l} dx
+\]
+with the Fourier series given by
+\[
+\frac{A_0}{2}+\sum_{n=1}^\infty A_n \cos \frac{n \pi x}{l}.
+\]
+
+\subsubsection{Periodic Boundary Condition:}
+
+The periodic boundary condition on $[-l,l]$ is given by
+\[
+X(l)=X(l),\quad X'(l) = X'(-l).
+\]
+
+With this condition, we have two eigenfunctions:
+\[
+Y_n(x) = \cos \frac{n\pi x}{l}, \quad, Z_n(x) = \sin\frac{n\pi x}{l},
+\]
+
+corresponding to eigenvalues $\lambda_n = \frac{n^2\pi^2}{l^2}$. Hence the Fourier series is
+\[
+\frac{1}{2}A_0+\sum_{n=1}^\infty \left( A_n \cos \frac{n\pi x}{l} + B_n \sin \frac{n\pi x}{l} \right),
+\]
+where
+\[
+A_n = \frac{1}{l} \int_{-l}^{l} \phi(x) \cos \frac{n\pi x}{l} dx, \quad B_n = \frac{1}{l} \int_{-l}^l \phi(x)\sin \frac{n \pi x}{l} dx.
+\]
+
+
+\subsection{Convergence of Fourier Series}
+
+We first introduce different modes of convergence:
+
+\begin{definition}
+	Consider a sequence of functions $\{ f_n \}_{n=1}^\infty$ defined on $[a,b]$.
+	\begin{itemize}
+	
+	\item $f_n$ converges to $f$ pointwise, if and only if for every $x \in [a,b]$, $f_n(x) \to f(x)$ as $n \to \infty$.
+	
+	\item $f_n$ converges to $f$ uniformly, if and only if
+	\[
+	\sup_{x \in [a,b]} |f_n(x) - f(x)| \to 0 \quad \text{as $n \to \infty$}.
+	\]
+	
+	\item $f_n$ converges to $f$ in $L^2$  if and only if
+	\[
+	\int_a^b | f_n(x) - f(x)|^2 dx \overset{n \to \infty}{\to} 0.
+	\]
+	\end{itemize}
+\end{definition}
+
+In the sence of Fourier series $S_n = \displaystyle{\sum_{n} A_n X_n}$, the pointwise convergence will always hold. How can we justify the other types of convergence? The following theorem tells.
+
+\begin{theorem}
+	Let $f(x) $ be defined on $[a,b]$, and $\displaystyle{S_n = \sum A_n X_n}$ be the Fourier series of $f(x)$, then:
+	\begin{itemize}
+		\item $S_n$ converges to $f(x)$ uniformly, provided that $f(x), f'(x), f''(x)$ exist, are continuous on $[a,b]$ and $f(x)$ satisfies the symmetric boundary conditions.
+		\item $S_n$ converges to $f(x)$ in $L^2$, provided that
+		\[
+		\int_a^b |f(x)|^2 dx <\infty.
+		\]
+	\end{itemize}
+\end{theorem}
+
+Next, we present convergence for full Fourier series. We say a function $f(x)$ is piecewise continuous on an interval $[a,b]$ if it is continuous at all but a finite number of points and has jump dicontinuities at all those points.
+
+\begin{theorem}
+	The classical full Fourier series convergences to $f(x)$ pointwise on $[a,b]$ provided that $f(x)$ is continuous on $[a,b]$ and $f'(x)$ is piecewise continuous on $[a,b]$. More generally if $f(x)$ is onlypiecewise continuous on $[a,b]$ and $f'(x)$ is also piecewise continuous on $[a,b]$, then the classical Fourier series converges at every point $x$ where
+	\[
+	\sum_n A_n X_n(x) = \frac{1}{2}[ f(x^+) + f(x^-)].
+	\]
+\end{theorem}
+
+We may view this theorem as follows: At a jump discontinuity the series converges to the average of the limits from the right and from the left. 
+
+\begin{theorem}[Bessel's Inequality]
+	Let $\phi(x) \in L^2((a,b))$ and suppose $\{ X_n(x)\}$ is an orthogonal family of functions on $(a,b)$. Define
+	\[
+	A_n:= \frac{\la \phi(x), X_n(x)\ra}{||X_n(x)||^2},
+	\]
+	
+	then
+	\[
+	\sum_{n=1}^\infty A_n^2 \int_a^b | X_n(x)|^2 dx \leq \int_a^b | \phi(x) |^2 dx.
+	\]
+\end{theorem}
+
+\begin{proof}
+	Let $\{ c_n\}$ be a sequence of real numbers, define
+	\begin{align*}
+		E_N &:= \int_a^b \left| \phi(x) - \sum_{n=1}^N c_n X_n(x) \right|^2 dx\\
+		&=\int_a^b |\phi(x)|^2 dx - 2\sum_{n=1}^N c_n \int_a^b \phi(x) X_n(x) dx + \sum_{m=1}^N\sum_{n=1}^N c_mc_n\int_a^b X_m(x)X_n(x)dx\\
+		&=||\phi(x)||^2 - 2\sum_{n=1}^N c_n \la \phi(x), X_n(x) \ra + \sum_{n=1}^N c_n^2 ||X_n||^2 \quad \text{by orthogonality of $\{ X_n \}$}
+	\end{align*}
+	
+	View above as a function of each $c_n$, we see that it is then a quadratic function: $f(c_n) = a_n c_n^2 + b_n c_n + d_n$ and each $c_n$ is minimized at
+	\[
+	c_n = -\frac{b_n}{2a_n} = \frac{\la \phi(x), X_n(x)\ra}{||X_n(x)||^2}.
+	\]
+	
+	With $c_n$ minimized as above, we have
+	\[
+	E_N = ||\phi(x)||^2 - \sum_{n=1}^N A_n^2 ||X_n(x)||^2.
+	\]
+	
+	By definition, $E_N \geq 0$, so
+	\[
+	||\phi(x)||^2 \geq \sum_{n=1}^N A_n^2 ||X_n(x)||^2
+	\]
+	
+	which is,
+	\[
+	\sum_{n=1}^N A_n^2 \int_a^b |X_n(x)|^2 dx \leq \int_a^b |\phi(x)|^2 dx
+	\]
+	
+	and the Bessel's inequaity is proven by taking $N \to \infty$.
+\end{proof}
+
+\begin{theorem}[Parseval's Equality]
+	Let $\phi(x) \in L^2((a,b))$, and $X_n(x), A_n(x)$ be the eigenfunctions and Fourier coefficients of any general Fourier series for $\phi(x)$ respectively. Then
+	\[
+	\sum_{n=1}^\infty A_n^2 \int_a^b |X_n(x)|^2 dx = \int_a^b |\phi(x)|^2 dx.
+	\]
+\end{theorem}
+
+We will not prove this theorem.\\
+
+Let $\phi(x) \equiv 1 \in L^2((0,\pi))$, using classical Fourier sine series defined on $(0,\pi)$, we have
+\[
+X_n(x) = \sin\frac{n\pi x}{l} = \sin (nx)
+\]
+
+and
+\[
+A_n = \frac{\la \phi(x), X_n(x) \ra}{||X_n(x)||^2} = \frac{\int_0^\pi \sin(nx)dx}{\int_0^\pi \sin^2(nx) dx} = \frac{4}{n\pi} \quad \text{for odd $n$}.
+\]
+
+hence using Parseval's equality, we have
+\[
+\sum_{\text{odd $n$}} \left( \frac{4}{n\pi} \right)^2 \cdot \int_0^\pi \sin^2(nx) dx= \int_0^\pi 1^2 dx
+\]
+
+which is
+\[
+\sum_{\text{odd $n$}} \left( \frac{4}{n\pi} \right)^2 \cdot \frac{\pi}{2} = \pi
+\]
+
+i.e,
+\[
+\sum_{\text{odd $n$}} \frac{1}{n^2} = \frac{\pi^2}{8}.
+\]
+
+\begin{theorem}[Riemann-Lebesgue Lemma]
+	If $\phi(x) \in L^2((a,b))$, then the classical Fourier coefficients of $\phi(x)$ goes to $0$ as $n \to \infty$.
+\end{theorem}
+
+
+By Riemann-Lebesgue lemma, recall the Dirichlet boundary conditions on $[0,l]$, we have that every $\phi(x)$ defined on $(0,l)$ with $||\phi(x)||^2<\infty$ satisfies
+\[
+\int_0^l \phi(x) \sin \frac{n \pi x}{l} dx \to 0, \quad \text{as $n \to \infty$}.
+\]
+
+Since $C_C^\infty$ functions are surely square integrabe, so the above equation also means
+\[
+\sin \frac{n \pi x}{l} \to 0 \quad \text{ in distribution}.
+\]
+
+\begin{theorem}
+	Suppose $\phi \in L^2((a,b))$, then its general Fourier series associated with any symmetric boundary conditions converges to $\phi$ in $L^2$ on $(a,b)$. We say the eigenfunctions assciated with a symmetric boundary condition are complete in $L^2((a,b))$.
+\end{theorem}
+
+We shall omit the proof for this theorem.
+
+\begin{definition}
+	A sequence of functions $\{ f_n\}$ defined on $[a,b]$ converges to $f$ pointwise, if and only if for every $x \in [a,b]$, $f_n(x) \to f(x)$ as $n \to \infty$.
+\end{definition}
+
+

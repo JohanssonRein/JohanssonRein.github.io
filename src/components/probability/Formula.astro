@@ -13,7 +13,8 @@ const statistics = {
   "\\vec":"\\boldsymbol{#1}", "\\deriv":"\\mathrm{d}", "\\ind":"\\perp\\!\\!\\!\\!\\perp",
   "\\pl":"\\partial", "\\l":"\\ell", "\\E":"\\mathbb{E}", "\\L":"\\mathcal{L}", "\\H":"\\mathcal{H}"
 };
+const pde = {...macros,...statistics,"\\la":"\\langle","\\ra":"\\rangle","\\loc":"\\text{loc}","\\bs":"\\setminus","\\tr":"\\text{trace}","\\wc":"\\Rightarrow","\\Pr":"\\mathbf{P}"};
 const calculus = {"\\vec":"\\boldsymbol{#1}", "\\epsilon":"\\varepsilon"};
-const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#eq-\d+\.\d+$/.test(ctx.url),macros:profile==="calculus" ? calculus : profile==="math357" ? statistics : macros,throwOnError:true});
+const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#eq-\d+\.\d+$/.test(ctx.url),macros:profile==="pde" ? pde : profile==="calculus" ? calculus : profile==="math357" ? statistics : macros,throwOnError:true});
 ---
 <span class={display ? 'display-formula' : 'inline-formula'} set:html={html} />

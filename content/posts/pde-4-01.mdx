@@ -1,0 +1,154 @@
+---
+title: "4.1 Simple Diffusion Equations"
+description: "MATH 475 · Heat Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#heat" title="Heat Equations" slug="pde" index="1" total="2" previous={{"title": "3.2 Convergence of Functions in Distributions", "href": "/posts/pde-3-02/"}} next={{"title": "4.2 Fundamental Solutions", "href": "/posts/pde-4-02/"}}>
+<p>In general, let <Formula profile="pde" tex={"u(x,t)"} /> be the function of our interest, heat equation is the PDE that takes the form</p>
+
+<Formula profile="pde" display tex={"u_t - k\\Delta u = 0. \\hspace{0.3cm} (k>0)"} />
+
+<p>We will first study the simple diffusion equation defined by</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} u_t(x,t) = ku_{xx}(x,t) & \\text{ in $R$} \\\\ u(x,t) = g(x,t) & \\text{ on $\\pl R$} \\end{cases}"} />
+
+<p>where we restrict the region <Formula profile="pde" tex={"R"} /> to be the rectangle defined by <Formula profile="pde" tex={"R:=[0,L] \\times [0,T)"} />. It is intuitive to first present where equation (3.2) is coming from. Let us imagine inside a straight tube contains motionless liquid, and a dye is diffusing through the liquid (see the figure below).<br/></p>
+
+<figure id="figure-4"><img src="/pde/fick.png" alt="Figure 4"/><figcaption>Figure 4. Illustration of our example, where the straight tube is filled with motionless liquid, where a dye is diffusing from <Formula profile="pde" tex={"x_0"} /> to <Formula profile="pde" tex={"x_1"} />. <em>(Source: Strauss PDE)</em></figcaption></figure>
+
+<p>By Fick's law the dye will move from the higher concentration region to lower concentration region, and the rate of such a motion is proportional to the concentration gradient. Suppose <Formula profile="pde" tex={"u(x,t)"} /> is the concentration (mass per unit length) of the dye at position <Formula profile="pde" tex={"x"} /> at time <Formula profile="pde" tex={"t"} />, then in the tube illustrated above, the total mass of the dye is given by</p>
+
+<Formula profile="pde" display tex={"M = \\int_{x_0}^{x_1} u(x,t) dx"} />
+
+<p>then applying Fick's law, the rate of change of the concentration (<Formula profile="pde" tex={"dM"} />) is ``flow in from <Formula profile="pde" tex={"x_0"} /> <Formula profile="pde" tex={"-"} /> flow out from <Formula profile="pde" tex={"x_1"} />" since we assume the liquid is motionless, hence we have the equation</p>
+
+<Formula profile="pde" display tex={"\\frac{dM}{dt} = k(u_x(x_0,t) - u_x(x_1,t))"} />
+
+<p>where <Formula profile="pde" tex={"k>0"} />, and hence</p>
+
+<Formula profile="pde" display tex={"\\int_{x_0}^{x_1} u_t(x,t)dx = k(u_x(x_0,t) - u_x(x_1,t))"} />
+
+<p>we differentiate with respect to <Formula profile="pde" tex={"x_1"} />, and wlog it will yield</p>
+
+<Formula profile="pde" display tex={"u_t(x,t) = ku_{xx}"} />
+
+<p>where <Formula profile="pde" tex={"k"} /> is some constant.<br/></p>
+
+<p>We first study some properties of the heat equation, and will intriduce the general solution to the heat equation in the next few sections.<br/></p>
+
+<Statement kind="theorem" id="theorem-4.1">
+<span slot="title">Theorem 4.1 | Maximum Principle</span>
+
+<p>If <Formula profile="pde" tex={"u(x,t)"} /> solves (3.2), then</p>
+
+<Formula profile="pde" display tex={"\\max_{(u,t) \\in R} u(x,t) = \\max_{(u,t) \\in \\pl R} u(x,t)"} />
+
+</Statement>
+
+<p>The idea of the proof is that, at an interior maximum the first derivative is equal to zero and the second derivative is non-positive. If we knew <Formula profile="pde" tex={"u_{xx} \\neq 0"} /> at the maximum then <Formula profile="pde" tex={"u_{xx}<0"} /> as well as <Formula profile="pde" tex={"u_t =0"} />, which will contradicts the equation <Formula profile="pde" tex={"u_t = ku_{xx}"} />.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"M:= \\max_{(u,t) \\in \\pl R} u(x,t)"} />. Our goal is to show <Formula profile="pde" tex={"u(x,t) \\leq M"} /> for all <Formula profile="pde" tex={"(x,t) \\in R"} />. Let <Formula profile="pde" tex={"\\epsilon>0"} />, let <Formula profile="pde" tex={"v(x,t) = u(x,t) +\\epsilon x^2"} />, then it is clear that <Formula profile="pde" tex={"v(x,t) \\leq u(x,t) + \\epsilon L^2"} /> (recall <Formula profile="pde" tex={"x \\in [0,L]"} />) for all <Formula profile="pde" tex={"(x,t) \\in R \\cup \\pl R"} />. Further we have</p>
+
+<Formula profile="pde" display tex={"v_t - kv_{xx} = u_t - k(u+\\epsilon x^2)_{xx} = u_t - ku_{xx} - 2\\epsilon k = -2\\epsilon k<0"} />
+
+<p>We now suppose <Formula profile="pde" tex={"v(x,t)"} /> attains its maximum at an interior point <Formula profile="pde" tex={"(x_0,t_0)"} />, then we know <Formula profile="pde" tex={"v_t=0, v_{xx} \\leq 0"} /> at <Formula profile="pde" tex={"(x_0,t_0)"} /> and it contradicts the equation above.<br/></p>
+
+<p>We then consider if <Formula profile="pde" tex={"v(x,t)"} /> attains its maximum at <Formula profile="pde" tex={"\\{ t_0 = T, 0<x<L\\}"} />, then <Formula profile="pde" tex={"v_x(x_0,t_0) = 0"} /> and <Formula profile="pde" tex={"v_{xx}(x_0,t_0) \\leq 0"} />. Also since <Formula profile="pde" tex={"v(x_0,t_0) \\geq v(x_0,t_0 - \\delta)"} /> for <Formula profile="pde" tex={"\\delta >0"} />, then</p>
+
+<Formula profile="pde" display tex={"v_{t}(x_0,t_0) = \\lim_{\\delta \\to 0} \\frac{v(x_0,t_0) - v(x_0,t_0-\\delta)}{\\delta} \\geq 0"} />
+
+<p>(Note the maximum is only ``one-sided" in the variable <Formula profile="pde" tex={"t"} />), hence that's a contradiction.</p>
+
+</details>
+
+<p>Note that we proved the weak maximum principle, which is the maximum on the boundary is equal to the maximum inside the exterior, but there is a strong version of maximum principle which states the maximum cannot be assumed anywhere inside <Formula profile="pde" tex={"R"} /> but only <Formula profile="pde" tex={"\\pl R"} />. This is much harder to prove.</p>
+
+<Statement kind="theorem" id="theorem-4.2">
+<span slot="title">Theorem 4.2</span>
+
+<p>(Uniqueness of solution) Suppose <Formula profile="pde" tex={"u,v"} /> both solves the PDE <Formula profile="pde" tex={"\\begin{cases} u_t = ku_{xx} & \\text{ in $R$} \\\\ u = g & \\text{ on $\\pl R$} \\end{cases}"} />, then <Formula profile="pde" tex={"u = v"} /> for all <Formula profile="pde" tex={"(x,t) \\in R"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"w=u-v"} />, where <Formula profile="pde" tex={"w_t = kw_{xx}"} /> in <Formula profile="pde" tex={"R"} /> and <Formula profile="pde" tex={"w = g-g"} /> on <Formula profile="pde" tex={"\\pl R"} />. Then by maximum / minimum principle, we know that</p>
+
+<Formula profile="pde" display tex={"\\max_{(x,t) \\in R} w(x,t) = \\max_{(x,t) \\in \\pl R} w(x,t) = 0 \\hspace{0.3cm} \\min_{(x,t) \\in R} w(x,t) = \\min_{(x,t) \\in \\pl R} w(x,t)= 0"} />
+
+<p>which implies <Formula profile="pde" tex={"w \\equiv 0"} /> for all <Formula profile="pde" tex={"(x,t) \\in R"} />, hence <Formula profile="pde" tex={"u \\equiv v"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.3">
+<span slot="title">Theorem 4.3 | Dirichlet Problem for the Diffusion Equation</span>
+
+<p>There is at most one solution of</p>
+
+<span id="eq-4.1"><Formula profile="pde" display tex={"\\begin{cases}\n\t\tu_t - ku_{xx} = f(x,t) & \\text{for $0<x<l, t>0$}\\\\\n\t\tu(x,0) = \\phi(x)\\\\\n\t\tu(0,t) = g(t) & u(l,t) = h(t)\n\t\\end{cases}\\tag{4.1}"} /></span>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"u_1(x,t),u_2(x,t)"} /> that both solves (<a href="/posts/pde-4-01/#eq-4.1">4.1</a>), lwt <Formula profile="pde" tex={"w=u_1-u_2"} />, then <Formula profile="pde" tex={"w_t - k w_{xx}=0"} />, <Formula profile="pde" tex={"w(x,0)=w(0,t)=w(l,t)=0"} />. Let <Formula profile="pde" tex={"T>0"} /> then by maximum principle <Formula profile="pde" tex={"w(x,t)"} /> has its maximum for the rectangle on its boundary (bottom ot sides), so we have <Formula profile="pde" tex={"w(x,t) \\leq 0"} />. The same argument using minimum principle will yield <Formula profile="pde" tex={"w(x,t) \\geq 0"} />, therefore <Formula profile="pde" tex={"w(x,t) \\equiv 0"} /> and hence <Formula profile="pde" tex={"u_1 \\equiv u_2"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.4">
+<span slot="title">Theorem 4.4 | Stability</span>
+
+<p>Suppose <Formula profile="pde" tex={"u,v"} /> satisfies</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} u_t = ku_{xx} & \\text{ in $R$} \\\\ u = g_1 & \\text{ on $\\pl R$}  \\end{cases} \\hspace{0.3cm} \\text{and} \\hspace{0.3cm} \\begin{cases} v_t = kv_{xx} & \\text{ in $R$} \\\\ v = g_2 & \\text{ on $\\pl R$} \\end{cases}"} />
+
+<p>then define <Formula profile="pde" tex={"w:=u-v"} />, we have</p>
+
+<Formula profile="pde" display tex={"|| w||_{\\infty} \\leq ||g_1-g_2||_{\\infty}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By maximum principle, we know <Formula profile="pde" tex={"\\max_{(x,t) \\in R} w(x,t) = \\max_{(x,t) \\in \\pl R} (g_1-g_2)"} />, and the result follows.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.1">
+<span slot="title">Proposition 4.1 | Energy Method</span>
+
+<p>In <Formula profile="pde" tex={"u_t = ku_{xx}"} /> defined on <Formula profile="pde" tex={"R:= [0,L] \\times [0,T)"} />, assuming zero boundary condition (<Formula profile="pde" tex={"u=0"} /> at <Formula profile="pde" tex={"x=0,L"} />) and no flux boundary condition (<Formula profile="pde" tex={"u_x = 0"} /> at <Formula profile="pde" tex={"x=0,L"} />), the energy defined by</p>
+
+<Formula profile="pde" display tex={"E(t) = \\displaystyle{\\frac{1}{2}\\int_0^L u^2(x,t) dx}"} />
+
+<p>is non-increasing.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We differentiate the energy with respect to time <Formula profile="pde" tex={"t"} /> and we get</p>
+
+<Formula profile="pde" display tex={"\\frac{d}{dt}E(t) = \\frac{1}{2} \\int_0^L \\frac{d}{dt} u^2(x,t) dx = \\int_0^L u(x,t) u_t(x,t) dx"} />
+
+<p>by substituting we get</p>
+
+<Formula profile="pde" display tex={"\\begin{align}\\frac{d}{dt}E(t) &= \\int_0^L u(x,t) ku_{xx}(x,t) dx\\tag{4.2}\\\\\n&=ku(x,t)u_x(x,t) \\Bigg|_{x=0}^{x=L} - k\\int_0^L u_x^2(x,t)dx\\tag{4.3}\\\\\n&=-k\\int_0^L u_x^2(x,t)dx\\tag{4.4}\\\\\n&\\leq 0\\tag{4.5}\\end{align}"} />
+
+<p>i.e <Formula profile="pde" tex={"E'(t) \\leq 0"} /> so the energy is non-increasing.</p>
+
+</details>
+</Chapter>

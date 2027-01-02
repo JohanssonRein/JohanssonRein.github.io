@@ -1,0 +1,278 @@
+\newpage
+\section{Boundary Problems}
+
+\subsection{Separation of Variables and the Dirichlet Condition}
+
+We first consider the homogeneous Dirichlet conditions for the wave equation:
+\[
+u_{tt} = c^2 u_{xx} \quad (0<x<l),\quad u(0,t) = 0 = u(l,t)
+\]
+
+with initial conditions $u(x,0)=\phi(x), u_t(x,0) = \psi(x)$. The method we shall use consists of building up the general solution as a linear combination of special ones that are easy to find. We say a \textit{separated solution} is a solution of the wave equation defined above taking the form
+\[
+u(x,t) = X(x) T(t)
+\]
+
+by assuming a solution of the form (6.2), we have
+\[
+X(x) T''(t) = c^2 X''(x) T(t) \implies -\frac{T''}{c^2 T} = -\frac{X''}{X} = \lambda
+\]
+
+where $\lambda$ is a constant since $\frac{\pl \lambda}{\pl x} = \frac{\pl \lambda}{\pl t} = 0$, we will later show that $\lambda>0$, so define $\lambda=\beta^2,\beta>0$, so we have a pair of separable ODEs:
+\[
+X''+\beta^2 X=0 \quad T''+c^2\beta^2 T = 0
+\]
+
+which leads to the solution
+\[
+X(x) = C\cos\beta x+D\sin \beta x \quad T(t) = A\cos\beta ct+B\sin\beta ct
+\]
+
+we now want to impose boundary condition that $u(0,t)=u(l,t)=0$, i.e $X(0)=X(l)=0$, so $X(0) = C,X(l)=D\sin\beta l$, and $\beta l = n\pi$, so for each $n$ we have a separate solution for $X$, denote by $X_n(x)$, and so $u_n(x,t) =X_n(x) T_n(t)$
+\[
+\lambda_n = \left( \frac{n\pi}{l} \right)^2, X_n(x) = \sin\frac{n \pi x}{l}
+\]
+
+and
+\[
+u_n(x,t) = \left( A_n \cos \frac{n \pi c t}{l} + B_n \sin \frac{n \pi c t}{l} \right) \sin \frac{n \pi x}{l}
+\]
+
+so we can write the general solution as a sum of $u_n$:
+\[
+u(x,t) = \sum_n \left( A_n \cos \frac{n \pi c t}{l} + B_n \sin \frac{n\pi c t}{l} \right) \sin \frac{n \pi x}{l}.
+\]
+
+This formula will solve the wave equation with boundary condition
+\[
+u_{tt} = c^2 u_{xx}, u(0,t)=u(l,t)=0, u(x,0)=\phi(x), u_t(x,0)=\psi(x)
+\]
+
+if
+\[
+\phi(x) = \sum_n A_n \sin \frac{n\pi x}{l} \quad \psi(x) = \sum_n \frac{n\pi c}{l} B_n \sin \frac{n \pi x}{l}
+\]
+
+Later, we will see Fourier series, and then (6.10) will become more clear.\\
+
+We may also consider the diffusion equation
+\[
+\textbf{DE:} u_t = ku_{xx} (0<x<l,0<t<\infty), \quad \textbf{BC:} u(0,t)=u(l,t)=0, \quad \textbf{IC:} u(x,0)=\phi(x)
+\]
+
+we may separate variables as before, let $u(x,t) = X(x)T(t)$ and get the following 
+\[
+\frac{T'}{kT} = \frac{X''}{X}=-\lambda
+\]
+
+So we have $T' = -\lambda kT$ and the solution is given by $T(t) = A e^{-\lambda k t}$, also $-X''=\lambda X$ is the exact same equation we get as in the wave equation, so in general we have
+\[
+u(x,t) = \sum_n A_n e^{-(n\pi / l)^2 k t}\sin \frac{n\pi x}{l}
+\]
+
+
+and this solves (6.11) if
+\[
+\phi(x) = \sum_n A_n \sin \frac{n\pi x}{l}.
+\]
+
+
+The numbers $\lambda_n = (n\pi / l)^2$ are called the \textit{eigenvalues}, the functions $X_n(x) = \sin(n\pi x/l)$ are called the \textit{eogenfunctions}. The reason is that they satisfy
+\[
+-\frac{d^2}{dx^2}X = \lambda X, \quad X(0) = X(l)=0
+\]
+
+
+
+\begin{example}
+	Consider a metal rod of length $l$, insulated along its sides except the ends. The rod has tempreture $T=1$ and suddenly both ends are plunged into a bath of $T=0$. In this seneario write down the differential equations and write out the general solution.
+\end{example}
+
+\begin{solution}
+	The rod satisfies heat equation, where we have
+	\[
+	u_t = k u_{xx}, u(0,t)=u(l,t)=0, u(x,0)=1.
+	\]
+
+	By separation of variables, we seek a solution of the form $u(x,t) = X(x) T(t)$, so
+	\[
+	u_t = X(x) T'(t) = ku_{xx} = k X''(x) T(t) \implies -\frac{T'(t)}{kT(t)} = - \frac{X''(x)}{X(x)}
+	\]
+    which means the ratio must be a constant since $X$, $T$ are independent. So we will have two separate ODEs:
+    \[
+    T'(t) = -k\lambda T(t) \quad X''(x) = -\lambda X(x) \quad \lambda \in \mathbb{R}.
+    \]
+    
+    Here $\lambda$ is called the eigenvalue. Later we will see that, under a symmetric boundary condition and theorem 19,20, all eigenvalues must be non-negative. Which means $\lambda\geq 0$. If $\lambda=0$ then we will only have the trivial solution. So assume $\lambda>0$, and the above two ODEs can be easily solved as follows:
+    \[
+    T'(t) = -k\lambda T(t) \implies T(t) = C e^{-\lambda k t}, \quad C \in \mathbb{R};
+    \]
+    \[
+    X''(x) + \lambda X(x) = 0 \implies X(x) = A\sin(\sqrt{\lambda} x)+B\cos(\sqrt{\lambda} x).
+    \]
+    
+    We now equate the boundary conditions:
+    \[
+    u(0,t)=0 \implies X(0)=0 \implies B \equiv 0.
+    \]
+    \[
+    u(l,t) = 0 \implies X(l)=0 \implies A\sin(\sqrt{\lambda} x) = 0 \implies \sqrt{\lambda} = \frac{n\pi}{l}, n \in \mathbb{N}.
+    \]
+    \[
+    u(x,0)=1 \implies T(0)=1 \overset{\text{plug in values for $\lambda, C$}}{\implies} T(t) = e^{-(n\pi/l)^2 kt}.
+    \]
+    
+    We hence have the following set of eigenvalues and eigenfunctions:
+    \[
+    \lambda_n = \frac{n^2\pi^2}{l^2} , \quad X_n = \sin \frac{n\pi x}{l}, \quad n \in \mathbb{N}.
+    \]
+    
+    The general solution can then be viewed as 
+    \[
+    u(x,t) = \sum_{n=1}^\infty  X_n(x) T_n(t) = \sum_{n=1}^\infty A_n e^{-(n\pi/l)^2 kt}  \sin \frac{n\pi x}{l}.
+    \]
+    
+    Since $u(x,t) = X(x) T(t)$, so now our goal is to find $A_n$ where
+    \[
+    \sum_{n=1}^\infty A_n \sin \frac{n\pi x}{l} \equiv \phi(x)=1.
+    \]
+    
+    Those $A_n$s are exactly the coefficients of Fourier sine series of $\phi(x)=1$, and it is easy to see that
+    \[
+    1 = \sum_{n=1}^\infty \frac{4}{\pi} \left( \frac{1}{2n-1} \sin \frac{(2n-1)\pi x}{l} \right).
+    \]
+    
+    So we have
+    \[
+    A_n = \begin{cases}
+    	0 & \text{if $n$ is even}\\
+    	\frac{4}{n\pi} & \text{if $n$ is odd}
+    \end{cases}.
+    \]
+\end{solution}
+
+\begin{example}
+	Suppose we have a partical on $(0,l)$ satisfying the Schrödinger's equation $u_t = i u_{xx}$ ($i^2=-1$) with Dirichlet boundary condition (that is, $u(0,t)=u(l,t)=0$). Find a series solution to this problem.
+\end{example}
+
+\begin{solution}
+	Again, we perform separation of variables:
+	\[
+	u(x,t) = X(x) T(t),
+	\]
+	and
+	\[
+	u_t = X(x)T'(t) = iu_{xx} = iX''(x)T(t) \implies -\frac{T'(t)}{i T(t)} = - \frac{X''(x)}{X(x)} = \lambda
+	\]
+	as in the previous example. With symmetric boundary condition and by theorem 19,20 (see later), the eigenvalues are non-negative, and here we may assume eigenvalues are positive otherwise we have only the trivial solution. Note that the solution for $X$ is the same as the previous example, so we have
+	\[
+	\lambda_n = \frac{n^2\pi^2}{l^2}, \quad X_n(x) = \sin \frac{n \pi x}{l}, \quad n \in \mathbb{N}.
+	\]
+	
+	As for $T$, we simply have
+	\[
+	T'(t) + i \lambda T(t) = 0 \implies T(t) = Ce^{-i \lambda t}
+	\]
+	
+	equip with boundary condition, plug in $\lambda$, we have
+	\[
+	T(t) = e^{-(n\pi/l)^2i t}.
+	\]
+	
+	So the general solution takes the form
+	\[
+	u(x,t) = \sum_{n=1}^\infty X_n(x) T_n(t) = \sum_{n=1}^\infty A_n e^{-(n\pi/l)^2 it} \sin \frac{n\pi x}{l}.
+	\]
+\end{solution}
+
+\begin{example}
+	Consider waves in a resistant medium satisfying the following equation on $(0,l)$:
+	\[
+	u_{tt} = c^2 u_{xx} - r u_t, u(0,t)=u(l,t) =0, u(x,0)=\phi(x), u_t(x,0)=\psi(x). \quad (r \in \mathbb{R})
+	\]
+	Find a series solution to the problem for:\\
+	
+	(\romannumeral 1) $0<r<2\pi c/l$;\\
+	
+	(\romannumeral 2) $2\pi c/l < r< 4\pi c/l$.
+\end{example}
+
+\begin{solution}
+	Using separation of variables, $u(x,t)=X(x)T(t)$ hence $u_{tt} = c^2 u_{xx} - ru_t$ can be written as
+	\[
+	X(x) T''(t) = c^2 X''(x) T(t) - r X(x) T'(t) \implies -\frac{T''(t)}{c^2T(t)}-\frac{rT'(t)}{c^2T(t)} = -\frac{X''(x)}{X(x)} = \lambda, \lambda \in \mathbb{R}.
+	\]
+	
+	The solution for $X(x)$ is simply given by
+	\[
+	X(x) = A\sin \sqrt{\lambda} t+B\cos \sqrt{\lambda} t,
+	\]
+	
+	we claim that all eigenvalues are non-negative (theorem 20), and in this case it suffices to consider positive eigenvalues hence equip with boundary condition we get $B\equiv0$ and the following eigenvalues and eigenfunctions:
+	\[
+	\lambda_n = \frac{n^2\pi^2}{l^2}, \quad X_n = \sin \frac{n\pi x}{l}.
+	\] 
+	
+	As for $T$, we have the ODE
+	\[
+	T''(t) + rT'(t) + \lambda c^2 T(t) = 0
+	\]
+	whose auxiliary equation is given by
+	\[
+	x^2 + rx+\lambda c^2=0 \implies \Delta = r^2 - 4\lambda c^2 
+	\]
+	
+	\begin{itemize}
+	\item Under (\romannumeral 1), we have
+	\[
+	\Delta \leq 4c^2\left( \frac{\pi^2}{l^2} - \lambda \right) <0, \quad \text{since } \lambda_n = \frac{n^2\pi^2}{l^2}, n \geq 1.
+	\]
+	
+	So the solutions are given by
+	\[
+	x = -\frac{r}{2} \pm \frac{\sqrt{4\lambda c^2-r^2}}{2}i.
+	\]
+	
+	So the solution to $T$ is simply
+	\[
+	T(t) = Ce^{-\frac{r}{2}t} \sin \left(\frac{\sqrt{4\lambda c^2-r^2}}{2} t \right)+ D e^{-\frac{r}{2}t} \cos\left( \frac{\sqrt{4\lambda c^2-r^2}}{2} t\right).
+	\]
+	
+	Now, for each $\lambda_n$, we have
+	\[
+	T_n(t) = e^{-\frac{r}{2}t} \left[ C_n\sin\left( \frac{\sqrt{4n^2\pi^2c^2 - r^2l^2}}{2l} t \right) + D_n\cos\left( \frac{\sqrt{4n^2\pi^2c^2-r^2l^2}}{2l} t \right)\right].
+	\]
+	
+	Hence the general solution takes the form
+	\begin{align}
+		u(x,t) &=\sum_{n=1}^\infty X_n(x) T_n(t)\\
+		&=\sum_{n=1}^\infty e^{-\frac{r}{2}t} \left[ C_n\sin\left( \frac{\sqrt{4n^2\pi^2c^2-r^2l^2}}{2l} t \right) + D_n\cos\left( \frac{\sqrt{4n^2\pi^2c^2-r^2l^2}}{2l} t \right)\right] \sin \frac{n\pi x}{l}.
+	\end{align}
+	\item The case in (\romannumeral 2) can be done in a similar way.
+	\end{itemize}
+	
+\end{solution}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

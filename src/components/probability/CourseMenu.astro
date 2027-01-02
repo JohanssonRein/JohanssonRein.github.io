@@ -1,14 +1,18 @@
 ---
-import chapters from "./chapters.json";
-const overview = Astro.url.pathname === "/notes/probability2/";
+import probability from "./chapters.json";
+import pde from "../../../scripts/pde/chapters.json";
+const { isPde = false } = Astro.props;
+const chapters = isPde ? pde : probability;
+const home = isPde ? "/notes/pde/" : "/notes/probability2/";
+const overview = Astro.url.pathname === home;
 ---
 <details open>
   <summary class="title hover:marker:text-accent cursor-pointer text-lg">Table of Contents</summary>
-  <nav aria-label="STAT 547">
+  <nav aria-label={isPde ? "MATH 475" : "STAT 547"}>
     <ol>
       {chapters.map(({ slug, title, sections }) => (
         <li id={overview ? slug : undefined}>
-          <a id={overview ? title.toLowerCase().replace("·", "").replaceAll(" ", "-") : undefined} class="mt-3 hover:text-accent" href={`/notes/probability2/#${slug}`}>{title}</a>
+          <a id={overview ? title.toLowerCase().replace("·", "").replaceAll(" ", "-") : undefined} class="mt-3 hover:text-accent" href={`${home}#${slug}`}>{title}</a>
           <ol class="ms-2">
             {sections.map(({ title, href }) => (
               <li><a class="mt-2 hover:text-accent" href={href}

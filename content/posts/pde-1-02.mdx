@@ -1,0 +1,207 @@
+---
+title: "1.2 Nonhomogeneous Problem and Method of Characteristics"
+description: "MATH 475 · First-Order Linear PDEs"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#c1" title="First-Order Linear PDEs" slug="pde" index="2" total="2" previous={{"title": "1.1 Constant Coefficient Linear PDEs", "href": "/posts/pde-1-01/"}} next={{"title": "2.1 Interpretations and Derivations", "href": "/posts/pde-2-01/"}}>
+<p>We now generalize the idea of transport equation into <Formula profile="pde" tex={"\\mathbb{R}^n"} />. Suppose <Formula profile="pde" tex={"x,b \\in \\mathbb{R}^n"} />, <Formula profile="pde" tex={"t \\in (0,\\infty)"} /> and <Formula profile="pde" tex={"Du"} /> is the gradient of <Formula profile="pde" tex={"u"} /> with respect to <Formula profile="pde" tex={"x_i"} />, then consider the problem</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} u_t + b\\cdot Du = f & \\text{ in $\\mathbb{R}^n\\times (0,\\infty)$}\\\\\nu=g & \\text{ on $\\mathbb{R}^n \\times \\{t=0\\} $} \\end{cases}"} />
+
+<p>To solve this, we inspired by the homogeneous problem, suppose we set <Formula profile="pde" tex={"z(s):=u(x+sb,t+s)"} /> for <Formula profile="pde" tex={"s\\in\\mathbb{R}"} />, then differentiating <Formula profile="pde" tex={"z"} /> will yield</p>
+
+<Formula profile="pde" display tex={"\\dot{z}(s) = b\\cdot Du(x+sb,t+s) +u_t(x+sb,t+s) = f(x+sb,t+s)"} />
+
+<p>then we notice that <Formula profile="pde" tex={"u(x,t) = u(x+0b,t+0)=z(0)"} /> and <Formula profile="pde" tex={"u(x-tb,t-s)=u(x-tb,0)=g(x-tb)=z(-t)"} />, so we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}u(x,t) - g(x-tb) &= z(0) - z(-t) = \\int_{-t}^0 \\dot{z}(s)ds\\\\\n&=\\int_{-t}^0 f(x+sb,t+s)ds\\\\\n&=\\int_0^t f(x+(s-t)b,s)ds\\end{aligned}"} />
+
+<p>hence, we have the general solution given by</p>
+
+<Formula profile="pde" display tex={"u(x,t) = g(x-tb) + \\int_0^t f(x+(s-t)b,s)ds"} />
+
+<Statement kind="example" id="example-1.5">
+<span slot="title">Example 1.5</span>
+
+<p>Solve the PDE <Formula profile="pde" tex={"u_t+u_x=1"} /> with <Formula profile="pde" tex={"u(x,0)=x^2"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 1.5</summary>
+
+<p>In this case observe that <Formula profile="pde" tex={"f\\equiv 1"} />, <Formula profile="pde" tex={"g=x^2"} />, <Formula profile="pde" tex={"Du=u_x, b=1"} />, so by the formula we proposed, we have</p>
+
+<Formula profile="pde" display tex={"u(x,t)=(x-t)^2 + \\int_0^t 1 ds = x^2 -2xt+t^2+t."} />
+
+<p>It is easy to see that the function above solves the PDE.</p>
+
+</details>
+
+<p>We now study a more general form: <Formula profile="pde" tex={"F(Du,u,x)=0"} /> in <Formula profile="pde" tex={"U"} /> subject to the boundary condition <Formula profile="pde" tex={"u=g"} /> on <Formula profile="pde" tex={"\\Gamma"} /> where <Formula profile="pde" tex={"\\Gamma \\subset \\pl U"} />, <Formula profile="pde" tex={"g:\\Gamma \\to \\mathbb{R}"} />, also <Formula profile="pde" tex={"F,g \\in C^\\infty"} />. So what is the <em>method of characteristics</em>? Well we pick <Formula profile="pde" tex={"x \\in U"} />, and then another <Formula profile="pde" tex={"x_0 \\in \\Gamma"} />. Since we already know on <Formula profile="pde" tex={"\\Gamma"} />, <Formula profile="pde" tex={"u=g"} /> so we are able to compute the value at <Formula profile="pde" tex={"x_0"} />. Then we try to connect <Formula profile="pde" tex={"x_0,x"} /> by some nice curve <Formula profile="pde" tex={"u"} /> that solves the PDE.<br/></p>
+
+<p>Suppose such a curve which is described parametrically by <Formula profile="pde" tex={"\\vec x(s) = (x^1(s),\\cdots,x^n(s))"} /> where <Formula profile="pde" tex={"s \\in \\mathbb{R}"} /> is our parameter. We assume <Formula profile="pde" tex={"u\\in C^2"} /> solves the PDE <Formula profile="pde" tex={"F(Du,u,x)=0"} /> and let <Formula profile="pde" tex={"z(s) = u(\\vec x(s))"} />, as well as <Formula profile="pde" tex={"\\vec p(s) := Du(\\vec x(s))"} /> where <Formula profile="pde" tex={"p^i(s)=u_{x_i}(\\vec x(s))"} />. In our set up, <Formula profile="pde" tex={"z"} /> gives the values along the curve, <Formula profile="pde" tex={"\\vec p"} /> gives the values of the gradient <Formula profile="pde" tex={"Du"} />. Note that</p>
+
+<Formula profile="pde" display tex={"\\dot{p^i}(s) := \\frac{d}{ds}p^i(s) = \\frac{d}{ds} \\sum_{j=1}^n u_{x_ix_j}(\\vec x(s)) \\dot{x^j}(s)"} />
+
+<p>also we differentiate <Formula profile="pde" tex={"F(Du,u,x) = 0"} /> with respect to <Formula profile="pde" tex={"x^i"} />:</p>
+
+<Formula profile="pde" display tex={"\\sum_{j=1}^n \\frac{\\pl F}{\\pl p_j}(Du,u,x) u_{x_j x_i} + \\frac{\\pl F}{\\pl z} (Du,u,x) u_{x_i} + \\frac{\\pl F}{\\pl x_i}(Du,u,x) = 0"} />
+
+<p>set</p>
+
+<Formula profile="pde" display tex={"\\dot{x}^j(s) = \\frac{\\pl F}{\\pl p_j}(\\vec p(s),z(s),\\vec x(s))"} />
+
+<p>then we evaluate (1.40) at <Formula profile="pde" tex={"x = \\vec x(s)"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\sum_{j=1}^n \\frac{\\pl F}{\\pl p_j} (\\vec p(s),z(s),\\vec x(s)) u_{x_i x_j}(\\vec x(s))+ \\frac{\\pl F}{\\pl z}(\\vec p(s),z(s),\\vec x(s)) p^i(s) + \\frac{\\pl F}{\\pl x_i}(\\vec p(s),z(s),\\vec x(s)) = 0"} />
+
+<p>so now use the expression above and (1.41), substitute back into (1,39) will give us</p>
+
+<Formula profile="pde" display tex={"\\dot{p}^i(s)=-\\frac{\\pl F}{\\pl x_i}(\\vec p(s),z(s),\\vec x(s))-\\frac{\\pl F}{\\pl z}(\\vec p(s),z(s),\\vec x(s))p^i(s)"} />
+
+<p>and finally differentiating <Formula profile="pde" tex={"z=u(\\vec x(s))"} /> will yield</p>
+
+<Formula profile="pde" display tex={"\\dot{z}(s) = \\sum_{j=1}^n \\frac{\\pl u}{\\pl x_j} (\\vec x(s)) \\dot{x}^j(s) = \\sum_{j=1}^n p^j(s) \\frac{\\pl F}{\\pl p_j} (\\vec p(s),z(s),\\vec x(s))."} />
+
+<Statement kind="definition" id="definition-1.3">
+<span slot="title">Definition 1.3</span>
+
+<p>We define the following systems of ODEs as the characteristic equations of the PDE <Formula profile="pde" tex={"F(Du,u,x)=0"} />:</p>
+
+<Formula profile="pde" display tex={"\\begin{cases}\n\\dot{\\vec p}(s) &= -D_x F(\\vec p(s),z(s),\\vec x(s))-D_zF(\\vec p(s),z(s),\\vec x(s))\\vec p(s)\\\\\n\\dot{z}(s) &= D_pF(\\vec p(s),z(s),\\vec x(s)) \\cdot \\vec p(s)\\\\\n\\dot{\\vec x}(s) &= D_p F(\\vec p(s),z(s),\\vec x(s))\n\\end{cases}"} />
+
+</Statement>
+
+<p>Expression above looks a little bit cursed, but let us consider a simple example:</p>
+
+<Formula profile="pde" display tex={"a(x,y)u_x+b(x,y)u_y = c(x,y)u+d(x,y)"} />
+
+<p>for function <Formula profile="pde" tex={"u(x,y)"} />. Then the characteristic curve will be</p>
+
+<Formula profile="pde" display tex={"\\begin{cases}\n\\dot{x}(s) = a(x(s),y(s))\\\\\n\\dot{y}(s) = b(x(s),y(s))\\\\\n\\dot{z}(s)=c(x(s),y(s))z+d(x(s),y(s))\n\\end{cases}"} />
+
+<Statement kind="example" id="example-1.6">
+<span slot="title">Example 1.6</span>
+
+<p>Solve the PDE <Formula profile="pde" tex={"-yu_x+xu_y=u"} /> with boundary condition <Formula profile="pde" tex={"u(x,0)=g(x)"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 1.6</summary>
+
+<p>It is easy to see that <Formula profile="pde" tex={"\\dot{x}(s) = -y, \\dot{y}(s) = x,\\dot{z}(s) = z"} />. We first solve the system of ODEs with <Formula profile="pde" tex={"x,y"} />:</p>
+
+<Formula profile="pde" display tex={"\\begin{cases}\n\\dot{x} = -y\\\\\n\\dot{y} = x\n\\end{cases} \\implies \\begin{cases} x=c_2\\cos(s) - c_1\\sin(s) \\\\ y=c_1\\cos(s)+c_2\\sin(s) \\end{cases}"} />
+
+<p>Let <Formula profile="pde" tex={"x(0)=x_0,y(0)=0"} />, then <Formula profile="pde" tex={"x(s)=x_0\\cos(s), y(s)=x_0\\sin(s)"} />. Furthermore solve for <Formula profile="pde" tex={"z"} /> we have <Formula profile="pde" tex={"z(s)=c_3 e^s"} />. With initial condition, <Formula profile="pde" tex={"z(0) = g(x_0)"} /> so we have <Formula profile="pde" tex={"z(s) = g(x_0)e^s"} />. Now given <Formula profile="pde" tex={"(x,y)"} /> we need to solve for <Formula profile="pde" tex={"x_0"} /> and <Formula profile="pde" tex={"s"} /> such that they passes through the characteristics, we solve <Formula profile="pde" tex={"x=x_0\\cos(s), y=x_0\\sin(s)"} /> and hence <Formula profile="pde" tex={"x_0^2=x^2+y^2, s=\\arctan(y/x)"} /> and hence we obtain</p>
+
+<Formula profile="pde" display tex={"u(x,y) = g(x_0) e^s = g(\\sqrt{x^2+y^2}) e^{\\arctan(y/x)}."} />
+
+</details>
+
+<Statement kind="example" id="example-1.7">
+<span slot="title">Example 1.7</span>
+
+<p>Solve the PDE <Formula profile="pde" tex={"u_x+u_y+u=e^{x+2y}"} /> with boundary condition <Formula profile="pde" tex={"u(x,0)=0"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 1.7</summary>
+
+<p>We first note that <Formula profile="pde" tex={"\\dot{x}(s)=1, \\dot{y}(s)=1"} /> and <Formula profile="pde" tex={"\\dot{z}(s)=-1+e^{x+2y}"} />, first solve the system of ODEs with <Formula profile="pde" tex={"x,y"} />, we obtain</p>
+
+<Formula profile="pde" display tex={"\\begin{cases}\n\\dot{x}(s)=1\\\\\n\\dot{y}(s)=1\n\\end{cases} \\implies \\begin{cases} x(s) = s+c_1 \\\\ y(s) = s+c_2 \\end{cases}"} />
+
+<p>for some constant <Formula profile="pde" tex={"c_1,c_2 \\in \\mathbb{R}"} />. We now plug in the initial condition, we know that <Formula profile="pde" tex={"x(0)=x_0, y(0)=0"} /> (we make it this way so the point lie on the ``boundary" where we know <Formula profile="pde" tex={"u=g"} />), hence we have</p>
+
+<Formula profile="pde" display tex={"x(s)=s+x_0\\hspace{1cm} y(s)=s"} />
+
+<p>with this information, we substitute <Formula profile="pde" tex={"x,y"} /> by <Formula profile="pde" tex={"s"} /> into <Formula profile="pde" tex={"z"} /> and have <Formula profile="pde" tex={"\\dot{z}(s)=-z(s)+e^{3s+x_0}"} />, which is an ODE that can be solved by using integrating factors. Note that</p>
+
+<Formula profile="pde" display tex={"\\mu(s)=\\exp\\left( \\int 1ds \\right) \\hspace{1cm} z(s)=\\frac{1}{\\mu(s)}\\left( \\int \\mu(s) e^{3s+x_0} ds +C \\right)"} />
+
+<p>and we hence have</p>
+
+<Formula profile="pde" display tex={"z(s)=\\frac{1}{4}e^{x_0+3s}+\\frac{C}{e^s}, C \\in\\mathbb{R}"} />
+
+<p>with initial condition <Formula profile="pde" tex={"z(0)=0"} />, we have</p>
+
+<Formula profile="pde" display tex={"z(s)=\\frac{1}{4}e^{x_0+3s}-\\frac{1}{4}e^{x_0-s}"} />
+
+<p>we then use (1.51) to obtain <Formula profile="pde" tex={"x_0,s"} /> in terms of <Formula profile="pde" tex={"x,y"} />, where <Formula profile="pde" tex={"s=y, x_0=x-y"} />, hence we have</p>
+
+<Formula profile="pde" display tex={"u(x,y) = \\frac{1}{4}(e^{x+2y} - e^{x-2y})."} />
+
+</details>
+
+<p>The above two examples motivate us to further investigate (1.45) and derive a more specific formula for different type of PDEs:<br/></p>
+
+<p><strong>Linear PDEs:</strong> The first case we consider is when <Formula profile="pde" tex={"F(Du,u,x)"} /> is linear and homogeneous, which means it takes the form</p>
+
+<Formula profile="pde" display tex={"b(x(s)) \\cdot Du + c(x) u = 0"} />
+
+<p>and it suggests that we have <Formula profile="pde" tex={"F(p,z,x) = b(x(s))\\cdot p(s) + c(x(s)) z(s)"} />, where we have <Formula profile="pde" tex={"D_pF = b(x)"} /> and then by (1.45)</p>
+
+<Formula profile="pde" display tex={"\\dot{x}(s) = D_p F = b(x(s)) \\hspace{1cm} \\dot{z}(s)=D_pF\\cdot p(s)=b(x(s))\\cdot p(s)"} />
+
+<p>also note that we have <Formula profile="pde" tex={"F(p,x,z) = b(x)\\cdot p(s)+c(x) z(s) = 0"} /> hence we further have the expression</p>
+
+<Formula profile="pde" display tex={"\\dot{z}(s)=-c(x(s))z(s)"} />
+
+<p>so in summary we have</p>
+
+<Formula profile="pde" display tex={"\\begin{cases}\n\\dot{x}(s)=b(x(s))\\\\\n\\dot{z}(s)=-c(x(s))z(s)\n\\end{cases}"} />
+
+<p>as our parametrization and from this point we can easily see the parametrization we get in example 4 and 5.<br/></p>
+
+<p><strong>Quasi-linear PDEs:</strong> We now consider the PDE of the form</p>
+
+<Formula profile="pde" display tex={"F(Du,u,x) = b(x,u(x)) \\cdot Du + c(x,u(x))=0"} />
+
+<p>and we now have the parametrization <Formula profile="pde" tex={"F(p,x,z) = b(x,z)\\cdot p + c(x,z)=0"} />, and from here we have <Formula profile="pde" tex={"D_p F = b(x(s),z(s))"} /> so <Formula profile="pde" tex={"\\dot{x}(s) = b(x(s),z(s))"} />, and <Formula profile="pde" tex={"\\dot{z}(s) = b(x(s),z(s))\\cdot p(s)"} />. We finally use the fact that <Formula profile="pde" tex={"b(x,z)\\cdot p+ c(x,z)=0"} /> to conclude <Formula profile="pde" tex={"\\dot{z}(s) = -c(x(s),z(s))"} /> so im summary we have</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} \\dot{x}(s) = b(x(s),z(s))\\\\ \\dot{z}(s) = -c(x(s),z(s))\\end{cases}."} />
+
+<Statement kind="example" id="example-1.8">
+<span slot="title">Example 1.8</span>
+
+<p>Solve the PDE <Formula profile="pde" tex={"u_x+u_y=u^2"} /> with boundary condition <Formula profile="pde" tex={"u(x,0) = g"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 1.8</summary>
+
+<p>We first see that <Formula profile="pde" tex={"\\dot{x} = 1, \\dot{y}=1"} /> so we have the solution</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} x(s) = s+c_1 \\\\ y(s) = s+c_2 \\end{cases}"} />
+
+<p>with the boundary condition, we let <Formula profile="pde" tex={"x_0"} /> be the point on <Formula profile="pde" tex={"g"} /> such that our parametrization yields <Formula profile="pde" tex={"x(0) = x_0, y(0)=0"} /> and hence we have</p>
+
+<Formula profile="pde" display tex={"\\begin{cases} x(s) = s+x_0 \\\\ y(s)=s \\end{cases}."} />
+
+<p>Now for <Formula profile="pde" tex={"z"} /> we have <Formula profile="pde" tex={"\\dot{z} = z^2"} />, which now turns into a separable ODE and we have</p>
+
+<Formula profile="pde" display tex={"\\int\\frac{1}{z^2}dz = \\int 1ds+C \\implies -\\frac{1}{z} = s+C"} />
+
+<p>take <Formula profile="pde" tex={"s=0"} />, and let <Formula profile="pde" tex={"g(x_0) = z_0"} />, then we have <Formula profile="pde" tex={"-\\frac{1}{z_0} = C"} /> hence then we solve for <Formula profile="pde" tex={"z"} /> and we get</p>
+
+<Formula profile="pde" display tex={"z(s)=\\frac{z_0}{1-sz_0}:=\\frac{g(x_0)}{1-sg(x_0)}"} />
+
+<p>Note that in (1.63) our parametrization will yield <Formula profile="pde" tex={"s=y;x_0=x-y"} /> so we substitute into (1.65) and we get</p>
+
+<Formula profile="pde" display tex={"u(x,y) = \\frac{g(x-y)}{1-y\\cdot g(x-y)}"} />
+
+<p>as the solution to the PDE, where <Formula profile="pde" tex={"g"} /> is any function depend through <Formula profile="pde" tex={"x-y"} />. But notice that the solution only makes sense only if <Formula profile="pde" tex={"1-yg(x-y)\\neq 0"} />.</p>
+
+</details>
+</Chapter>

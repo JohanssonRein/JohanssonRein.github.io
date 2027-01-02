@@ -13,7 +13,7 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 
 const { as: Tag = "div", note, isPreview = false } = Astro.props;
 const { Content, headings } = await render(note);
-const course = note.id === "probability2" && !isPreview;
+const course = ["probability2", "pde"].includes(note.id) && !isPreview;
 const showMenu = course || (note.id === "books" && !isPreview);
 ---
 
@@ -43,7 +43,7 @@ const showMenu = course || (note.id === "books" && !isPreview);
 		date={note.data.publishDate}
 	/>
 	<div class:list={[showMenu ? "reading-list" : "contents"]}>
-	{course ? <CourseMenu /> : showMenu && <TOC headings={headings} />}
+	{course ? <CourseMenu isPde={note.id === "pde"} /> : showMenu && <TOC headings={headings} />}
 	<div
 		class="prose prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
 		class:list={{ "prose-sm line-clamp-6": isPreview }}

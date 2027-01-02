@@ -1,0 +1,170 @@
+"""Regenerate MATH 475 with Python 3.10+ from any directory."""
+from pathlib import Path
+from collections import Counter
+import json, re, html
+
+here = Path(__file__).resolve().parent
+root = here.parents[1]
+def number(kind):
+    counts[kind]+=1
+    return f'{chapter}.{counts[kind]}'
+
+def roman(m):
+    return ['','i','ii','iii','iv','v','vi','vii','viii','ix'][int(m[1])]
+
+def convert(i,body):
+    tokens, blocks, stack = [], [], []
+    def token(value):
+        tokens.append(value)
+        return f'§{len(tokens)-1}§'
+    def formula(tex,display,anchor=''):
+        value='<Formula profile="pde" '+('display ' if display else '')+'tex={'+json.dumps(tex.strip(),ensure_ascii=False)+'} />'
+        if anchor:value=f'<span id="eq-{anchor}">{value}</span>'
+        return '\n\n'+token(value)+'\n\n' if display else token(value)
+    def math(m):
+        tex=next(g for g in m.groups() if g is not None).strip()
+        tex=re.sub(r'\\textit{ for all \$([^$]+)\$}',lambda x:r'\textit{ for all }'+x[1],tex)
+        if m[1]: tex=tex.removesuffix(r'\\')
+        if m[2]:
+            # Number only the rows that LaTeX numbers.
+            rows=[]
+            # Keep line breaks inside cases separate from top-level align rows.
+            row=''
+            for part in re.findall(r'\\begin{cases}.*?\\end{cases}|\\\\|[^\\]+|\\.',tex,re.S)+[r'\\']:
+                if part!=r'\\':
+                    row+=part
+                    continue
+                if row.strip():
+                    if r'\notag' not in row:
+                        row+=r'\tag{'+number('equation')+'}'
+                    rows.append(row)
+                row=''
+            return formula(r'\begin{align}'+r'\\'.join(rows)+r'\end{align}',True)
+        if m[3]:tex=r'\begin{aligned}'+tex+r'\end{aligned}'
+        tag=re.search(r'\\eqtag{([^}]+)}',tex)
+        n=''
+        if tag:
+            n=number('equation')
+            labels[tag[1]]=(pages[i-1]['href'],n)
+            tex=tex.replace(tag[0],r'\tag{'+n+'}')
+        return formula(tex,m[4] is None,n)
+    body=re.sub(r'\\romannumeral\s*(\d)',roman,body)
+    body=re.sub(r'\\\[(.*?)\\\]|\\begin{align}(.*?)\\end{align}|\\begin{align\*}(.*?)\\end{align\*}|\$((?:\\text\{(?:[^{}]|\{[^{}]*\})*\}|[^$])*?)\$',math,body,flags=re.S)
+    def inline(s):
+        s=re.sub(r'\\text\{([^{}]*)\}',r'\1',s)
+        s=html.escape(s.replace(r"\&","&"),quote=False).replace('~',' ').replace("''",'"').replace('\\\\','<br/>')
+        s=re.sub(r'\\text(bf|it)\{([^{}]*)\}',lambda m: '<strong>'+m[2]+'</strong>' if m[1]=='bf' else '<em>'+m[2]+'</em>',s)
+        s=re.sub(r'\\eqref\{([^}]+)\}',r'(§ref:\1§)',s)
+        s=re.sub(r'\\ref\{([^}]+)\}',r'§ref:\1§',s)
+        if re.search(r'[\\{}$]',s): raise ValueError(s[:400])
+        return re.sub(r'§(\d+)§',lambda m:tokens[int(m[1])],s)
+    def emit(s):
+        for p in re.split(r'\n\s*\n',s.strip()):
+            if p.strip():
+                p=inline(' '.join(p.split()))
+                blocks.append(p if p.startswith(('<Formula profile="pde" display','<span id="eq-')) else '<p>'+p+'</p>')
+    body=body.replace(r'\newpage','')
+    pattern=r'\\begin\{figure\}.*?\\end\{figure\}|\\(?:begin|end|label|subsubsection|minor)\{[^}]*\}(?:\[[^\]]*\])?|\\item(?:\[[^\]]*\])?'
+    pos=sub=0
+    anchor,num="chapter",f'{chapter}.{i}'
+    for m in re.finditer(pattern,body,re.S):
+        emit(body[pos:m.start()])
+        pos=m.end()
+        cmd=m[0]
+        if cmd.startswith(r'\begin{figure}'):
+            global figure
+            figure+=1
+            file=re.search(r'\\includegraphics.*?{figures/([^}]+)}',cmd)[1].replace(' ','%20')
+            caption=inline(re.search(r'\\caption{(.*)}\s*\\label',cmd,re.S)[1])
+            blocks.append(f'<figure id="figure-{figure}"><img src="/pde/{file}" alt="Figure {figure}"/><figcaption>Figure {figure}. {caption}</figcaption></figure>')
+            continue
+        op,arg,opt=re.fullmatch(r'\\(\w+)(?:\{(.*?)\})?(?:\[(.*)\])?',cmd).groups()
+        if op=='subsubsection':
+            sub+=1
+            num=f'{chapter}.{i}.{sub}'
+            anchor='sec-'+num
+            prefix='' if arg.startswith('Exercises') else num+' '
+            blocks.append(f'<h2 id="{anchor}">{prefix}{inline(arg)}</h2>')
+        elif op=='minor':
+            blocks.append('<h3>'+inline(arg)+'</h3>')
+        elif op=='item':
+            if stack[-1][1]: blocks.append('</li>')
+            if stack[-1][0]=='enumerate': counts['exercise']+=1
+            stack[-1][1]=True
+            blocks.append(f'<li class="marked" data-mark="{opt}">' if opt else (f'<li id="exercise-{counts["exercise"]}">' if stack[-1][0]=='enumerate' else '<li>'))
+        elif op=='end':
+            kind,item,close=stack.pop()
+            assert kind==arg
+            blocks.append(('</li>\n' if item else '')+close)
+        else:
+            if arg in ('itemize','enumerate','tcolorbox'):
+                element=dict(itemize='ul',enumerate='ol',tcolorbox='aside')[arg]
+                start,close=f'<{element}>',f'</{element}>'
+            elif arg=='solution':
+                solution=number('solution')
+                start=('<details class="proof solution">\n<summary class="proof-title">'
+                       '<span class="show-proof">See the solution</span>'
+                       f'<span class="hide-proof">Hide the solution</span> · {solution}</summary>')
+                close='</details>'
+            elif arg=='proof':
+                suffix=' · '+inline(opt) if opt else ''
+                start=('<details class="proof">\n<summary class="proof-title">'
+                       '<span class="show-proof">See the proof</span>'
+                       '<span class="hide-proof">Hide the proof</span>'+suffix+'</summary>')
+                close='</details>'
+            else:
+                assert arg in 'definition theorem proposition lemma corollary example'.split()
+                num=number(arg)
+                anchor=arg+'-'+num
+                title=arg.title()+' '+num+(' | '+inline(opt) if opt else '')
+                start=f'<Statement kind="{arg}" id="{anchor}">\n<span slot="title">{title}</span>'
+                close='</Statement>'
+            stack.append([arg,False,close])
+            blocks.append(start)
+    emit(body[pos:])
+    assert not stack
+    return '\n\n'.join(blocks)
+
+
+def link(m):
+    url,num=labels[m[1]]
+    return f'<a href="{url}#eq-{num}">{num}</a>'
+
+figure=0
+chapters=[]
+labels={}
+posts=[]
+for chapter,key in enumerate('c1 c2 c3 heat laplace boundary fourier'.split(),1):
+    source=re.sub(r'(?<!\\)%.*','',(here/(key+'.tex')).read_text(encoding='utf8'))
+    heading=re.search(r'\\section{([^}]+)}',source)[1]
+    intro,*parts=re.split(r'\\subsection{([^}]+)}',re.sub(r'\\section{[^}]+}','',source))
+    parts[1]=intro+'\n'+parts[1]
+    pages=[dict(title=f'{chapter}.{i} {t}',href=f'/posts/pde-{chapter}-{i:02}/') for i,t in enumerate(parts[::2],1)]
+    chapters.append(dict(slug=key,title=f'Chapter {chapter} · {heading}',sections=pages))
+    counts=Counter()
+    for i,body in enumerate(parts[1::2],1):
+        posts.append((pages[i-1],heading,key,i,len(pages),convert(i,body)))
+
+for j,(page,heading,key,i,total,body) in enumerate(posts):
+    nav=' '.join(k+'={'+json.dumps(posts[n][0],ensure_ascii=False)+'}' for k,n in [('previous',j-1),('next',j+1)] if 0<=n<len(posts))
+    title=json.dumps(page['title'].replace('Corresponding to Different','for Different'),ensure_ascii=False)
+    text=f"""---
+title: {title}
+description: "MATH 475 · {heading}"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#{key}" title="{heading}" slug="pde" index="{i}" total="{total}" {nav}>
+{body}
+</Chapter>
+"""
+    text=re.sub(r'§ref:([^§]+)§',link,text)
+    assert '§' not in text
+    (root/'content/posts'/(page['href'].split('/')[-2]+'.mdx')).write_text(text,encoding='utf8',newline='\n')
+(here/'chapters.json').write_text(json.dumps(chapters,indent=2,ensure_ascii=False),encoding='utf8')
+print(len(posts),'posts',figure,'figures')

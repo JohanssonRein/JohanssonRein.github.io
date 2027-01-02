@@ -1,0 +1,300 @@
+---
+title: "7.1 The Coefficients for Sine and Cosine Series"
+description: "MATH 475 · Fourier Series"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#fourier" title="Fourier Series" slug="pde" index="1" total="4" previous={{"title": "6.1 Separation of Variables and the Dirichlet Condition", "href": "/posts/pde-6-01/"}} next={{"title": "7.2 Orthogonality and General Fourier Series", "href": "/posts/pde-7-02/"}}>
+<Statement kind="definition" id="definition-7.1">
+<span slot="title">Definition 7.1</span>
+
+<p>On the interval <Formula profile="pde" tex={"(0,l)"} />, we define the <em>Fourier sine series</em> as</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\sum_{n=1}^\\infty A_n \\sin \\frac{n \\pi x}{l}"} />
+
+</Statement>
+
+<p>Later we will show that for any function defined <Formula profile="pde" tex={"\\phi(x)"} /> defined on <Formula profile="pde" tex={"(0,l)"} /> then the Fourier since series converges to <Formula profile="pde" tex={"\\phi(x)"} />. Our task is try to find the coefficients <Formula profile="pde" tex={"A_n"} /> first.</p>
+
+<Statement kind="lemma" id="lemma-7.1">
+<span slot="title">Lemma 7.1</span>
+
+<p>If <Formula profile="pde" tex={"m \\neq n"} />, then</p>
+
+<Formula profile="pde" display tex={"\\int_0^l \\sin \\frac{n\\pi x}{l} \\sin \\frac{m \\pi x}{l} dx = 0"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We use the trig-identity that</p>
+
+<Formula profile="pde" display tex={"\\sin(x+y) = \\frac{1}{2}\\cos(x-y) - \\frac{1}{2}\\cos(x+y)."} />
+
+</details>
+
+<p>Now fix <Formula profile="pde" tex={"m"} />, we have</p>
+
+<Formula profile="pde" display tex={"\\int_0^l \\phi(x) \\sin\\frac{m\\pi x}{l} dx = \\int_0^l \\sum_{n=1}^\\infty A_n \\sin \\frac{n \\pi x}{l} \\sin\\frac{m\\pi x}{l} dx"} />
+
+<p>by interchaning sum and integral (we may do that), and use the fact that when <Formula profile="pde" tex={"m \\neq n"} /> the integral is indeed zero, we have</p>
+
+<Formula profile="pde" display tex={"\\int_0^l \\phi(x) \\sin\\frac{m \\pi x}{l} dx = A_m \\int_0^l \\sin^2 \\frac{m \\pi x}{l} dx"} />
+
+<p>and by direct computation we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}\\int_0^l \\sin^2 \\frac{m \\pi x}{l} dx &= \\int_0^l \\frac{1}{2} - \\frac{1}{2} \\cos \\frac{2m\\pi x}{l} dx\\tag{7.1}\\\\\n\t&= \\left( \\frac{1}{2}x - \\frac{l}{4m\\pi}\\sin\\frac{2m\\pi x}{l} \\right)\\Bigg|_{x=0}^l\\tag{7.2}\\\\\n\t&=\\frac{1}{2}l.\\tag{7.3}\\end{align}"} />
+
+<p>Hence we have the coefficients of Fourier sine series given by</p>
+
+<Formula profile="pde" display tex={"\\boxed{A_m = \\frac{2}{l} \\int_0^l \\phi(x) \\sin \\frac{m \\pi x}{l} dx.}"} />
+
+<p>Recall the wave equation with Dirichlet conditions:</p>
+
+<Formula profile="pde" display tex={"u_{tt} = c^2 u_{xx}, (0<x<l), \\quad u(0,t)=u(l,t)=0, \\quad u(x,0) = \\phi(x), y_t(x,0) = \\psi(x),"} />
+
+<p>if</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\sum_n A_n \\sin \\frac{n\\pi x}{l} \\quad \\psi(x) = \\sum_n \\frac{n\\pi c}{l} B_n \\sin \\frac{n \\pi x}{l}"} />
+
+<p>then the solution takes the form</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_n \\left( A_n \\cos \\frac{n \\pi c t}{l} + B_n \\sin \\frac{n\\pi c t}{l} \\right) \\sin \\frac{n \\pi x}{l}."} />
+
+<p>where now we can use the formula derived to find the coefficients of <Formula profile="pde" tex={"A_n,B_n"} />:</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{2}{l} \\int_0^l \\phi(x) \\sin \\frac{m\\pi x}{l} dx \\quad \\frac{m\\pi c}{l}B_m = \\frac{2}{l} \\int_0^l \\psi(x) \\sin \\frac{m\\pi x}{l} dx."} />
+
+<Statement kind="definition" id="definition-7.2">
+<span slot="title">Definition 7.2</span>
+
+<p>We now define the <em>Fourier cosine series</em> on the interval <Formula profile="pde" tex={"(0,l)"} /> by</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\frac{1}{2} A_0 + \\sum_{n=1}^\\infty A_n \\cos \\frac{n \\pi x}{l}"} />
+
+</Statement>
+
+<p>Similarly, if <Formula profile="pde" tex={"m\\neq n"} /> we also have the property that</p>
+
+<Formula profile="pde" display tex={"\\int_0^l \\cos \\frac{n \\pi x}{l} \\cos \\frac{m \\pi x}{l} dx = 0"} />
+
+<p>and we can see that</p>
+
+<Formula profile="pde" display tex={"\\int_0^l \\phi(x) \\cos \\frac{m\\pi x}{l} dx = A_m \\int_0^l \\cos^2 \\frac{m \\pi x}{l} dx = \\begin{cases} \\frac{1}{2}l A_m & m \\neq 0 \\\\ \\frac{1}{2}l A_0 & m = 0 \\end{cases}"} />
+
+<p>Hence the coefficients for the cosine series are given by</p>
+
+<Formula profile="pde" display tex={"\\boxed{A_m = \\frac{2}{l} \\int_0^l \\phi(x) \\cos\\frac{m \\pi x}{l} dx}."} />
+
+<Statement kind="definition" id="definition-7.3">
+<span slot="title">Definition 7.3</span>
+
+<p>Now, the full Fourier series of <Formula profile="pde" tex={"\\phi(x)"} /> on the interval <Formula profile="pde" tex={"-l<x<l"} /> is defined as</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\frac{1}{2}A_0 + \\sum_{n=1}^\\infty \\left( A_n \\cos \\frac{n \\pi x}{l} + B_n \\sin \\frac{n\\pi x}{l} \\right)."} />
+
+<p>where</p>
+
+<Formula profile="pde" display tex={"\\boxed{A_n = \\frac{1}{l} \\int_{-l}^l \\phi(x) \\cos\\frac{n \\pi x}{l} dx}"} />
+
+<Formula profile="pde" display tex={"\\boxed{B_n = \\frac{1}{l} \\int_{-l}^l \\phi(x) \\sin \\frac{n \\pi x}{l} dx}"} />
+
+</Statement>
+
+<Statement kind="example" id="example-7.1">
+<span slot="title">Example 7.1</span>
+
+<p>Let <Formula profile="pde" tex={"\\phi(x)=1"} /> in the interval <Formula profile="pde" tex={"(0,l)"} />, we now find its Fourier series:</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 7.1</summary>
+
+<p>First the Fourier sine series of <Formula profile="pde" tex={"\\phi(x)=1"} /> is given by</p>
+
+<Formula profile="pde" display tex={"1 = \\sum_{n=1}^\\infty A_n \\sin \\frac{n\\pi x}{l}"} />
+
+<p>where using the formula for the coefficients, we have</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{2}{l} \\int_0^l 1 \\cdot \\sin\\frac{ n\\pi x}{l} dx = -\\frac{2}{n\\pi} \\cos\\frac{n\\pi x}{l} \\Bigg|_{x=0}^{x=l} = \\begin{cases} 0 & \\text{$n$ is even} \\\\ \\frac{4}{n\\pi} & \\text{$n$ is odd} \\end{cases}."} />
+
+<p>Thus we ca express <Formula profile="pde" tex={"\\phi(x)=1"} /> on <Formula profile="pde" tex={"(0,l)"} /> as</p>
+
+<Formula profile="pde" display tex={"1 = \\frac{4}{\\pi} \\left( \\sin \\frac{\\pi x}{l} + \\frac{1}{3} \\sin \\frac{3\\pi x}{l} + \\frac{1}{5} \\sin \\frac{5\\pi x}{l} + \\cdots \\right)."} />
+
+<p>we may also compute the coefficients for the Fourier cosine series:</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{2}{l} \\int_0^l \\cos \\frac{n \\pi x}{l} dx = \\frac{2}{m\\pi} \\sin \\frac{m \\pi x}{l} \\Bigg|_{x=0}^{x=l} \\equiv 0, m \\neq 0"} />
+
+<p>hence the Fourier cosine series is trivial:</p>
+
+<Formula profile="pde" display tex={"1=1"} />
+
+</details>
+
+<Statement kind="example" id="example-7.2">
+<span slot="title">Example 7.2</span>
+
+<p>Let <Formula profile="pde" tex={"\\phi(x)=x"} /> in the interval <Formula profile="pde" tex={"(0,l)"} />. We now find its Fourier series:</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 7.2</summary>
+
+<p>First the Fourier sine series is given by</p>
+
+<Formula profile="pde" display tex={"x = \\sum_{n=1}^\\infty A_n \\sin \\frac{\\pi n x}{l}"} />
+
+<p>where the coefficients are given by</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{2}{l} \\int_0^l x \\sin \\frac{\\pi n x}{l} dx"} />
+
+<p>note that using integration by parts we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}\\int_0^l x \\sin \\frac{\\pi n x}{l} dx &= -\\frac{l}{\\pi n}x\\cos \\frac{\\pi n x}{l}\\Bigg|_0^l + \\int_0^l \\frac{l}{\\pi n} \\cos \\frac{\\pi n x}{l} dx\\tag{7.4}\\\\\n\t &=(-1)^{n+1}\\frac{l^2}{\\pi n} + \\frac{l^2}{\\pi^2n^2} \\sin \\frac{\\pi n x}{l} \\Bigg|_{x=0}^{x=l}\\tag{7.5}\\\\\n\t &=(-1)^{n+1}\\frac{l^2}{\\pi n}.\\tag{7.6}\\end{align}"} />
+
+<p>Hence we have</p>
+
+<Formula profile="pde" display tex={"A_n = (-1)^{n+1}\\frac{2l}{\\pi n}"} />
+
+<p>and we may express <Formula profile="pde" tex={"\\phi(x)=x"} /> as its Fourier sine series:</p>
+
+<Formula profile="pde" display tex={"x = \\frac{2l}{\\pi} \\left( \\sin \\frac{\\pi x}{l} - \\frac{1}{2}\\sin\\frac{2\\pi x}{l} + \\frac{1}{3} \\sin \\frac{3\\pi x}{l} - \\cdots \\right)."} />
+
+<p>we now express <Formula profile="pde" tex={"\\phi(x)=x"} /> as a Fourier cosine series:</p>
+
+<Formula profile="pde" display tex={"x = \\frac{1}{2}A_0 + \\sum_{n=1}^\\infty A_n \\cos \\frac{\\pi n x}{l}"} />
+
+<p>and the formula gives us</p>
+
+<Formula profile="pde" display tex={"\\begin{align}A_0 = \\frac{2}{l} \\int_0^l x dx = l\\tag{7.7}\\end{align}"} />
+
+<p>and when <Formula profile="pde" tex={"n\\geq 1"} /> we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}A_n &= \\frac{2}{l} \\int_0^l x \\cos \\frac{\\pi n x}{l} dx\\tag{7.8}\\\\\n\t&=\\frac{2}{l} \\left[\\frac{l}{\\pi n} x \\sin\\frac{\\pi n x}{l} \\Bigg|_{x=0}^{x=l} - \\int_0^l\\frac{l}{\\pi n} \\sin \\frac{\\pi n x}{l} dx \\right]\\tag{7.9}\\\\\n\t&=\\frac{2}{l}\\left[ \\frac{l^2}{\\pi^2 n^2} \\cos \\frac{\\pi n x}{l} \\Bigg|_{x=0}^{x=l} \\right]\\tag{7.10}\\\\\n\t&=\\begin{cases} -\\frac{4l}{\\pi^2 n^2} & \\text{$n$ is odd} \\\\ 0 & \\text{$n$ is even} \\end{cases}\\tag{7.11}\\end{align}"} />
+
+<p>so we have the Fourier cosine series of <Formula profile="pde" tex={"\\phi(x)=x"} /> given by</p>
+
+<Formula profile="pde" display tex={"x = \\frac{l}{2} - \\frac{4l}{\\pi^2}\\left( \\frac{1}{4}\\cos \\frac{\\pi x}{l} + \\frac{1}{9} \\cos \\frac{3\\pi x}{l} + \\frac{1}{25} \\cos \\frac{5\\pi x}{l} + \\cdots \\right)."} />
+
+<p>Finally we find the full Fourier series of <Formula profile="pde" tex={"\\phi(x)=x"} /> on the interval <Formula profile="pde" tex={"[-l,l]"} />. Recall that</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\frac{1}{2}A_0 + \\sum_{n=1}^\\infty \\left( A_n \\cos \\frac{n\\pi x}{l}+B_n \\sin \\frac{n\\pi x}{l} \\right)."} />
+
+<p>where</p>
+
+<Formula profile="pde" display tex={"A_0 = \\frac{1}{l}\\int_{-l}^l x dx = 0"} />
+
+<Formula profile="pde" display tex={"A_n = \\frac{1}{l} \\int_{-l}^l x \\cos \\frac{n \\pi x}{l} dx = 0, \\quad \\text{since it is odd function.}"} />
+
+<Formula profile="pde" display tex={"\\begin{align}B_n &= \\frac{1}{l }\\int_{-l}^l x \\sin \\frac{n \\pi x}{l} dx\\tag{7.12}\\\\\n\t\t&=\\frac{1}{l} \\left( -x \\frac{l}{m\\pi}\\cos\\frac{m\\pi x}{l}\\Bigg|_{x=-l}^l + \\int_{_l}^l \\frac{l}{m\\pi} \\cos\\frac{m\\pi x}{l} dx\\right)\\tag{7.13}\\\\\n\t\t&=(-1)^{n+1} \\frac{2l}{n\\pi}.\\tag{7.14}\\end{align}"} />
+
+<p>where we see that it is exactly the same as the Fourier sine series on <Formula profile="pde" tex={"(0,l)"} />. This is because sine and its Fourier sine series are odd.</p>
+
+</details>
+
+<Statement kind="example" id="example-7.3">
+<span slot="title">Example 7.3</span>
+
+<p>We will now use Fourier series to solve the wave equation (<Formula profile="pde" tex={"0<x<l"} />) with boundary conditions :</p>
+
+<Formula profile="pde" display tex={"u_{tt} = c^2 u_{xx}, \\quad u(0,t)=u(l,t)=0,\\quad u(x,0)=x, u_t(x,0)=0."} />
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 7.3</summary>
+
+<p>We already know in the previous section (boundary problems), that the solution <Formula profile="pde" tex={"u(x,t)"} /> takes the form</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\sum_{n=1}^\\infty \\left(A_n \\cos \\frac{n\\pi c t}{l} + B_n\\sin \\frac{n \\pi c t}{l} \\right) \\sin \\frac{n \\pi x}{l}"} />
+
+<p>hence we have</p>
+
+<Formula profile="pde" display tex={"u_t(x,t) = \\sum_{n=1}^\\infty \\frac{n \\pi c }{l}\\left( -A_n\\sin \\frac{n\\pi ct}{l} +B_n \\cos \\frac{n\\pi ct}{l} \\right) \\sin \\frac{n\\pi x}{l}."} />
+
+<p>we equate the above with boundary conditions, let <Formula profile="pde" tex={"t=0"} /> we have</p>
+
+<Formula profile="pde" display tex={"u_t(x,0) = \\sum_{n=1}^\\infty \\frac{n\\pi c}{l} B_n \\sin \\frac{n \\pi x}{l} = 0"} />
+
+<p>so <Formula profile="pde" tex={"B_n \\equiv 0"} />. Also</p>
+
+<Formula profile="pde" display tex={"u(x,0) = \\sum_{n=1}^\\infty A_n \\sin \\frac{n \\pi x}{l}"} />
+
+<p>and we already know the coefficients of <Formula profile="pde" tex={"A_n"} /> given from the previous examples. So</p>
+
+<Formula profile="pde" display tex={"u(x,t) = \\frac{2l}{\\pi} \\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n}\\sin \\frac{n\\pi x}{l} \\cos \\frac{n\\pi c t}{l}."} />
+
+</details>
+
+<p>We now derive the complex form of Fourier series. Recall that by <em>DeMoivre</em> formula:</p>
+
+<Formula profile="pde" display tex={"\\sin\\theta = \\frac{e^{i\\theta}-e^{-i\\theta}}{2i} \\quad \\cos\\theta = \\frac{e^{i\\theta}+e^{-i\\theta}}{2}"} />
+
+<p>so one may use <Formula profile="pde" tex={"e^{+in\\pi x/l}, e^{-in\\pi x/l}"} /> as an alternative pair of sine and cosine.</p>
+
+<Statement kind="definition" id="definition-7.4">
+<span slot="title">Definition 7.4</span>
+
+<p>The full Fourier series of <Formula profile="pde" tex={"\\phi(x)"} /> defined on <Formula profile="pde" tex={"(-l,l)"} /> is given by</p>
+
+<Formula profile="pde" display tex={"\\phi(x) = \\sum_{n=-\\infty}^\\infty c_n e^{in\\pi x/l}"} />
+
+<p>and the coefficients can be computed by</p>
+
+<Formula profile="pde" display tex={"c_n = \\frac{1}{2l} \\int_{-l}^l \\phi(x) e^{-in\\pi x/l} dx"} />
+
+</Statement>
+
+<Statement kind="example" id="example-7.4">
+<span slot="title">Example 7.4</span>
+
+<p>A rod has length <Formula profile="pde" tex={"l=1"} /> and <Formula profile="pde" tex={"k=1"} /> as a constant. Its temperature satisfies the heat equation <Formula profile="pde" tex={"u_t=u_{xx}"} />. Its left end is held at temperature <Formula profile="pde" tex={"0"} /> and right end at <Formula profile="pde" tex={"1"} />. Initially the temperature is given by</p>
+
+<Formula profile="pde" display tex={"\\phi(x)=\\begin{cases} \\frac{5}{2}x & 0<x<\\frac{2}{3} \\\\ 3-2x & \\frac{2}{3}<x<1 \\end{cases}."} />
+
+<p>Then what is the solution <Formula profile="pde" tex={"u(x,t)"} />?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 7.4</summary>
+
+<p>We first find a <em>equilibrium solution</em>, which is the time-independent solution <Formula profile="pde" tex={"U(x)"} /> with the same boundary condition. So in this case <Formula profile="pde" tex={"u_t = 0, u_{xx}=0"} />, and we easily get that <Formula profile="pde" tex={"U(x)=Ax+B"} />, with boundary condition <Formula profile="pde" tex={"U(0)=0,U(1)=1"} /> we have <Formula profile="pde" tex={"U(x)=x"} /> as our equilibrium solution.<br/></p>
+
+<p>Now consider a function <Formula profile="pde" tex={"v"} /> with <Formula profile="pde" tex={"v_t = v_{xx}"} />, <Formula profile="pde" tex={"v(0,t)=v(1,t)=0"} /> and <Formula profile="pde" tex={"v(x,0)=\\phi(x)-U(x)"} />, then we claim that <Formula profile="pde" tex={"u(x,t) = v(x,t)+U(x)"} />. This is because since <Formula profile="pde" tex={"v,U"} /> both solves the diffusion equation, so does the sum <Formula profile="pde" tex={"u=v+U"} />. The boundary condition is that <Formula profile="pde" tex={"u(0,t)=v(0,t)+U(0)=0, u(1,t)=v(1,t)+U(1)=1"} />, and at <Formula profile="pde" tex={"t=0"} /> we have <Formula profile="pde" tex={"u(x,0)=v(x,0)+U(x) = (\\phi(x)-U(x))+U(x)=\\phi(x)"} /> as desired.<br/></p>
+
+<p>Now it suffices to find <Formula profile="pde" tex={"v(x,t)"} />. Recall in the last section we derived that on the interval <Formula profile="pde" tex={"(0,1)"} />, with <Formula profile="pde" tex={"k=1"} />, we have</p>
+
+<Formula profile="pde" display tex={"v(x,t) = \\sum_{n=1}^\\infty e^{-n^2\\pi^2 t} \\cdot A_n\\sin n\\pi x"} />
+
+<p>where</p>
+
+<Formula profile="pde" display tex={"A_n = 2\\int_0^1 (\\phi(x)-x) \\sin (n\\pi x) dx, \\quad \\phi(x)-x = \\begin{cases} \\frac{3}{2}x & 0<x<\\frac{2}{3} \\\\ 3-3x & \\frac{2}{3}<x<1 \\end{cases}."} />
+
+<p>Hence</p>
+
+<Formula profile="pde" display tex={"A_n = 3\\int_0^{2/3} x\\sin(n\\pi x) dx + 6\\int_{2/3}^1 \\sin(n\\pi x) dx -6\\int_{2/3}^1 x\\sin(n\\pi x) dx."} />
+
+<p>After some simple algebra, we have that</p>
+
+<Formula profile="pde" display tex={"A_n = \\frac{9}{n^2\\pi^2} \\sin \\frac{2n\\pi}{3}."} />
+
+<p>Recall, the sine Fourier series for <Formula profile="pde" tex={"\\phi(x)=x"} /> on <Formula profile="pde" tex={"(0,1)"} /> is given by</p>
+
+<Formula profile="pde" display tex={"x = \\sum_{n=1}^\\infty (-1)^{n+1}\\frac{2}{\\pi n} \\sin(n\\pi x)"} />
+
+<p>hence</p>
+
+<Formula profile="pde" display tex={"\\begin{align}u(x,t) &= \\sum_{n=1}^\\infty e^{-n^2\\pi^2 t} \\cdot A_n\\sin(n\\pi x) + \\sum_{n=1}^\\infty (-1)^{n+1} \\frac{2}{\\pi n} \\sin(n\\pi x)\\tag{7.15}\\\\\n&=\\sum_{n=1}^\\infty \\left[ \\frac{9}{\\pi^2 n^2} \\sin\\left( \\frac{2n\\pi}{3} \\right) +(-1)^{n+1} \\frac{2}{\\pi n}\\right] \\sin(n\\pi) \\cdot e^{-n^2\\pi^2 t}.\\tag{7.16}\\end{align}"} />
+
+</details>
+</Chapter>

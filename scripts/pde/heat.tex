@@ -1,0 +1,334 @@
+\newpage
+
+\section{Heat Equations}
+
+\subsection{Simple Diffusion Equations}
+
+In general, let $u(x,t)$ be the function of our interest, heat equation is the PDE that takes the form
+\[
+u_t - k\Delta u = 0. \hspace{0.3cm} (k>0)
+\]
+We will first study the simple diffusion equation defined by
+\[
+\begin{cases} u_t(x,t) = ku_{xx}(x,t) & \text{ in $R$} \\ u(x,t) = g(x,t) & \text{ on $\pl R$} \end{cases}
+\]
+
+where we restrict the region $R$ to be the rectangle defined by $R:=[0,L] \times [0,T)$. It is intuitive to first present where equation (3.2) is coming from. Let us imagine inside a straight tube contains motionless liquid, and a dye is diffusing through the liquid (see the figure below).\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/fick.png}
+    \caption{Illustration of our example, where the straight tube is filled with motionless liquid, where a dye is diffusing from $x_0$ to $x_1$. \textit{(Source: Strauss PDE)}}
+    \label{fig:placeholder}
+\end{figure}
+
+By Fick's law the dye will move from the higher concentration region to lower concentration region, and the rate of such a motion is proportional to the concentration gradient. Suppose $u(x,t)$ is the concentration (mass per unit length) of the dye at position $x$ at time $t$, then in the tube illustrated above, the total mass of the dye is given by
+\[
+M = \int_{x_0}^{x_1} u(x,t) dx
+\]
+
+then applying Fick's law, the rate of change of the concentration ($dM$) is ``flow in from $x_0$ $-$ flow out from $x_1$'' since we assume the liquid is motionless, hence we have the equation
+\[
+\frac{dM}{dt} = k(u_x(x_0,t) - u_x(x_1,t))
+\]
+where $k>0$, and hence
+\[
+\int_{x_0}^{x_1} u_t(x,t)dx = k(u_x(x_0,t) - u_x(x_1,t))
+\]
+
+we differentiate with respect to $x_1$, and wlog it will yield
+\[
+u_t(x,t) = ku_{xx}
+\]
+where $k$ is some constant.\\
+
+We first study some properties of the heat equation, and will intriduce the general solution to the heat equation in the next few sections.\\
+
+\begin{theorem}[Maximum Principle]
+If $u(x,t)$ solves (3.2), then
+\[
+\max_{(u,t) \in R} u(x,t) = \max_{(u,t) \in \pl R} u(x,t)
+\]
+\end{theorem}
+
+The idea of the proof is that, at an interior maximum the first derivative is equal to zero and the second derivative is non-positive. If we knew $u_{xx} \neq 0$ at the maximum then $u_{xx}<0$ as well as $u_t =0$, which will contradicts the equation $u_t = ku_{xx}$.\\
+
+\begin{proof}
+Let $M:= \max_{(u,t) \in \pl R} u(x,t)$. Our goal is to show $u(x,t) \leq M$ for all $(x,t) \in R$. Let $\epsilon>0$, let $v(x,t) = u(x,t) +\epsilon x^2$, then it is clear that $v(x,t) \leq u(x,t) + \epsilon L^2$ (recall $x \in [0,L]$) for all $(x,t) \in R \cup \pl R$. Further we have
+\[
+v_t - kv_{xx} = u_t - k(u+\epsilon x^2)_{xx} = u_t - ku_{xx} - 2\epsilon k = -2\epsilon k<0
+\]
+
+We now suppose $v(x,t)$ attains its maximum at an interior point $(x_0,t_0)$, then we know $v_t=0, v_{xx} \leq 0$ at $(x_0,t_0)$ and it contradicts the equation above.\\
+
+We then consider if $v(x,t)$ attains its maximum at $\{ t_0 = T, 0<x<L\}$, then $v_x(x_0,t_0) = 0$ and $v_{xx}(x_0,t_0) \leq 0$. Also since $v(x_0,t_0) \geq v(x_0,t_0 - \delta)$ for $\delta >0$, then
+\[
+v_{t}(x_0,t_0) = \lim_{\delta \to 0} \frac{v(x_0,t_0) - v(x_0,t_0-\delta)}{\delta} \geq 0
+\]
+
+(Note the maximum is only ``one-sided'' in the variable $t$), hence that's a contradiction.
+\end{proof}
+
+Note that we proved the weak maximum principle, which is the maximum on the boundary is equal to the maximum inside the exterior, but there is a strong version of maximum principle which states the maximum cannot be assumed anywhere inside $R$ but only $\pl R$. This is much harder to prove.
+
+\begin{theorem}
+(Uniqueness of solution) Suppose $u,v$ both solves the PDE $\begin{cases} u_t = ku_{xx} & \text{ in $R$} \\ u = g & \text{ on $\pl R$} \end{cases}$, then $u = v$ for all $(x,t) \in R$.
+\end{theorem}
+
+
+\begin{proof}
+Let $w=u-v$, where $w_t = kw_{xx}$ in $R$ and $w = g-g$ on $\pl R$. Then by maximum / minimum principle, we know that
+\[
+\max_{(x,t) \in R} w(x,t) = \max_{(x,t) \in \pl R} w(x,t) = 0 \hspace{0.3cm} \min_{(x,t) \in R} w(x,t) = \min_{(x,t) \in \pl R} w(x,t)= 0
+\]
+which implies $w \equiv 0$ for all $(x,t) \in R$, hence $u \equiv v$.
+\end{proof}
+
+\begin{theorem}[Dirichlet Problem for the Diffusion Equation]
+	There is at most one solution of
+	\[
+	\begin{cases}
+		u_t - ku_{xx} = f(x,t) & \text{for $0<x<l, t>0$}\\
+		u(x,0) = \phi(x)\\
+		u(0,t) = g(t) & u(l,t) = h(t)
+	\end{cases}\eqtag{eq:3.11}
+	\]
+\end{theorem}
+
+\begin{proof}
+	Let $u_1(x,t),u_2(x,t)$ that both solves \eqref{eq:3.11}, lwt $w=u_1-u_2$, then $w_t - k w_{xx}=0$, $w(x,0)=w(0,t)=w(l,t)=0$. Let $T>0$ then by maximum principle $w(x,t)$ has its maximum for the rectangle on its boundary (bottom ot sides), so we have $w(x,t) \leq 0$. The same argument using minimum principle will yield $w(x,t) \geq 0$, therefore $w(x,t) \equiv 0$ and hence $u_1 \equiv u_2$.
+\end{proof}
+
+
+
+\begin{theorem}[Stability]
+Suppose $u,v$ satisfies
+\[
+\begin{cases} u_t = ku_{xx} & \text{ in $R$} \\ u = g_1 & \text{ on $\pl R$}  \end{cases} \hspace{0.3cm} \text{and} \hspace{0.3cm} \begin{cases} v_t = kv_{xx} & \text{ in $R$} \\ v = g_2 & \text{ on $\pl R$} \end{cases}
+\]
+then define $w:=u-v$, we have
+\[
+|| w||_{\infty} \leq ||g_1-g_2||_{\infty}.
+\]
+\end{theorem}
+
+\begin{proof}
+By maximum principle, we know $\max_{(x,t) \in R} w(x,t) = \max_{(x,t) \in \pl R} (g_1-g_2)$, and the result follows.
+\end{proof}
+
+\begin{proposition}[Energy Method]
+In $u_t = ku_{xx}$ defined on $R:= [0,L] \times [0,T)$, assuming zero boundary condition ($u=0$ at $x=0,L$) and no flux boundary condition ($u_x = 0$ at $x=0,L$),
+the energy defined by
+\[
+E(t) = \displaystyle{\frac{1}{2}\int_0^L u^2(x,t) dx}
+\]
+is non-increasing.
+\end{proposition}
+
+\begin{proof}
+We differentiate the energy with respect to time $t$ and we get
+\[
+\frac{d}{dt}E(t) = \frac{1}{2} \int_0^L \frac{d}{dt} u^2(x,t) dx = \int_0^L u(x,t) u_t(x,t) dx
+\]
+
+by substituting we get
+\begin{align}
+\frac{d}{dt}E(t) &= \int_0^L u(x,t) ku_{xx}(x,t) dx\\
+&=ku(x,t)u_x(x,t) \Bigg|_{x=0}^{x=L} - k\int_0^L u_x^2(x,t)dx\\
+&=-k\int_0^L u_x^2(x,t)dx\\
+&\leq 0
+\end{align}
+i.e $E'(t) \leq 0$ so the energy is non-increasing.
+\end{proof}
+
+
+\subsection{Fundamental Solutions}
+
+In this section we will solve the heat equation on the real line $\mathbb{R}$, that is, $x \in \mathbb{R}, t \in [0,\infty)$:
+\[
+\begin{cases} u_t - ku_{xx} = 0 \\ u(x,0)=\phi(x) \end{cases}
+\eqtag{eq:heat}
+\]
+
+To solve \eqref{eq:heat}, we will first introduce some invariant properties:\\
+
+(\romannumeral 1) \eqref{eq:heat} satisfies linearity. if $u,v$ both solves \eqref{eq:heat}, then so is $cu+dv$ for any scalar $c,d\in\mathbb{R}$;\\
+
+(\romannumeral 2) \eqref{eq:heat} is invariant under translation. If $u(x,t)$ is a solution, then for a fixed $y$, $u(x-y,t)$ is also a solution;\\
+
+(\romannumeral 3) If $u(x,t)$ solves \eqref{eq:heat}, then any of its derivatives ($u_x, u_t, u_{xx}$, etc.) also solves \eqref{eq:heat};\\
+
+(\romannumeral 4) Suppose $u(x,t)$ solves \eqref{eq:heat}, then so is $u(\lambda x, \lambda^2 t)$ for any $\lambda \in \mathbb{R}$.\\
+
+(\romannumeral 5) An integral solution is again a solution. If $S(x,t)$ is a solution then so is $S(x-y,t)$ and so is
+\[
+v(x,t) = \int_{-\infty}^\infty S(x-y,t) g(y) dy
+\]
+for any function $g(y)$.
+
+\begin{theorem}[Fundamental Solution]
+	The function
+	\[
+	\Phi(x,t) = \frac{1}{\sqrt{4\pi k t}} e^{-\frac{x^2}{4kt}}
+	\]
+	is the fundamental solution to heat equation $u_t = k u_{xx}$ when $(x,t) \in \mathbb{R} \times \mathbb{R}^+$, the solution given by the boundary condition $u_t = k u_{xx} , u(x,0) = \phi(x)$ is then
+	\[
+	u(x,t) = \int_{-\infty}^\infty \Phi(x-y,t)\phi(y)dy =\frac{1}{\sqrt{4\pi k t}} \int_{-\infty}^\infty e^{-\frac{(x-y)^2}{4kt}} \cdot \phi(y)dy
+	\]
+\end{theorem}
+
+\begin{example}
+	Find the solution $u(x,t)$ to the heat equation $u_t = k u_{xx}$ with boundary conditions $\phi(x) = 1, \forall |x|<l$ and $\phi(x)=0$ otherwise.
+\end{example}
+
+\begin{solution}
+We plug in the formula and we have
+\[
+u(x,t) = \frac{1}{\sqrt{4\pi k t}} \int_{-\infty}^\infty e^{-\frac{(x-y)^2}{4kt}} \cdot \mathbf{1}_{|y| < l} dy = \frac{1}{\sqrt{4\pi k t}} \int_{-l}^l e^{-\frac{(x-y)^2}{4kt}} dy
+\]
+	
+let $u = \frac{x-y}{\sqrt{4kt}}$, then $du = -\frac{1}{\sqrt{4kt}} dy$ hence
+\[
+\frac{1}{\sqrt{4\pi k t}} \int_{-l}^l e^{-\frac{(x-y)^2}{4kt}} dy = \frac{1}{\sqrt{4\pi k t}} \int_{-\frac{x-l}{\sqrt{4kt}}}^{\frac{x+l}{\sqrt{4kt}}} -(\sqrt{4kt}) e^{-u^2}du
+\]
+
+Hence we have
+\[
+u(x,t) = -\frac{1}{\sqrt{\pi}}  \int_{-\frac{x-l}{\sqrt{4kt}}}^{\frac{x+l}{\sqrt{4kt}}}  e^{-u^2} du = -\frac{1}{2}erf\left( \frac{x-l}{\sqrt{4kt}} \right) + \frac{1}{2} erf \left( \frac{x+l}{\sqrt{4kt}} \right).
+\]
+
+where we define
+\[
+erf(x) = \frac{2}{\sqrt{\pi}} \int_0^x e^{-p^2} dp.
+\]
+\end{solution} 
+
+\begin{example}
+	Find the solution $u(x,t)$ to the heat equation $u_t = ku_{xx}$ with boundary condition $\phi(x)=1, x>0$, $\phi(x)=3,x<0$.
+\end{example}
+
+\begin{solution}
+We have that
+\[
+u(x,t) = \frac{1}{\sqrt{4\pi kt}} \int_0^\infty e^{-\frac{(x-y)^2}{4kt}}dy + \frac{3}{\sqrt{4\pi k t}} \int_{-\infty}^0 e^{-\frac{(x-y)^2}{4kt}}dy
+\]
+
+where we do a similar change of variable and let $u = \frac{x-y}{\sqrt{4kt}}$, so we have 
+\[
+du = -\frac{1}{\sqrt{4kt}} dy
+\]
+
+and hence we have
+\begin{align}
+u(x,t) &= -\frac{1}{\sqrt{\pi}} \int_{\frac{x}{\sqrt{4kt}}}^{-\infty} e^{-u^2} du - \frac{3}{\sqrt{\pi}} \int_{\infty}^{\frac{x}{\sqrt{4kt}}} e^{-u^2} du\\
+&=\frac{1}{\sqrt{\pi}} \int_{-\infty}^\infty e^{-u^2} du + \frac{2}{\sqrt{\pi}} \int_{\frac{x}{\sqrt{4kt}}}^\infty e^{-u^2} du\\
+&=1 + \frac{2}{\sqrt{\pi}} \int_{0}^\infty e^{-u^2} du - \frac{2}{\sqrt{\pi}} \int_0^{\frac{x}{\sqrt{4kt}}} e^{-u^2} du\\&= 2- erf\left( \frac{x}{\sqrt{4kt}} \right).
+\end{align}
+
+where we defined 
+\[
+erf(x) =\frac{2}{\sqrt{\pi}} \int_0^x e^{-p^2} dp.
+\]
+\end{solution}
+
+\begin{proposition}
+	Any piecewise constant initial conditions on intervals can be written as a linear combinations of step functions, for example:
+	\[
+	\mathbf{1}_{(a,b)} = H(x-a) - H(x-b),
+	\]
+	with this as the initial condition, the solution to the hear equation is given by
+	\[
+	u(x,t) = \frac{1}{2} \left[ erf\left( \frac{x-a}{\sqrt{4 k t}} \right) - erf \left( \frac{x-b}{\sqrt{4kt}} \right)\right]
+	\]
+\end{proposition}
+
+We next study some properties of the solution formula
+\[
+u(x,t) = \frac{1}{\sqrt{4\pi kt}} \int_{-\infty}^\infty e^{-\frac{(x-y)^2}{4kt}} \phi(y) dy
+\]
+
+
+\begin{proposition}
+	The fundamental solution $\Phi(x,t)$ satisfies
+	\[
+	\int_{_\infty}^\infty \Phi(x,t) dx = 1.
+	\]
+\end{proposition}
+
+\begin{proof}
+	The result is obvious using change of variables.
+\end{proof}
+
+
+\begin{proposition}[Maximum Principle]
+	For the heat equation with boundary condition $u_t = ku_{xx}$ and $ u(x,0) = \phi(x)$, if there exists a constant $B$ such that $|\phi(x)| \leq B$ for all $x \in \mathbb{R}$, then $|u(x,t)| \leq B$ for all $(x,t) \in \mathbb{R} \times \mathbb{R}^+$.
+\end{proposition}
+
+\begin{proof}
+	We have
+	\[
+	|u(x,t)| \leq \int_{-\infty}^\infty \Phi(x-y,t) \cdot | \phi(y)| dy \leq B \int_{-\infty}^\infty \Phi(x-y,t) dy = B.
+	\]
+\end{proof}
+
+
+\begin{proposition}[Decay]
+	Suppose $\displaystyle{C := \int_{-\infty}^\infty |\phi(y)|dy < \infty}$, then $\lim_{t \to \infty} | u(x,t)| = 0$.
+\end{proposition}
+
+\begin{proof}
+	Note that for all $t>0$ and $x,y$, we have
+	\begin{align*}
+		|u(x,t)| &\leq \frac{1}{\sqrt{4\pi k t}} \int_{-\infty}^\infty e^{-\frac{(x-y)^2}{4kt}} |\phi(y)| dy\\
+		&\leq \frac{1}{\sqrt{4\pi k t}} \int_{-\infty}^\infty |\phi(y)| dy \\
+		&=\frac{C}{\sqrt{4\pi k t}}.
+	\end{align*}
+\end{proof}
+
+\begin{theorem}
+	Let $\phi$ be a bounded, continuous and integrable function on $\mathbb{R}$, define
+	\[
+	u(x,t) = \frac{1}{\sqrt{4\pi k t}} \int_{-\infty}^\infty e^{-\frac{(x-y)^2}{4k t}} \phi(y) dy
+	\]
+	then $u(x,t) \in C^\infty$, and $\lim_{t \to 0} u(x,t) = \phi(x)$. Furthermore, $u(x,t)$ solves the heat equation $u_t = k u_{xx}$.
+\end{theorem}
+
+\begin{proof}
+	We will only proof the convergence here. Note that
+	\begin{align*}
+		\Bigg| \int_{-\infty}^\infty \Phi(x-y,t) \phi(y) dy - \phi(x) \Bigg| &\leq \int_{-\infty}^\infty \Phi(x-y,t) \cdot | g(y) - g(x) | dy
+	\end{align*}
+	Since $\phi$ is continuous and bounded, so $\exists B$ such that $|\phi(x)| \leq B$, also $\forall \epsilon>0$, $\exists \epsilon$ such that $|y-x| < \delta$ implies $|\phi(y) - \phi(x)| < \epsilon$. Hence we have
+	\begin{align*}
+		\int_{-\infty}^\infty \Phi(x-y,t) \cdot &|\phi(y) - \phi(x)| dy = \int_{|y-x| < \delta} \Phi(x-y,t) \cdot |\phi(y) - \phi(x)| dy\notag\\ +& \int_{|y-x|\geq \delta} \Phi(x-y,t) \cdot | \phi(y) - \phi(x)| dy\\
+		&\leq \epsilon  \int_{|y-x|<\delta} \Phi(x-y,t) dy + \int_{|y-x| \geq \delta} \Phi(x-y,t) \cdot | \phi(y) - \phi(x)| dy\\
+		&\leq \epsilon +\frac{1}{\sqrt{4\pi k t}} \int_{|y-x| \geq \delta} e^{-\frac{(x-y)^2}{4kt}} \cdot | \phi(y) - \phi(x) | dy\\
+		&\leq \epsilon + \frac{2B}{\sqrt{4\pi k t}} \int_{|y-x|\geq \delta} e^{-\frac{(x-y)^2}{4kt}} dy\\
+		&=\epsilon - \frac{2}{\sqrt{\pi}} \int_{|u| \geq \frac{\delta}{\sqrt{4kt}}} e^{-u^2} du.\\
+	\end{align*}
+	Note that since
+	\[
+	\lim_{t \to 0} \frac{2}{\sqrt{\pi}} \int_{|u| \geq \frac{\delta}{\sqrt{4kt}}}^\infty e^{-u^2} du = 0
+	\]
+	we then have
+	\[
+	\Bigg| \int_{-\infty}^\infty \Phi(x-y,t) \phi(y) dy - \phi(x) \Bigg| < \epsilon.
+	\]
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

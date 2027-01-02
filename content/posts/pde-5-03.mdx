@@ -1,0 +1,85 @@
+---
+title: "5.3 Green's Functions"
+description: "MATH 475 · Laplace Equations"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#laplace" title="Laplace Equations" slug="pde" index="3" total="4" previous={{"title": "5.2 Green's Identities", "href": "/posts/pde-5-02/"}} next={{"title": "5.4 Green's Function for Halfspace and Sphere", "href": "/posts/pde-5-04/"}}>
+<Statement kind="definition" id="definition-5.3">
+<span slot="title">Definition 5.3</span>
+
+<p>The Green's function <Formula profile="pde" tex={"G(x)"} /> for the Laplacian and <Formula profile="pde" tex={"x_0 \\in D"} /> is a function defined for <Formula profile="pde" tex={"x \\in D"} /> such that:<br/></p>
+
+<p>(i) <Formula profile="pde" tex={"G(x)"} /> possesses continuous second derivatives and <Formula profile="pde" tex={"\\Delta G=0"} /> in <Formula profile="pde" tex={"D"} /> except at <Formula profile="pde" tex={"x=x_0"} />.<br/></p>
+
+<p>(ii) <Formula profile="pde" tex={"G(x)=0"} /> for <Formula profile="pde" tex={"x \\in \\pl D"} />.<br/></p>
+
+<p>(iii) The function <Formula profile="pde" tex={"G(x)+\\frac{1}{4\\pi} \\frac{1}{|x-x_0|}"} /> is finite at <Formula profile="pde" tex={"x_0"} /> and has continuous second derivatives everywhere and is harmonic at <Formula profile="pde" tex={"x_0"} />.</p>
+
+</Statement>
+
+<p>We will use the usual notation for Green's function as <Formula profile="pde" tex={"G(x,x_0)"} />.</p>
+
+<Statement kind="theorem" id="theorem-5.6">
+<span slot="title">Theorem 5.6</span>
+
+<p>If <Formula profile="pde" tex={"G(x,x_0)"} /> is the Green's function, then the solution of the Dirichlet problem is given by the formula</p>
+
+<Formula profile="pde" display tex={"u(x_0) = \\iint_{\\pl D} u(x) \\frac{\\pl G(x,x_0)}{\\pl \\vec n}dS."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula profile="pde" tex={"v(\\vec x) = -\\frac{1}{4\\pi} \\frac{1}{|\\vec x - \\vec x_0|}"} />, by the construction of <Formula profile="pde" tex={"G(\\vec x,\\vec x_0)"} />, the function <Formula profile="pde" tex={"H(\\vec x) = -v(\\vec x)+G(\\vec x,\\vec x_0)"} /> is harmonic. Using Green's second identity, we have</p>
+
+<span id="eq-5.9"><Formula profile="pde" display tex={"0 \\equiv\\iiint_D u(x) \\Delta H(\\vec x) - H(\\vec x) \\Delta u(\\vec x) =  \\iint_{\\pl D} u(\\vec x) \\frac{\\pl H(\\vec x)}{\\pl \\vec n} - H(\\vec x) \\frac{\\pl u(\\vec x)}{\\pl \\vec n} dS\\tag{5.9},"} /></span>
+
+<p>which is because <Formula profile="pde" tex={"\\Delta H = \\Delta u = 0"} />. Using representation formula, we also have</p>
+
+<span id="eq-5.10"><Formula profile="pde" display tex={"u(\\vec x_0) = \\iint_{\\pl D} u(\\vec x) \\frac{\\pl v}{\\pl \\vec n} - v(\\vec x) \\frac{\\pl u(\\vec x)}{\\pl \\vec n} dS\\tag{5.10}."} /></span>
+
+<p>Then combine with (<a href="/posts/pde-5-03/#eq-5.9">5.9</a>), (<a href="/posts/pde-5-03/#eq-5.10">5.10</a>) and the fact that <Formula profile="pde" tex={"G(\\vec x) = v(\\vec x) + H(\\vec x)"} />, we have</p>
+
+<Formula profile="pde" display tex={"u(\\vec x_0) = \\iint_{\\pl D} u(\\vec x) \\frac{\\pl G(\\vec x,\\vec x_0)}{\\pl \\vec n} - G(\\vec x, \\vec x_0) \\frac{\\pl \\vec u(\\vec x)}{\\pl \\vec n } dS."} />
+
+<p>By definition, <Formula profile="pde" tex={"G(\\vec x, \\vec x_0) \\equiv 0"} /> on <Formula profile="pde" tex={"\\pl D"} /> so we arrive at</p>
+
+<Formula profile="pde" display tex={"u(x_0) = \\iint_{\\pl D} u(x) \\frac{\\pl G(x,x_0)}{\\pl \\vec n}dS."} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-5.7">
+<span slot="title">Theorem 5.7</span>
+
+<p>For any region <Formula profile="pde" tex={"D"} />, the Green's function is always symmetric, i.e.,</p>
+
+<Formula profile="pde" display tex={"G(x,x_0) = G(x_0,x),\\quad x\\neq x_0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+</details>
+
+<Statement kind="theorem" id="theorem-5.8">
+<span slot="title">Theorem 5.8 | Solution of Poisson's Equation</span>
+
+<p>The solution to the Poisson's equation <Formula profile="pde" tex={"\\Delta u = f"} /> in <Formula profile="pde" tex={"D"} /> and <Formula profile="pde" tex={"u = h"} /> on <Formula profile="pde" tex={"\\pl D"} /> is given by</p>
+
+<Formula profile="pde" display tex={"u(x_0) = \\iint_{\\pl D} h(x) \\frac{\\pl G(x,x_0)}{\\pl \\vec n} dS+\\iiint_D f(x) G(x,x_0) dx."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+</details>
+</Chapter>

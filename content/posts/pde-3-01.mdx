@@ -1,0 +1,211 @@
+---
+title: "3.1 Basic Definitions and Properties"
+description: "MATH 475 · Dirac Delta Function and Distributions"
+publishDate: "2026-11-27T22:30:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/pde/#c3" title="Dirac Delta Function and Distributions" slug="pde" index="1" total="2" previous={{"title": "2.3 Energy Conservation", "href": "/posts/pde-2-03/"}} next={{"title": "3.2 Convergence of Functions in Distributions", "href": "/posts/pde-3-02/"}}>
+<Statement kind="definition" id="definition-3.1">
+<span slot="title">Definition 3.1</span>
+
+<p>A distribution <Formula profile="pde" tex={"F"} /> is an operator <Formula profile="pde" tex={"F: \\phi \\in C_C^\\infty(\\mathbb{R}) \\to \\mathbb{R}"} /> that is linear and continuous.</p>
+
+</Statement>
+
+<p>For linearity, it means for all <Formula profile="pde" tex={"\\phi_1,\\phi_2 \\in C_C^\\infty(\\mathbb{R})"} /> and <Formula profile="pde" tex={"c \\in \\mathbb{R}"} />, <Formula profile="pde" tex={"F(\\phi_1+c\\phi_2)=F(\\phi_1)+cF(\\phi_2)"} />; For continuous is means for all sequence <Formula profile="pde" tex={"\\{ \\phi_n \\} \\subset C_c^\\infty(\\mathbb{R})"} /> and <Formula profile="pde" tex={"\\phi \\in C_c^\\infty(\\mathbb{R})"} />, if <Formula profile="pde" tex={"\\phi_n \\to \\phi"} /> in <Formula profile="pde" tex={"C_C^\\infty(\\mathbb{R})"} /> then <Formula profile="pde" tex={"F(\\phi_n) \\to F(\\phi)"} />. <em>Note that convergence in <Formula profile="pde" tex={"C_C^\\infty(\\mathbb{R})"} /> means <Formula profile="pde" tex={"\\phi_n^{(k)} \\to \\phi^{(k)}"} /> uniformly for all derivatives <Formula profile="pde" tex={"k = 0,1,\\cdots"} />, and uniformly convergence means <Formula profile="pde" tex={"\\forall \\epsilon>0"} />, <Formula profile="pde" tex={"\\exists N \\in \\mathbb{N}"} /> such that <Formula profile="pde" tex={"\\sup || \\phi_n^{(k)}(x) - \\phi^{(k)}(x)|| < \\epsilon"} /> for all <Formula profile="pde" tex={"x"} /> and <Formula profile="pde" tex={"n \\geq N"} />.</em><br/></p>
+
+<p>For notation, we write <Formula profile="pde" tex={"\\la F,\\phi \\ra"} /> for distributions for the action of the distribution <Formula profile="pde" tex={"F"} /> on <Formula profile="pde" tex={"\\phi \\in C_C^\\infty(\\mathbb{R})"} />, and then we can write the linearity as</p>
+
+<Formula profile="pde" display tex={"\\la F, \\phi_1+c\\phi_2 \\ra = \\la F,\\phi_1 \\ra + c\\la F,\\phi_2 \\ra"} />
+
+<Statement kind="definition" id="definition-3.2">
+<span slot="title">Definition 3.2</span>
+
+<p>Let <Formula profile="pde" tex={"f(x)"} /> be a locally integrable function on <Formula profile="pde" tex={"\\mathbb{R}"} />, we define <Formula profile="pde" tex={"F_f: C_C^\\infty(\\mathbb{R}) \\to \\mathbb{R}"} /> by</p>
+
+<Formula profile="pde" display tex={"\\la F_f , \\phi \\ra := \\int_{\\mathbb{R}} f(x)\\phi(x)dx"} />
+
+<p>for all <Formula profile="pde" tex={"\\phi(x) \\in C_C^\\infty(\\mathbb{R})"} />.</p>
+
+</Statement>
+
+<p>We claim that (3.2) indeed defines a distribution, we can verify its linearity and continuity easily.</p>
+
+<Statement kind="definition" id="definition-3.3">
+<span slot="title">Definition 3.3</span>
+
+<p>Define <Formula profile="pde" tex={"\\delta_0"} /> as the distribution <Formula profile="pde" tex={"\\la \\delta_0,\\phi \\ra = \\phi(0)"} /> for any <Formula profile="pde" tex={"\\phi \\in C_C^\\infty(\\mathbb{R})"} />.</p>
+
+</Statement>
+
+<p>Consider the Heaviside step function <Formula profile="pde" tex={"h(x) = \\begin{cases} 1 & x \\geq 0 \\\\ 0 & x<0 \\end{cases}"} />, then</p>
+
+<Formula profile="pde" display tex={"\\la F_h,\\phi \\ra = \\int_{\\mathbb{R}} h(x) \\phi(x) dx = \\int_{\\mathbb{R}^+} \\phi(x)dx"} />
+
+<p>is a distribution. We now consider the derivative of a distribution, for a function <Formula profile="pde" tex={"f(x)"} /> and its derivative <Formula profile="pde" tex={"f'(x)"} />, we can define the following distributions:</p>
+
+<Formula profile="pde" display tex={"\\la F_f , \\phi \\ra = \\int_{\\mathbb{R}} f(x)\\phi(x)dx  \\hspace{1cm} \\la F_{f'},\\phi\\ra = \\int_{\\mathbb{R}} f'(x)\\phi(x)dx"} />
+
+<p>using integration by parts, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{align}\\int_{\\mathbb{R}} f'(x) \\phi(x)dx &= f(x)\\phi(x) \\Bigg|_{x=-\\infty}^{x=\\infty} - \\int_{\\mathbb{R}} f(x)\\phi'(x)dx = -\\int_{\\mathbb{R}} f(x)\\phi'(x)dx\\tag{3.1}\\end{align}"} />
+
+<p>because <Formula profile="pde" tex={"\\phi"} /> is compactly supported so <Formula profile="pde" tex={"\\phi(\\infty)=\\phi(-\\infty)=0"} />. Note that the last term in (4.5) is simply <Formula profile="pde" tex={"-\\la F_f,\\phi' \\ra"} />, so we have the following relation:</p>
+
+<Formula profile="pde" display tex={"\\la F_{f'},\\phi \\ra = -\\la F_{f},\\phi'\\ra"} />
+
+<p>which also motivates the definition of the derivative of a distribution:</p>
+
+<Statement kind="definition" id="definition-3.4">
+<span slot="title">Definition 3.4</span>
+
+<p>Let <Formula profile="pde" tex={"F"} /> be a distribution, then <Formula profile="pde" tex={"F'"} /> is another distribution defined by</p>
+
+<Formula profile="pde" display tex={"\\la F',\\phi \\ra := -\\la F,\\phi' \\ra"} />
+
+<p>for all <Formula profile="pde" tex={"\\phi \\in C_C^\\infty(\\mathbb{R})"} />.</p>
+
+</Statement>
+
+<p>Followed by this definition, we can compute the derivative of Dirac delta function:</p>
+
+<Formula profile="pde" display tex={"\\la \\delta'_0,\\phi \\ra = -\\la \\delta_0, \\phi' \\ra = -\\int_{\\mathbb{R}} \\delta_0 \\phi(x)dx := -\\phi(0)."} />
+
+<Statement kind="example" id="example-3.1">
+<span slot="title">Example 3.1</span>
+
+<p>Consider the function <Formula profile="pde" tex={"p(x) = \\begin{cases} x & x \\geq 0 \\\\ 0 & x <0 \\end{cases}"} />.</p>
+
+</Statement>
+
+<p>This function has another name called <Formula profile="pde" tex={"\\mathbf{ReLU}(x)"} />.</p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.1</summary>
+
+<p>Its distribution is given by</p>
+
+<Formula profile="pde" display tex={"\\la F_p, \\phi \\ra = \\int_{\\mathbb{R}} p(x)\\phi(x)dx = \\int_{\\mathbb{R}^+} x \\phi(x)dx"} />
+
+<p>then consider <Formula profile="pde" tex={"F_{p'}"} />, the derivative of such distribution, we have</p>
+
+<Formula profile="pde" display tex={"\\la F_{p'} , \\phi \\ra = -\\la F_p , \\phi\\ra = -\\int_{\\mathbb{R}^+} x \\phi'(x)dx."} />
+
+<p>Then recall the distribution of the Heaviside step function:</p>
+
+<Formula profile="pde" display tex={"\\la F_h, \\phi \\ra = \\int_{\\mathbb{R}^+} \\phi(x)dx := x\\phi(x)\\Bigg|_{x=0}^{x=\\infty} - \\int_{\\mathbb{R}^+} x\\phi'(x)dx = -\\int_{\\mathbb{R}^+} x\\phi'(x)dx"} />
+
+<p>using integration by parts and the fact that <Formula profile="pde" tex={"\\phi(\\infty)=0"} />. Then compare (3.10) and (3.9) we see that</p>
+
+<Formula profile="pde" display tex={"\\la F_{p'},\\phi \\ra = \\la F_h,\\phi \\ra."} />
+
+<p>Further, what will happen if we consider the derivative of the Heaviside distribution, <Formula profile="pde" tex={"F'_h"} />? Let's see:</p>
+
+<Formula profile="pde" display tex={"\\la F_h,\\phi \\ra =\\la F'_H,\\phi\\ra = -\\la F_H,\\phi' \\ra = -\\int_{\\mathbb{R}^+}1\\cdot\\phi'(x)dx =\\phi(0)"} />
+
+<p>since again <Formula profile="pde" tex={"\\phi(\\infty)=0"} />. Then by definition, we have</p>
+
+<Formula profile="pde" display tex={"\\la F_h,\\phi \\ra = \\la \\delta_0,\\phi \\ra."} />
+
+<p>That is, the derivative of the Heaviside function in the sense of distributions is the Dirac delta function.</p>
+
+</details>
+
+<Statement kind="example" id="example-3.2">
+<span slot="title">Example 3.2</span>
+
+<p>Let <Formula profile="pde" tex={"f(x)=|x|"} />, which is, non-differentiable at <Formula profile="pde" tex={"x=0"} />.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.2</summary>
+
+<p>We will try differentiations in the sense of distributions:</p>
+
+<Formula profile="pde" display tex={"\\begin{align}\\la F^{'}_f , \\phi \\ra &= - \\la F_f , \\phi \\ra =- \\int_{\\mathbb{R}}|x|\\phi'(x)dx = -\\left(\\int_{-\\infty}^0  -x\\phi'(x)dx + \\int_0^\\infty x\\phi'(x)dx \\right)\\tag{3.2}\\end{align}"} />
+
+<p>which is,</p>
+
+<Formula profile="pde" display tex={"\\la F'_f,\\phi \\ra = x\\phi(x) \\Bigg|_{x=-\\infty}^0 - \\int_{-\\infty}^0 \\phi(x)dx - x\\phi(x)\\Bigg|_{x=0}^{x=\\infty}+\\int_0^\\infty \\phi(x)dx"} />
+
+<p>and after simplifications we have</p>
+
+<Formula profile="pde" display tex={"\\la F'_f , \\phi \\ra = \\int_{\\mathbb{R}}g(x)\\phi(x)dx = \\la F_g,\\phi \\ra"} />
+
+<p>where <Formula profile="pde" tex={"g(x) =\\begin{cases} -1 & x<0 \\\\ 1 & x\\geq0 \\end{cases}"} />.<br/></p>
+
+</details>
+
+<Statement kind="example" id="example-3.3">
+<span slot="title">Example 3.3</span>
+
+<p>Let <Formula profile="pde" tex={"f(x) = \\begin{cases} x^2 & x \\geq 0 \\\\ 2x+3 & x<0\\end{cases}"} />, then what is <Formula profile="pde" tex={"f'"} /> in the sense of distributions?</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.3</summary>
+
+<p>Let us compute directly from the definition:</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\la F'_f,\\phi \\ra &= -\\la F_f, \\phi' \\ra\\\\\n&=-\\int_{-\\infty}^0 (2x+3)\\phi'(x)dx - \\int_0^\\infty x^2 \\phi'(x)dx\\\\\n&=-\\left( (2x+3)\\phi(x)\\Bigg|_{x=-\\infty}^0 - \\int_{-\\infty}^0 2\\phi(x)dx + x^2 \\phi(x)\\Bigg|_{x=0}^{x=\\infty} - \\int_0^\\infty 2x \\phi(x)dx \\right)\\\\\n&=-\\left(3\\phi(0) -2\\int_{-\\infty}^0 \\phi(x)dx - \\int_0^\\infty 2x\\phi(x)dx \\right)\\\\\n&=\\int_{-\\infty}^\\infty g(x)\\phi(x)dx -3\\phi(0)\\\\\n&:=\\la g ,\\phi \\ra - 3\\phi(0)\\\\\n&=\\la g-3\\delta_0,\\phi \\ra.\\end{aligned}"} />
+
+<p>where <Formula profile="pde" tex={"g(x)=\\begin{cases} 2 & x<0 \\\\ 2x & x\\geq 0 \\end{cases}"} />. We say that the derivative of <Formula profile="pde" tex={"f"} /> in the sense of distributions is the distribution <Formula profile="pde" tex={"g-3\\delta_0"} />, or <Formula profile="pde" tex={"F_g - 3\\delta_0"} />. The <Formula profile="pde" tex={"3\\delta_0"} /> is a result of the jump discontinuity in <Formula profile="pde" tex={"f"} /> at <Formula profile="pde" tex={"x=0"} />.<br/></p>
+
+</details>
+
+<p>Let us consider a more general case of discontinuity. Define</p>
+
+<Formula profile="pde" display tex={"f(x)=\\begin{cases} h(x) & x<0 \\\\ g(x) & x>0 \\end{cases}"} />
+
+<p>where <Formula profile="pde" tex={"g(0)-h(0) := c"} /> has a jump hence <Formula profile="pde" tex={"f(x)"} /> is discontinuous at <Formula profile="pde" tex={"0"} />. We now consider the derivative of <Formula profile="pde" tex={"f"} /> in sense of distributions. By direct computation, we have</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\la F'_f,\\phi \\ra &= -\\la F_f,\\phi' \\ra\\\\\n&=-\\left( \\int_{-\\infty}^0 h(x)\\phi'(x) dx + \\int_0^\\infty g(x)\\phi'(x) dx \\right)\\\\\n&=-\\left( h(x)\\phi(x) \\Big|_{-\\infty}^0 - \\int_{-\\infty}^0 h'(x)\\phi(x)dx - g(x)\\phi(x)\\Big|_0^\\infty - \\int_0^\\infty g'(x)\\phi(x) dx \\right)\\end{aligned}"} />
+
+<p>where further simplification shows that</p>
+
+<Formula profile="pde" display tex={"\\begin{aligned}\\la F'_f,\\phi \\ra &= (g(0)-h(0))\\phi(0) + \\int_{-\\infty}^0 h'(x)\\phi(x)dx +\\int_0^\\infty g'(x)\\phi(x)dx\\\\\n&:=\\la c\\delta_0,\\phi \\ra + \\la F'_f,\\phi \\ra\\end{aligned}"} />
+
+<p>where <Formula profile="pde" tex={"f'(x)=\\begin{cases} h'(x) & x<0 \\\\ g'(x) & x>0 \\end{cases}"} />, and <Formula profile="pde" tex={"c\\delta_0"} /> just represents that ``jump discontinuity". This idea can be generalized by the following lemma:</p>
+
+<Statement kind="lemma" id="lemma-3.1">
+<span slot="title">Lemma 3.1</span>
+
+<p>Suppose a function <Formula profile="pde" tex={"f(x)"} /> is continuously differentiable except at a jump discontinuity <Formula profile="pde" tex={"x_0"} />, we have <Formula profile="pde" tex={"a = \\lim_{x \\to x_0^{-}} f(x)"} /> and <Formula profile="pde" tex={"b = \\lim_{x \\to  x_0^+} f(x)"} />, then</p>
+
+<Formula profile="pde" display tex={"f'(x) = g'(x) + (b-a)\\delta_{x_0}"} />
+
+<p>in the sense of distributions, where <Formula profile="pde" tex={"g'(x)"} /> is the derivative of <Formula profile="pde" tex={"f"} /> except at <Formula profile="pde" tex={"x_0"} />.</p>
+
+</Statement>
+
+<Statement kind="example" id="example-3.4">
+<span slot="title">Example 3.4</span>
+
+<p>Let</p>
+
+<Formula profile="pde" display tex={"f(x) = \\begin{cases} 0 & x \\leq 0 \\\\ e^x & 0<x\\leq 1 \\\\ x & 1 < x\\leq 2 \\\\ 0 & x>2\n\t\t\\end{cases}."} />
+
+<p>Find <Formula profile="pde" tex={"f'(x)"} /> in the sense of distributions.</p>
+
+</Statement>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.4</summary>
+
+<p>Use the lemma above, we can just express it as <Formula profile="pde" tex={"f'(x)"} /> along with the jump discontinuities. Note that we have a jump up of <Formula profile="pde" tex={"1"} /> from <Formula profile="pde" tex={"0^-"} /> to <Formula profile="pde" tex={"0^+"} />; a jump down of <Formula profile="pde" tex={"e-1"} /> from <Formula profile="pde" tex={"1^-"} /> to <Formula profile="pde" tex={"1^+"} />; and a jump down of <Formula profile="pde" tex={"2"} /> from <Formula profile="pde" tex={"2^-"} /> to <Formula profile="pde" tex={"2^+"} />, so we have</p>
+
+<Formula profile="pde" display tex={"\\la F_{f'}, \\phi \\ra = \\la \\delta_0 - (e-1)\\delta_1 - 2\\delta_2 + g(x), \\phi(x) \\ra,"} />
+
+<p>where</p>
+
+<Formula profile="pde" display tex={"g(x) = \\begin{cases} e^x & 0<x\\leq 1 \\\\ 1 & 1<x\\leq 2 \\\\ 0 & \\text{otherwise} \\end{cases}."} />
+
+</details>
+</Chapter>
