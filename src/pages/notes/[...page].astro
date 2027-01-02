@@ -15,6 +15,7 @@ if (Astro.params.page === "2") return Astro.redirect("/notes/#group-2");
 const notes = (await getCollection("note")).sort(collectionDateSort);
 // Keep the original Statistics and Applied Mathematics anchor links.
 const topics = [
+	{ id: "group-6", name: "General", tint: "#eee9e0", ink: "#654f36", courses: ["books"] },
 	{ id: "probability", name: "Probability", tint: "#f9dfe8", ink: "#853953", courses: ["prob1", "probability2"] },
 	{ id: "group-1", name: "Statistics", tint: "#dcefe7", ink: "#275e50", courses: [] },
 	{ id: "analysis", name: "Analysis", tint: "#dcecfb", ink: "#2d557d", courses: ["realanalysis", "complex", "functional"] },

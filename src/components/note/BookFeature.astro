@@ -1,0 +1,42 @@
+---
+import { getEntry } from "astro:content";
+
+const books = await getEntry("note", "books");
+const covers = ["9781493927111", "9781108473682", "9780387848570"];
+---
+{books && (
+	<a href="/notes/books/" class="feature">
+		<div>
+			<span class="label">Reading list</span>
+			<h2>{books.data.title} <span aria-hidden="true">↗</span></h2>
+			<p>{books.data.description}</p>
+		</div>
+		<div class="covers">
+			{covers.map(isbn => <img src={"/books/" + isbn + ".jpg"} alt="" />)}
+		</div>
+	</a>
+)}
+<style>
+	.feature {
+		display:flex;
+		align-items:center;
+		justify-content:space-between;
+		gap:1rem;
+		padding:clamp(1rem, 3vw, 1.65rem);
+		border-radius:.65rem;
+		border:1px solid color-mix(in srgb, #b59059 32%, transparent);
+		background:color-mix(in srgb, #ddb671 9%, transparent);
+		color:inherit;
+		text-decoration:none;
+	}
+	.feature:hover, .feature:focus-visible { border-color:currentColor }
+	.label { font: bold .78rem ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase }
+	h2 { font-size:1.45rem; font-weight:bold; line-height:1.25; margin:.35rem 0 }
+	h2 span { font-size:1rem }
+	p { font-size:.95rem; line-height:1.45 }
+	.covers { display:flex; flex:none; padding-inline:.35rem }
+	img { width:3.9rem; height:5.8rem; box-shadow:0 3px 8px #0003; transform:rotate(-9deg) }
+	img + img { margin-left:-1.25rem; transform:translateY(-.3rem); z-index:1 }
+	img:last-child { transform:rotate(9deg); z-index:2 }
+	@media(max-width:36rem) { img:not(:first-child) { display:none } img:first-child { transform:none; width:3rem; height:4.5rem } }
+</style>

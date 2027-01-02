@@ -1,82 +1,54 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import PostPreview from "@/components/blog/PostPreview.astro";
-import Note from "@/components/note/Note.astro";
+import { getCollection } from "astro:content";
+import BookFeature from "@/components/note/BookFeature.astro";
 import SocialList from "@/components/SocialList.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
-// Posts
-const MAX_POSTS = 10;
-const allPosts = await getAllPosts();
-const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
-const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
-
-// Pinned Posts, set to a max of 3;
-const MAX_PINNED_POSTS = 3;
-const pinnedPosts = allPostsByDate
-	.values()
-	.filter((p) => p.data.pinned)
-	.take(MAX_PINNED_POSTS)
-	.toArray();
-
-// Notes, set to a max of 5
-const MAX_NOTES = 5;
-const allNotes = await getCollection("note");
-const latestNotes = allNotes
-	.sort(collectionDateSort)
-	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
+const posts = (await getAllPosts()).sort(collectionDateSort);
+const pinned = posts.filter(post => post.data.pinned).slice(0, 3);
+const notes = await getCollection("note", note => note.id !== "books");
+const sections = [
+	{ title: "Posts", href: "/posts/", entries: [...pinned, ...posts.filter(post => !pinned.includes(post))].slice(0, 6) },
+	{ title: "Notes", href: "/notes/", entries: notes.sort(collectionDateSort).slice(0, 6) },
+];
 ---
-
 <PageLayout meta={{ title: "Home" }}>
-	<section>
-		<h1 class="title mb-12">HELLO, BONJOUR, GUTEN TAG, HOLA!</h1>
-		<p class="mb-4">
-			
-		</p>
+	<section class="welcome">
+		<h1>Hello, bonjour, guten Tag, hola!</h1>
 		<SocialList />
 	</section>
-	{
-		pinnedPosts.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title mb-6 text-xl">Pinned Posts</h2>
-				<ul class="space-y-4" role="list">
-					{pinnedPosts.map((p) => (
-						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-							<PostPreview post={p} />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
-	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">Posts</a></h2>
-		<ul class="space-y-4" role="list">
-			{
-				latestPosts.map((p) => (
-					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-						<PostPreview post={p} />
-					</li>
-				))
-			}
-		</ul>
-	</section>
-	{
-		latestNotes.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/notes/">Notes</a>
-				</h2>
-				<ul class="space-y-6" role="list">
-					{latestNotes.map((note) => (
+	<BookFeature />
+	<div class="directory">
+		{sections.map(({ title, href, entries }) => (
+			<section>
+				<h2><a href={href}>{title}</a></h2>
+				<ul role="list">
+					{entries.map(entry => (
 						<li>
-							<Note note={note} as="h3" isPreview />
+							<a href={href + entry.id + "/"}>
+								{entry.data.title}
+								{entry.collection === "post" && pinned.includes(entry) && <small>Pinned</small>}
+							</a>
 						</li>
 					))}
 				</ul>
+				<a class="more" href={href}>All {title.toLowerCase()} <span aria-hidden="true">→</span></a>
 			</section>
-		)
-	}
+		))}
+	</div>
 </PageLayout>
+<style>
+	.welcome { margin-bottom:2rem }
+	h1 { font-size:clamp(1.6rem, 4vw, 2.15rem); font-weight:bold; line-height:1.25; margin-bottom:.8rem }
+	.directory { display:grid; gap:2.5rem; margin-top:2.4rem }
+	@media(min-width:45rem) { .directory { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+	h2 { font-size:1.45rem; font-weight:bold; border-bottom:2px solid; padding-bottom:.35rem }
+	a { color:inherit; text-decoration:none }
+	a:hover, a:focus-visible { text-decoration:underline; text-underline-offset:.2em }
+	li { border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent) }
+	li a { display:block; padding:.8rem 0; line-height:1.45 }
+	small { margin-left:.6rem; font: .75rem ui-monospace,monospace; opacity:.75 }
+	.more { display:inline-block; margin-top:1rem; font-weight:bold; font-size:.95rem }
+</style>
