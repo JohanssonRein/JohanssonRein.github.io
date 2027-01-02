@@ -1,0 +1,154 @@
+---
+title: "4.5 Lévy's continuity theorem"
+description: "Probability Theory I · Weak Convergence · 4.5 Lévy's continuity theorem"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Weak Convergence" slug="weak-convergence" total="6" index="5" previous={{"title": "4.4 Fourier transform", "href": "/posts/probability-4-04/"}} next={{"title": "4.6 Central limit theorem", "href": "/posts/probability-4-06/"}}>
+<p>The goal of this section is to establish a relation between weak convergence and their corresponding characteristic functions. Recall that, let <Formula tex={"\\{\\mu_n\\}_{n\\geq 1} \\subset\\mathcal{P}(\\R^d)"} />, and <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} />. If <Formula tex={"\\mu_n\\wc\\mu"} />, then</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\hat{\\mu}_n(\\xi) = \\hat{\\mu}(\\xi)"} />
+
+<p>for every <Formula tex={"\\xi\\in\\R^d"} />.<br/></p>
+
+<p>We next present a technical lemma:</p>
+
+<Statement kind="lemma" id="lemma-4.2">
+<span slot="title">Lemma 4.2</span>
+
+<p>Let <Formula tex={"\\{\\mu_n\\}\\subset\\mathcal{P}(\\R^d)"} />, and <Formula tex={"\\phi"} /> is a function that is continuous at zero. Suppose that</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\hat{\\mu}_n(\\xi) = \\phi(\\xi)"} />
+
+<p>for every <Formula tex={"\\xi\\in\\R^d"} />, then <Formula tex={"\\{\\mu_n\\}"} /> is uniformly tight.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"\\gamma"} /> denote the standard Gaussian probability measure on <Formula tex={"\\R^d"} />, where it admits a density given by</p>
+
+<Formula display tex={"p(x) = \\frac{1}{(2\\pi)^{d/2}} e^{-\\frac{\\Vert x\\Vert^2}{2}}."} />
+
+<p>Then by Proposition <a href="/posts/probability-4-04/#proposition-4.9">4.9</a>, we have that</p>
+
+<Formula display tex={"\\hat{\\gamma}(\\xi) = e^{-\\frac{1}{2}\\Vert \\xi\\Vert^2}."} />
+
+<p>For every <Formula tex={"r>0"} />, by the definition of characteristic function and Fubini-Tonelli theorem, we have that</p>
+
+<Formula display tex={"\\begin{aligned}\\int_{\\R^d} \\hat{\\mu}_n(r\\xi)\\gamma(d\\xi) &= \\int_{\\R^d}\\left(\\int_{\\R^d} e^{i(r\\xi, x)} \\mu_n(dx)\\right)\\gamma(d\\xi)\\\\\n&=\\int_{\\R^d}\\left(\\int_{\\R^d} e^{i(\\xi,rx)} \\gamma(d\\xi)\\right)\\mu_n(dx)\\\\\n&=\\int_{\\R^d} \\hat{\\gamma}(rx) \\mu_n(dx)\\\\\n&=\\int_{\\R^d} e^{-\\frac{1}{2}r^2\\Vert x\\Vert^2} \\mu_n(dx).\\end{aligned}"} />
+
+<p>Therefore by rearranging, we have that</p>
+
+<Formula display tex={"\\int_{\\R^d} (1-\\hat{\\mu}_n(r\\xi))\\gamma(d\\xi)=\\int_{\\R^d} \\left(1-e^{-\\frac{1}{2}r^2\\Vert x\\Vert^2} \\right)\\mu_n(dx)."} />
+
+<p>Observe that</p>
+
+<Formula display tex={"1-e^{-\\frac{1}{2}r^2\\Vert x\\Vert^2} \\geq 1-e^{-\\frac{1}{2}}"} />
+
+<p>whenever <Formula tex={"\\Vert x\\Vert\\geq\\frac{1}{r}"} />, therefore</p>
+
+<Formula display tex={"\\mu_n\\left(\\left\\{ x\\in\\R^d: \\Vert x\\Vert\\geq\\frac{1}{r}\\right\\}\\right) \\leq \\frac{1}{1-e^{-1/2}}\\int_{\\R^d} (1-\\hat{\\mu}_n(r\\xi))\\gamma(d\\xi)\\leq\\frac{1}{1-e^{-1/2}}\\int_{\\R^d}|1-\\hat{\\mu}_n(r\\xi)|\\gamma(d\\xi)."} />
+
+<p>Since <Formula tex={"|1-\\hat{\\mu}_n(r\\xi)|\\leq 2"} />, by dominated convergence theorem and assumption,</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} \\mu_n\\left(\\left\\{x\\in\\R^d: \\Vert x\\Vert\\geq\\frac{1}{r}\\right\\}\\right) \\leq \\frac{1}{1-e^{-1/2}} \\int_{\\R^d} |1-\\phi(r\\xi)|\\gamma(d\\xi)."} />
+
+<p>Note that <Formula tex={"\\phi(0)=\\lim_n\\hat{\\mu}_n(0)=1"} />. Applying dominated theorem again yields</p>
+
+<Formula display tex={"\\lim_{r\\searrow 0} \\int_{\\R^d} (1-\\phi(r\\xi))\\gamma(d\\xi) = \\int_{\\R^d}(1-1)\\gamma(d\\xi)=0,"} />
+
+<p>by letting <Formula tex={"R=r^{-1}"} />, we have that</p>
+
+<Formula display tex={"\\lim_{R\\to\\infty}\\limsup_{n\\to\\infty} \\mu_n(\\{x\\in\\R^d:\\Vert x\\Vert \\geq R\\})=0."} />
+
+<p>Fix <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"R_0>0"} /> and <Formula tex={"N\\in\\mathbb{N}"} /> such that for all <Formula tex={"n\\geq N"} />.</p>
+
+<Formula display tex={"\\mu_n(\\{x\\in\\R^d: \\Vert x\\Vert \\geq R_0\\}) <\\epsilon."} />
+
+<p>Let <Formula tex={"R:=\\max\\{ R_0,R_1,\\cdots,R_{N-1}\\}"} />, then</p>
+
+<Formula display tex={"\\sup_{n\\geq 1} \\mu_n(\\{x\\in\\R^d : \\Vert x\\Vert > R\\}) \\leq\\epsilon,"} />
+
+<p>and by Heine Borel theorem, <Formula tex={"\\overline{B}(0,R)"} /> is compact. Hence <Formula tex={"\\{ \\mu_n\\}"} /> is uniformly tight.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.11">
+<span slot="title">Theorem 4.11 | <strong>Lévy's continuity theorem</strong></span>
+
+<p>Let <Formula tex={"\\{\\mu_n\\}\\subset\\mathcal{P}(\\R^d)"} />. The following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>There exists <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} /> such that <Formula tex={"\\mu_n \\wc \\mu"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>There exists a function <Formula tex={"\\phi:\\R^d\\to\\mathbb{C}"} />, continuous at zero, such that for every <Formula tex={"\\xi\\in\\R^d"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\hat{\\mu}_n(\\xi)=\\phi(\\xi)."} />
+
+<p>Moreover, <Formula tex={"\\phi=\\hat{\\mu}"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed the proof as follow</p>
+
+<ul>
+
+<li class="marked" data-mark="1 ⇒ 2">
+
+<p>This direction is trivial;</p>
+
+</li>
+
+<li class="marked" data-mark="2 ⇒ 1">
+
+<p>By the preceding lemma, <Formula tex={"\\{\\mu_n\\}"} /> is uniformly tight. Since <Formula tex={"\\R^d"} /> is Polish, by Prokhorov's theorem, there exist a subsequence <Formula tex={"\\{\\mu_{n_k}\\}_{\\geq 1}"} /> and some <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} /> such that <Formula tex={"\\mu_{n_k}\\wc\\mu"} />. Then for every <Formula tex={"\\xi\\in\\R^d"} />,</p>
+
+<Formula display tex={"\\hat{\\mu}(\\xi) = \\lim_{k\\to\\infty} \\hat{\\mu}_{n_k}(\\xi) = \\phi(\\xi)."} />
+
+<p>Suppose another subsequence <Formula tex={"\\{\\mu_{n_j}\\}"} /> satisfies <Formula tex={"\\mu_{n_j}\\wc\\nu"} /> for some <Formula tex={"\\nu\\in\\mathcal{P}(\\R^d)"} />, then we have that for every <Formula tex={"\\xi\\in\\R^d"} />,</p>
+
+<Formula display tex={"\\hat{\\nu}(\\xi) = \\phi(\\xi)=\\hat{\\mu}(\\xi)"} />
+
+<p>and by uniqueness of weak convergence <Formula tex={"\\mu_n\\wc\\mu"} />.</p>
+
+</li>
+</ul>
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.5">
+<span slot="title">Corollary 4.5 | <strong>Lévy's continuity theorem for random variables</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> and <Formula tex={"X"} /> be <Formula tex={"\\R^d"} /> valued random variables. Then</p>
+
+<Formula display tex={"X_n\\overset{d}{\\to} X \\quad\\text{if and only if}\\quad \\lim_{n\\to\\infty} \\phi_{X_n}(\\xi) = \\phi_X(\\xi),\\forall \\xi\\in\\R^d."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof follows immediately from the Lévy's continuity theorem.</p>
+
+</details>
+</Chapter>

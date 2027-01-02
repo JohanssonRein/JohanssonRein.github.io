@@ -1,4 +1,4 @@
-"""Regenerate Chapters 1–3 with Python 3.10+ from any directory."""
+"""Regenerate Chapters 1–6 with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
 import json, re, html
@@ -48,6 +48,10 @@ def convert(i,body):
         return f'§{len(tokens)-1}§'
     def math(m):
         tex = next(x for x in m.groups() if x is not None).strip()
+        tex=tex.replace(r'=\footnote{by Markov property}',r'\overset{\text{by Markov property}}{=}')
+        if r'\ref{lem:5.4}' in tex:
+            anchor,num='§lemmaAnchor§','§lemmaNumber§'
+            tex=tex.replace(r'\text{By Lemma~\ref{lem:5.4}}',rf'\text{{By }}\href{{#{anchor}}}{{\text{{Lemma {num}}}}}')
         if m[2] is not None:
             tex = r'\begin{aligned}'+tex+r'\end{aligned}'
         tag = re.search(r'\\eqtag\{([^}]+)\}',tex)
@@ -65,12 +69,15 @@ def convert(i,body):
         if tag:
             value=f'<span id="eq-{n}">{value}</span>'
         return token(value) if not display else '\n\n'+token(value)+'\n\n'
+    body=re.sub(r'\\item\[([^\]]+)\]',lambda m:m[0].replace(r'\implies','⇒').replace(r'\Longleftrightarrow','⇔').replace('$',''),body)
+    body=body.replace(r'\textsc{Hint}',r'\textbf{Hint}')
+    body=re.sub(r'\\\((.*?)\\\)',r'$\1$',body)
     body=re.sub(r'\\romannumeral\s*(\d)',roman,body)
     body=re.sub(r'\\\[(.*?)\\\]|\\begin\{align\*\}(.*?)\\end\{align\*\}|\$((?:\\text\{(?:[^{}]|\{[^{}]*\})*\}|[^$])*?)\$',math,body,flags=re.S)
     def note(m):
         notes.append(m[1])
         return f'§note{len(notes)}§'
-    body=re.sub(r'\\footnote\{([^{}]*)\}',note,body)
+    body=re.sub(r'\\footnote\{((?:[^{}]|\{[^{}]*\})*)\}',note,body)
     def inline(s):
         s=re.sub(r'\\text\{([^{}]*)\}',r'\1',s)
         s=html.escape(s.replace(r"\&","&"),quote=False).replace('~',' ').replace("''",'"').replace('\\\\','<br/>')
@@ -97,19 +104,24 @@ def convert(i,body):
         pos=m.end()
         cmd=m[0]
         if cmd.startswith(r'\begin{figure}'):
-            counts['figure']+=1
+            caption_match=re.search(r'\\caption\{(.*?)\}',cmd)
+            if caption_match: counts['figure']+=1
             f=counts['figure']
             image,alt=('dn','Dyadic step functions d₁ and d₂') if 'simple function' in cmd else ('mon','Diagonal maxima of increasing simple functions')
             file=image+'.jpg'
             if 'markov.png' in cmd:
                 file,alt='markov.png','Threshold t and the lower bound for X on the event X ≥ t'
+            if chapter>=4:
+                file=re.search(r'figures/([^}]+)',cmd)[1]
+                alt={'conditioning.png':'Conditional expectation on a partition','stopping_time_ex.png':'Stopping time example','upcrossing.png':'Upcrossings of an interval','2StateMC.png':'Transition diagram of a two-state Markov chain','com_classes.png':'Communicating classes of a Markov chain'}[file]
+            anchor=f'figure-{f}' if caption_match else 'figure-'+Path(file).stem
             label=re.search(r'\\label\{([^}]+)\}',cmd)
             if label and label[1]!='fig:placeholder':
-                labels[label[1]]=(pages[i-1]['href'],f'figure-{f}',str(f))
-            caption=inline(re.search(r'\\caption\{(.*?)\}',cmd)[1])
-            blocks.append(f'<figure id="figure-{f}"><img src="/probability/{file}" alt="{alt}"/><figcaption>Figure {f}. {caption}</figcaption></figure>')
+                labels[label[1]]=(pages[i-1]['href'],anchor,str(f))
+            caption=f'<figcaption>Figure {f}. {inline(caption_match[1])}</figcaption>' if caption_match else ''
+            blocks.append(f'<figure id="{anchor}"><img src="/probability/{file}" alt="{alt}"/>{caption}</figure>')
             continue
-        op,arg,opt=re.fullmatch(r'\\(\w+)(?:\{(.*?)\})?(?:\[(.*)\])?',cmd).groups()
+        op,arg,opt=re.fullmatch(r'\\(\w+)(?:\{(.*?)\})?(?:\[(.*)\])?',cmd,re.S).groups()
         if op=='label':
             if arg in labels: raise ValueError(arg)
             labels[arg]=(pages[i-1]['href'],anchor,num)
@@ -150,6 +162,10 @@ def convert(i,body):
             else:
                 assert arg in 'definition theorem proposition lemma corollary example'.split()
                 num=number(arg)
+                if opt and 'Vitali convergence theorem' in opt:
+                    labels['thm:VC']=(pages[i-1]['href'],arg+'-'+num,num)
+                if opt and "Kolmogorov's inequality" in opt:
+                    labels['lem:3.3']=(pages[i-1]['href'],arg+'-'+num,num)
                 anchor=arg+'-'+num
                 title=arg.title()+' '+num+(' | '+inline(opt) if opt else '')
                 start=f'<Statement kind="{arg}" id="{anchor}">\n<span slot="title">{title}</span>'
@@ -168,11 +184,15 @@ def link(m):
 
 chapters=[]
 labels,files,figures={},{},0
-for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces'),(3,'Law of Large Numbers','law-of-large-numbers')]:
+for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces'),(3,'Law of Large Numbers','law-of-large-numbers'),
+                           (4,'Weak Convergence','weak-convergence'),
+                           (5,'Conditioning and Martingales','martingales'),
+                           (6,'Markov Chains','markov-chains')]:
     source = (here/f'section{chapter}.tex').read_text(encoding='utf8')
     parts = re.split(r'\\subsection\{([^}]+)\}', re.sub(r'(?<!\\)%.*','',source))
     # Keep the chapter introduction with the first subsection.
     parts[2]=parts[0].split(r'\colorlet{boldcolor}')[-1].split('\n',1)[-1]+parts[2]
+    parts[2]=re.sub(r'\\section{\\textsc{[^}]+}}','',parts[2])
     if chapter==3:
         source_label='prop:4.6'
         # The reference to almost sure convergence for monotone sequences is stale.
@@ -185,11 +205,32 @@ for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'P
         parts.extend(['Exercises',insert_solutions(split[1],chapter)])
         pages.append(dict(title=f'Exercises for Chapter {chapter}',href=f'/posts/probability-{chapter}-exercises/'))
     counts, outputs = Counter(figure=figures), []
+    pending=[]
+    if not parts[-1].strip():
+        pending.append(dict(title=pages.pop()['title'],href=''))
+        parts=parts[:-2]
     for i,body in enumerate(parts[2::2],1):
-        outputs.append(convert(i,body))
+        result=convert(i,body)
+        # Newer desktop notes include two results absent from the published chapters.
+        # Lettered additions keep all existing theorem numbers stable.
+        extra={(1,5):'absLeb',(2,3):'DDlemma'}.get((chapter,i))
+        if extra:
+            supplement=(here/(extra+'.tex')).read_text(encoding='utf8')
+            before=counts.copy()
+            next_number=f'{chapter}.{counts["theorem"]+1}'
+            addition=convert(i,supplement)
+            counts=before
+            num=f'{chapter}.{i}A'
+            labels['thm:'+extra]=(pages[i-1]['href'],'theorem-'+num,num)
+            result+='\n\n'+addition.replace('theorem-'+next_number,'theorem-'+num).replace('Theorem '+next_number,'Theorem '+num)
+        outputs.append(result)
     for i,(page,body) in enumerate(zip(pages,outputs)):
+        if '§lemmaAnchor§' in body:
+            href,anchor,num=labels['lem:5.4']
+            assert href==page['href']
+            body=body.replace('§lemmaAnchor§',anchor).replace('§lemmaNumber§',num)
         body=re.sub(r'§ref:([^§]+)§',link,body)
-        assert '§' not in body
+        assert '§' not in body,(page,body[body.index('§')-60:body.index('§')+60])
         nav=' '.join(name+'={'+json.dumps(pages[j],ensure_ascii=False)+'}' for name,j in [('previous',i-1),('next',i+1)] if 0<=j<len(pages))
         files[root/'content/posts'/(page['href'].split('/')[-2]+'.mdx')]=f"""---
 title: "{page['title']}"
@@ -206,7 +247,7 @@ import Formula from "../../src/components/probability/Formula.astro";
 {body}
 </Chapter>
 """
-    chapters.append(dict(slug=slug, title=f"Chapter {chapter} · {title}", sections=pages))
+    chapters.append(dict(slug=slug, title=f"Chapter {chapter} · {title}", sections=pages+pending))
     figures=counts["figure"]
     print(chapter,counts)
 files[root/"src/components/probability/chapters.json"]=json.dumps(chapters,ensure_ascii=False,indent=2)+"\n"

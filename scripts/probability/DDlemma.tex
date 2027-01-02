@@ -1,0 +1,41 @@
+\begin{theorem}[\textbf{Doob-Dynkin lemma}]
+\label{thm:DDlemma}
+Let $(\Omega,\H),(E,\EE)$ be measurable spaces, let $X:\Omega \to E$ be a random variable, and  $Y: \Omega \to \bar{\mathbb{R}}$ be a function. Then $Y$ is $\sigma(X)$ measurable if and only if $Y = f \circ X$ for some $\EE$ measurable function $f:E\to\overline{\R}$.
+\end{theorem}
+
+\begin{proof}
+($\Longleftarrow$) Suppose $Y=f\circ X$ for some $\EE$ measurable $f$. Then for every $B\in\B(\R)$,
+\[
+Y^{-1}(B) = (f\circ X)^{-1}(B) = X^{-1}(f^{-1}(B))\in\sigma(X)
+\]
+since $f^{-1}(B)\in\EE$.
+
+The other direction is more involved, but the idea is very simple: It starts from verifying indicators, then simple functions, and then general measurable functions, just like many other theorems. ($\Longrightarrow$) Now assume $Y$ is $\sigma(X)$ measurable. First suppose $Y=\mathbf{1}_A$ for some $A\in\sigma(X)$. By definition of $\sigma(X)$, where
+\[
+\sigma(X):=\{ X^{-1}(B) : B\in\EE\},
+\]
+there exists $B\in\EE$ such that $A=X^{-1}(B)$. Hence for every $\omega\in\Omega$,
+\[
+Y(\omega)=\mathbf{1}_A(\omega) = \mathbf{1}_{X^{-1}(B)}(\omega)=\mathbf{1}_B (X(\omega)),
+\]
+let $f=\mathbf{1}_B$, clearly $f$ is $\EE$ measurable. Next, suppose $Y$ is a nonnegative and $\sigma(X)$ measurable simple function. Then
+\[
+Y=\sum_{i=1}^n a_i\mathbf{1}_{A_i}.
+\]
+
+By our first construction on indicators, we know there exists $B_i\in\EE$ such that $\mathbf{1}_{A_i}=\mathbf{1}_{B_i}\circ X$. Define
+\[
+f(x):=\sum_{i=1}^n a_i\mathbf{1}_{B_i}(x),\quad x\in E,
+\]
+then $f(x)$ is $\EE$ measurable, and for every $\omega\in\Omega$,
+\[
+f(X(\omega)) = \sum_{i=1}^n a_i\mathbf{1}_{B_i}(X(\omega)) = \sum_{i=1}^n a_i\mathbf{1}_{A_i}(\omega) = Y(\omega).
+\]
+
+Next, suppose $Y$ is an arbitrary nonnegative $\sigma(X)$ measurable function. According to simple function approximation, there exists a sequence of nonnegative increasing simple functions such that $Y_n\nearrow Y$, where each $Y_n$ can be written as $Y_n = f_n\circ X$ for some $\EE$ measurable function. Define $f(x):=\sup_n f_n(x)$, then
+\[
+f(X(\omega)) = \sup_{n\geq 1} f_n(X_n(\omega)) = \sup_{n\geq 1} Y_n(\omega) - Y(\omega).
+\]
+
+Lastly, for arbitrary $\sigma(X)$ function, use the decomposition $Y=Y^+-Y^-$ and apply the above result.
+\end{proof}

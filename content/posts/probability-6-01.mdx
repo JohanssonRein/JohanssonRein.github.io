@@ -1,0 +1,462 @@
+---
+title: "6.1 Basic properties of a Markov chain"
+description: "Probability Theory I · Markov Chains · 6.1 Basic properties of a Markov chain"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Markov Chains" slug="markov-chains" total="3" index="1" next={{"title": "6.2 THFS and THCS Markov chains", "href": "/posts/probability-6-02/"}}>
+<p>In short, a <strong>Markov chain</strong> is a stochastic process <Formula tex={"(X_n: n\\geq 0)"} /> that restricts the amount of dependence of the future can have based on the past. Throughout this chapter, let <Formula tex={"(X_n: n\\geq 0)"} /> be a stochastic process starting from time <Formula tex={"t=0"} />, adapted to the filtration <Formula tex={"\\{\\F_n : n\\geq 0\\}"} />. We assume the stochastic process is defined on a standard Borel space <Formula tex={"(E,\\EE)"} /> (or, a Polish space with its Borel-<Formula tex={"\\sigma"} />-algebra <Formula tex={"(E,\\B(E))"} />). The space <Formula tex={"(E,\\EE)"} /> is also known as the <strong>state space</strong>. The filtration <Formula tex={"\\{\\F_n\\}"} /> is taken to be the natural filtration defined by</p>
+
+<Formula display tex={"\\F_n := \\sigma(X_0,X_1,\\cdots,X_n)."} />
+
+<p>For random variables <Formula tex={"X,Y"} />, the conditional expectation of <Formula tex={"Y"} /> given <Formula tex={"X"} /> is defined as the conditional expectation of <Formula tex={"Y"} /> given <Formula tex={"\\sigma(X)"} />. For concreteness, we shall denote</p>
+
+<Formula display tex={"\\E[Y|X] = \\E[Y|\\sigma(X)]."} />
+
+<Statement kind="definition" id="definition-6.1">
+<span slot="title">Definition 6.1 | <strong>Markov property</strong></span>
+
+<p>An <Formula tex={"E"} /> valued stochastic process <Formula tex={"(X_n:n\\geq 0)"} /> defined on <Formula tex={"(\\Omega,\\H,\\P)"} /> satisfies the <strong>Markov property</strong> (MP) if for every <Formula tex={"n\\geq 0"} /> and <Formula tex={"A\\in\\EE"} />,</p>
+
+<Formula display tex={"\\P(X_{n+1}\\in A|\\F_n) = \\P(X_{n+1}\\in A|X_n)\\quad\\text{almost surely.}"} />
+
+<p>A stochastic process is called a <strong>Markov chain</strong> if it satisfies the Markov property.</p>
+
+</Statement>
+
+<p>If <Formula tex={"E"} /> is countable, then <Formula tex={"X"} /> has the Markov property if and only if for all <Formula tex={"n\\geq m"} />, <Formula tex={"n,m\\in\\N_0"} />,</p>
+
+<Formula display tex={"\\P(X_n=i | X_0=i_0,\\cdots,X_m=i_m) = \\P(X_n=i|X_m=i_m)."} />
+
+<p>In a more general setting, a stochastic process <Formula tex={"(X_t)_{t\\in I}"} /> satisfies Markov property if and only if for every <Formula tex={"A\\in\\EE"} />, and all <Formula tex={"s,t\\in I"} /> with <Formula tex={"s\\leq t"} />, we have</p>
+
+<Formula display tex={"\\P(X_t \\in A|\\F_s) = \\P(X_t \\in A| X_s)."} />
+
+<p>It turns out that to define these Markov chains, and to work with them, we just need to define the conditional probability laws.</p>
+
+<Statement kind="definition" id="definition-6.2">
+<span slot="title">Definition 6.2</span>
+
+<p>A <strong>Markov kernel</strong> is a transition kernel <Formula tex={"K: E \\times\\EE \\to[0,1]"} /> such that</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>For every <Formula tex={"x\\in E"} />, <Formula tex={"K(x,\\cdot)"} /> is a probability measure on <Formula tex={"(E,\\EE)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For every <Formula tex={"A\\in \\EE"} />, <Formula tex={"K(\\cdot,A)"} /> is <Formula tex={"\\EE"} /> measurable.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Note that a Markov kernel is also called a probability kernel (We have introduced probability kernel before, but in this chapter let us use Markov kernel instead).</p>
+
+<Statement kind="definition" id="definition-6.3">
+<span slot="title">Definition 6.3 | <strong>Markov chain</strong></span>
+
+<p>A Markov chain <Formula tex={"(X_n: n\\geq 0)"} /> is time-homogeneous if there exists a Markov kernel <Formula tex={"K"} /> such that for every <Formula tex={"n\\geq 0"} /> and <Formula tex={"A \\in\\EE"} />,</p>
+
+<Formula display tex={"\\P(X_{n+1} \\in A | \\F_n ) = K(X_n, A) \\quad\\text{almost surely.}"} />
+
+</Statement>
+
+<p>Hence for a time homogeneous Markov chain, its probability law is completely determined by the law of its initial state <Formula tex={"\\L_{X_0}"} /> and its Markov kernel.</p>
+
+<Statement kind="proposition" id="proposition-6.1">
+<span slot="title">Proposition 6.1</span>
+
+<p>Let <Formula tex={"(X_n:n\\geq 0)"} /> be an <Formula tex={"E"} /> valued stochastic process with natural filtration <Formula tex={"\\{\\F_n\\}"} />.</p>
+
+<p>The following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"(X_n:n\\geq0)"} /> is a Markov chain;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For every <Formula tex={"n\\geq 1"} />, <Formula tex={"\\sigma(X_0,\\cdots,X_{n-1})"} /> and <Formula tex={"\\sigma(X_{n+1})"} /> are conditionally independent given <Formula tex={"\\sigma(X_n)"} />. That is, the future is independent from the past given the current step;</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is a direct consequence of Theorem <a href="/posts/probability-5-03/#theorem-5.9">5.9</a>:<br/></p>
+
+<p>(2 <Formula tex={"\\implies"} /> 1) Assume that <Formula tex={"\\sigma(X_0,\\cdots,X_{n-1})"} /> and <Formula tex={"\\sigma(X_{n+1})"} /> are conditionally independent given <Formula tex={"\\sigma(X_n)"} />, then as a consequence of the theorem,</p>
+
+<Formula display tex={"\\E[V|\\F_n] = \\E[V|\\sigma(X_0,\\cdots,X_{n-1}),\\sigma(X_{n})]=\\E[V|\\sigma(X_n)]"} />
+
+<p>for all <Formula tex={"V\\in \\sigma(X_{n+1})_+"} />. Therefore by letting <Formula tex={"V:=\\mathbf{1}_{X_{n+1}\\in A}"} />, we have that</p>
+
+<Formula display tex={"\\P(X_{n+1}\\in A|\\F_n) = \\E[\\mathbf{1}_{X_{n+1}\\in A}|\\F_n] = \\E[\\mathbf{1}_{X_{n+1}\\in A}|\\sigma(X_n)] = \\P(X_{n+1}\\in A|\\sigma(X_n))."} />
+
+<p>(1 <Formula tex={"\\implies"} /> 2) Conversely, assume if the Markov property holds. For any <Formula tex={"B\\in\\sigma(X_{n+1})"} />, by definition <Formula tex={"\\sigma(X_{n+1}) = \\{X^{-1}_{n+1}(A):A\\in\\EE\\}"} />. Therefore there exists <Formula tex={"A\\in\\EE"} /> such that <Formula tex={"B=\\{X_{n+1}\\in A\\}"} /> and therefore</p>
+
+<Formula display tex={"\\E[\\mathbf{1}_B | \\F_n] = \\P(X_{n+1}\\in A|\\F_n)  \\overset{\\text{by Markov property}}{=} \\P(X_{n+1}\\in A|\\sigma(X_n)) = \\E[\\mathbf{1}_B|\\sigma(X_n)]."} />
+
+<p>For general measurable functions, we can approximate it by a sequence of increasing simple functions and apply monotone convergence theorem.</p>
+
+</details>
+
+<p>If <Formula tex={"(X_n:n\\geq 0)"} /> is a Markov chain, then by Markov property,</p>
+
+<Formula display tex={"\\P(X_{n+1} \\in A | \\F_n) = \\P(X_{n+1}\\in A|\\sigma(X_n)) = \\E[\\mathbf{1}_{X_{n+1}\\in A} | \\sigma(X_n)]."} />
+
+<p>That is, <Formula tex={"\\P(X_{n+1}\\in A|\\F_n)"} /> is a version of the conditional expectation <Formula tex={"\\E[\\mathbf{1}_{X_{n+1}\\in A}|\\sigma(X_n)]"} />, and hence <Formula tex={"\\P(X_{n+1}\\in A|\\F_n)"} /> is <Formula tex={"\\sigma(X_n)"} />-measurable. As a consequence of Doob-Dynkin lemma (Theorem <a href="/posts/probability-2-03/#theorem-2.3A">2.3A</a>), a random variable <Formula tex={"Y \\in \\sigma(X)"} /> if and only if <Formula tex={"Y=f(X)"} /> for some measurable <Formula tex={"f"} />. Therefore to verify that a stochastic process <Formula tex={"(X_n:n\\geq 0)"} /> is a Markov chain, it suffices to show that for every <Formula tex={"A\\in\\EE"} /> and <Formula tex={"n\\geq0"} />, there exists an <Formula tex={"\\EE"} /> measurable function <Formula tex={"g_{n,A}:E\\to[0,1]"} /> such that</p>
+
+<Formula display tex={"\\P(X_{n+1} \\in A | \\F_n ) = g_{n,A}(X_n)\\quad\\text{a.s.}"} />
+
+<p>Since <Formula tex={"\\sigma(X_n)\\subset\\F_n"} />, by tower property, we have</p>
+
+<Formula display tex={"\\P(X_{n+1}\\in A|\\sigma(X_n)) = \\E[\\P(X_{n+1}\\in A| \\F_n) |\\sigma(X_n)] = \\E[g_{n,A}(X_n)|\\sigma(X_n)] = g_{n,A}(X_n),"} />
+
+<p>hence</p>
+
+<Formula display tex={"\\P(X_{n+1}\\in A|\\F_n) = \\P(X_{n+1}\\in A |\\sigma(X_n)) \\quad \\text{a.s.}"} />
+
+<Statement kind="example" id="example-6.1">
+<span slot="title">Example 6.1 | <strong>SSRW is a Markov chain</strong></span>
+
+<p>We claim that a simple symmetric random walk <Formula tex={"\\{S_n: n\\geq 0\\}"} /> is a (time-homogeneous) Markov chain.<br/></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"\\F_n=\\sigma(S_0,\\cdots,S_n)"} /> be the natural filtration. Then for every <Formula tex={"A \\subset \\mathbb{Z}"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\P(S_{n+1}\\in A|\\F_n)&=\\E[\\mathbf{1}_A(S_n+X_{n+1})|\\F_n]\\\\\n&=\\E[\\mathbf{1}_A(S_n+1)\\mathbf{1}_{X_{n+1}=1} + \\mathbf{1}_A(S_n-1)\\mathbf{1}_{X_{n+1}=-1} |\\F_n]\\\\\n&=\\mathbf{1}_A(S_n+1)\\P(X_{n+1}=1|\\F_n) +\\mathbf{1}_A(S_n-1)\\P(X_{n+1}=-1|\\F_n)\\\\\n&=\\mathbf{1}_A(S_n+1)\\P(X_{n+1}=1)+\\mathbf{1}_A(S_n-1)\\P(X_{n+1}=-1)\\\\\n(\\ast)&=\\frac{1}{2}\\mathbf{1}_A(S_n+1) + \\frac{1}{2}\\mathbf{1}_A(S_n-1).\\end{aligned}"} />
+
+<p>Clearly, (<Formula tex={"\\ast"} />) is <Formula tex={"\\F_n"} /> measurable for a fixed <Formula tex={"A"} />, and it is also a probability measure on <Formula tex={"(\\mathbb{Z}, 2^{\\mathbb{Z}})"} />. Therefore <Formula tex={"(S_n:n\\geq 0)"} /> is a Markov chain with Markov kernel</p>
+
+<Formula display tex={"K(S_n,A):=\\frac{1}{2}\\mathbf{1}_A(S_n+1)+\\frac{1}{2}\\mathbf{1}_A(S_n-1)"} />
+
+</details>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> Recall from Proposition <a href="/posts/probability-1-08/#proposition-1.34">1.34</a>,<a href="/posts/probability-1-08/#proposition-1.35">1.35</a>,<a href="/posts/probability-1-08/#proposition-1.36">1.36</a> that, if <Formula tex={"K: E\\times\\EE\\to\\R"} /> is a transition kernel, then we have the following:</p>
+
+<ul>
+
+<li class="marked" data-mark="i">
+
+<p>For an <Formula tex={"\\EE_+"} /> measurable function <Formula tex={"f:E\\to\\R"} />,</p>
+
+<Formula display tex={"Kf(x) := \\int_E f(y)K(x,dy)"} />
+
+<p>is <Formula tex={"\\EE_+"} /> measurable. This result can further be extended to bounded measurable functions <Formula tex={"f\\in B_b(E)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="ii">
+
+<p>For a measure <Formula tex={"\\mu"} /> defined on <Formula tex={"(E,\\EE)"} />,</p>
+
+<Formula display tex={"\\mu K(A) = \\int_E K(x,A)\\mu(dx) = \\int_E \\left(\\int_E\\mathbf{1}_A(y) K(x,dy)\\right)\\mu(dx)"} />
+
+<p>is a measure on <Formula tex={"(E,\\EE)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="iii">
+
+<p>For another transition kernel <Formula tex={"Q:E\\times\\EE\\to\\R"} />, the composition</p>
+
+<Formula display tex={"KQ(x,A) = \\int_E Q(y,A)K(x,dy)"} />
+
+<p>is again a transition kernel <Formula tex={"PQ: E\\times\\EE\\to\\R"} />.</p>
+
+</li>
+</ul>
+
+</aside>
+
+<Statement kind="definition" id="definition-6.4">
+<span slot="title">Definition 6.4</span>
+
+<p>Let <Formula tex={"K"} /> be a Markov kernel on <Formula tex={"(E,\\EE)"} />. For every <Formula tex={"f\\in B_b(E)"} />, define</p>
+
+<Formula display tex={"K f(x) :=\\int_E f(y) K(x,dy)."} />
+
+<p>This is called the <strong>Markov operator</strong> associated with <Formula tex={"K"} />.</p>
+
+</Statement>
+
+<p>As a consequence of properties of a transition kernel, we naturally have the following:</p>
+
+<Statement kind="proposition" id="proposition-6.2">
+<span slot="title">Proposition 6.2</span>
+
+<p>Let <Formula tex={"P,Q,R"} /> be Markov kernels on <Formula tex={"(E,\\EE)"} />, <Formula tex={"\\mu\\in\\mathcal{P}(E)"} />, <Formula tex={"f,g\\in B_b(E)"} />. Then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"K(af+bg) = aK(f)+bK(g)"} /> for every <Formula tex={"a,b\\in\\R"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"(\\mu K)f = \\mu(Kf)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"(PQ)f = P(Qf)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="4">
+
+<p><Formula tex={"(\\mu P)Q = \\mu(PQ)"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="5">
+
+<p><Formula tex={"(PQ)R = P(QR)"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="definition" id="definition-6.5">
+<span slot="title">Definition 6.5</span>
+
+<p>Let <Formula tex={"K"} /> be a Markov kernel on <Formula tex={"(E,\\EE)"} />. For each <Formula tex={"n\\geq 0"} />, define</p>
+
+<Formula display tex={"K^0(x,A) :=\\delta_x(A),\\quad K^{n+1}(x,A) :=\\int_E K(y,A) K^n(x,dy)."} />
+
+<p><Formula tex={"K^{n}"} /> is called the <strong><Formula tex={"n"} />-step Markov kernel</strong>.</p>
+
+</Statement>
+
+<p>As a direct consequence, we have the following theorem:</p>
+
+<Statement kind="theorem" id="theorem-6.1">
+<span slot="title">Theorem 6.1 | <strong>Chapman-Kolmogorov equation</strong></span>
+
+<p>Let <Formula tex={"K"} /> be a Markov kernel on <Formula tex={"(E,\\EE)"} />. Then for every <Formula tex={"n,m\\geq 0"} />, and every <Formula tex={"x\\in E, A\\in\\EE"} />,</p>
+
+<Formula display tex={"K^{n+m}(x,A) = \\int_{E} K^m(y,A)K^n(x,dy)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For a fixed <Formula tex={"n"} />, first consider <Formula tex={"m=0"} />, then trivially</p>
+
+<Formula display tex={"K^n(x,A) = \\int_{E} K^0(y,A) K^n(x,dy) = \\int_{E} \\mathbf{1}_A(Y) K^n(x,dy) = K^n(x,A)."} />
+
+<p>Assume the equality holds for <Formula tex={"0,1,\\cdots,m-1"} />. Then by associativity of kernels,</p>
+
+<Formula display tex={"\\begin{aligned}K^{m+n}(x,A) = K^{(m-1)+n+1}(x,A)&=\\int_E K^{m-1}(y,A) K^{n+1}(x,dy)\\\\\n&=\\int_E K^{m-1}(y,A)\\left(\\int_E K^n(y,A)K(x,dy)\\right)\\\\\n&=\\int_E\\underbrace{\\left(\\int_E K^{m-1}(y,A)K(z,dy)\\right)}_\\text{$K^m(z,A)$}K^n(x,dz)\\\\\n&=\\int_E K^m(z,A)K^n(x,dz).\\end{aligned}"} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> The Chapman-Kolmogorov equation can also be written as</p>
+
+<Formula display tex={"K^{n+m}=K^nK^m = K^mK^n"} />
+
+<p>where the "multiplication" denotes the <strong>composition</strong> of Markov kernels. More precisely,</p>
+
+<Formula display tex={"(K^nK^m)(x,A):=\\int_E K^m(y,A) K^n(x,dy)=\\int_E K^n(y,A)K^m(x,dy)."} />
+
+</aside>
+
+<Statement kind="theorem" id="theorem-6.2">
+<span slot="title">Theorem 6.2</span>
+
+<p>Let <Formula tex={"\\{X_n:n\\geq 0\\}"} /> be a Markov chain with Markov kernel <Formula tex={"K"} />. Then for every <Formula tex={"m,n\\geq 0"} /> and <Formula tex={"f\\in B_b(E)"} />,</p>
+
+<Formula display tex={"\\E[f(X_{m+n})|\\F_n] = K^m f(X_n) \\quad\\text{a.s.}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First, suppose <Formula tex={"f=\\mathbf{1}_A"} /> for some <Formula tex={"A\\in\\EE"} />. By the Markov property,</p>
+
+<Formula display tex={"\\E[f(X_{n+1})\\mid\\F_n]\n=\\P(X_{n+1}\\in A\\mid\\F_n)\n=K(X_n,A)\n=Kf(X_n)."} />
+
+<p>By linearity, simple function approximation and the conditional monotone convergence theorem, the identity holds for every nonnegative measurable function <Formula tex={"f"} />; Decomposing <Formula tex={"f=f^+-f^-"} />, the result extends to every <Formula tex={"f\\in B_b(E)"} />.</p>
+
+<p>We next prove this theorem by induction. For a fixed <Formula tex={"n"} />, first consider <Formula tex={"m=0"} />. Then by definition</p>
+
+<Formula display tex={"\\E[f(X_n)|\\F_n] = f(X_n) = K^0 f(X_n)."} />
+
+<p>Assume the theorem holds for <Formula tex={"0,1,\\cdots,m-1"} /> and every <Formula tex={"f\\in B_b(E)"} />. By the tower property of conditional expectation,</p>
+
+<Formula display tex={"\\begin{aligned}\\E[f(X_{n+m})|\\F_n] = \\E[\\E[f(X_{n+m})|\\F_{n+m-1}]|\\F_n] &= \\E[Kf(X_{n+m-1})|\\F_n]\\\\\n&=K^{m-1}(Kf)(X_n)\\\\\n&=K^{m}f(X_n).\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-6.3">
+<span slot="title">Theorem 6.3 | <strong>Finite dimensional distributions of a Markov chain</strong></span>
+
+<p>Let <Formula tex={"(X_n:n\\geq0)"} /> be a time homogeneous Markov chain with initial distribution <Formula tex={"\\L_{X_0}=\\mu"} /> and Markov kernel <Formula tex={"K"} />. Then for every <Formula tex={"n\\geq0"} />, and <Formula tex={"A_0,\\cdots,A_n\\in\\EE"} />,</p>
+
+<Formula display tex={"\\P(X_0\\in A_0,\\cdots,X_n\\in A_n) = \\int_{A_0}\\mu(dx_0)\\int_{A_1} K(x_0,dx_1)\\cdots\\int_{A_n} K(x_{n-1},dx_n)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We prove this theorem by establishing a stronger result: For every <Formula tex={"f_0,\\cdots,f_n\\in B_b(E)"} />,</p>
+
+<Formula display tex={"\\E\\left[\\prod_{k=0}^n f_k(X_k)\\right] = \\int_E f_0(x_0)\\mu(dx_0)\\int_{E}f_1(x_1)K(x_0,dx_1)\\cdots\\int_E f_n(x_n)K(x_{n-1},dx_n)."} />
+
+<p>Using induction, if <Formula tex={"n=0"} />, then this is an immediate result from the change of variable formula:</p>
+
+<Formula display tex={"\\E[f_0(X_0)] = \\int_\\Omega f_0(X_0(\\omega)) d\\P(\\omega) = \\int_E f_0(x_0)\\mu(dx_0)."} />
+
+<p>Suppose the result holds for <Formula tex={"0,1,\\cdots,n-1"} />. Since <Formula tex={"\\prod_{k=0}^{n-1} f_k(X_k)"} /> is <Formula tex={"\\F_{n-1}"} /> measurable, by the tower property and Theorem <a href="/posts/probability-6-01/#theorem-6.2">6.2</a>,</p>
+
+<Formula display tex={"\\begin{aligned}\\E\\left[\\prod_{k=0}^n f_k(X_k)\\right] = \\E\\left[\\E\\left[\\prod_{k=0}^n f_k(X_k)\\Bigg|\\F_{n-1}\\right]\\right] &= \\E\\left[\\prod_{k=0}^{n-1} f_k(X_k)\\E[f_n(X_n)|\\F_{n-1}]\\right]\\\\\n&=\\E\\left[\\prod_{k=0}^{n-1} f_k(X_k) Kf_n(X_{n-1})\\right].\\end{aligned}"} />
+
+<p>Define <Formula tex={"g_{n-1}(x):=f_{n-1}(x)Kf_n(x)"} />, then <Formula tex={"g_{n-1}\\in B_b(E)"} />, and by induction hypothesis,</p>
+
+<Formula display tex={"\\begin{aligned}\\E\\left[\\prod_{k=0}^n f_k(X_k)\\right] &=\\int_E f_0(x_0)\\mu(dx_0)\\cdots\\int_E g_{n-1}(x_{n-1})K(x_{n-2},dx_{n-1})\\\\\n&=\\int_E f_0(x_0)\\mu(dx_0) \\cdots\\int_E f_{n-1}(x_{n-1})K(x_{n-2},dx_{n-1})\\cdot\\int_E f_n(x_n)K(x_{n-1},dx_n).\\end{aligned}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-6.4">
+<span slot="title">Theorem 6.4 | <strong>Uniqueness of Markov chain</strong></span>
+
+<p>Two time homogeneous Markov chains <Formula tex={"(X_n:n\\geq 0), (Y_n: n\\geq 0)"} /> having the same initial distribution <Formula tex={"\\mu"} /> and Markov kernel <Formula tex={"K"} /> have the same law on <Formula tex={"(E^{\\N_0}, \\EE^{\\otimes \\N_0})"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Theorem <a href="/posts/probability-6-01/#theorem-6.3">6.3</a>, <Formula tex={"(X_n:n\\geq0),(Y_n:n\\geq0)"} /> have identical finite dimensional distributions. Since the collection of measurable rectangles forms a <Formula tex={"p"} />-system generating <Formula tex={"\\EE^{\\otimes\\N_0}"} />, the result follows from monotone class theorem.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-6.5">
+<span slot="title">Theorem 6.5 | <strong>Existence of Markov chain</strong></span>
+
+<p>Let <Formula tex={"(E,\\EE)"} /> be a standard Borel space, <Formula tex={"\\mu\\in\\mathcal{P}(E)"} />, and <Formula tex={"K"} /> a Markov kernel on <Formula tex={"E"} />. Then there exists a unique probability measure <Formula tex={"\\P_\\mu"} /> defined on <Formula tex={"(\\Omega,\\H):=(E^{\\N_0},\\EE^{\\otimes \\N_0})"} /> such that the coordinate process</p>
+
+<Formula display tex={"X_n(\\omega):=\\omega_n, \\quad \\omega=(\\omega_0,\\omega_1,\\cdots),\\quad\\omega_n\\in E"} />
+
+<p>is a time homogeneous Markov chain with initial distribution <Formula tex={"\\mu"} /> and Markov kernel <Formula tex={"K"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We shall omit the proof at this stage. It is a direct application of <strong>Ionescu-Tulcea extension theorem</strong>.</p>
+
+</details>
+
+<p>From the existence &amp; uniqueness theorem of Markov chain, for every <Formula tex={"x\\in E"} />, let <Formula tex={"\\mu=\\delta_x"} />, and write</p>
+
+<Formula display tex={"\\P_x:=\\P_{\\delta_x}."} />
+
+<p>Similarly, we denote by <Formula tex={"\\E_x := \\E_{\\delta_x}"} /> as the expectation of <Formula tex={"\\P_x"} />. That is, <Formula tex={"\\P_x"} /> is the law of the Markov chain with the same Markov kernel <Formula tex={"K"} /> but starting from state <Formula tex={"x"} />. Consequently <Formula tex={"\\P_x(X_0=x)=1"} />. Then for every <Formula tex={"n\\geq 0"} /> and <Formula tex={"A\\in\\EE"} />,</p>
+
+<Formula display tex={"\\P_x(X_n\\in A) = \\E_x[K^n(X_0,A)]=K^n(x,A)."} />
+
+<p>More generally, for an arbitray initial distribution <Formula tex={"\\mu\\in\\mathcal{P}(E)"} />,</p>
+
+<Formula display tex={"\\P_\\mu(X_n\\in A) = \\int_E K^n(x,A)\\mu(dx)=\\int_E\\P_x(X_n\\in A)\\mu(dx)."} />
+
+<p>Recall from the section on martingale that, a random variable <Formula tex={"\\tau:\\Omega\\to\\{0,1,\\cdots\\}"} /> is a <strong>stopping time</strong> with respect to <Formula tex={"\\{\\F_n\\}_{n\\geq 0}"} /> if <Formula tex={"\\{\\tau\\leq n\\} \\in\\F_n"} /> for every <Formula tex={"n"} />.</p>
+
+<Statement kind="definition" id="definition-6.6">
+<span slot="title">Definition 6.6</span>
+
+<p>Let <Formula tex={"(X_n:n\\geq 0)"} /> be an <Formula tex={"E"} /> valued stochastic process. The (first) <strong>hitting time</strong> of <Formula tex={"A \\subset E"} /> is defined by</p>
+
+<Formula display tex={"\\tau_A:= \\inf\\{n\\geq 0: X_n\\in A\\}."} />
+
+<p>We also define the (first) <strong>positive hitting time</strong> by</p>
+
+<Formula display tex={"\\tau_A^+ := \\inf\\{n\\geq 1: X_n\\in A\\}."} />
+
+</Statement>
+
+<p>In the case when <Formula tex={"X_0\\in A"} />, we say <Formula tex={"\\tau_A^+"} /> the (first) <strong>return time</strong> of <Formula tex={"A"} />.</p>
+
+<aside>
+
+<p><strong>Remark.</strong> Based on the definition, hitting time is also a stopping time with respect to the natural filtration <Formula tex={"\\{\\F_n\\}"} />. To see this, note that for every <Formula tex={"n\\geq 0"} />,</p>
+
+<Formula display tex={"\\{\\tau_A\\leq n\\} :=\\inf\\{n\\geq 0: X_n\\in A\\} = \\bigcup_{k=0}^n \\{X_k\\in A\\}."} />
+
+<p>Since <Formula tex={"X_k"} /> is <Formula tex={"\\F_k"} /> measurable and <Formula tex={"\\F_k\\subset\\F_n"} /> whenever <Formula tex={"k\\leq n"} />, it follows that <Formula tex={"\\{\\tau_A\\leq n\\}\\in\\F_n"} />. Similarly we can show that positive hitting time is also a stopping time.</p>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-6.6">
+<span slot="title">Theorem 6.6 | <strong>Strong Markov property</strong></span>
+
+<p>Let <Formula tex={"(X_n:n\\geq0)"} /> be an <Formula tex={"E"} /> valued time homogeneous Markov chain with Markov kernel <Formula tex={"K"} />, and natural filtration <Formula tex={"\\{F_n\\}"} />. Let <Formula tex={"\\tau"} /> be a stopping time. Then for every <Formula tex={"m\\geq 0"} /> and <Formula tex={"f\\in B_b(E)"} />,</p>
+
+<Formula display tex={"\\E\\big[\\mathbf{1}_{\\tau<\\infty} f(X_{\\tau+m})|\\F_\\tau\\big] = \\mathbf{1}_{\\tau<\\infty} K^m f(X_\\tau) \\quad\\text{a.s.}"} />
+
+</Statement>
+
+<p>The both sides of the equation above is defined to be zero on the set <Formula tex={"\\{\\tau=\\infty\\}"} />.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"K^mf"} /> is measurable and <Formula tex={"X_\\tau"} /> is <Formula tex={"\\F_\\tau"} /> measurable on <Formula tex={"\\{\\tau<\\infty\\}"} />, the random variable <Formula tex={"\\mathbf{1}_{\\tau<\\infty} K^m f(X_\\tau)"} /> is <Formula tex={"\\F_\\tau"} /> measurable. Furthermore, it is integrable because <Formula tex={"|K^m f(X_\\tau)|\\leq\\Vert f\\Vert_\\infty"} /> on <Formula tex={"\\{\\tau<\\infty\\}"} />. For an arbitrary <Formula tex={"A\\in\\F_\\tau"} />, we have <Formula tex={"A\\cap\\{\\tau=n\\} \\in\\F_n"} /> for every <Formula tex={"n\\geq0"} />. By Theorem <a href="/posts/probability-6-01/#theorem-6.2">6.2</a>, we have that</p>
+
+<Formula display tex={"\\begin{aligned}\\E\\big[\\mathbf{1}_A\\mathbf{1}_{\\tau<\\infty} f(X_{\\tau+m})\\big] &=\\sum_{n=0}^\\infty \\E\\big[\\mathbf{1}_{A\\cap\\{\\tau=n\\}} f(X_{n+m})\\big]\\\\\n&=\\sum_{n=0}^m\\E\\big[\\mathbf{1}_{A\\cap\\{\\tau=n\\}}\\E[f(X_{n+m})|\\F_n]\\big]\\\\\n&=\\sum_{n=0}^\\infty \\E\\big[\\mathbf{1}_{A\\cap\\{\\tau=n\\}} K^m f(X_n)\\big]\\\\\n&=\\sum_{n=0}^\\infty\\E\\big[\\mathbf{1}_{A\\cap\\{\\tau=n\\}} K^m f(X_n)\\big]\\\\\n&=\\E\\big[\\mathbf{1}_A\\mathbf{1}_{\\tau<\\infty}K^m f(X_\\tau)\\big]\\end{aligned}"} />
+
+<p>where the last equation is obtained by using dominated convergence theorem since <Formula tex={"K^m f(X)"} /> is bounded. The result follows from the definition of conditional expectation.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> Informally, the strong Markov property allows us to "restart" a Markov chain at a stopping time <Formula tex={"\\tau"} />. Conditioning on <Formula tex={"X_\\tau=x"} /> and <Formula tex={"\\tau<\\infty"} />, the process <Formula tex={"(X_{\\tau+n}:n\\geq 0)"} /> evolves according to the same probability law as a Markov chain starting at <Formula tex={"x"} />, independently of the history up to time <Formula tex={"\\tau"} />.</p>
+
+</aside>
+
+<Statement kind="theorem" id="theorem-6.7">
+<span slot="title">Theorem 6.7 | <strong>Reflection principle</strong></span>
+
+<p>Let <Formula tex={"\\{Y_n\\}_{n\\geq 1}"} /> be i.i.d real valued random variables such that <Formula tex={"Y_1"} /> is symmetric. i.e., <Formula tex={"\\L_{Y_1}=\\L_{-Y_1}"} />. Define <Formula tex={"X_0=0"} />, <Formula tex={"X_n=\\sum_{i=1}^n Y_i"} /> for all <Formula tex={"n\\in\\N"} />. Then for every <Formula tex={"n\\geq0"} /> and <Formula tex={"a>0"} />,</p>
+
+<Formula display tex={"\\P\\left(\\sup_{m\\leq n} X_m \\geq a \\right) \\leq 2\\P(X_n\\geq a) - \\P(X_n=a)."} />
+
+</Statement>
+</Chapter>

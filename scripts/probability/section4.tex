@@ -1,0 +1,1609 @@
+\newpage
+\colorlet{boldcolor}{Periwinkle}
+\section{\textsc{Weak Convergence}}
+
+
+
+Let $(E,d)$ be a metric space equipped with its Borel $\sigma$-algebra $\B(E)$. We denote by
+\[
+\mathcal{P}(E) := \{\mu: \mu \text{ is a probability measure on $(E,\B(E))$}\}
+\]
+as the collection of Borel probability measures on $E$. We also denote
+\[
+C_b(E) := \{f: E\to\R: \text{ $f$ is bounded and continuous} \}
+\]
+as the collection of all bounded continuous functions on $E$. For every $f\in C_b(E)$, and $\mu$ a probability measure on $(E,\B(E))$,
+\[
+\mu(f):=\int_E f(x)\mu(dx).
+\]
+
+In this chapter, we will investigate the convergence of probability measures and their consequences.
+
+
+\subsection{Weak convergence on metric spaces}
+
+\begin{definition}[\textbf{Weak convergence}]
+Let $\{\mu_n\}_{n\geq 1} \subset \mathcal{P}(E)$ and $\mu \in\mathcal{P}(E)$, we say that $\mu_n$ converges weakly to $\mu$, denoted by $\mu_n\wc\mu$, (or $\mu_n \wc \mu$), if
+\[
+\lim_{n\to\infty} \int_E fd\mu_n = \int_E fd\mu
+\]
+for every $f\in C_b(E)$.
+\end{definition}
+
+
+\begin{definition}[\textbf{Regularity}]
+Let $(E,d)$ be a metric space, $\mu \in \mathcal{P}(E)$. A Borel set $A \in\B(E)$ is said to be
+\begin{itemize}
+\item[1] \textbf{Outer regular with respect to $\mu$}: If
+\[
+\mu(A) = \inf\{ \mu(G) : A\subset G, \text{ $G$ open} \};
+\]
+\item[2] \textbf{Inner regular with respect to closed sets}: If
+\[
+\mu(A) = \sup\{ \mu(F): F\subset A , \text{ $F$ closed}\}.
+\]
+\end{itemize}
+
+We say that $A$ is \textbf{$\mu$-regular} if it is both inner regular and outer regular. A measure $\mu$ is said to be regular if every $A \in \B(E)$ is $\mu$-regular.
+\end{definition}
+
+
+\begin{tcolorbox}
+\textbf{Remark.} Let $\mu \in\mathcal{P}(E)$, then $\mu$ is finite. A Borel set $A \in\B(E)$ is $\mu$-regular if and only if for every $\epsilon>0$, there exist a closed set $F$ and an open set $G$ such that
+\[
+F\subset A\subset G, \quad \mu(G\setminus F)<\epsilon.
+\]
+
+Indeed, this follows from the fact that
+\[
+\mu(G\setminus F) = (\mu(G)-\mu(A)) + (\mu(A)-\mu(F)).
+\]
+\end{tcolorbox}
+
+\begin{proposition}[\textbf{Regularity on metric spaces}]
+Let $(E,d)$ be a metric space, then every probability measure $\mu \in\mathcal{P}(E)$ is regular.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{G}$ be the collection of $\mu$-regular sets on $(E,\B(E))$. We first show that $\mathcal{G}$ is a $\sigma$-algebra. Clearly, $\G$ is closed under compliments.\\
+
+Let $A\in\B(E)$ be a closed set, define
+\[
+F=A,\quad G_n = B\left(A,\frac{1}{n}\right) = \left\{x\in E: d(x,A)<\frac{1}{n}\right\}
+\]
+where $d(x,A) := \inf_{y\in A} d(x,y)$. By definition, $G_n$ is open, and $G_n \searrow A$. Using continuity from above, we have
+\[
+\mu(G_n\setminus F) = \mu(G_n\setminus A) \searrow 0,
+\]
+therefore $A \in \G$, i.e., $\G$ contains all the closed sets in $\B(E)$.\\
+
+Let $\{A_n\}_{n\geq 1} \subset \G$ be a sequence, and let $A = \bigcup_n A_n$. For a given $\epsilon>0$, and each $n\geq 1$, choose a closed set $F_n$ and open set $G_n$ such that  $F_n \subset A_n \subset G_n$, and
+\[
+\mu(G_n\setminus F_n) <\frac{\epsilon}{2^{n+1}}.
+\]
+
+Let
+\[
+F' = \bigcup_{n=1}^\infty F_n,\quad G=\bigcup_{n=1}^\infty G_n,
+\]
+choose $n_0\in\N$ large enough\footnote{Recall that a countable union of closed sets may not be closed. To avoid this potential issue we choose a finite union instead.} such that
+\[
+\mu\left( F'\setminus\bigcup_{n=1}^{n_0} F_n \right) <\frac{\epsilon}{2}, \quad F := \bigcup_{n=1}^{n_0} F_n.
+\]
+
+Then by construction $F\subset A\subset G$, where
+\[
+\mu(G\setminus F) \leq\mu(F'\setminus F) + \mu(G\setminus F') \leq\frac{\epsilon}{2}+\sum_{n\geq 1}\frac{\epsilon}{2^{n+1}} :=\epsilon,
+\]
+i.e., $A \in \G$, therefore $\G$ is a $\sigma$-algebra on $E$ containing all the closed sets. Since the collection of closed sets generates $\B(E)$, we have 
+\[
+\B(E)\subset\G\subset\B(E),
+\]
+meaning $\G=\B(E)$.
+\end{proof}
+
+\begin{proposition}[\textbf{Urysohn's lemma}]
+Let $(E,d)$ be a metric space, $F$ a closed set and $G$ an open set. Suppose $F\subset G\subset E$, then there exists $f\in C_b(E)$ such that
+\[
+\mathbf{1}_F \leq f \leq\mathbf{1}_G.
+\]
+\end{proposition}
+
+
+\begin{proof}
+Assume $F\neq\varnothing$ and $G\neq E$ because otherwise the result follows immediately. Define
+\[
+f(x) := \frac{d(x,G^C)}{d(x,F)+d(x,G^C)},
+\]
+where the denominator is strictly positive for every $x\in E$, and $f\in C_b(E)$. Observe that
+\[
+f(x) = \begin{cases} 1 &\text{ if $x\in F$} \\ 0 & \text{ if $x\in G^C$}\end{cases},
+\]
+and $0\leq f(x)\leq 1$ for every $x\in E$.
+\end{proof}
+
+\begin{corollary}
+Let $(E,d)$ be a metric space, $\mu \in\mathcal{P}(E)$. For every $A\in\B(E)$ and every $\epsilon>0$, there exists $f\in C_b(E)$ with $0\leq f\leq 1$ such that
+\[
+\int_E |\mathbf{1}_A - f|d\mu < \epsilon.
+\]
+\end{corollary}
+
+\begin{proof}
+By regularity of $\mu$, choose a closed set $F$ and an open set $G$ such that
+\[
+F\subset A\subset G,\quad \mu(G\setminus F)<\epsilon.
+\]
+
+By Urysohn's lemma, choose $f\in C_b(E)$ satisfying $\mathbf{1}_F\leq f\leq \mathbf{1}_G$, then
+\[
+|\mathbf{1}_A - f| \leq \mathbf{1}_{G\setminus F},
+\]
+and the result follows from monotonicity of integral.
+\end{proof}
+
+\begin{theorem}[\textbf{Density of $C_b(E)$}]
+Let $(E,d)$ be a metric space and $\mu \in\mathcal{P}(E)$.
+Then bounded and continuous functions are dense in $L^p(\mu)$. That is, for every $1\leq p<\infty$, and every $f\in L^p(\mu)$, and every $\epsilon>0$, there exists $g\in C_b(E)$ such that
+\[
+\Vert f - g\Vert_p <\epsilon.
+\]
+\end{theorem}
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} 
+We use the notation
+\[
+\overline{C_b(E)}^{\Vert \cdot\Vert_p} = L^p(\mu)
+\]
+to indicate $C_b(E)$ functions are dense in $L^p(\mu)$.
+\end{tcolorbox}
+
+\begin{proof}
+Let $A\in\B(E)$, fix $\epsilon>0$. By regularity, there exists a closed set $F$ and an open set $G$ such that $F\subset A\subset G$ and $\mu(G\setminus F)<\epsilon^p$. By Urysohn's lemma, there exists a function $f\in C_b(E)$ such that $\mathbf{1}_F\leq f\leq \mathbf{1}_G$, hence
+\[
+\Vert \mathbf{1}_A - f\Vert_p^p = \int_E |\mathbf{1}_A - f|^p d\mu \leq \int_E \mathbf{1}_{G\setminus F} d\mu <\epsilon^p.
+\]
+\end{proof}
+
+\begin{definition}
+Let $\mu \in \mathcal{P}(E)$. A Borel set $A \in\B(E)$ is called a \textbf{$\mu$-continuity set} if $\mu(\pl A)=0$, where $\pl A := \overline{A}\setminus A^\circ$ denotes the boundary of $A$.
+\end{definition}
+
+
+\begin{theorem}[\textbf{Portmanteau Theorem}]
+Let $(E,d)$ be a metric space and let $\mu_n,\mu \in \mathcal{P}(E)$. The following are equivalent.
+\begin{itemize}
+\item[1] $\mu_n \wc \mu$;
+\item[2] $\limsup_n \mu_n(F) \leq \mu(F)$ for every closed set $F\subset E$;
+\item[3] $\liminf_n \mu_n(G) \geq \mu(G)$ for every open set $G\subset E$;
+\item[4] For every $\mu$-continuity set $A$,
+$
+\lim_n \mu_n(A) = \mu(A);
+$
+\item[5] For every bounded Borel measurable function $f:E\to\R$ such that $\mu(D_f)=0$, $\lim_n \mu_n(f)=\mu(f)$ where $D_f$ denotes the set of discontinuity points of $f$.
+\end{itemize}
+\end{theorem}
+
+
+\begin{proof}
+We proceed the proof as follow.
+\begin{itemize}
+\item[1 $\implies$ 2] Let $F\subset E$ be a closed set, fix $\epsilon>0$. Using regularity of $\mu$, there exists an open set $G\supset F$ such that
+\[
+\mu(G) \leq\mu(F)+\epsilon.
+\]
+
+By Urysohn's lemma, there exists $f\in C_b(E)$ such that
+$\mathbf{1}_F \leq f\leq \mathbf{1}_G$, and consequently, by weak convergence,
+\[
+\limsup_{n\to\infty} \mu_n(F)\leq\lim_{n\to\infty} \mu_n(f) =\mu(f)\leq\mu(G)\leq\mu(F)+\epsilon.
+\]
+\item[2 $\Longleftrightarrow$ 3] Let $G\subset E$ be open. Since $G^C$ is closed, by 2 we have that
+\[
+\liminf_{n\to\infty} \mu_n(G) =1-\limsup_{n\to\infty}\mu_n(G^C)\geq 1-\mu(G^C)=\mu(G),
+\]
+and the reverse implication follows by taking complements in the same manner.
+\item[3 $\implies$ 4] Let $A \in\B(E)$ be a $\mu$-continuity set. Since $A^\circ \subset A \subset \overline{A}$, where $A^\circ$ is open and $\overline{A}$ is closed, by assumption we have
+\[
+\mu(A^\circ)\leq\liminf_{n\to\infty} \mu_n(A^\circ) \leq \liminf_{n\to\infty} \mu_n(A)\leq\limsup_{n\to\infty} \mu_n(A)\leq\limsup_{n\to\infty} \mu_n(\overline{A})\leq\mu(\overline{A}).
+\]
+Since $\mu(\pl A)=0$, we therefore have $\mu(A^\circ) = \mu(A)= \mu(\overline{A})$, and by squeeze theorem $\lim_n \mu_n(A) =\mu(A).$
+\item[4 $\implies$ 1] Let $f\in C_b(E)$ and without loss of generality, assume $0\leq f\leq 1$, since otherwise we can translate and rescale $f$. For each $t\in [0,1]$, define
+\[
+A_t:=\{x\in E: f(x)>t\}.
+\]
+By continuity of $f$, $\pl A_t \subset \{x\in E: f(x)=t\}$. Moreover, the collection of sets $\{ \{f=t\} : t\in[0,1]\}$ is pairwise disjoint and $\mu$ is finite, hence there exist at most countable many $t\in[0,1]$ such that
+\[
+\mu(\{f=t\} )>0.
+\]
+
+Consequently, $A_t$ is a $\mu$-continuity set for Lebesgue-almost every $t\in[0,1]$, hence by assumption
+\[
+\mu(A_n) \to \mu(A_t) \quad\text{Leb a.e. $t\in[0,1]$.}
+\]
+By Tonelli's theorem,
+\begin{align*}
+\mu_n(f) = \int_E f(x)\mu_n(dx) = \int_E\left(\int_0^1 \mathbf{1}_{f(x)>t} dt \right)\mu_n(dx) &= \int_0^1\left(\int_E\mathbf{1}_{f(x)>t} \mu_n(dx)\right) dt\\
+&=\int_0^1 \mu_n(A_t)dt.
+\end{align*}
+
+Since $0\leq\mu_n(A_t)\leq 1$, by dominated convergence theorem,
+\begin{align*}
+\lim_{n\to\infty}\mu_n(f) =\lim_{n\to\infty}\int_0^1\mu_n(A_t)dt = \int_0^1\lim_{n\to\infty}\mu_n(A_t)dt=\int_0^1\mu(A_t)dt = \mu(f).
+\end{align*}
+
+Since $f\in C_b(E)$ is arbitrary, hence weak convergence follows.
+\end{itemize}
+\end{proof}
+
+
+\begin{proposition}
+\label{prop:5.3}
+Let $(E,d)$ be a metric space and let $\mu,\nu\in\mathcal{P}(E)$. Then $\mu=\nu$ if and only if $\mu(f)=\nu(f)$ for every $f\in C_b(E)$.
+\end{proposition}
+
+\begin{proof}
+($\Longrightarrow$) follows immediately from the definition.
+
+($\Longleftarrow$) Let $F\subset E$ be a closed set and fix $\epsilon>0$.
+By regularity of $\nu$, there exists an open set $G_1\supset F$ such that
+\[
+\nu(G_1)\leq\nu(F)+\epsilon.
+\]
+
+By Urysohn's lemma, there exists $f\in C_b(E)$ such that $\mathbf{1}_F \leq f\leq\mathbf{1}_{G_1}$, consequently
+\[
+\mu(F) \leq \mu(f) = \nu(f) \leq \nu(G_1) \leq\nu(F)+\epsilon.\eqtag{eq:5.1.1}
+\]
+
+A similar argument can be drawn based on regularity of $\mu$, where
+\[
+\nu(F)\leq\nu(f)=\mu(f)\leq\mu(G_2)\leq\mu(F)+\epsilon.\eqtag{eq:5.2.2}
+\]
+
+Hence combing two Equations above we have $\mu(F)=\nu(F)$ for every closed set $F\subset E$, and hence $\mu=\nu$ on $E$ since the collection of closed sets forms a $p$-system generating $\B(E)$.
+\end{proof}
+
+\begin{corollary}[\textbf{Uniqueness of weak convergence}]
+\label{col:5.2}
+Suppose $\mu_n \wc \mu$, and $\mu_n \wc \nu$, then $\mu = \nu$.
+\end{corollary}
+
+\begin{proof}
+For every $f\in C_b(E)$,
+\[
+\mu(f)=\lim_{n\to\infty} \mu_n(f)=\nu(f),
+\]
+and the result follows from Proposition~\ref{prop:5.3}.
+\end{proof}
+
+\begin{example}
+Consider the sequence of probability measures defined by
+\[
+\mu_n := \delta_n \in \mathcal{P}(\R).
+\]
+
+We claim that $\{\mu_n\}$ does not admit a weakly convergent subsequence. For contradiction, assume $\mu_{n_k}\wc\mu$ for a subsequence $\{n_k\}\subset\N$ and some $\mu \in\mathcal{P}(\R)$. Then for every $m\geq 1$, by Portmanteau theorem,
+\[
+\mu(-m,m) \leq \liminf_{k\to\infty} \mu_{n_k}(-m,m) =0.
+\]
+
+By continuity from below,
+\[
+\mu(\R) = \lim_{m\to\infty} \mu(-m,m)=0,
+\]
+which is a contradiction.
+\end{example}
+
+
+\begin{definition}[\textbf{Tightness}]
+Let $(E,d)$ be a metric space.
+\begin{itemize}
+\item[1] A probability measure $\mu \in \mathcal{P}(E)$ is said to be \textbf{tight} if for every $\epsilon>0$, there exists a compact set $K\subset E$ such that $\mu(K) \geq 1-\epsilon$.
+\item[2] A family of probability measures $\mathcal{M} \subset\mathcal{P}(E)$ is said to be \textbf{uniformly tight} if for every $\epsilon>0$, there exists a compact set $K\subset E$ such that $\displaystyle{\inf_{\mu\in\mathcal{M}} \mu(K)\geq 1-\epsilon.}$
+\end{itemize}
+\end{definition}
+
+\begin{definition}
+Let $(E,d)$ be a metric space. A family of probability measures $\mathcal{M}\subset\mathcal{P}(E)$ is said to be \textbf{relatively sequentially compact} with respect to weak convergence if every sequence $\{\mu_n\} \subset\mathcal{M}$ admits a further subsequence $\{\mu_{n_k}\}$ such that $\mu_{n_k} \wc \mu$ for some $\mu\in\mathcal{P}(E)$.
+\end{definition}
+
+
+
+\begin{theorem}[\textbf{Tightness of probability measures on a Polish space}]
+Let $E$ be a Polish space, then every probability measure $\mu \in\mathcal{P}(E)$ is tight.
+\end{theorem}
+
+\begin{proof}
+Fix a complete separable metric $d$ inducing the topology of $E$, let $\{x_k\}_{k\geq 1}$ be a countable dense subset of $E$. For every $n\geq 1$,
+\[
+E = \bigcup_{k=1}^\infty B\left(x_k,1/n\right).
+\]
+
+Fix $\epsilon>0$, by continuity from below, for every $n\geq 1$, there exists $N_n \in\N$ such that
+\[
+\mu\left( \bigcup_{k=1}^{N_n} B\left(x_k,1/n\right)\right) >1-\frac{\epsilon}{2^n}.
+\]
+
+Define
+\[
+F_n := \bigcup_{k=1}^{N_n} \overline{B}(x_k,1/n),\quad K:=\bigcap_{n=1}^\infty F_n,
+\]
+then by construction, $F_n$ is closed for every $n\geq 1$, therefore $K$ is closed in $E$. As $(E,d)$ is complete, $K$ is also complete under the induced metric $d_K:=d|_{K\times K}$. Moreover, for every $n\geq 1$,
+$K\subset F_n$, thus $K$ is totally bounded, and therefore $K$ is compact. By countable subadditivity,
+\[
+\mu(K^C) =\mu\left(\bigcup_{n=1}^\infty F_n^C\right) \leq \sum_{n=1}^\infty \mu(F_n^C) \leq \sum_{n=1}^\infty\frac{\epsilon}{2^n}=\epsilon,
+\]
+therefore $\mu(K)\geq 1-\epsilon$.
+\end{proof}
+
+
+\begin{corollary}
+Let $E$ be a Polish space, $\mu\in\mathcal{P}(E)$. Then for every $A\in\B(E)$,
+\[
+\mu(A) = \sup\{ \mu(K) : K\subset A, \text{ $K$ is compact}\}.
+\]
+\end{corollary}
+
+\begin{theorem}[\textbf{Prokhorov's theorem}]
+Let $\{\mu_n\}$ be a sequence of probability measures on $(\R^d,\B(\R^d))$. Then
+\begin{itemize}
+\item[1] If there exists a probability measure $\mu\in\mathcal{P}(\R^d)$ such that $\mu_n\wc\mu$, then $\{\mu_n\}$ is uniformly tight;
+\item[2] If $\{\mu_n\}$ is uniformly tight, then there exists a subsequence of probability measures $\mu_{n_k} \in \mathcal{P}(\R^d)$ and another probability measure $\mu\in\mathcal{P}(\R^d)$ such that $\mu_{n_k}\wc \mu$.
+\end{itemize}
+\end{theorem}
+
+The proof of 1 in this theorem is omitted. A rigorous proof requires Riesz representation theorem and Stone-Weierstraß theorem; The proof of 2 requires Helly's selection theorem (Theorem~\ref{thm:Helly}) and is treated as an end of chapter exercise.
+
+
+
+
+
+\subsection{Convergence in distribution}
+
+\begin{definition}[\textbf{Convergence in distribution}]
+Let $\{X_n\}_{n\geq 1}$ and $X$ be $E$-valued random variables with respective distributions $\{\mu_n\}_{n\geq 1}, \mu$. We say that $X_n$ converges in distribution (or convergence in law) to $X$, denoted by $X_n\overset{d}{\to} X$, if $\mu_n \wc \mu$.
+\end{definition}
+
+
+As an immediate consequence of the change of variable formula, $X_n \overset{d}{\to} X$ if and only if
+\[
+\lim_{n\to\infty} \E\big[f(X_n)\big] = \E\big[f(X)\big]
+\]
+for every $f\in C_b(E)$.\\
+
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} Unlike almost sure convergence, convergence in probability and convergence in $L^p$, convergence in distribution does not require the random variables $\{X_n\}$ to be defined on a common probability space. Suppose
+\[
+X_n: (\Omega_n,\H_n,\P_n) \to(E,\B(E)),\quad X:(\Omega,\H,\P)\to(E,\B(E)),
+\]
+then $X_n\overset{d}{\to} X$ if and only if
+\[
+\lim_{n\to\infty}\int_{\Omega_n} f(X_n(\omega))\P_n(d\omega) = \int_\Omega f(X(\omega))\P(d\omega)
+\]
+for every $f\in C_b(E)$.
+\end{tcolorbox}
+
+\begin{corollary}
+Suppose $X_n\overset{d}{\to}X$ and $Y_n\overset{d}{\to}Y$, then $X\overset{d}{=}Y$.
+\end{corollary}
+\begin{proof}
+The proof follows immediately from the uniqueness of weak convergence.
+\end{proof}
+
+Weak convergence of random variables is in fact the "weakest" condition among the other three types of convergence. Because every other type of convergence will imply weak convergence:
+
+\begin{proposition}
+\label{prop:5.1}
+Let $\{X_n\}$ be a sequence of random variables.
+\begin{itemize}
+\item[1] If $X_n \overset{a.s}{\to} X$, then $X_n \overset{d}{\to} X$;
+\item[2] If $X_n \overset{\P}{\to} X$, then $X_n \overset{d}{\to} X$;
+\item[3] If $X_n \overset{L^p}{\to} X$, then $X_n \overset{d}{\to} X$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Note that almost sure convergence and convergence in $L^p$ implies convergence in probability, hence we only need to establish the proof for convergence in probability.
+
+Assume $X_n \overset{\P}{\to} X$, then for any subsequence $\{ X_{n_k} \}_{k=1}^\infty$, $X_{n_k} \overset{\P}{\to} X$. Then for each fixed subsequence $\{ X_{n_k}\}_{k=1}^\infty$, there exists a further subsubsequence $\{ X_{n_{k_j}}\}_{j=1}^\infty$ such that $X_{n_{k_j}} \overset{a.s}{\to} X$, and by continuity of $f$, $f(X_{n_{k_j}}) \overset{a.s}{\to} f(X)$. Since $f$ is bounded, dominated convergence theorem yields
+\[
+\lim_{j\to\infty} \E f(X_{n_{k_j}}) = \E \lim_{j\to\infty} f(X_{n_{k_j}}) =\E[f(X)].
+\]
+
+Hence, any subsequence of $\E f(X_n)$ has a further subsequence $\E f(X_{n_{k_j}})$ that converges to $\E f(X)$, therefore $\E f(X_n)\to \E f(X)$, therefore $X_n \overset{d}{\to} X$.
+\end{proof}
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} 
+In general, knowing $X_n \overset{d}{\to} X$ do not imply convergence in probability, almost surely, and in $L^p$. See the counterexample below:\\
+
+Let $X$ be a random variable satisfying 
+\[
+\P(X=1)=\P(X=-1)=\frac{1}{2},
+\]
+and for each $n$, let $X_n := -X$. By symmetry, we have $\L_X = \L_{X_n}$ for every $n$, hence $X_n\overset{d}{\to} X$. However
+\[
+\P(|X_n-X|>1) = \P(2|X|>1):=1,
+\]
+which implies $X_n \overset{\P}{\not\to} X$.
+\end{tcolorbox}
+
+\begin{proposition}
+Let $\{X_n\}_{n\geq 1}$ be a sequence of random variables, and $c\in\R$ a constant. Then $X_n\overset{\P}{\to} c$ if and only if $X_n\overset{d}{\to} c$.
+\end{proposition}
+
+\begin{proof}
+($\Longrightarrow$) is obvious by Proposition~\ref{prop:5.1}.\\
+
+($\Longleftarrow$) Conversely, suppose $X_n \overset{d}{\to} c$, define $f(x) := 1\wedge |x-c|$, where $f\in C_b(\R)$. Hence
+\[
+\E[1\wedge|X_n-c|] \to f(c) = 0,
+\]
+and the result follows from Proposition~\ref{prop:2.18}.
+\end{proof}
+
+\begin{theorem}[\textbf{Characterisation of convergence in distribution}]
+Let $\{X_n\},X$ be real valued random variables with distribution functions $F_n, F$, respectively. Then
+\[
+X_n \overset{d}{\to} X \quad \text{if and only if}\quad F_n(x)\to F(x)
+\]
+for every continuity point $x$ of $F$.
+\end{theorem}
+
+
+\begin{proof}
+($\Longrightarrow$) Suppose $X_n \overset{d}{\to} X$. Let $x$ be a continuity point of $F$. By definition,
+\[
+\P(X=x) = F(x) - F(x-) = 0.
+\]
+
+Let $\L_{X_n},\L_X$ be the law of $X_n,X$ respectively, since $\pl(-\infty,x] = \{x\}$, the set $(-\infty,x]$ is an $\L_X$-continuity set. By Portmanteau theorem,
+\[
+F_n(x) = \L_{X_n}(-\infty,x] \to \L_X(-\infty,x]=F(x).
+\]
+
+($\Longleftarrow$) Let $D$ denote the collection of continuity points of $F$. Since $F$ is nondecreasing, its discontinuity set is at most countable, hence $D$ is dense in $\R$. For every $a,b\in D$ with $a<b$, by assumption
+\[
+\P(a<X_n\leq b) = F_n(b)-F_n(a) \to F(b)-F(a)=\P(a\leq X\leq b).
+\]
+
+Let $G\subset\R$ be open, since $\R$ is second countable and $\overline{D}=\R$, we have that
+\[
+G = \bigcup_{k=1}^\infty (a_k,b_k],\quad a_k,b_k\in D.
+\]
+
+Fix $m\in\N$, define $G_m:=\bigcup_{k=1}^m (a_k,b_k]$, then $\L_{X_n}(G_m)\to \L_X(G_m)$. Since $G_m \subset G$, by monotonicity $\L_{X_n}(G)\geq\L_{X_n}(G_m)$ for all $n\in \N$. Taking liminf on both sides yields
+\[
+\liminf_{n\to\infty} \L_{X_n}(G) \geq \liminf_{n\to\infty} \L_{X_n}(G_m) = \lim_{n\to\infty} \L_{X_n}(G_m) = \L_X(G_m).
+\]
+
+Letting $m\to\infty$, we have that
+\[
+\liminf_{n\to\infty} \L_{X_n}(G) \geq \sup_{m\geq 1} \L_X(G_m) =\lim_{m\to\infty} \mu(G_m) = \mu(G),
+\]
+and the result follows from Portmenteau theorem.
+\end{proof}
+
+\begin{theorem}[\textbf{Pólya's theorem}]
+Let $X_n,X$ be reall valued random variables with respective distribution functions $F_{X_n}, F_X$. Suppose that $X_n\overset{d}{\to} X$ and $F$ is continuous on $\R$. Then
+\[
+\lim_{n\to\infty} \sup_{x\in\R} |F_n(x)-F(x)|=0.
+\]
+\end{theorem}
+\begin{proof}
+Fix $\epsilon>0$. Since $F$ is nondecreasing on $\R$, $F(-\infty)=0, F(\infty)=1$, and continuous, we can choose
+\[
+-\infty = x_0 < x_1<\cdots<x_m=\infty
+\]
+such that $F(x_i) - F(x_{i-1})<\epsilon$ for every $i=1,\cdots,m$. By assumption, $F_n(x_i) \to F(x_i)$, hence there exists $N\in\N$ such that for every $n\geq N$,
+\[
+\max_{0\leq i\leq m} |F_n(x_i) - F(x_i)|<\epsilon.
+\]
+
+For any $x\in[x_{i-1},x_i]$, by monotonicity,
+\[
+F_n(x)-F(x) \leq F_n(x_i) - F(x_{i-1}) = F_n(x_i)-F(x_i) + F(x_i) - F(x_{i-1}) <2\epsilon,
+\]
+and similarly $F(x)-F_n(x)<2\epsilon$, hence $\sup_x |F_n(x)-F(x)|<2\epsilon$.
+\end{proof}
+
+\begin{theorem}[\textbf{Helly's selection theorem}]
+\label{thm:Helly}
+Let $\{F_n\}_{n\geq 1}$ be a sequence of cumulative distribution functions on $(\R,\B(\R))$. Then there exists a subsequence $\{F_{n_k}\}_{k\geq 1}$ and a nondecreasing right continuous function $F$ (not necessarily a cumulative distribution function) such that
+\[
+\lim_{k\to\infty} F_{n_k}(x)=F(x)
+\]
+for every continuity point of $F$.
+\end{theorem}
+
+\begin{proof}
+Since $\mathbb{Q}$ is countable, enumerate it by $\mathbb{Q}=\{q_1,q_2,\cdots\}$. By definition $0\leq F_n(q_1)\leq 1$ for every $n\in\N$. We choose a subsequence $\{n_k^{(1)}\}_{k\geq 1}$ of $\N$ along which $\lim_k F_{n_k^{(1)}}(q_1)$ exists. From that subsequence further choose a subsubsequence $n_k^{(2)}$ along which $\lim_{k\to\infty} F_{n_k^{(2)}}(q_2)$ exists and so on. Then define the diagonal sequence 
+\[
+n_k := n_k^{(k)}
+\]
+so that $G(q_j) := \lim_{k\to\infty} F_{n_k}(q_j)$ exists for all $j\in\N$ according to our construction, and $G:\mathbb{Q}\to[0,1]$. Define
+\[
+F(x) = \inf\{ G(q) : q\in\mathbb{Q}, q>x\},
+\]
+clearly $F(x)$ is nondecreasing and right continuous. It now suffices to show $\lim_{n_k\to\infty} F_{n_k}(x) = F(x)$ at every continuity point $x$ of $F$. Let $x\in\R$ be a continuity point of $F$, let $\epsilon>0$, by continuity, there exist $r,u,s\in\mathbb{Q}$ so that
+\[
+r<u<x<s,\quad F(x)-\epsilon < F(r) \leq F(u) \leq F(x) \leq F(s)< F(x)+\epsilon.
+\]
+Since $G$ is nondecreasing, we have $F(q)\geq G(q)$ for all $q\in\R$, and
+\begin{align*}
+F(x)-\epsilon &\leq F(r) = \inf_{q>r,q\in\mathbb{Q}} G(q) = \inf_{q>r,q\in\mathbb{Q}}\liminf_{k\to\infty} F_{n_k}(q)\\
+&\leq\liminf_{k\to\infty} F_{n_k}(u)\\
+&\leq\liminf_{k\to\infty} F_{n_k}(x)\\
+&\leq\limsup_{k\to\infty} F_{n_k}(x) \leq\limsup_{k\to\infty} F_{n_k}(s) = G(s)\\
+&\leq F(s)\leq F(x)+\epsilon.
+\end{align*}
+\end{proof}
+
+
+
+
+\subsection{Characteristic functions}
+
+Next, we will define characteristic functions. From now on, we will be working with $(\R^d,\B(\R^d))$. 
+To get started, we first define some notations and terminologies we shall use.
+\begin{itemize}
+\item[1] Let $x,\xi \in\R^d$, we will denote by $( \cdot, \cdot)$ as the dot product:
+\[
+( x,\xi) :=\sum_{j=1}^d x_j\xi_j;
+\]
+\item[2] Let the imaginary unit be $i :=\sqrt{-1}$, for a complex number $z\in\mathbb{C}$, denote $z=a+ib$ where $a$ is the real part and $b$ is the imaginary part. The complex conjugate of $z$ is denoted by $\bar{z}:=a-bi$;
+\item[3] For a complex valued function $\phi : \R^d\to\mathbb{C}$, $\phi$ is $\B(\R^d)$ measurable if and only if the real and imaginary parts of $\phi$ are $\B(\R^d)$ measurable. If $\mu$ is a probability measure on $(\R^d,\B(\R^d))$, we say $\phi \in L^p(\mu)$ if
+\[
+\int_{\R^d} |\phi(x)|^p\mu(dx) <\infty;
+\]
+\item[4] Given two complex valued functions $\phi,\psi \in L^2(\R^d;\mathbb{C})$, their inner product is given by
+\[
+\la\phi,\psi\ra = (\phi,\psi)_{L^2} = \int_{\R^d} \phi(x)\overline{\psi(x)} dx.
+\]
+\end{itemize}
+
+\begin{definition}[\textbf{Characteristic function}]
+Given a probability measure $\mu$ on $(\R^d,\B(\R^d))$, the \textbf{characteristic function} of $\mu$, denoted by $\hat{\mu}$, is a function on $\R^d$ such that for all $\xi\in\R^d$,
+\[
+\hat{\mu}(\xi) :=\int_{\R^d} e^{i(\xi,x)}\mu(dx).
+\]
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} From the definition, $\hat{\mu}: \R^d \to \mathbb{C}$ is well defined for every $\xi$. It is also easy to see that
+\[
+\hat{\mu}(0)=\int_{\R^d} \mu(dx)=1,
+\]
+and $|\hat{\mu}(\xi)|\leq 1$ by triangle inequality.
+\end{tcolorbox}
+
+\begin{proposition}
+Let $\mu,\nu$ be two probability measures on $(\R^d,\B(\R^d))$, then for every $\xi\in\R^d$,
+\[
+\hat{\mu\ast\nu}(\xi) = \hat{\mu}(\xi)\cdot\hat{\nu}(\xi).
+\]
+\end{proposition}
+\begin{proof}
+By definition of convolution, we have
+\begin{align*}
+\hat{\mu\ast\nu}(\xi) = \int_{\R^d}\int_{\R^d} e^{i(\xi,x+y)} \mu(dx)\nu(dy)=\int_{\R^d}\int_{\R^d} e^{i(\xi,x)}\cdot e^{i(\xi,y)}\mu(dx)\nu(dy),
+\end{align*}
+and the result follows from Fubini-Tonelli theorem.
+\end{proof}
+
+\begin{definition}
+Let $X$ be a real valued random variable defined on $(\Omega,\H,\P)$ with distribution $\L_X=\mu$, then the characteristic function of $X$ is defined as
+\[
+\hat{\mu}(\xi) := \E\Big[ e^{i(\xi,X)} \Big].
+\]
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.}
+Suppose a random variable $X:\Omega\to\R$ with distribution $\L_X$ admits a density function $f(x)$ with respect to the Lebesgue measure, then the characteristic function can be simplified to
+\[
+\hat{\mu}(\xi) := \phi_X(\xi) = \int_{\R} e^{i\xi x} f(x) dx.
+\]
+\end{tcolorbox}
+
+\begin{proposition}
+The characteristic function $\phi(\xi)$ of a random variable $X:\Omega\to\R$ satisfies the following:
+\begin{itemize}
+\item[1] $\phi(0)=1$;
+\item[2] $\phi(-\xi) = \overline{\phi(\xi)}$;
+\item[3] $|\phi(\xi)|\leq 1$;
+\item[4] $\phi$ is uniformly continuous on $\R$;
+\item[5] If $X,Y$ are independent random variables defined on a common probability space, then for every $a\in\R,\xi\in\R$,
+\[
+\phi_{aX+Y}(\xi) = \phi_X(a\xi)\phi_Y(\xi)
+\]
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+We proceed the proof as follow.
+\begin{itemize}
+\item[1] This is trivial:
+\[
+\hat{\mu}(0) = \E\Big[e^{i\cdot 0\cdot X}\Big]\equiv 0.
+\]
+\item[2] Using Euler's formula, and the fact that $\cos$ is even, $\sin$ is odd, we have
+\begin{align*}
+\phi(-\xi) = \E\Big[e^{i(-\xi)X}\Big] &= \E\big[ \cos(-\xi X)\big] + i\E\big[ \sin(-\xi X)\big]\\
+&=\E\big[ \cos(\xi X) \big] - i \E\big[ \sin(\xi X)\big]\\
+&=\overline{\E\big[ \cos(\xi X) \big] + i \E\big[ \sin(\xi X)\big]}\\
+&=\overline{\phi(\xi)}.
+\end{align*}
+\item[3] Since $|e^{i\xi x}|=1$ for any $x\in\R$, by triangle inequality
+\[
+\left|\E\big[ e^{i\xi X} \big]\right| \leq\E\Big[\Big| e^{i\xi x}\Big|\Big]\equiv 1.
+\]
+\item[4] For any $h\in\R$, we have that
+\[
+|\phi(\xi+h)-\phi(\xi)| = \left| \E\big[ e^{i\xi X}e^{i h X}\big] - \E\big[e^{i \xi X}\big] \right| \leq \E\left[\Big| e^{i\xi X}(e^{i h X} - 1)\Big| \right]=\E\Big[|e^{i h X} - 1|\Big].
+\]
+\item[5] By definition,
+\[
+\phi_{aX+Y}(\xi) = \E\Big[e^{i\xi(aX+Y)}\Big] = \E\Big[ e^{i(a\xi)X} e^{i\xi Y}\Big] \overset{(\ast)}{=} \E\Big[ e^{i(a\xi)X}\Big]\cdot\E\big[e^{i\xi Y}\big] =\phi_X(a\xi)\phi_Y(\xi)
+\]
+where $(\ast)$ is obtained by definition of independence.
+\end{itemize}
+\end{proof}
+
+We now look at a few examples.
+
+\begin{example}.
+\begin{itemize}
+\item[1] \textbf{Bernoulli distributions:} Let $X\sim\text{Bern}(p)$. That is, $X$ admits a probability mass function (Radon-Nikodym derivative of $\L_X$ with respect to the counting measure on $\{0,1\}$)
+\[
+p_X(k) = p^k (1-p)^{1-k}, \quad k\in\{0,1\}.
+\]
+Then the characteristic function of $X$ is given by
+\[
+\phi_X(\xi) = \E\big[e^{i\xi X}\big] = e^{i\xi}p + 1-p.
+\]
+\item[2] \textbf{Binomial distributions:} Let $X\sim\text{Binom}(n,p)$. That is, $X$ admits a probability mass function (Radon-Nikodym derivative of $\L_X$ with respect to the counting measure on $\{0,1,\cdots,n\}$)
+\[
+p_X(k) = \binom{n}{k} p^k (1-p)^{n-k},\quad k\in\{0,1,\cdots,n\}.
+\]
+We claim that $X = Y_1+\cdots+Y_n$ where $Y_i$ are independent and $Y_i \sim \text{Bern}(p)$ (\textit{you can check this by convolution!}). Hence the characteristic function of $X$ is given by
+\[
+\phi_X(\xi) = \prod_{i=1}^n \phi_{Y_i}(\xi) = (e^{i\xi} p+ 1-p)^n.
+\]
+\item[3] \textbf{Poisson distributions:} Let $X \sim \text{Pois}(\lambda)$. That is, $X$ admits a probability mass function (Radon-Nikodym derivative of $\L_X$ with respect to the counting measure on $\mathbb{N}_0 = \{0,1,2\cdots\}$)
+\[
+p_X(k) = e^{-\lambda}\frac{\lambda^k}{k!}.
+\]
+Then the characteristic function of $X$ is, by definition
+\begin{align*}
+\phi_X(\xi) = \E\big[e^{i\xi X}\big] = \sum_{k=0}^\infty e^{i \xi k} \P(X=k) = \sum_{k=0}^\infty e^{itk} \frac{\lambda^k e^{-\lambda}}{k!} = e^{\lambda(e^{i\xi - 1})}.
+\end{align*}
+\item[4] \textbf{Uniform distributions:} Let $X\sim\text{Unif}[-a,a]$. That is, $X$ admits a probability density function 
+\[
+f_X(x) = \frac{1}{2a}\mathbb{I}_{[-a,a]}(x).
+\]
+The characteristic function of $X$ is,
+\[
+\phi_X(\xi) = \E\big[e^{i\xi X}\big] = \int_{-a}^a\frac{1}{2a} e^{i\xi x} dx = \frac{1}{2i\xi a}e^{i\xi x}\Bigg|_{x=-a}^{x=a} = \frac{e^{i\xi a} - e^{-i\xi a}}{2i\xi a} := \frac{\sin(\xi a)}{\xi a}
+\]
+provided that $\xi \neq 0$.
+\item[5] \textbf{Normal distributions:} Let $X\sim N(0,1)$, which admits a probability density function
+\[
+f_X(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+\]
+Then
+\[
+\phi_X(\xi) = \E\big[e^{i\xi X}\big] = \int_\R \frac{e^{i\xi x}}{\sqrt{2\pi}}e^{-x^2/2}dx = e^{-\xi^2/2}.
+\]
+\end{itemize}
+\end{example}
+
+\begin{proposition}
+\label{prop:5.8.}
+Let $X$ be a real valued random variable with characteristic function $\phi_X$. If $\E|X|^n<\infty$ for some $n\in\mathbb{N}$,
+then $\phi_X\in C^n(\R;\mathbb{C})$ (i.e., $\phi_X$ is $n$ times continuously differentiable) with derivatives
+\[
+\phi^{(k)}(\xi) = \E\big[(iX)^k e^{i\xi X}\big],\quad k\in\{0,1,\cdots,n\}.
+\]
+\end{proposition}
+\begin{proof}
+If $k=0$, the result is immediate. Note that
+\[
+\frac{\pl^k}{\pl\xi^k} e^{i\xi X} = (iX)^k e^{i\xi X}, \quad \left| \frac{\pl^k}{\pl\xi^k} e^{i\xi X}\right| = |X|^k \in L^1(\P),
+\]
+hence by Theorem~\ref{thm:1.13.}, 
+\[
+\phi_X^{(k)}(\xi) = \frac{\pl^k}{\pl \xi^k}\E\big[e^{i\xi X}\big] = \E\left[ \frac{\pl^k}{\pl\xi^k} e^{i\xi X}\right] = \E\big[(iX)^ke^{i\xi X}\big].
+\]
+
+Hence it remains to show each derivative is continuous. Fix $k\in\{0,1,\cdots,n\}$, and a sequence $\{\xi_m\}_{m\geq 1} \subset\R$ such that $\xi_m \to \xi$ for some $\xi\in\R$. Then by continuity of the exponential function,
+\[
+(iX)^k e^{i\xi_m X} \to (iX)^k e^{i\xi X} \quad\text{pointwise}.
+\]
+Note that
+\[
+|(iX)^k e^{i\xi_m X}| =|X|^k \in L^1(\P),
+\]
+so by dominated convergence theorem,
+\[
+\lim_{m\to\infty} \phi_X^{(k)}(\xi_m) = \E[(iX)^k e^{i\xi X}] = \phi_X^{(k)}(\xi).
+\]
+
+By sequential continuity of continuous functions (Proposition~\ref{prop:1.19.}), $\phi^{(k)}$ is continuous.
+\end{proof}
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} Recall the Taylor's formula for real valued functions: Suppose $f\in C^n(\R)$, then for every $x,h\in\R$,
+\[
+f(x+h) = \sum_{k=0}^{n}\frac{f^{(k)}(x)}{k!}h^k + o(h^n)
+\]
+
+For a complex valued function, the Taylor's formula can still be applied. Hence if $f\in C^n(\R;\mathbb{C})$, then we still have the equation above. By the previous proposition, in particular, if $\xi=0$, we have that
+\[
+\phi^{(k)}_X(0) = \E[(iX)^k] = i^k\E[X^k],
+\]
+and therefore (still assume $\phi_X \in C^n(\R;\mathbb{C})$) a Taylor expansion around $x=0$ yields
+\[
+\phi_X(\xi) = \sum_{k=0}^n \frac{\phi_X^{(0)}}{k!}\xi^k + o(\xi^n) = \sum_{k=0}^n \frac{(i\xi)^k}{k!}\E[X^k] + o(\xi^n).
+\]
+In particular, if $X\in L^2(\P)$, then
+\[
+\phi_X(\xi) = 1+i\xi\E[X]-\frac{\xi^2}{2}\E[X^2]+o(\xi^2).
+\]
+\end{tcolorbox}
+
+
+
+\subsection{Fourier transform}
+
+
+
+
+\begin{definition}[\textbf{Fourier transform}]
+
+Given a function $\phi$ on $\R^d$, the Fourier transform of $\phi$, denoted by $\hat{\phi}$ is given by
+\[
+\hat{\phi}(\xi) :=\int_{\R^d} e^{i(\xi,x)}\phi(x)dx
+\]
+for every $\xi\in\R^d$, provided that the (Lebesgue) integral is defined.
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} In particular, if $\mu$ is a probability measure on $(\R^d,\B(\R^d))$ with density $\phi$ with respect to Lebesgue measure, then for all $\xi\in\R^d$, $\hat{\mu}(\xi) = \hat{\phi}(\xi)$.
+\end{tcolorbox}
+
+\begin{proposition}
+\label{prop:5.8}
+For every $\epsilon>0$ and $x\in\R^d$, define
+\[
+p_\epsilon(x) :=\frac{1}{(2\pi\epsilon)^{d/2}} \exp\left( -\frac{\Vert x\Vert^2}{2\epsilon}\right)
+\]
+where $\Vert\cdot\Vert$ is the Euclidean norm. Then
+\[
+\hat{p}_\epsilon(\xi) = e^{-\frac{\epsilon}{2}\Vert\xi\Vert^2},\quad\forall\xi\in\R^d.
+\]
+\end{proposition}
+
+\begin{proof}
+Without loss of generality, consider $d=1$ and $\epsilon=1$. Define
+\[
+g(\xi):=\frac{1}{\sqrt{2\pi}}\int_\R e^{i\xi x}e^{-x^2/2}dx
+\]
+where
+\[
+g'(\xi)=\frac{d}{d\xi}\frac{1}{\sqrt{2\pi}}\int_\R e^{i\xi x} e^{-x^2/2}dx
+\]
+and as a consequence of dominated convergence theorem (see Theorem~\ref{thm:1.13.}),
+\[
+g'(\xi) = \frac{1}{\sqrt{2\pi}}\int_\R\frac{d}{d\xi} e^{i\xi x}e^{-x^2/2}dx = \frac{i}{\sqrt{2\pi}}\int_\R xe^{i\xi x} e^{-x^2/2}dx.
+\]
+
+Observe that
+\begin{align*}
+g'(\xi) &= -\frac{i}{\sqrt{2\pi}}\int_\R e^{i\xi x} \frac{d}{dx}e^{-x^2/2}dx\\
+&=-e^{i\xi x}e^{-x^2/2}\Bigg|_{x=-\infty}^{x=\infty} + \frac{i}{\sqrt{2\pi}} \int_\R i\xi e^{i\xi x} e^{-x^2/2} dx\\
+&= -\xi g(\xi).
+\end{align*}
+
+By solving the differential equation $g'(\xi) = -\xi g(\xi)$ with initial condition $g(0)=1$, we have that
+\[
+g(\xi)=e^{-\xi^2/2}
+\]
+as desired.
+\end{proof}
+
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} The general result follows by change of variable formula and Fubini-Tonelli theorem:
+\[
+\hat{p}_\epsilon(\xi) = \prod_{j=1}^d \frac{1}{\sqrt{2\pi}} \int_\R e^{i\sqrt{\epsilon}\xi_j x_j} e^{-x_j^2/2} dx_j = e^{-\epsilon\Vert \xi\Vert^2/2}.
+\]
+
+As an immediate consequence, for every $\epsilon>0$, apply the proposition to $p_{1/\epsilon}(x)$, we have that
+\[
+\hat{p}_{1/\epsilon}(\xi) =\int_{\R^d} e^{i(\xi,x)}\cdot\left(\frac{\epsilon}{2\pi}\right)^{d/2} e^{-\epsilon\Vert x\Vert^2/2}dx = e^{-\frac{\Vert\xi\Vert^2}{2\epsilon}},
+\]
+which is,
+\[
+\hat{p}_{1/\epsilon}(x) = (2\pi)^dp_\epsilon(x).
+\]
+\end{tcolorbox}
+
+
+\begin{lemma}[\textbf{Gaussian approximation}]
+Let $\gamma_\epsilon \in \mathcal{P}(\R^d)$ be a probability measure that admits a density $p_\epsilon$ where
+\[
+p_\epsilon(x) :=\frac{1}{(2\pi\epsilon)^{d/2}} \exp\left( -\frac{\Vert x\Vert^2}{2\epsilon}\right).
+\]
+Then
+\begin{itemize}
+\item[1] $\gamma_\epsilon \wc \delta_0$ as $\epsilon\searrow 0$;
+\item[2] For every $\mu\in\mathcal{P}(\R^d), \mu\ast\gamma_\epsilon \wc\mu$ as $\epsilon\searrow0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We proceed the proof as follow.
+\begin{itemize}
+\item[1] For every $f\in C_b(\R^d)$, we have that
+\[
+\gamma_\epsilon(f) = \int_{\R^d} f(x)p_\epsilon(x)dx = \int_{\R^d} f(\sqrt{\epsilon} x) p_1(x) dx.
+\]
+
+By dominated convergence theorem,
+\[
+\lim_{\epsilon\to 0} \int_{\R^d} f(\sqrt{\epsilon} \cdot x) p_1(x) dx = \int_{\R^d} f(0) p_1(x) dx = f(0) = \delta_0(f).
+\]
+\item[2] For every $f\in C_b(\R^d)$, by the definition of convolution and Fubini-Tonelli theorem, we have
+\[
+\mu\ast\gamma_\epsilon(f) = \int_{\R^d}\int_{\R^d} f(x+y)\mu(dx)\gamma_\epsilon(dy) = \int_{\R^d}\left(\int_{\R^d} f(x+y)\gamma_\epsilon(dy)\right)\mu(dx).
+\]
+
+Using the result in 1, since $\gamma_\epsilon \wc \delta_0$, hence
+\[
+\lim_{\epsilon\to 0} \int_{\R^d} f(x+y)\gamma_\epsilon(dy) = \int_{\R^d} f(x+y)\delta_0(dy) = f(x)
+\]
+and it follows that
+\[
+\lim_{\epsilon\to0} \mu\ast\gamma_{\epsilon}(f) = \int_{\R^d}  f(x)\mu(dx),
+\]
+for every $f\in C_b(\R^d)$ as desired.
+\end{itemize}
+\end{proof}
+
+
+\begin{theorem}[\textbf{Fourier inversion formula}]
+Let $f\in C_b(\R^d;\mathbb{C})\cap L^1(\R^d)$, and $\hat{f}\in L^1(\R^d)$. Then for every $x\in\R^d$,
+\[
+f(x) = \frac{1}{(2\pi)^d}\int_{\R^d} e^{-i(\xi,x)} \hat{f}(\xi)d\xi
+\]
+\end{theorem}
+
+\begin{proof}
+For every $\epsilon>0$, define
+\[
+I_\epsilon(x):=\frac{1}{(2\pi)^d} \int_{\R^d} e^{-i(\xi,x)}\hat{f}(\xi) e^{-\epsilon\Vert\xi\Vert^2/2}d\xi.
+\]
+
+Since $\hat{f}\in L^1(\R^d)$, dominated convergence theorem yields
+\[
+\lim_{\epsilon\searrow 0} I_\epsilon(x) = \frac{1}{(2\pi)^d}\int_{\R^d} e^{-i(\xi,x)} \hat{f}(\xi)d\xi.
+\]
+
+On the other hand, by the definition of Fourier transform and Fubini-Tonelli theorem,
+\begin{align*}
+I_\epsilon(x) &= \frac{1}{(2\pi)^d}\int_{\R^d} e^{-i(\xi,x)}\left(\int_{\R^d} e^{i(\xi,y)} f(y)dy\right) e^{-\epsilon\Vert\xi\Vert^2/2} d\xi\\
+&=\int_{\R^d} f(y)\left(\frac{1}{(2\pi)^d} \int_{\R^d} e^{-i(\xi,x-y)} e^{-\epsilon\Vert\xi\Vert^2/2}d\xi\right)dy\\
+&=\int_{\R^d} f(y) p_\epsilon(x-y)dy\\
+&=\int_{\R^d} f(x-y)p_\epsilon(y)dy\\
+&=\int_{\R^d} f(x-y)\gamma_\epsilon(dy).
+\end{align*}
+
+Since $\gamma_\epsilon\wc\delta_0$ and $y\mapsto f(x-y)$ is bounded and continuous, by the definition of weak convergence,
+\[
+\lim_{\epsilon\searrow0} I_\epsilon(x)=\int_{\R^d} f(x-y)\delta_0(dy) = f(x).
+\]
+\end{proof}
+
+\begin{theorem}
+Let $\mu\in\mathcal{P}(\R^d)$, and suppose that $\hat{\mu} \in L^1(\R^d)$. Then $\mu\ll \text{Leb}$, and $\mu$ admits a density function $p \in C_b(\R^d)$ given by
+\[
+p(x)=\frac{1}{(2\pi)^d} \int_{\R^d} e^{-i(\xi,x)}\hat{\mu}(\xi)d\xi.
+\]
+\end{theorem}
+
+\begin{proof}
+For every $\epsilon$, let $\gamma_\epsilon$ denote the Gaussian probability measure on $(\R^d,\B(\R^d))$ with density
+\[
+p_\epsilon(x) = \frac{1}{(2\pi \epsilon)^{d/2}} \cdot e^{-\frac{\Vert x\Vert^2}{2\epsilon}},
+\]
+and define $\mu_\epsilon := \mu\ast\gamma_\epsilon$. Then by definition, for every $A\in\B(\R^d)$,
+\begin{align*}
+\mu_\epsilon(A) &= \int_{\R^d}\int_{\R^d} \mathbf{1}_A(x+y) p_{\epsilon}(x) dx\mu(dy)\\
+&=\int_{\R^d}\int_{\R^d} \mathbf{1}_A(x)p_\epsilon(x-y)dx\mu(dy)\\
+&=\int_A \left(\int_{\R^d} p_\epsilon(x-y)\mu(dy)\right)dx,
+\end{align*}
+so $\mu_\epsilon$ admits a density function $q_\epsilon(x)$ given by
+\[
+q_\epsilon(x) = \int_{\R^d} p_\epsilon(x-y)\mu(dy)
+\]
+and consequently $\mu_\epsilon\ll\text{Leb}$. Note that
+\[
+0\leq q_\epsilon(x)\leq\int_{\R^d} \Vert p_\epsilon\Vert_\infty \mu(dy) = \Vert p_\epsilon\Vert_\infty =\frac{1}{(2\pi\epsilon)^{d/2}}<\infty,
+\]
+so $q_\epsilon$ is bounded. By continuity of the Gaussian density, $q_\epsilon$ is also continuous, therefore $q_\epsilon \in C_b(\R^d)$. On the other hand, we have that
+\[
+\mu_\epsilon(A) =\int\mathbf{1}_A q_\epsilon(x) dx,
+\]
+and since $\mu\in\mathcal{P}(\R^d)$, we have
+\[
+\mu_\epsilon(\R^d) = \int q_\epsilon(x)dx = 1
+\]
+hence $q_\epsilon(x) \in L^1(\R^d)$. Therefore by Fourier inversion formula,
+\begin{align*}
+q_\epsilon(x) &= \frac{1}{(2\pi)^d} \int_{\R^d} e^{-i(\xi,x)} \hat{q_\epsilon}(\xi)d\xi\\
+&=\frac{1}{(2\pi)^d}\int_{\R^d} e^{-i(\xi,x)} \hat{\mu\ast\gamma_\epsilon}(\xi)d\xi\\
+&=\frac{1}{(2\pi)^d}\int_{\R^d} e^{-i(\xi,x)}\hat{\mu}(\xi)e^{-\epsilon\Vert\xi\Vert^2/2} d\xi.
+\end{align*}
+
+Define
+\[
+p(x) :=\frac{1}{(2\pi)^d}\int_{\R^d} e^{-i(\xi,x)}\hat{\mu}(\xi)d\xi,
+\]
+then we claim that $q_\epsilon \to p$ as $\epsilon\searrow 0$. Indeed,
+\[
+\Vert q_\epsilon - p\Vert_\infty \leq\frac{1}{(2\pi)^d}\int_{\R^d} |\hat{\mu}(\xi)|\cdot\Big| e^{-\epsilon\Vert\xi\Vert^2/2} - 1\Big| d\xi \to 0,
+\]
+and therefore $p\in C_b(\R^d)$ (that is, the collection of continuous and compactly supported functions on $\R^d$). It remains to prove that $p$ is the density of $\mu$.\\
+
+
+Let $f\in C_c(\R^d)$, that is, there exists a compact set $K\subset \R^d$ such that $f(x)\equiv0$ for all $x\in K^C$. Using continuity, $f(K)$ is compact. Since $f(K)\subset\R^d$ and compact, by Heine Borel theorem, $f(K)$ is bounded and therefore $f\in C_b(\R^d)$.
+By the Gaussian approximation lemma, $\mu_\epsilon \wc \mu$ and consequently
+\[
+\mu(f) = \lim_{\epsilon\searrow0} \mu_\epsilon(f) = \lim_{\epsilon\to0}\int_{\R^d} f(x)q_\epsilon(x)dx=\int_{\R^d} f(x)p(x)dx.
+\]
+
+For every $n\geq 1$, define
+\[
+h_n(x) := \left( 1-\frac{\Vert x\Vert}{n}\right)^+,
+\]
+and it is easy to see that $h_n\in C_c(\R^d)$ and $0\leq h_n\nearrow 1$. By monotone convergence theorem,
+\[
+\int_{\R^d} p(x)dx=\lim_{n\to\infty} \int_{\R^d} h_n(x)p(x)dx = \lim_{n\to\infty} \mu(h_n) = \mu(\R^d)=1,
+\]
+hence $p$ defines a probability measure by
+\[
+\nu(dx) := p(x)dx.
+\]
+
+Finally, for every $f\in C_b(\R^d)$, since $fh_n \in C_c(\R^d)$, by dominated convergence theorem,
+\[
+\mu(f) = \lim_{n\to\infty} \mu(fh_n) = \lim_{n\to\infty} \nu(f h_n) = \nu(f),
+\]
+and by the uniqueness of weak convergence (Corollary~\ref{col:5.2}), $\mu=\nu$.
+\end{proof}
+
+
+
+
+\begin{theorem}[\textbf{Uniqueness of characteristic functions}]
+Let $\mu,\nu$ be two probability measures such that $\mu,\nu\in\mathcal{P}(\R^d)$. Then $\mu=\nu$ if and only if
+\[
+\hat{\mu}(\xi) = \hat{\nu}(\xi),\quad \forall \xi\in\R^d.
+\]
+\end{theorem}
+
+\begin{proof}
+($\Longrightarrow$) is immediate by the uniqueness of measures.\\
+
+($\Longleftarrow$) Now suppose that $\hat{\mu}=\hat{\nu}$ for all $\xi\in\R^d$. For every $\epsilon>0$, let $\gamma_\epsilon$ denote the Gaussian probability measure with density
+\[
+p_\epsilon(x) = \frac{1}{(2\pi\epsilon)^{d/2}} e^{-\frac{\Vert x\Vert^2}{2\epsilon}}.
+\]
+
+Then by the property of convolution,
+\[
+\hat{\mu\ast\gamma_\epsilon}(\xi) = \hat{\mu}(\xi)e^{-\epsilon\Vert\xi\Vert^2/2} = \hat{\nu}(\xi)e^{-\epsilon\Vert \xi\Vert^2/2} = \hat{\nu\ast\gamma_\epsilon}(\xi),
+\]
+and moreover
+\[
+|\hat{\mu\ast\gamma_\epsilon}(\xi)| \leq e^{-\epsilon\Vert\xi\Vert^2/2} \in L^1(\R^d).
+\]
+
+By Fourier inversion formula, $\mu\ast\gamma_\epsilon,\nu\ast\gamma_\epsilon$ admit the same density, therefore $\mu\ast\gamma_\epsilon=\nu\ast\gamma_\epsilon$ for every $\epsilon>0$. On the other hand, since $\mu\ast\gamma_\epsilon \wc\mu$, and $\nu\ast\gamma_\epsilon\wc\nu$, the result follows from Corollary~\ref{col:5.2}.
+\end{proof}
+
+\subsection{Lévy's continuity theorem}
+
+The goal of this section is to establish a relation between weak convergence and their corresponding characteristic functions. Recall that, let $\{\mu_n\}_{n\geq 1} \subset\mathcal{P}(\R^d)$, and $\mu\in\mathcal{P}(\R^d)$. If $\mu_n\wc\mu$, then
+\[
+\lim_{n\to\infty} \hat{\mu}_n(\xi) = \hat{\mu}(\xi)
+\]
+for every $\xi\in\R^d$.\\
+
+We next present a technical lemma:
+
+\begin{lemma}
+Let $\{\mu_n\}\subset\mathcal{P}(\R^d)$, and $\phi$ is a function that is continuous at zero. Suppose that
+\[
+\lim_{n\to\infty} \hat{\mu}_n(\xi) = \phi(\xi)
+\]
+for every $\xi\in\R^d$, then $\{\mu_n\}$ is uniformly tight.
+\end{lemma}
+\begin{proof}
+Let $\gamma$ denote the standard Gaussian probability measure on $\R^d$, where it admits a density given by
+\[
+p(x) = \frac{1}{(2\pi)^{d/2}} e^{-\frac{\Vert x\Vert^2}{2}}.
+\]
+
+Then by Proposition~\ref{prop:5.8}, we have that
+\[
+\hat{\gamma}(\xi) = e^{-\frac{1}{2}\Vert \xi\Vert^2}.
+\]
+
+For every $r>0$, by the definition of characteristic function and Fubini-Tonelli theorem, we have that
+\begin{align*}
+\int_{\R^d} \hat{\mu}_n(r\xi)\gamma(d\xi) &= \int_{\R^d}\left(\int_{\R^d} e^{i(r\xi, x)} \mu_n(dx)\right)\gamma(d\xi)\\
+&=\int_{\R^d}\left(\int_{\R^d} e^{i(\xi,rx)} \gamma(d\xi)\right)\mu_n(dx)\\
+&=\int_{\R^d} \hat{\gamma}(rx) \mu_n(dx)\\
+&=\int_{\R^d} e^{-\frac{1}{2}r^2\Vert x\Vert^2} \mu_n(dx).
+\end{align*}
+
+Therefore by rearranging, we have that
+\[
+\int_{\R^d} (1-\hat{\mu}_n(r\xi))\gamma(d\xi)=\int_{\R^d} \left(1-e^{-\frac{1}{2}r^2\Vert x\Vert^2} \right)\mu_n(dx).
+\]
+
+Observe that
+\[
+1-e^{-\frac{1}{2}r^2\Vert x\Vert^2} \geq 1-e^{-\frac{1}{2}}
+\]
+whenever $\Vert x\Vert\geq\frac{1}{r}$, therefore
+\[
+\mu_n\left(\left\{ x\in\R^d: \Vert x\Vert\geq\frac{1}{r}\right\}\right) \leq \frac{1}{1-e^{-1/2}}\int_{\R^d} (1-\hat{\mu}_n(r\xi))\gamma(d\xi)\leq\frac{1}{1-e^{-1/2}}\int_{\R^d}|1-\hat{\mu}_n(r\xi)|\gamma(d\xi).
+\]
+
+Since $|1-\hat{\mu}_n(r\xi)|\leq 2$, by dominated convergence theorem and assumption,
+\[
+\limsup_{n\to\infty} \mu_n\left(\left\{x\in\R^d: \Vert x\Vert\geq\frac{1}{r}\right\}\right) \leq \frac{1}{1-e^{-1/2}} \int_{\R^d} |1-\phi(r\xi)|\gamma(d\xi).
+\]
+
+Note that $\phi(0)=\lim_n\hat{\mu}_n(0)=1$. Applying dominated theorem again yields
+\[
+\lim_{r\searrow 0} \int_{\R^d} (1-\phi(r\xi))\gamma(d\xi) = \int_{\R^d}(1-1)\gamma(d\xi)=0,
+\]
+by letting $R=r^{-1}$, we have that
+\[
+\lim_{R\to\infty}\limsup_{n\to\infty} \mu_n(\{x\in\R^d:\Vert x\Vert \geq R\})=0.
+\]
+
+Fix $\epsilon>0$, there exists $R_0>0$ and $N\in\mathbb{N}$ such that for all $n\geq N$.
+\[
+\mu_n(\{x\in\R^d: \Vert x\Vert \geq R_0\}) <\epsilon.
+\]
+
+Let $R:=\max\{ R_0,R_1,\cdots,R_{N-1}\}$, then
+\[
+\sup_{n\geq 1} \mu_n(\{x\in\R^d : \Vert x\Vert > R\}) \leq\epsilon,
+\]
+and by Heine Borel theorem, $\overline{B}(0,R)$ is compact. Hence $\{ \mu_n\}$ is uniformly tight.
+\end{proof}
+
+
+
+\begin{theorem}[\textbf{Lévy's continuity theorem}]
+Let $\{\mu_n\}\subset\mathcal{P}(\R^d)$. The following are equivalent:
+\begin{itemize}
+\item[1] There exists $\mu\in\mathcal{P}(\R^d)$ such that $\mu_n \wc \mu$;
+\item[2] There exists a function $\phi:\R^d\to\mathbb{C}$, continuous at zero, such that for every $\xi\in\R^d$,
+\[
+\lim_{n\to\infty} \hat{\mu}_n(\xi)=\phi(\xi).
+\]
+Moreover, $\phi=\hat{\mu}$.
+\end{itemize}
+\end{theorem}
+
+
+\begin{proof} We proceed the proof as follow
+\begin{itemize}
+\item[1 $\implies$ 2] This direction is trivial;
+\item[2 $\implies$ 1] By the preceding lemma, $\{\mu_n\}$ is uniformly tight. Since $\R^d$ is Polish, by Prokhorov's theorem, there exist a subsequence $\{\mu_{n_k}\}_{\geq 1}$ and some $\mu\in\mathcal{P}(\R^d)$ such that $\mu_{n_k}\wc\mu$. Then for every $\xi\in\R^d$,
+\[
+\hat{\mu}(\xi) = \lim_{k\to\infty} \hat{\mu}_{n_k}(\xi) = \phi(\xi).
+\]
+
+Suppose another subsequence $\{\mu_{n_j}\}$ satisfies $\mu_{n_j}\wc\nu$ for some $\nu\in\mathcal{P}(\R^d)$, then we have that for every $\xi\in\R^d$,
+\[
+\hat{\nu}(\xi) = \phi(\xi)=\hat{\mu}(\xi)
+\]
+and by uniqueness of weak convergence $\mu_n\wc\mu$.
+\end{itemize}
+\end{proof}
+
+
+\begin{corollary}[\textbf{Lévy's continuity theorem for random variables}]
+Let $\{X_n\}$ and $X$ be $\R^d$ valued random variables. Then
+\[
+X_n\overset{d}{\to} X \quad\text{if and only if}\quad \lim_{n\to\infty} \phi_{X_n}(\xi) = \phi_X(\xi),\forall \xi\in\R^d.
+\]
+\end{corollary}
+
+\begin{proof}
+The proof follows immediately from the Lévy's continuity theorem.
+\end{proof}
+
+
+
+
+
+
+\subsection{Central limit theorem}
+
+
+\begin{proposition}
+Let $\{X_n\}_{n\geq 1}$ be i.i.d real valued random variables with $\E[X_1]=\mu$ and $\Var(X_1)=\sigma^2\in(0,\infty)$. We define the normalised partial sum to be
+\[
+S_n^* :=\frac{1}{\sqrt{n}\sigma} \sum_{i=1}^n (X_i-\mu).
+\]
+and let $\phi_{S_n^*}$ be the characteristic function of $S_n^*$.
+Then for all $\xi\in\R$,
+\[
+\lim_{n\to\infty} \phi_{S_n^*}(\xi) = e^{-\xi^2/2}.
+\]
+\end{proposition}
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} As a direct consequence of Lévy's continuity theorem, the proposition tells us that
+\[
+S_n^* \overset{d}{\to} N(0,1), \text{ a standard normal random variable.}
+\]
+\end{tcolorbox}
+
+
+\begin{proof}
+By Proposition~\ref{prop:5.8.}, we know $\phi_X$ is twice continuously differentiable, therefore as a consequence,
+\[
+\phi_X(\xi) = 1 +i\xi\E[X]-\frac{\xi^2}{2}\E[X^2]+o(\xi^2).
+\]
+
+Let $\phi:= \phi_{X_1-\mu}$. Since $\E[X_1-\mu]=0,\E|X_1-\mu|^2 = \sigma^2$, we have that
+\[
+\phi(\xi)=1-\frac{\sigma^2\xi^2}{2}+\epsilon(\xi)\xi^2,
+\]
+where $\epsilon(\xi)\to0$ as $\xi\to0$. By independence of $\{X_n-\mu\}$, we have
+\[
+\phi_{S^*_n}(\xi) = \E\left[\exp\left(\frac{i\xi}{\sqrt{n}\sigma} \sum_{j=1}^n(X_j-\mu)\right)\right] = \prod_{j=1}^n \E\Big[e^{i\xi(X_j-\mu)/(\sqrt{n}\sigma)}\Big] = \left[\phi\left(\frac{\xi}{\sqrt{n}\sigma}\right)\right]^n.
+\]
+
+Since $\phi \in C^2(\R;\mathbb{C})$, a Taylor expansion yields
+\[
+\phi\left(\frac{\xi}{\sqrt{n}\sigma}\right) = 1-\frac{\xi^2}{2n} + \frac{\xi^2}{n\sigma^2}\epsilon\left(\frac{\xi}{\sqrt{n}\sigma}\right).
+\]
+
+Observe that for sufficiently large $n$, we have
+\begin{align*}
+\left| \phi_{S^*_n}(\xi) -\left(1-\frac{\xi^2}{2n}\right)^n\right| = \left| \left[ \phi\left(\frac{\xi}{\sqrt{n}\sigma}\right)\right]^n - \left( 1-\frac{\xi^2}{2n}\right)^n\right| &\leq n\left| \phi\left(\frac{\xi}{\sqrt{n}\sigma}\right) - \left(1-\frac{\xi^2}{2n}\right)\right|\\
+&=\frac{\xi^2}{\sigma^2}\left|\epsilon\left(\frac{\xi}{\sqrt{n}\sigma}\right)\right| \to 0.
+\end{align*}
+
+Finally, since
+\[
+\lim_{n\to\infty} \left(1-\frac{\xi^2}{2n}\right)^n = e^{-\xi^2/2},
+\]
+therefore
+\[
+\lim_{n\to\infty} \phi_{S^*_n}(\xi) = e^{-\xi^2/2}
+\]
+and the result follows from Lévy's continuity theorem.
+\end{proof}
+
+\begin{theorem}[\textbf{Lindberg-Lévy Central Limit Theorem}]
+\label{thm:classicalCLT}
+Let $\{X_n\}_{n\geq 1}$ be i.i.d real valued random variables with $\mu=\E[X_1]$, $\sigma^2 = \Var(X_1)<\infty$. Let $S_n = \sum_{i=1}^n X_i$, then
+\[
+\frac{S_n - n\mu}{\sigma\sqrt{n}} \overset{d}{\to} N(0,1).
+\]
+\end{theorem}
+
+\begin{proof}
+The proof is an immediate result from the proposition.
+\end{proof}
+
+As a consequence of Lindberg-Lévy Central Limit Theorem, we have that
+\[
+\lim_{n\to\infty} \P(S^*_n \in [a,b]) = \frac{1}{\sqrt{2\pi}}\int_a^b e^{-t^2/2}dt = \Phi(b)-\Phi(a),
+\]
+where
+\[
+\Phi(x) = \int_{-\infty}^x \frac{1}{\sqrt{2\pi}}e^{-t^2/2}dt
+\]
+is the distribution function of a standard normal random variable.
+
+
+
+
+
+
+
+
+
+
+
+
+The conditions on Lindberg-Lévy Central Limit Theorem is rather strong since we require i.i.d random variables. We would like to weaken the assumption by proposing another central limit theorem. Before that we need to establish some theory.
+
+\begin{definition}
+For every $n\in\mathbb{N}$, let $k_n\in\mathbb{N}$, we say
+\[
+(X_{n,l}) := (X_{n,l} : l=1,\cdots,k_n) = (X_{n,1},\cdots,X_{n,n_k})
+\]
+is an \textbf{array of random variables}. For each fixed $n$, its \textbf{row sum} is defined by
+\[
+S_n = \sum_{l=1}^{k_n} X_{n,l}.
+\]
+\end{definition}
+
+In the special case when $k_n=n$, the array of random variables can be viewed as follow:
+\[
+\begin{matrix}
+X_{1,1} &  &  &  &  &   \\
+X_{2,1} & X_{2,2} &  &  &  &  \\
+X_{3,1} & X_{3,2} & X_{3,3} &  &  \\
+X_{4,1} & X_{4,2} & X_{4,3} & X_{4,4} &  \\
+X_{5,1} & X_{5,2} & X_{5,3} & X_{5,4} & X_{5,5} & \\
+\vdots  & \vdots  & \vdots  & \vdots  & \vdots  & \ddots
+\end{matrix}
+\]
+
+The array of random variables $(X_{n,l})$ is called
+\begin{itemize}
+\item[1] \textbf{Independent}, if for every $n\in N$, the family $(X_{n,l}) = (X_{n,1},\cdots,X_{n,k_n})$ is independent. Note that we only assume independence within each row, so $X_{1,1}$ and $X_{2,1}$ are not necessarily independent;
+\item[2] \textbf{Centred}, if $X_{n,l}\in L^1(\P)$ and $\E[X_{n,l}]=0$ for all $n\in\mathbb{N}, l\in\{1,\cdots,k_n\}$;
+\item[3] \textbf{Normed}, if $X_{n,l}\in L^2(\P)$ for all $n\in\mathbb{N}, l\in\{1,\cdots,k_n\}$ and 
+\[
+\sum_{l=1}^{k_n} \Var(X_{n,l})=1,
+\]
+for all $n\in \mathbb{N}$.
+\end{itemize}
+
+\begin{definition}[\textbf{Null array}]
+A centred array of random variables $(X_{n,l})$ is called a null array if its individual components are asymptotically negligible. That is, for every $\epsilon>0$, and every $n\in\N, l\in\{1,\cdots,k_n\}$,
+\[
+\lim_{n\to\infty} \max_{1\leq l \leq k_n} \P\big(|X_{n,l}|>\epsilon\big)=0.
+\]
+\end{definition}
+
+\begin{definition}[\textbf{Lindeberg condition}]
+Let $(X_{n,l})$ be a sequence of array of random variables. Assume $X_{n,l} \in L^2(\P)$ for every $n\in\N, l\in\{1,\cdots,k_n\}$. Then $(X_{n,l})$ is said to satisfy the
+\textbf{Lindeberg condition} if for every $\epsilon>0$,
+\[
+L_n(\epsilon):=\frac{1}{\Var(S_n)}\sum_{l=1}^{k_n} \E\Big[ X_{n,l}^2\cdot\mathbf{1}_{\{X_{n,l}^2 > \epsilon^2\Var(S_n)\}} \Big] \to 0
+\]
+as $n\to\infty$.
+\end{definition}
+
+
+\begin{theorem}[\textbf{Lindeberg-Feller Central Limit Theorem}]
+\label{thm:LFCLT}
+Let $(X_{n,l})$ be an independent and centred and normed array of real valued random variables. For every $n\in N$, let $S_n = X_1+\cdots+X_{n,k_n}$. Then the following are equivalent:
+\begin{itemize}
+\item[1] The Lindeberg condition holds;
+\item[2] $(X_{n,l})$ is a null array and $S_n \overset{d}{\to} N(0,1)$.
+\end{itemize}
+\end{theorem}
+
+We will establish some lemmas for the proof of Lindeberg-Feller central limit theorem.
+
+\begin{lemma}
+\label{lam:5.3}
+If the Linderberg condition holds for $(X_{n,l})$, then $(X_{n,l})$ is a null array.
+\end{lemma}
+
+\begin{proof}
+Assume the Linderberg condition holds, then for every $\epsilon>0$, by Chebychev's inequality, we see that
+\[
+\sum_{l=1}^{k_n} \P(|X_{n,l}|>\epsilon)\leq\frac{1}{\epsilon} \sum_{l=1}^{k_n}\E\big[X^2_{n,l}\cdot\mathbf{1}_{\{ |X_{n,l}|>\epsilon\}}\big] = \frac{1}{\epsilon^2} L_n(\epsilon)\to 0,
+\]
+therefore
+\[
+\lim_{n\to\infty}\max_{1\leq l\leq k_n}\P\big(|X_{n,l}|>\epsilon\big) = 0.
+\]
+\end{proof}
+
+Now, let $\phi_{n,l}$ denote the characteristic function of $X_{n,l}$, $\phi_n$ denote the characteristic function of $S_n$.
+
+\begin{lemma}
+\label{lem:5.4}
+For every $n\in\N$, $\xi\in\R$, we have
+\[
+\sum_{l=1}^{k_n} |1-\phi_{n,l}(\xi)|\leq\frac{\xi^2}{2}.
+\]
+\end{lemma}
+\begin{proof}
+For every $x\in\R$ and every $\xi\in\R$, by Taylor's theorem, 
+\[
+|e^{i\xi x} - 1 - i\xi x| \leq\frac{\xi^2 x^2}{2}.
+\]
+
+Since $\E[X_{n,l}]=0$, we furthermore have
+\begin{align*}
+\sum_{l=1}^{k_n} |\phi_{n,l}(\xi)-1| &=\sum_{l=1}^{k_n} \Big| \E\big[ e^{i\xi X_{n,l}} -1\big] \Big|\\
+&\leq\sum_{l=1}^{k_n} \E\Big[\big| e^{i\xi X_{n,l}} - i\xi X_{n,l} -1 \big|\Big] + \Big| \E[i\xi X_{n,l}]\Big|\\
+&\leq\sum_{l=1}^{k_n} \frac{\xi^2}{2} \E[X^2_{n,l}] = \frac{\xi^2}{2}.
+\end{align*}
+\end{proof}
+
+\begin{lemma}
+\label{lem:5.5}
+If the Lindeberg condition holds for $(X_{n,l})$, then for every $\xi\in\R$,
+\[
+\lim_{n\to\infty}\left|\log\phi_n(\xi) - \sum_{l=1}^{k_n} \E\Big[e^{i\xi X_{n,l}} - 1\Big]\right|=0.
+\]
+\end{lemma}
+\begin{proof}
+For each $\xi\in\R$, let
+\[
+m_n :=\max_{1\leq l\leq k_n} |\phi_{n,l}(\xi)-1|.
+\]
+
+Note that for all $\epsilon>0$,
+\[
+|e^{i\xi x}-1| \leq\begin{cases} 2x^2/\epsilon^2 &\text{ if $|x|>\epsilon$} \\ \epsilon|\xi| &\text{ if $|x|\leq\epsilon$}
+\end{cases},
+\]
+thus
+\begin{align*}
+|\phi_{n,l}(\xi)-1| &\leq\E\Big[\big|e^{i\xi X_{n,l}} -1\big| \mathbf{1}_{\{|X_{n,l}|\leq\epsilon\}} \Big] + \E\Big[ \big| e^{i\xi X_{n,l}}-1\big|\mathbf{1}_{\{|X_{n,l}>\epsilon\}} \Big]\\
+&\leq\epsilon\xi + \frac{2}{\epsilon^2} \E\Big[X_{n,l}^2 \mathbf{1}_{|X_{n,l}| >\epsilon} \Big].
+\end{align*}
+
+Hence for all $\epsilon>0$,
+\[
+\limsup_{n\to\infty} m_n \leq \limsup_{n\to\infty} (\epsilon\xi + 2\epsilon^{-2}L_n(\epsilon))=\epsilon \xi.
+\]
+
+That is, $\lim_{n} m_n=0$. Observe that for all $z\in\mathbb{C}$ such that $|z-1|\leq\frac{1}{2}$,
+\[
+|\log(z) - (z-1)| \leq |z-1|^2.
+\]
+
+Hence for sufficiently large $n$ such that $m_n<\frac{1}{2}$, we have that
+\begin{align*}
+\left| \log\phi_n(\xi) - \sum_{l=1}^{k_n}\E\big[e^{i\xi X_{n,l}} -1\big]\right| &=\left| \sum_{l=1}^{k_n}\left( \log(\phi_{n,l}(\xi)) - (\phi_{n,l}(\xi)-1)\right)\right|\\
+&\leq\sum_{l=1}^{k_n}|\phi_{n,l}(\xi)-1|^2\\
+&\leq m_n\sum_{l=1}^{k_n}|\phi_{n,l}(\xi)-1|\\
+\text{By Lemma~\ref{lem:5.4}}&\leq\frac{1}{2}m_n\xi^2 \overset{n\to\infty}{\to} 0.
+\end{align*}
+\end{proof}
+
+Now, for each $\xi\in\R$, define
+\[
+f_\xi(x) = \begin{cases} \displaystyle{\frac{1}{x^2}\left( e^{i\xi x}-1-i\xi x\right)} & \text{ if $x\neq 0$} \\ \\ \displaystyle{-\frac{\xi^2}{2}} & \text{ if $x=0$}
+\end{cases}.
+\]
+
+\begin{lemma}
+\label{lem:5.6}
+For every $\xi\in\R$, $f_\xi \in C_b(\R)$.
+\end{lemma}
+
+\begin{proof}
+Clearly, $f_\xi$ is continuous on $\R\setminus\{0\}$. On the other hand, for $|x|\geq 1$, we have that
+\[
+|f_\xi(x)| \leq |e^{i\xi x}|+1+ \left|\frac{\xi}{x}\right| \leq |\xi|+2 <\infty.
+\]
+
+Since continuous function on a compact set is bounded, hence it suffices to show $f_\xi$ is continuous at $0$. By Taylor's theorem,
+\[
+e^{i\xi x} -1-i\xi x = -\frac{\xi^2 x^2}{2} + R(\xi x)
+\]
+where $R(\xi x)$ is the remainder term satisfying
+\[
+|R(\xi x)| \leq\frac{1}{6}|\xi x|^3.
+\]
+
+Hence
+\[
+\lim_{x\to 0} f_\xi(x) = -\frac{\xi^2}{2} + \lim_{x\to 0} \frac{R(\xi x)}{x^2} = f_\xi(0).
+\]
+\end{proof}
+
+
+We also define
+the measures
+\[
+\nu_n(A) := \sum_{l=1}^{k_n} \int_A x^2 \L_{X_{n,l}}(dx).
+\]
+where $\L_{X_{n,l}}$ is the distribution of $X_{n,l}$.
+
+\begin{lemma}
+\label{lem:5.7}
+If the Lindeberg condition holds for $(X_{n,l})$, then $\nu_n \wc \delta_0$.
+\end{lemma}
+
+\begin{proof}
+For every $n\in\N$, $\nu_n$ is finite since
+\[
+\nu_n(\R) = \sum_{l=1}^{k_n} \int_A x^2 \L_{X_{n,l}}(dx) =\sum_{l=1}^{k_n} \E\big[ X_{n,l}^2\mathbf{1}_{X_{n,l}\in A}\big]=1.
+\]
+
+On the other hand, for $\epsilon>0$, $\nu_n([-\epsilon,\epsilon]^C) =L_n(\epsilon) \to 0$ by assumption. Hence $\nu_n \wc\delta_0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:5.8}
+If the Lindeberg condition holds for $(X_{n,l})$, then
+\[
+\lim_{n\to\infty}\int f_\xi d\nu_n =-\frac{\xi^2}{2}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:5.6}, $f_\xi\in C_b(\R)$, and by Lemma~\ref{lem:5.7}, we have $\nu_n\wc\delta_0$. As a direct consequence,
+\[
+\lim_{n\to\infty}\int f_\xi d\nu_n = f_\xi(0) = -\frac{\xi^2}{2}.
+\]
+\end{proof}
+
+
+Now we are ready to prove Linderberg-Feller central limit theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:LFCLT}]
+We proceed the proof as follow:
+\begin{itemize}
+\item[1 $\implies$ 2] We have to show that $\lim_n \phi_n(\xi)=-\frac{\xi^2}{2}$ for every $\xi\in\R$. By Lemma~\ref{lem:5.5}, it is equivalent to showing
+\[
+\lim_{n\to\infty} \sum_{l=1}^{k_n}(\phi_{n,l}(\xi)-1)=-\frac{\xi^2}{2}.
+\]
+
+Note that
+\[
+f_\xi(x) x^2 +i\xi x = e^{i\xi x}-1,\quad \int i\xi x\L_{X_{n,l}}(dx) = i\xi \E[X_{n,l}]=0,
+\]
+we have
+\begin{align*}
+\sum_{l=1}^{k_n}(\phi_{n,l}(\xi)-1) &=\sum_{l=1}^{k_n}\int \Big( f_\xi(x)x^2+i\xi x\Big)\L_{X_{n,l}}(dx)=\underbrace{\sum_{l=1}^{k_n}\int f_\xi(x)x^2\L_{X_{n,l}}(dx)}_\text{$\ast$}
+\end{align*}
+where by Lemma~\ref{lem:5.8} and monotone convergence theorem,
+\[
+\ast = \sum_{l=1}^{k_n}\int f_t d\nu_n \to -\frac{t^2}{2}.
+\]
+\item[2 $\implies 1$] This implication is trivial according to our lemmas.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}
+Let $\{X_n\}$ be a sequence of i.i.d real valued random variables such that
+\[
+\E[X_1]=0,\quad\Var(X_1)=1. 
+\]
+
+Let $(a_{n,l}), n\in\N,1\leq l\leq k_n$ be a sequence of triangular array such that for each $n\in\N$,
+\[
+\sum_{l=1}^{k_n} a_{n,l}^2=1,\quad \max_{1\leq l\leq k_n} |a_{n,l}|\to 0.
+\]
+
+Then
+\[
+\sum_{l=1}^{k_n} a_{n,l} X_l \overset{d}{\to} N(0,1).
+\]
+\end{proposition}
+
+
+\begin{proof}
+Define a sequence of triangular array of random variables by $Y_{n,l} = a_{n,l} X_l$, where $n\in\N$, $1\leq l\leq k_n$. Then $(Y_{n,l})$ is centred, and row-wise independent, and for each $n\in\N$,
+\[
+\sum_{l=1}^{n_k} \Var(Y_{n,l}) = \sum_{l=1}^{k_n} a_{n,l}^2 = 1.
+\]
+
+Hence it suffices to show that $(Y_{n,l})$ satisfies Linderberg condition. For each $n$, let
+\[
+b_n :=\max_{1\leq l\leq k_n} |a_{n,l}|,
+\]
+then for every $\epsilon>0$,
+\begin{align*}
+\sum_{l=1}^{k_n} \E\Big[ Y_{n,l}^2\mathbf{1}_{\{|Y_{n,l}|>\epsilon\}}\Big] &= \sum_{l=1}^{k_n} a_{n,l}^2 \E\Big[ X_l^2 \mathbf{1}_{\{|a_{n,l}X_l|>\epsilon\}} \Big]\\
+&\leq\sum_{l=1}^{k_n} a_{n,l}^2\E\Big[X_1^2\mathbf{1}_{\{ |X_1|>\epsilon/b_n\}}\Big]\\
+&=\E\Big[X_1^2\mathbf{1}_{\{ |X_1|>\epsilon/b_n\}}\Big]\to 0
+\end{align*}
+since $b_n\to0$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+\newpage
+\begin{center}
+{\Large{\textbf{\textsc{Exercises for Chapter 4}}}}
+\end{center}
+
+\begin{enumerate}
+\item Let $(E,d)$ be a metric space, $C_b(E)$ as the collection of all bounded continuous functions $f:E\to\R$. Define 
+\[
+\Vert f\Vert_\infty :=\sup_{x\in E}|f(x)|,\quad f\in C_b(E).
+\]
+Prove that $(C_b(E),\Vert\cdot\Vert_\infty)$ is a Banach space.
+\item (\textbf{Inner regularity of Lebesgue measure}) Let $\text{Leb}$ denote the Lebesgue measure on $(R,\B(\R))$. Prove that Leb is inner regular, i.e., for every $A \in \B(\R)$,
+\[
+\text{Leb}(A) = \sup \{ \text{Leb}(K) : K \subset A, \text{ $K$ is compact} \}.
+\]
+Hint: A set $A \in \R$ is compact if and only if $A$ is closed and bounded.
+\item (\textbf{Bounded Lipschitz characterisation}) Let $(E,d)$ be a metric space. A function $f:E\to\R$ is said to be \textbf{Lipschitz continuous} if there exists $L\geq 0$ such that
+\[
+|f(x)-f(y)|\leq Ld(x,y),\quad \forall x,y\in E.
+\]
+We denote by $\text{BL}(E)$ the collection of bounded and continuous Lipschitz functions on $E$. Suppose $\mu_n,\mu \in\mathcal{P}(E)$. Prove that $\mu_n\wc\mu$ if and only if
+\[
+\lim_{n\to\infty} \int_Ef\mu_n = \int_E f\mu
+\]
+for every $f\in\text{BL}(E)$.
+
+Hint: For "if", let $F\subset E$ be a closed set, consider the function $f_n(x):=(1-n d(x,F))^+$ and study its limit.
+\item (\textbf{Semicontinuity}) Let $(E,d)$ be a metric space, a function $f:E\to\R$ is said to be
+\begin{itemize}
+\item \textbf{Lower semicontinuous} if for every $a\in\R$, the set $\{x\in E: f(x)>a\}$ is open;
+\item \textbf{Upper semicontinuous} if for every $a\in\R$, the set $\{x\in E: f(x)<a\}$ is open.
+\end{itemize}
+Note that $f$ is continuous if and only if it is both lower and upper semicontinuous. Suppose $\mu_n,\mu \in\mathcal{P}(E)$.
+\begin{itemize}
+\item[\romannumeral 1] Suppose $\mu_n \wc \mu$, and $f$ is lower semicontinuous and bounded from below. Prove that
+\[
+\mu(f)\leq\liminf_{n\to\infty} \mu_n(f).
+\]
+\item[\romannumeral 2]  Suppose $\mu_n\wc\mu$, and $f$ is upper semicontinuous and bounded from above. Prove that
+\[
+\mu(f)\geq\limsup_{n\to\infty} \mu_n(f).
+\]
+\item[\romannumeral 3] Suppose $\mu_n,\mu \in\mathcal{P}(\R^d)$, and $\mu_n\wc \mu$. Deduce that for every $p>0$,
+\[
+\int_{\R^d} \Vert x\Vert^p \mu(dx) \leq\liminf_{\R^d} \Vert x\Vert^p \mu_n(dx).
+\]
+\end{itemize}
+\item Let $X_n,X$ be real valued random variables. Suppose $X_n\overset{d}{\to} X$, and $\{X_n\}_{n\geq 1}$ is uniformly integrable.
+\begin{itemize}
+\item[\romannumeral 1] Prove that $X \in L^1$.
+
+Hint: Consider the function $f(x)=|x|\wedge M$.
+\item[\romannumeral 2] Prove that 
+$
+\displaystyle{\lim_{n\to\infty} \E[X_n] = \E[X]}.
+$
+
+Hint: Consider the function $g(x) = (-M)\lor(x\wedge M)$.
+\end{itemize}
+\item (\textbf{A simplfied Prokhorov's theorem}) Let $\{\mu_n\}_{n\geq 1}$ be a sequence of uniformly tight probability measures on $(\R,\B(\R))$. Prove that there exists a subsequence $\{\mu_{n_k}\}\subset\{\mu_n\}$ and a measure $\mu\in\mathcal{P}(\R)$ such that $\mu_{n_k} \wc\mu$.
+
+Hint: Let $F_n$ denote the cumulative distribution function of $\mu_n$. Use Helly's selection theorem (Theorem~\ref{thm:Helly}) to show there exists a subsequence $\{ F_{n_k}\}$ and $F$ such that $F_{n_k} \to F$. Conclude the proof by arguing $F$ is also a cumulative distribution function.
+\item Let $X$ be a real valued random variable, $\phi_X$ the characteristic function of $X$.
+Prove that for all $u>0$,
+\[
+\P\left( |X|\geq\frac{2}{u}\right) \leq\frac{1}{u}\int_{[-u,u]} (1-\phi_X(\xi))d\xi.
+\]
+
+Hint: $\displaystyle{\int_{[-u,u]} e^{i\xi x}d\xi = \frac{2\sin(ux)}{x}}$.
+\item (\textbf{Characteristic functions for tightness}) Let $\{\mu_n\}_{n\geq 1}$ be a sequence of probability measures on $(\R,\B(\R))$, denote $\phi_n$ to be the characteristic function of $\mu_n$. Suppose there exists a function $g:\R\to\mathbb{C}$, continuous at $0$, such that
+\[
+\lim_{n\to\infty}\phi_n(t)=g(t), \quad \text{ if $|t|\leq t_0$}
+\]
+for some $t_0>0$. Prove that $\{\mu_n\}$ is uniformly tight.
+\item (\textbf{Lyapunov condition}) A sequence of array of $L^2(\P)$ random variables $(X_{n,l})$ is said to satisfy the Lyapunov condition if for every $\epsilon>0$, there exists a $\delta>0$ such that
+\[
+\frac{1}{\Var(S_n)^{1+(\delta/2)}}\sum_{l=1}^{k_n} \E\big|X_{n,l}\big|^{2+\delta} \to 0
+\]
+as $n\to\infty$. Prove that, if $(X_{n,l})$ satisfies the Lyapunov condition, $(X_{n,l})$ also satisfies the Lindeberg condition.
+\item Let $\{X_n\}_{n\geq 1}$ be i.i.d real valued random variables such that $\E[X_1]=0$, $\Var(X_1)=\sigma^2\in(0,\infty)$. Let $S_n=\sum_{i=1}^n X_i$. Prove that
+\[
+\limsup_{n\to\infty} \frac{S_n}{\sqrt{n}} = \infty\quad \text{ a.s.},
+\]
+and consequently
+\[
+\liminf_{n\to\infty} \frac{S_n}{\sqrt{n}}=-\infty \quad\text{ a.s.}
+\]
+\end{enumerate}

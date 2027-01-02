@@ -1,0 +1,473 @@
+---
+title: "4.1 Weak convergence on metric spaces"
+description: "Probability Theory I · Weak Convergence · 4.1 Weak convergence on metric spaces"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Weak Convergence" slug="weak-convergence" total="6" index="1" next={{"title": "4.2 Convergence in distribution", "href": "/posts/probability-4-02/"}}>
+<p>Let <Formula tex={"(E,d)"} /> be a metric space equipped with its Borel <Formula tex={"\\sigma"} />-algebra <Formula tex={"\\B(E)"} />. We denote by</p>
+
+<Formula display tex={"\\mathcal{P}(E) := \\{\\mu: \\mu \\text{ is a probability measure on $(E,\\B(E))$}\\}"} />
+
+<p>as the collection of Borel probability measures on <Formula tex={"E"} />. We also denote</p>
+
+<Formula display tex={"C_b(E) := \\{f: E\\to\\R: \\text{ $f$ is bounded and continuous} \\}"} />
+
+<p>as the collection of all bounded continuous functions on <Formula tex={"E"} />. For every <Formula tex={"f\\in C_b(E)"} />, and <Formula tex={"\\mu"} /> a probability measure on <Formula tex={"(E,\\B(E))"} />,</p>
+
+<Formula display tex={"\\mu(f):=\\int_E f(x)\\mu(dx)."} />
+
+<p>In this chapter, we will investigate the convergence of probability measures and their consequences.</p>
+
+<Statement kind="definition" id="definition-4.1">
+<span slot="title">Definition 4.1 | <strong>Weak convergence</strong></span>
+
+<p>Let <Formula tex={"\\{\\mu_n\\}_{n\\geq 1} \\subset \\mathcal{P}(E)"} /> and <Formula tex={"\\mu \\in\\mathcal{P}(E)"} />, we say that <Formula tex={"\\mu_n"} /> converges weakly to <Formula tex={"\\mu"} />, denoted by <Formula tex={"\\mu_n\\wc\\mu"} />, (or <Formula tex={"\\mu_n \\wc \\mu"} />), if</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\int_E fd\\mu_n = \\int_E fd\\mu"} />
+
+<p>for every <Formula tex={"f\\in C_b(E)"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-4.2">
+<span slot="title">Definition 4.2 | <strong>Regularity</strong></span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space, <Formula tex={"\\mu \\in \\mathcal{P}(E)"} />. A Borel set <Formula tex={"A \\in\\B(E)"} /> is said to be</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><strong>Outer regular with respect to <Formula tex={"\\mu"} /></strong>: If</p>
+
+<Formula display tex={"\\mu(A) = \\inf\\{ \\mu(G) : A\\subset G, \\text{ $G$ open} \\};"} />
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><strong>Inner regular with respect to closed sets</strong>: If</p>
+
+<Formula display tex={"\\mu(A) = \\sup\\{ \\mu(F): F\\subset A , \\text{ $F$ closed}\\}."} />
+
+</li>
+</ul>
+
+<p>We say that <Formula tex={"A"} /> is <strong><Formula tex={"\\mu"} />-regular</strong> if it is both inner regular and outer regular. A measure <Formula tex={"\\mu"} /> is said to be regular if every <Formula tex={"A \\in \\B(E)"} /> is <Formula tex={"\\mu"} />-regular.</p>
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> Let <Formula tex={"\\mu \\in\\mathcal{P}(E)"} />, then <Formula tex={"\\mu"} /> is finite. A Borel set <Formula tex={"A \\in\\B(E)"} /> is <Formula tex={"\\mu"} />-regular if and only if for every <Formula tex={"\\epsilon>0"} />, there exist a closed set <Formula tex={"F"} /> and an open set <Formula tex={"G"} /> such that</p>
+
+<Formula display tex={"F\\subset A\\subset G, \\quad \\mu(G\\setminus F)<\\epsilon."} />
+
+<p>Indeed, this follows from the fact that</p>
+
+<Formula display tex={"\\mu(G\\setminus F) = (\\mu(G)-\\mu(A)) + (\\mu(A)-\\mu(F))."} />
+
+</aside>
+
+<Statement kind="proposition" id="proposition-4.1">
+<span slot="title">Proposition 4.1 | <strong>Regularity on metric spaces</strong></span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space, then every probability measure <Formula tex={"\\mu \\in\\mathcal{P}(E)"} /> is regular.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"\\mathcal{G}"} /> be the collection of <Formula tex={"\\mu"} />-regular sets on <Formula tex={"(E,\\B(E))"} />. We first show that <Formula tex={"\\mathcal{G}"} /> is a <Formula tex={"\\sigma"} />-algebra. Clearly, <Formula tex={"\\G"} /> is closed under compliments.<br/></p>
+
+<p>Let <Formula tex={"A\\in\\B(E)"} /> be a closed set, define</p>
+
+<Formula display tex={"F=A,\\quad G_n = B\\left(A,\\frac{1}{n}\\right) = \\left\\{x\\in E: d(x,A)<\\frac{1}{n}\\right\\}"} />
+
+<p>where <Formula tex={"d(x,A) := \\inf_{y\\in A} d(x,y)"} />. By definition, <Formula tex={"G_n"} /> is open, and <Formula tex={"G_n \\searrow A"} />. Using continuity from above, we have</p>
+
+<Formula display tex={"\\mu(G_n\\setminus F) = \\mu(G_n\\setminus A) \\searrow 0,"} />
+
+<p>therefore <Formula tex={"A \\in \\G"} />, i.e., <Formula tex={"\\G"} /> contains all the closed sets in <Formula tex={"\\B(E)"} />.<br/></p>
+
+<p>Let <Formula tex={"\\{A_n\\}_{n\\geq 1} \\subset \\G"} /> be a sequence, and let <Formula tex={"A = \\bigcup_n A_n"} />. For a given <Formula tex={"\\epsilon>0"} />, and each <Formula tex={"n\\geq 1"} />, choose a closed set <Formula tex={"F_n"} /> and open set <Formula tex={"G_n"} /> such that <Formula tex={"F_n \\subset A_n \\subset G_n"} />, and</p>
+
+<Formula display tex={"\\mu(G_n\\setminus F_n) <\\frac{\\epsilon}{2^{n+1}}."} />
+
+<p>Let</p>
+
+<Formula display tex={"F' = \\bigcup_{n=1}^\\infty F_n,\\quad G=\\bigcup_{n=1}^\\infty G_n,"} />
+
+<p>choose <Formula tex={"n_0\\in\\N"} /> large enough<sup><a id="fnref-1" href="#fn-1">1</a></sup> such that</p>
+
+<Formula display tex={"\\mu\\left( F'\\setminus\\bigcup_{n=1}^{n_0} F_n \\right) <\\frac{\\epsilon}{2}, \\quad F := \\bigcup_{n=1}^{n_0} F_n."} />
+
+<p>Then by construction <Formula tex={"F\\subset A\\subset G"} />, where</p>
+
+<Formula display tex={"\\mu(G\\setminus F) \\leq\\mu(F'\\setminus F) + \\mu(G\\setminus F') \\leq\\frac{\\epsilon}{2}+\\sum_{n\\geq 1}\\frac{\\epsilon}{2^{n+1}} :=\\epsilon,"} />
+
+<p>i.e., <Formula tex={"A \\in \\G"} />, therefore <Formula tex={"\\G"} /> is a <Formula tex={"\\sigma"} />-algebra on <Formula tex={"E"} /> containing all the closed sets. Since the collection of closed sets generates <Formula tex={"\\B(E)"} />, we have</p>
+
+<Formula display tex={"\\B(E)\\subset\\G\\subset\\B(E),"} />
+
+<p>meaning <Formula tex={"\\G=\\B(E)"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.2">
+<span slot="title">Proposition 4.2 | <strong>Urysohn's lemma</strong></span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space, <Formula tex={"F"} /> a closed set and <Formula tex={"G"} /> an open set. Suppose <Formula tex={"F\\subset G\\subset E"} />, then there exists <Formula tex={"f\\in C_b(E)"} /> such that</p>
+
+<Formula display tex={"\\mathbf{1}_F \\leq f \\leq\\mathbf{1}_G."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume <Formula tex={"F\\neq\\varnothing"} /> and <Formula tex={"G\\neq E"} /> because otherwise the result follows immediately. Define</p>
+
+<Formula display tex={"f(x) := \\frac{d(x,G^C)}{d(x,F)+d(x,G^C)},"} />
+
+<p>where the denominator is strictly positive for every <Formula tex={"x\\in E"} />, and <Formula tex={"f\\in C_b(E)"} />. Observe that</p>
+
+<Formula display tex={"f(x) = \\begin{cases} 1 &\\text{ if $x\\in F$} \\\\ 0 & \\text{ if $x\\in G^C$}\\end{cases},"} />
+
+<p>and <Formula tex={"0\\leq f(x)\\leq 1"} /> for every <Formula tex={"x\\in E"} />.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.1">
+<span slot="title">Corollary 4.1</span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space, <Formula tex={"\\mu \\in\\mathcal{P}(E)"} />. For every <Formula tex={"A\\in\\B(E)"} /> and every <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"f\\in C_b(E)"} /> with <Formula tex={"0\\leq f\\leq 1"} /> such that</p>
+
+<Formula display tex={"\\int_E |\\mathbf{1}_A - f|d\\mu < \\epsilon."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By regularity of <Formula tex={"\\mu"} />, choose a closed set <Formula tex={"F"} /> and an open set <Formula tex={"G"} /> such that</p>
+
+<Formula display tex={"F\\subset A\\subset G,\\quad \\mu(G\\setminus F)<\\epsilon."} />
+
+<p>By Urysohn's lemma, choose <Formula tex={"f\\in C_b(E)"} /> satisfying <Formula tex={"\\mathbf{1}_F\\leq f\\leq \\mathbf{1}_G"} />, then</p>
+
+<Formula display tex={"|\\mathbf{1}_A - f| \\leq \\mathbf{1}_{G\\setminus F},"} />
+
+<p>and the result follows from monotonicity of integral.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.1">
+<span slot="title">Theorem 4.1 | <strong>Density of <Formula tex={"C_b(E)"} /></strong></span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space and <Formula tex={"\\mu \\in\\mathcal{P}(E)"} />. Then bounded and continuous functions are dense in <Formula tex={"L^p(\\mu)"} />. That is, for every <Formula tex={"1\\leq p<\\infty"} />, and every <Formula tex={"f\\in L^p(\\mu)"} />, and every <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"g\\in C_b(E)"} /> such that</p>
+
+<Formula display tex={"\\Vert f - g\\Vert_p <\\epsilon."} />
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> We use the notation</p>
+
+<Formula display tex={"\\overline{C_b(E)}^{\\Vert \\cdot\\Vert_p} = L^p(\\mu)"} />
+
+<p>to indicate <Formula tex={"C_b(E)"} /> functions are dense in <Formula tex={"L^p(\\mu)"} />.</p>
+
+</aside>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"A\\in\\B(E)"} />, fix <Formula tex={"\\epsilon>0"} />. By regularity, there exists a closed set <Formula tex={"F"} /> and an open set <Formula tex={"G"} /> such that <Formula tex={"F\\subset A\\subset G"} /> and <Formula tex={"\\mu(G\\setminus F)<\\epsilon^p"} />. By Urysohn's lemma, there exists a function <Formula tex={"f\\in C_b(E)"} /> such that <Formula tex={"\\mathbf{1}_F\\leq f\\leq \\mathbf{1}_G"} />, hence</p>
+
+<Formula display tex={"\\Vert \\mathbf{1}_A - f\\Vert_p^p = \\int_E |\\mathbf{1}_A - f|^p d\\mu \\leq \\int_E \\mathbf{1}_{G\\setminus F} d\\mu <\\epsilon^p."} />
+
+</details>
+
+<Statement kind="definition" id="definition-4.3">
+<span slot="title">Definition 4.3</span>
+
+<p>Let <Formula tex={"\\mu \\in \\mathcal{P}(E)"} />. A Borel set <Formula tex={"A \\in\\B(E)"} /> is called a <strong><Formula tex={"\\mu"} />-continuity set</strong> if <Formula tex={"\\mu(\\pl A)=0"} />, where <Formula tex={"\\pl A := \\overline{A}\\setminus A^\\circ"} /> denotes the boundary of <Formula tex={"A"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-4.2">
+<span slot="title">Theorem 4.2 | <strong>Portmanteau Theorem</strong></span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space and let <Formula tex={"\\mu_n,\\mu \\in \\mathcal{P}(E)"} />. The following are equivalent.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\mu_n \\wc \\mu"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\limsup_n \\mu_n(F) \\leq \\mu(F)"} /> for every closed set <Formula tex={"F\\subset E"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"\\liminf_n \\mu_n(G) \\geq \\mu(G)"} /> for every open set <Formula tex={"G\\subset E"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="4">
+
+<p>For every <Formula tex={"\\mu"} />-continuity set <Formula tex={"A"} />, <Formula tex={"\\lim_n \\mu_n(A) = \\mu(A);"} /></p>
+
+</li>
+
+<li class="marked" data-mark="5">
+
+<p>For every bounded Borel measurable function <Formula tex={"f:E\\to\\R"} /> such that <Formula tex={"\\mu(D_f)=0"} />, <Formula tex={"\\lim_n \\mu_n(f)=\\mu(f)"} /> where <Formula tex={"D_f"} /> denotes the set of discontinuity points of <Formula tex={"f"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed the proof as follow.</p>
+
+<ul>
+
+<li class="marked" data-mark="1 ⇒ 2">
+
+<p>Let <Formula tex={"F\\subset E"} /> be a closed set, fix <Formula tex={"\\epsilon>0"} />. Using regularity of <Formula tex={"\\mu"} />, there exists an open set <Formula tex={"G\\supset F"} /> such that</p>
+
+<Formula display tex={"\\mu(G) \\leq\\mu(F)+\\epsilon."} />
+
+<p>By Urysohn's lemma, there exists <Formula tex={"f\\in C_b(E)"} /> such that <Formula tex={"\\mathbf{1}_F \\leq f\\leq \\mathbf{1}_G"} />, and consequently, by weak convergence,</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} \\mu_n(F)\\leq\\lim_{n\\to\\infty} \\mu_n(f) =\\mu(f)\\leq\\mu(G)\\leq\\mu(F)+\\epsilon."} />
+
+</li>
+
+<li class="marked" data-mark="2 ⇔ 3">
+
+<p>Let <Formula tex={"G\\subset E"} /> be open. Since <Formula tex={"G^C"} /> is closed, by 2 we have that</p>
+
+<Formula display tex={"\\liminf_{n\\to\\infty} \\mu_n(G) =1-\\limsup_{n\\to\\infty}\\mu_n(G^C)\\geq 1-\\mu(G^C)=\\mu(G),"} />
+
+<p>and the reverse implication follows by taking complements in the same manner.</p>
+
+</li>
+
+<li class="marked" data-mark="3 ⇒ 4">
+
+<p>Let <Formula tex={"A \\in\\B(E)"} /> be a <Formula tex={"\\mu"} />-continuity set. Since <Formula tex={"A^\\circ \\subset A \\subset \\overline{A}"} />, where <Formula tex={"A^\\circ"} /> is open and <Formula tex={"\\overline{A}"} /> is closed, by assumption we have</p>
+
+<Formula display tex={"\\mu(A^\\circ)\\leq\\liminf_{n\\to\\infty} \\mu_n(A^\\circ) \\leq \\liminf_{n\\to\\infty} \\mu_n(A)\\leq\\limsup_{n\\to\\infty} \\mu_n(A)\\leq\\limsup_{n\\to\\infty} \\mu_n(\\overline{A})\\leq\\mu(\\overline{A})."} />
+
+<p>Since <Formula tex={"\\mu(\\pl A)=0"} />, we therefore have <Formula tex={"\\mu(A^\\circ) = \\mu(A)= \\mu(\\overline{A})"} />, and by squeeze theorem <Formula tex={"\\lim_n \\mu_n(A) =\\mu(A)."} /></p>
+
+</li>
+
+<li class="marked" data-mark="4 ⇒ 1">
+
+<p>Let <Formula tex={"f\\in C_b(E)"} /> and without loss of generality, assume <Formula tex={"0\\leq f\\leq 1"} />, since otherwise we can translate and rescale <Formula tex={"f"} />. For each <Formula tex={"t\\in [0,1]"} />, define</p>
+
+<Formula display tex={"A_t:=\\{x\\in E: f(x)>t\\}."} />
+
+<p>By continuity of <Formula tex={"f"} />, <Formula tex={"\\pl A_t \\subset \\{x\\in E: f(x)=t\\}"} />. Moreover, the collection of sets <Formula tex={"\\{ \\{f=t\\} : t\\in[0,1]\\}"} /> is pairwise disjoint and <Formula tex={"\\mu"} /> is finite, hence there exist at most countable many <Formula tex={"t\\in[0,1]"} /> such that</p>
+
+<Formula display tex={"\\mu(\\{f=t\\} )>0."} />
+
+<p>Consequently, <Formula tex={"A_t"} /> is a <Formula tex={"\\mu"} />-continuity set for Lebesgue-almost every <Formula tex={"t\\in[0,1]"} />, hence by assumption</p>
+
+<Formula display tex={"\\mu(A_n) \\to \\mu(A_t) \\quad\\text{Leb a.e. $t\\in[0,1]$.}"} />
+
+<p>By Tonelli's theorem,</p>
+
+<Formula display tex={"\\begin{aligned}\\mu_n(f) = \\int_E f(x)\\mu_n(dx) = \\int_E\\left(\\int_0^1 \\mathbf{1}_{f(x)>t} dt \\right)\\mu_n(dx) &= \\int_0^1\\left(\\int_E\\mathbf{1}_{f(x)>t} \\mu_n(dx)\\right) dt\\\\\n&=\\int_0^1 \\mu_n(A_t)dt.\\end{aligned}"} />
+
+<p>Since <Formula tex={"0\\leq\\mu_n(A_t)\\leq 1"} />, by dominated convergence theorem,</p>
+
+<Formula display tex={"\\begin{aligned}\\lim_{n\\to\\infty}\\mu_n(f) =\\lim_{n\\to\\infty}\\int_0^1\\mu_n(A_t)dt = \\int_0^1\\lim_{n\\to\\infty}\\mu_n(A_t)dt=\\int_0^1\\mu(A_t)dt = \\mu(f).\\end{aligned}"} />
+
+<p>Since <Formula tex={"f\\in C_b(E)"} /> is arbitrary, hence weak convergence follows.</p>
+
+</li>
+</ul>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.3">
+<span slot="title">Proposition 4.3</span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space and let <Formula tex={"\\mu,\\nu\\in\\mathcal{P}(E)"} />. Then <Formula tex={"\\mu=\\nu"} /> if and only if <Formula tex={"\\mu(f)=\\nu(f)"} /> for every <Formula tex={"f\\in C_b(E)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) follows immediately from the definition.</p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Let <Formula tex={"F\\subset E"} /> be a closed set and fix <Formula tex={"\\epsilon>0"} />. By regularity of <Formula tex={"\\nu"} />, there exists an open set <Formula tex={"G_1\\supset F"} /> such that</p>
+
+<Formula display tex={"\\nu(G_1)\\leq\\nu(F)+\\epsilon."} />
+
+<p>By Urysohn's lemma, there exists <Formula tex={"f\\in C_b(E)"} /> such that <Formula tex={"\\mathbf{1}_F \\leq f\\leq\\mathbf{1}_{G_1}"} />, consequently</p>
+
+<span id="eq-4.1"><Formula display tex={"\\mu(F) \\leq \\mu(f) = \\nu(f) \\leq \\nu(G_1) \\leq\\nu(F)+\\epsilon.\\tag{4.1}"} /></span>
+
+<p>A similar argument can be drawn based on regularity of <Formula tex={"\\mu"} />, where</p>
+
+<span id="eq-4.2"><Formula display tex={"\\nu(F)\\leq\\nu(f)=\\mu(f)\\leq\\mu(G_2)\\leq\\mu(F)+\\epsilon.\\tag{4.2}"} /></span>
+
+<p>Hence combing two Equations above we have <Formula tex={"\\mu(F)=\\nu(F)"} /> for every closed set <Formula tex={"F\\subset E"} />, and hence <Formula tex={"\\mu=\\nu"} /> on <Formula tex={"E"} /> since the collection of closed sets forms a <Formula tex={"p"} />-system generating <Formula tex={"\\B(E)"} />.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.2">
+<span slot="title">Corollary 4.2 | <strong>Uniqueness of weak convergence</strong></span>
+
+<p>Suppose <Formula tex={"\\mu_n \\wc \\mu"} />, and <Formula tex={"\\mu_n \\wc \\nu"} />, then <Formula tex={"\\mu = \\nu"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"f\\in C_b(E)"} />,</p>
+
+<Formula display tex={"\\mu(f)=\\lim_{n\\to\\infty} \\mu_n(f)=\\nu(f),"} />
+
+<p>and the result follows from Proposition <a href="/posts/probability-4-01/#proposition-4.3">4.3</a>.</p>
+
+</details>
+
+<Statement kind="example" id="example-4.1">
+<span slot="title">Example 4.1</span>
+
+<p>Consider the sequence of probability measures defined by</p>
+
+<Formula display tex={"\\mu_n := \\delta_n \\in \\mathcal{P}(\\R)."} />
+
+<p>We claim that <Formula tex={"\\{\\mu_n\\}"} /> does not admit a weakly convergent subsequence. For contradiction, assume <Formula tex={"\\mu_{n_k}\\wc\\mu"} /> for a subsequence <Formula tex={"\\{n_k\\}\\subset\\N"} /> and some <Formula tex={"\\mu \\in\\mathcal{P}(\\R)"} />. Then for every <Formula tex={"m\\geq 1"} />, by Portmanteau theorem,</p>
+
+<Formula display tex={"\\mu(-m,m) \\leq \\liminf_{k\\to\\infty} \\mu_{n_k}(-m,m) =0."} />
+
+<p>By continuity from below,</p>
+
+<Formula display tex={"\\mu(\\R) = \\lim_{m\\to\\infty} \\mu(-m,m)=0,"} />
+
+<p>which is a contradiction.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-4.4">
+<span slot="title">Definition 4.4 | <strong>Tightness</strong></span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>A probability measure <Formula tex={"\\mu \\in \\mathcal{P}(E)"} /> is said to be <strong>tight</strong> if for every <Formula tex={"\\epsilon>0"} />, there exists a compact set <Formula tex={"K\\subset E"} /> such that <Formula tex={"\\mu(K) \\geq 1-\\epsilon"} />.</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>A family of probability measures <Formula tex={"\\mathcal{M} \\subset\\mathcal{P}(E)"} /> is said to be <strong>uniformly tight</strong> if for every <Formula tex={"\\epsilon>0"} />, there exists a compact set <Formula tex={"K\\subset E"} /> such that <Formula tex={"\\displaystyle{\\inf_{\\mu\\in\\mathcal{M}} \\mu(K)\\geq 1-\\epsilon.}"} /></p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="definition" id="definition-4.5">
+<span slot="title">Definition 4.5</span>
+
+<p>Let <Formula tex={"(E,d)"} /> be a metric space. A family of probability measures <Formula tex={"\\mathcal{M}\\subset\\mathcal{P}(E)"} /> is said to be <strong>relatively sequentially compact</strong> with respect to weak convergence if every sequence <Formula tex={"\\{\\mu_n\\} \\subset\\mathcal{M}"} /> admits a further subsequence <Formula tex={"\\{\\mu_{n_k}\\}"} /> such that <Formula tex={"\\mu_{n_k} \\wc \\mu"} /> for some <Formula tex={"\\mu\\in\\mathcal{P}(E)"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-4.3">
+<span slot="title">Theorem 4.3 | <strong>Tightness of probability measures on a Polish space</strong></span>
+
+<p>Let <Formula tex={"E"} /> be a Polish space, then every probability measure <Formula tex={"\\mu \\in\\mathcal{P}(E)"} /> is tight.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Fix a complete separable metric <Formula tex={"d"} /> inducing the topology of <Formula tex={"E"} />, let <Formula tex={"\\{x_k\\}_{k\\geq 1}"} /> be a countable dense subset of <Formula tex={"E"} />. For every <Formula tex={"n\\geq 1"} />,</p>
+
+<Formula display tex={"E = \\bigcup_{k=1}^\\infty B\\left(x_k,1/n\\right)."} />
+
+<p>Fix <Formula tex={"\\epsilon>0"} />, by continuity from below, for every <Formula tex={"n\\geq 1"} />, there exists <Formula tex={"N_n \\in\\N"} /> such that</p>
+
+<Formula display tex={"\\mu\\left( \\bigcup_{k=1}^{N_n} B\\left(x_k,1/n\\right)\\right) >1-\\frac{\\epsilon}{2^n}."} />
+
+<p>Define</p>
+
+<Formula display tex={"F_n := \\bigcup_{k=1}^{N_n} \\overline{B}(x_k,1/n),\\quad K:=\\bigcap_{n=1}^\\infty F_n,"} />
+
+<p>then by construction, <Formula tex={"F_n"} /> is closed for every <Formula tex={"n\\geq 1"} />, therefore <Formula tex={"K"} /> is closed in <Formula tex={"E"} />. As <Formula tex={"(E,d)"} /> is complete, <Formula tex={"K"} /> is also complete under the induced metric <Formula tex={"d_K:=d|_{K\\times K}"} />. Moreover, for every <Formula tex={"n\\geq 1"} />, <Formula tex={"K\\subset F_n"} />, thus <Formula tex={"K"} /> is totally bounded, and therefore <Formula tex={"K"} /> is compact. By countable subadditivity,</p>
+
+<Formula display tex={"\\mu(K^C) =\\mu\\left(\\bigcup_{n=1}^\\infty F_n^C\\right) \\leq \\sum_{n=1}^\\infty \\mu(F_n^C) \\leq \\sum_{n=1}^\\infty\\frac{\\epsilon}{2^n}=\\epsilon,"} />
+
+<p>therefore <Formula tex={"\\mu(K)\\geq 1-\\epsilon"} />.</p>
+
+</details>
+
+<Statement kind="corollary" id="corollary-4.3">
+<span slot="title">Corollary 4.3</span>
+
+<p>Let <Formula tex={"E"} /> be a Polish space, <Formula tex={"\\mu\\in\\mathcal{P}(E)"} />. Then for every <Formula tex={"A\\in\\B(E)"} />,</p>
+
+<Formula display tex={"\\mu(A) = \\sup\\{ \\mu(K) : K\\subset A, \\text{ $K$ is compact}\\}."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-4.4">
+<span slot="title">Theorem 4.4 | <strong>Prokhorov's theorem</strong></span>
+
+<p>Let <Formula tex={"\\{\\mu_n\\}"} /> be a sequence of probability measures on <Formula tex={"(\\R^d,\\B(\\R^d))"} />. Then</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>If there exists a probability measure <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} /> such that <Formula tex={"\\mu_n\\wc\\mu"} />, then <Formula tex={"\\{\\mu_n\\}"} /> is uniformly tight;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>If <Formula tex={"\\{\\mu_n\\}"} /> is uniformly tight, then there exists a subsequence of probability measures <Formula tex={"\\mu_{n_k} \\in \\mathcal{P}(\\R^d)"} /> and another probability measure <Formula tex={"\\mu\\in\\mathcal{P}(\\R^d)"} /> such that <Formula tex={"\\mu_{n_k}\\wc \\mu"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>The proof of 1 in this theorem is omitted. A rigorous proof requires Riesz representation theorem and Stone-Weierstraß theorem; The proof of 2 requires Helly's selection theorem (Theorem <a href="/posts/probability-4-02/#theorem-4.7">4.7</a>) and is treated as an end of chapter exercise.</p>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> Recall that a countable union of closed sets may not be closed. To avoid this potential issue we choose a finite union instead.</aside>
+</Chapter>

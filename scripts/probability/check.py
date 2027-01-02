@@ -7,7 +7,7 @@ def read(path):
 index='/notes/probability2/'
 docs={index:read(root/'dist/notes/probability2/index.html')}
 total=refs=0
-for path in sorted((root/'content/posts').glob('probability-[123]-*.mdx')):
+for path in sorted((root/'content/posts').glob('probability-[1-6]-*.mdx')):
     url='/posts/'+path.stem+'/'
     assert url in docs[index]
     doc=read(root/'dist'/url.strip('/')/'index.html')
@@ -25,14 +25,16 @@ for path in sorted((root/'content/posts').glob('probability-[123]-*.mdx')):
     assert doc.count('class="statement-title"')==read(path).count('<Statement ')
     assert doc.count('<details class="proof"><summary class="proof-title">')==read(path).count('<details class="proof">')
 for url,doc in docs.items():
-    for target,anchor in re.findall(r'href="(/posts/probability-[123]-(?:\d+|exercises)/|/notes/probability2/|)#([^"]+)"',doc):
-        if not target and not anchor.startswith(('fn-','fnref-','eq-')): continue
+    for target,anchor in re.findall(r'href="(/posts/probability-[1-6]-(?:\d+|exercises)/|/notes/probability2/|)#([^"]+)"',doc):
+        if not target and not anchor.startswith(('fn-','fnref-','eq-','lemma-')): continue
         assert docs[target or url].count(f'id="{anchor}"')==1,(url,target,anchor)
-        if target.startswith('/posts'): refs+=1
+        if target.startswith('/posts') or anchor.startswith('lemma-'): refs+=1
     for src in re.findall(r'src="(/probability/[^"]+)"',doc):
         assert (root/'dist'/src[1:]).is_file()
 posts=''.join(docs.values())
-source=''.join(read(Path(__file__).with_name(f'section{c}.tex')) for c in (1,2,3))
+source=''.join(read(Path(__file__).with_name(f'section{c}.tex')) for c in range(1,7))
+for name in ("absLeb","DDlemma"):
+    source+=read(Path(__file__).with_name(name+".tex"))
 for path in Path(__file__).parent.glob('solutions*.tex'):
     source+='\n'+re.sub(r'(?<!\\)%.*','',read(path)).strip()
 assert refs==source.count(r'\ref{')+len(re.findall(r'\\eqref\{',source))-source.count(r'\eqref{eq:2.7.1}')

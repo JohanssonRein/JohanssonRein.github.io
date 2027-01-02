@@ -664,4 +664,30 @@ import Formula from "../../src/components/probability/Formula.astro";
 <Formula display tex={"F'(t) = \\lim_{n\\to\\infty} \\frac{F(t+\\frac{1}{n}) - F(t)}{\\frac{1}{n}} = \\lim_{n\\to\\infty} \\int_E f_n(x)\\mu(dx) = \\int_E\\frac{\\pl f(t,x)}{\\pl x} \\mu(dx)."} />
 
 </details>
+
+<Statement kind="theorem" id="theorem-1.5A">
+<span slot="title">Theorem 1.5A | <strong>Absolute continuity of Lebesgue integral</strong></span>
+
+<p>Let <Formula tex={"(E,\\EE,\\mu)"} /> be a measure space and <Formula tex={"f\\in L^1(\\mu)"} />. Then for every <Formula tex={"\\epsilon>0"} />, there exists <Formula tex={"\\delta>0"} /> such that for every <Formula tex={"A\\in\\EE"} />,</p>
+
+<Formula display tex={"\\mu(A)<\\delta \\implies\\int_A|f|d\\mu<\\epsilon."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Fix <Formula tex={"\\epsilon>0"} />. Observe that <Formula tex={"|f|\\mathbf{1}_{|f|>M} \\to 0"} /> as <Formula tex={"M\\to\\infty"} />, also <Formula tex={"|f|\\mathbf{1}_{|f|>M} \\in L^1(\\mu)"} />. By dominated convergence theorem,</p>
+
+<Formula display tex={"\\lim_{M\\to\\infty}\\int_E |f|\\mathbf{1}_{|f|>M}d\\mu = \\int_E \\lim_{M\\to\\infty} |f|\\mathbf{1}_{|f|>M}d\\mu=0."} />
+
+<p>Consequently, choose <Formula tex={"M"} /> sufficiently large such that</p>
+
+<Formula display tex={"\\int_E |f|\\mathbf{1}_{|f|>M} d\\mu = \\int_{\\{|f|>M\\}} |f|d\\mu <\\frac{\\epsilon}{2},"} />
+
+<p>and let <Formula tex={"\\delta:=\\frac{\\epsilon}{2M}"} />. Then for every <Formula tex={"A\\in\\EE"} /> such that <Formula tex={"\\mu(A)<\\frac{\\epsilon}{2M}"} />, we have</p>
+
+<Formula display tex={"\\begin{aligned}\\int_A|f|d\\mu &= \\int_{A\\cap\\{|f|\\leq M\\}} |f|d\\mu + \\int_{A\\cap\\{|f|>M\\}} |f|d\\mu\\\\\n&\\leq \\mu(A)\\cdot M +\\int_{\\{|f|> M\\}}|f|d\\mu\\\\\n&\\leq \\mu(A)\\delta + \\frac{\\epsilon}{2}\\\\\n&=\\epsilon.\\end{aligned}"} />
+
+</details>
 </Chapter>

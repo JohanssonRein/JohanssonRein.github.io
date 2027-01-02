@@ -361,4 +361,48 @@ import Formula from "../../src/components/probability/Formula.astro";
 </Statement>
 
 <aside id="fn-1"><a href="#fnref-1">1 ↩</a> A subpartition <Formula tex={"\\{ T_s : s\\in S\\}"} /> of <Formula tex={"T"} /> is a collection of non-empty, pairwise disjoint subsets of <Formula tex={"T"} />, where <Formula tex={"T_s \\cap T_{s'} =\\varnothing"} /> whenever <Formula tex={"s\\neq s'"} /> and <Formula tex={"\\bigcup_{s\\in S} T_s \\subset T"} />. The main difference with partition is that their union does not need to cover the entire space.</aside>
+
+<Statement kind="theorem" id="theorem-2.3A">
+<span slot="title">Theorem 2.3A | <strong>Doob-Dynkin lemma</strong></span>
+
+<p>Let <Formula tex={"(\\Omega,\\H),(E,\\EE)"} /> be measurable spaces, let <Formula tex={"X:\\Omega \\to E"} /> be a random variable, and <Formula tex={"Y: \\Omega \\to \\bar{\\mathbb{R}}"} /> be a function. Then <Formula tex={"Y"} /> is <Formula tex={"\\sigma(X)"} /> measurable if and only if <Formula tex={"Y = f \\circ X"} /> for some <Formula tex={"\\EE"} /> measurable function <Formula tex={"f:E\\to\\overline{\\R}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Suppose <Formula tex={"Y=f\\circ X"} /> for some <Formula tex={"\\EE"} /> measurable <Formula tex={"f"} />. Then for every <Formula tex={"B\\in\\B(\\R)"} />,</p>
+
+<Formula display tex={"Y^{-1}(B) = (f\\circ X)^{-1}(B) = X^{-1}(f^{-1}(B))\\in\\sigma(X)"} />
+
+<p>since <Formula tex={"f^{-1}(B)\\in\\EE"} />.</p>
+
+<p>The other direction is more involved, but the idea is very simple: It starts from verifying indicators, then simple functions, and then general measurable functions, just like many other theorems. (<Formula tex={"\\Longrightarrow"} />) Now assume <Formula tex={"Y"} /> is <Formula tex={"\\sigma(X)"} /> measurable. First suppose <Formula tex={"Y=\\mathbf{1}_A"} /> for some <Formula tex={"A\\in\\sigma(X)"} />. By definition of <Formula tex={"\\sigma(X)"} />, where</p>
+
+<Formula display tex={"\\sigma(X):=\\{ X^{-1}(B) : B\\in\\EE\\},"} />
+
+<p>there exists <Formula tex={"B\\in\\EE"} /> such that <Formula tex={"A=X^{-1}(B)"} />. Hence for every <Formula tex={"\\omega\\in\\Omega"} />,</p>
+
+<Formula display tex={"Y(\\omega)=\\mathbf{1}_A(\\omega) = \\mathbf{1}_{X^{-1}(B)}(\\omega)=\\mathbf{1}_B (X(\\omega)),"} />
+
+<p>let <Formula tex={"f=\\mathbf{1}_B"} />, clearly <Formula tex={"f"} /> is <Formula tex={"\\EE"} /> measurable. Next, suppose <Formula tex={"Y"} /> is a nonnegative and <Formula tex={"\\sigma(X)"} /> measurable simple function. Then</p>
+
+<Formula display tex={"Y=\\sum_{i=1}^n a_i\\mathbf{1}_{A_i}."} />
+
+<p>By our first construction on indicators, we know there exists <Formula tex={"B_i\\in\\EE"} /> such that <Formula tex={"\\mathbf{1}_{A_i}=\\mathbf{1}_{B_i}\\circ X"} />. Define</p>
+
+<Formula display tex={"f(x):=\\sum_{i=1}^n a_i\\mathbf{1}_{B_i}(x),\\quad x\\in E,"} />
+
+<p>then <Formula tex={"f(x)"} /> is <Formula tex={"\\EE"} /> measurable, and for every <Formula tex={"\\omega\\in\\Omega"} />,</p>
+
+<Formula display tex={"f(X(\\omega)) = \\sum_{i=1}^n a_i\\mathbf{1}_{B_i}(X(\\omega)) = \\sum_{i=1}^n a_i\\mathbf{1}_{A_i}(\\omega) = Y(\\omega)."} />
+
+<p>Next, suppose <Formula tex={"Y"} /> is an arbitrary nonnegative <Formula tex={"\\sigma(X)"} /> measurable function. According to simple function approximation, there exists a sequence of nonnegative increasing simple functions such that <Formula tex={"Y_n\\nearrow Y"} />, where each <Formula tex={"Y_n"} /> can be written as <Formula tex={"Y_n = f_n\\circ X"} /> for some <Formula tex={"\\EE"} /> measurable function. Define <Formula tex={"f(x):=\\sup_n f_n(x)"} />, then</p>
+
+<Formula display tex={"f(X(\\omega)) = \\sup_{n\\geq 1} f_n(X_n(\\omega)) = \\sup_{n\\geq 1} Y_n(\\omega) - Y(\\omega)."} />
+
+<p>Lastly, for arbitrary <Formula tex={"\\sigma(X)"} /> function, use the decomposition <Formula tex={"Y=Y^+-Y^-"} /> and apply the above result.</p>
+
+</details>
 </Chapter>

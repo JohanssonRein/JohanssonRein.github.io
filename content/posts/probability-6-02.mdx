@@ -1,0 +1,360 @@
+---
+title: "6.2 THFS and THCS Markov chains"
+description: "Probability Theory I · Markov Chains · 6.2 THFS and THCS Markov chains"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Markov Chains" slug="markov-chains" total="3" index="2" previous={{"title": "6.1 Basic properties of a Markov chain", "href": "/posts/probability-6-01/"}}>
+<p>In this section we investigate two classes of Markov chains. Namely, <strong>time homogeneous finite state</strong> (THFS) Markov chains and <strong>time homogeneous countable state</strong> (THCS) Markov chains. In these cases the Markov kernel <Formula tex={"K"} /> can be encoded entirely in a square matrix (In the THCS case the matrix will be infinite dimensional).</p>
+
+<Statement kind="definition" id="definition-6.7">
+<span slot="title">Definition 6.7 | <strong>Transition probability matrix</strong></span>
+
+<p>Let <Formula tex={"E"} /> be a finite or countably infinite set equipped with the discrete <Formula tex={"\\sigma"} />-algebra <Formula tex={"\\EE=2^{E}"} />. Let <Formula tex={"K"} /> be a Markov kernel on <Formula tex={"(E,\\EE)"} />. The matrix <Formula tex={"\\Pr := (\\Pr_{x,y})_{x,y\\in E}"} /> defined by</p>
+
+<Formula display tex={"\\Pr_{x,y} := K(x,\\{y\\})"} />
+
+<p>is called the <strong>transition probability matrix</strong> (TPM) associated with <Formula tex={"K"} />.</p>
+
+</Statement>
+
+<p>Given a THFS (or THCS) Markov chain <Formula tex={"(X_n:n\\geq 0)"} />, with transition probability matrix <Formula tex={"\\Pr"} />, the Markov property can be expressed as</p>
+
+<Formula display tex={"\\P(X_{n+1}=y|\\F_n) = \\Pr_{X_n,y}\\quad\\text{a.s.,}"} />
+
+<p>and in particular, whenever <Formula tex={"\\P(X_n=x)>0"} />,</p>
+
+<Formula display tex={"\\Pr_{x,y} := \\P(X_{n+1}=y|X_n=x)."} />
+
+<p>Similar to a Markov kernel, we want the "measure" of the entire space to be <Formula tex={"1"} />, and <Formula tex={"\\Pr_{x,y}"} /> is nonnegative.</p>
+
+<Statement kind="definition" id="definition-6.8">
+<span slot="title">Definition 6.8 | <strong>Stochastic matrix</strong></span>
+
+<p>A matrix <Formula tex={"\\Pr"} /> indexed by elements of <Formula tex={"E"} /> is called a stochastic matrix if:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\Pr_{x,y}\\geq0"} /> for all <Formula tex={"x,y\\in E"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\sum_{y\\in E} \\Pr_{x,y}=1"} /> for all <Formula tex={"x\\in E"} />. That is, the row sums of <Formula tex={"\\Pr"} /> are all <Formula tex={"1"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Conversely, we may construct a Markov kernel based on a stochastic matrix <Formula tex={"\\Pr"} />. For each <Formula tex={"x\\in E, A\\in\\EE=2^{E}"} />, define</p>
+
+<Formula display tex={"K(x,A)=\\sum_{y\\in A} \\Pr_{x,y}."} />
+
+<p>Then <Formula tex={"K"} /> is a Markov kernel on <Formula tex={"(E,\\EE)"} />. Obviously, the properties of a Markov kernel apply here.</p>
+
+<Statement kind="proposition" id="proposition-6.3">
+<span slot="title">Proposition 6.3</span>
+
+<p>Let <Formula tex={"K"} /> be a Markov kernel on a finite (or countable) state space <Formula tex={"E"} /> with associated transition probability matrix <Formula tex={"\\Pr"} />. Then for every <Formula tex={"n\\geq0"} />, and <Formula tex={"x,y\\in E"} />,</p>
+
+<Formula display tex={"K^n(x,\\{y\\}) = (\\Pr^n)_{x,y}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed by induction. When <Formula tex={"n=0"} />, we have</p>
+
+<Formula display tex={"K^0(x,\\{y\\}) = \\delta_x(\\{y\\}) = \\mathbf{1}_{x=y}=\\Id"} />
+
+<p>where <Formula tex={"\\Id"} /> is the identity matrix. Suppose now the equality holds for <Formula tex={"0,1,\\cdots,n-1"} />, by Chapman-Kolmogorov equation and induction hypothesis,</p>
+
+<Formula display tex={"\\begin{aligned}K^{n+1}(x,\\{y\\}) &= \\int_E K(z,\\{y\\}) K^n(x,dz)\\\\\n&=\\sum_{z\\in E} K(z,\\{y\\}) K^n(x,\\{z\\})\\\\\n&=\\sum_{z\\in E} (\\Pr^n)_{x,z} \\Pr_{z,y}\\\\\n&=(\\Pr^n \\Pr)_{x,y}\\\\\n&=(\\Pr^{n+1})_{x,y}.\\end{aligned}"} />
+
+</details>
+
+<p>We call <Formula tex={"\\Pr^n"} /> the <strong><Formula tex={"n"} />-step transition probability matrix</strong>. Its <Formula tex={"(x,y)"} />th entry represents the probability that the Markov chain visits state <Formula tex={"y"} /> at time <Formula tex={"n"} />, given that it starts from state <Formula tex={"x"} />. That is,</p>
+
+<Formula display tex={"(\\Pr^n)_{x,y} = \\P(X_n=y|X_0=x)."} />
+
+<Statement kind="example" id="example-6.2">
+<span slot="title">Example 6.2 | <strong>Two-state Markov chain</strong></span>
+
+<p>Let <Formula tex={"E=\\{A,B\\}"} />, <Formula tex={"\\EE=2^{\\{A,B\\}}"} />. Consider the following two-state model:</p>
+
+<figure id="figure-6"><img src="/probability/2StateMC.png" alt="Transition diagram of a two-state Markov chain"/><figcaption>Figure 6. A two-state THFS Markov chain</figcaption></figure>
+
+<p><Formula tex={"A,B"} /> are two nodes, and the arrow in the graph represents transition probabilities. Denote <Formula tex={"\\Pr_{A,A}"} />, <Formula tex={"\\Pr_{A,B}"} />, <Formula tex={"\\Pr_{B,A}"} />, <Formula tex={"\\Pr_{B,B}"} /> as the transition probabilities from <Formula tex={"A"} /> to <Formula tex={"A"} />; <Formula tex={"A"} /> to <Formula tex={"B"} />; <Formula tex={"B"} /> to <Formula tex={"A"} />; <Formula tex={"B"} /> to <Formula tex={"B"} /> respectively. Then we have that</p>
+
+<Formula display tex={"\\Pr_{A,A}=1-p,\\quad\\Pr_{A,B}=p;\\quad\\Pr_{B,A}=q,\\quad\\Pr_{B,B}=1-q,"} />
+
+<p>assuming that <Formula tex={"p,q\\in[0,1], p+q>0"} />. We claim that it is a THFS Markov chain with transition probability matrix</p>
+
+<Formula display tex={"\\Pr=\\begin{pmatrix} 1-p & p \\\\ q & 1-q\\end{pmatrix}."} />
+
+<p>Assume the current state is at <Formula tex={"A"} />, and we are interested in the probability that after <Formula tex={"2"} /> steps the state is still at <Formula tex={"A"} />. According to the graph, there are two possible ways: <Formula tex={"A\\to A \\to A"} /> and <Formula tex={"A\\to B\\to A"} />, which yields a probability</p>
+
+<Formula display tex={"(1-p)^2 + pq."} />
+
+<p>On the other hand, we see that</p>
+
+<Formula display tex={"\\Pr^2 = \\begin{pmatrix} 1-p & p \\\\ q & 1-q\\end{pmatrix}\\cdot\\begin{pmatrix} 1-p & p \\\\ q & 1-q\\end{pmatrix} = \\begin{pmatrix} (1-p)^2+pq & p(2-p-q)\\\\ q(2-p-q) & (1-q)^2+pq \\end{pmatrix},"} />
+
+<p>where <Formula tex={"(\\Pr^2)_{A,A} = (1-p)^2+pq"} />.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-6.9">
+<span slot="title">Definition 6.9 | <strong>Communication</strong></span>
+
+<p>A state <Formula tex={"j"} /> is said to be <strong>accessible</strong> from state <Formula tex={"i"} /> if there exists an <Formula tex={"m\\in\\N"} /> such that <Formula tex={"\\Pr^m_{i,j}>0"} />. Two states <Formula tex={"i,j"} /> of a Markov chain is said to <strong>communicate</strong>, denote as <Formula tex={"i\\com j"} />, if there exist <Formula tex={"m,n\\in\\N"} /> such that</p>
+
+<Formula display tex={"\\Pr^m_{i,j}>0 \\hspace{0.1cm}\\text{and}\\hspace{0.1cm}\\Pr^n_{j,i}>0."} />
+
+</Statement>
+
+<p>Equivalently, two states communicate if and only if each state has a positive probability of eventually being reached by a chain starting in the other state.</p>
+
+<Statement kind="theorem" id="theorem-6.8">
+<span slot="title">Theorem 6.8</span>
+
+<p>The communication <Formula tex={"\\com"} /> is an equivalence relation on the state space <Formula tex={"E"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We verify the three properties of an equivalence relation.</p>
+
+<ul>
+
+<li class="marked" data-mark="Reflexivity">
+
+<p>By definition, <Formula tex={"\\Pr^0=\\Id"} />, therefore <Formula tex={"(\\Pr^0)_{i,i}=1>0"} /> for every <Formula tex={"i\\in E"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="Symmetry">
+
+<p>This follows from the definition;</p>
+
+</li>
+
+<li class="marked" data-mark="Transitivity">
+
+<p>Assume that <Formula tex={"i\\com j"} /> and <Formula tex={"j\\com k"} /> where <Formula tex={"i,j,k\\in E"} />, such that <Formula tex={"(\\Pr^m)_{i,j}>0"} /> and <Formula tex={"(\\Pr^n)_{j,k}>0"} />. By Chapman-Kolmogorov equation and the fact that <Formula tex={"\\Pr"} /> is a stochastic matrix,</p>
+
+<Formula display tex={"(\\Pr^{m+n})_{i,k} = \\sum_{\\l\\in E} (\\Pr^m)_{i,\\l} (\\Pr^n)_{\\l,k} \\geq (\\Pr^m)_{i,j}(\\Pr^n)_{j,k}>0."} />
+
+</li>
+</ul>
+
+</details>
+
+<Statement kind="definition" id="definition-6.10">
+<span slot="title">Definition 6.10</span>
+
+<p>The equivalence classes induced by the communication relation are called <strong>communicating classes</strong>. A Markov chain is said to be <strong>irreducible</strong> if its state space consists of a single communicating class. That is, for every <Formula tex={"i,j\\in E"} />, we have <Formula tex={"i\\com j"} />.</p>
+
+</Statement>
+
+<ul>
+
+<li>
+
+<p>We say a communicating class <Formula tex={"C\\subset E"} /> is <strong>closed</strong> if <Formula tex={"(\\Pr)_{i,j}=0"} /> for all <Formula tex={"i\\in C, j\\notin C"} /> (That is, "no way out" once entered);</p>
+
+</li>
+
+<li>
+
+<p>We say a state <Formula tex={"i\\in E"} /> is <strong>absorbing</strong> if <Formula tex={"(\\Pr)_{i,i}=1"} />.</p>
+
+</li>
+</ul>
+
+<Statement kind="example" id="example-6.3">
+<span slot="title">Example 6.3 | <strong>Example of communicating classes</strong></span>
+
+<p>Consider the following state space, where transition probabilities are labelled on the directed graph.</p>
+
+<figure id="figure-com_classes"><img src="/probability/com_classes.png" alt="Communicating classes of a Markov chain"/></figure>
+
+<p>There are <Formula tex={"3"} /> communicating classes: <Formula tex={"C_1=\\{1,2\\}"} />; <Formula tex={"C_2=\\{3,4\\}"} />, <Formula tex={"C_3=\\{5\\}"} />. Note that <Formula tex={"C_1,C_3"} /> are closed; state <Formula tex={"5"} /> is absorbing.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-6.11">
+<span slot="title">Definition 6.11</span>
+
+<p>For every <Formula tex={"i\\in E"} />, define</p>
+
+<Formula display tex={"D(i):=\\{n\\geq 1: (\\Pr^n)_{i,i}>0\\}."} />
+
+<p>The <strong>period</strong> of state <Formula tex={"i"} /> is defined by <Formula tex={"d(i):=\\text{gcd} D(i)"} /> (assume <Formula tex={"\\text{gcd}(\\varnothing)=0"} />). A state <Formula tex={"i\\in E"} /> is said to be <strong>aperiodic</strong> if <Formula tex={"d(i)=1"} />. A Markov chain is said to be aperiodic if every state is aperiodic.</p>
+
+</Statement>
+
+<p>Periodicity is a class property, that is, if <Formula tex={"i\\com j"} /> and <Formula tex={"i,j\\in E"} />, then <Formula tex={"d(i)=d(j)"} />.<br/></p>
+
+<p>Recall that for every <Formula tex={"x\\in E"} />, the hitting time and return time of <Formula tex={"x"} /> are defined by</p>
+
+<Formula display tex={"\\tau_x :=\\inf\\{n\\geq 0: X_n=x\\};\\quad\\tau_x^+:=\\inf\\{n\\geq 0: X_n=x\\},"} />
+
+<p>with the convention that <Formula tex={"\\inf(\\varnothing)=\\infty"} />. Also <Formula tex={"\\P_x"} /> is the probability law of the Markov chain. Under <Formula tex={"\\P_x"} />, we know that <Formula tex={"X_0=x"} /> almost surely, therefore <Formula tex={"\\tau_x=0"} /> a.s.</p>
+
+<Statement kind="definition" id="definition-6.12">
+<span slot="title">Definition 6.12</span>
+
+<p>Let <Formula tex={"(X_n:n\\geq0)"} /> be a THFS or THCS Markov chain on a state space <Formula tex={"E"} />. A state <Formula tex={"x\\in E"} /> is said to be</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><strong>Recurrent</strong> if <Formula tex={"\\P_x(\\tau_x^+ <\\infty)=1"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><strong>Transient</strong> if <Formula tex={"\\P_x(\\tau_x^+<\\infty)<1"} />.</p>
+
+</li>
+</ul>
+
+<p>Moreover, a recurrent state <Formula tex={"x\\in E"} /> is said to be</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><strong>Positive recurrent</strong> if <Formula tex={"\\E_x[\\tau_x^+]<\\infty"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><strong>Null recurrent</strong> if <Formula tex={"\\E_x[\\tau_x^+]=\\infty"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Intuitively speaking, a state <Formula tex={"x"} /> is recurrent if a Markov chain starting from <Formula tex={"x"} /> eventually returns to <Formula tex={"x"} /> almost surely. We can immediately conclude that every absorbing state is recurrent, and moreover positive recurrent since <Formula tex={"\\P_x(\\tau_x^+=1)\\equiv 1"} />, and therefore <Formula tex={"\\E_x[\\tau_x^+]=1"} />. To better characterise recurrence and transience, for every <Formula tex={"x\\in E"} />, we define</p>
+
+<Formula display tex={"N_x := \\sum_{n=0}^\\infty \\mathbf{1}_{X_n=x}"} />
+
+<p>as the number of visits to state <Formula tex={"X"} />.</p>
+
+<Statement kind="lemma" id="lemma-6.1">
+<span slot="title">Lemma 6.1</span>
+
+<p>For every <Formula tex={"x\\in E"} />, let <Formula tex={"r_x:=\\P_x(\\tau_x^+<\\infty)"} />. Then for every <Formula tex={"k\\geq 1"} />,</p>
+
+<Formula display tex={"\\P_x(N_x\\geq k) = r_x^{k-1}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We proceed by induction. Since <Formula tex={"X_0=x"} /> almost surely under <Formula tex={"\\P_x"} />, we have</p>
+
+<Formula display tex={"\\P_x(N_x\\geq 1)=1."} />
+
+<p>Now assume the equality holds for some <Formula tex={"k\\geq 1"} />...</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-6.9">
+<span slot="title">Theorem 6.9 | <strong>Fundamental theorem of recurrence</strong></span>
+
+<p>Let <Formula tex={"(X_n:n\\geq 0)"} /> be a THFS or THCS Markov chain with transition probability matrix <Formula tex={"\\Pr"} />. For every <Formula tex={"x\\in E"} />, the following are equivalent.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"x"} /> is transient;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"\\displaystyle{\\E_x[N_x]=\\sum_{n=0}^\\infty (\\Pr^n)_{x,x}<\\infty}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><Formula tex={"N_x<\\infty"} /> (<Formula tex={"\\P_x"} />) almost surely.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="example" id="example-6.4">
+<span slot="title">Example 6.4 | <strong>SSRW is null recurrent</strong></span>
+
+<p>Again, consider a sequence of i.i.d random variables <Formula tex={"(X_n:n\\geq 1)"} /> such that <Formula tex={"\\P(X_1=-1)=\\P(X_1=-1)=\\frac{1}{2}"} />. Define <Formula tex={"(S_n:n\\geq 0)"} /> by <Formula tex={"S_0=0"} />, <Formula tex={"S_n = \\sum_{i=1}^n X_i"} />. We have previously shown that <Formula tex={"(S_n:n\\geq 0)"} /> is a Markov chain. First we show <Formula tex={"(S_n:n\\geq0)"} /> is recurrent. Note that the random walk can only return to the origin after an even number of steps, and</p>
+
+<Formula display tex={"\\P_0(S_{2n}=0) = \\binom{2n}{n}\\frac{1}{2^{2n}}=\\frac{(2n)!}{(n!)^2 4^n},"} />
+
+<p>using Stirling's formula</p>
+
+<Formula display tex={"n! \\sim \\sqrt{2\\pi n} \\left(\\frac{n}{e}\\right)^n,"} />
+
+<p>we have that</p>
+
+<Formula display tex={"\\P_0(S_{2n}=0)  \\sim \\frac{1}{\\sqrt{\\pi n}}."} />
+
+<p>Therefore</p>
+
+<Formula display tex={"\\sum_{n=0}^\\infty \\P_0(S_n=0)\\geq\\sum_{n=1}^\\infty\\P_0(S_{2n}=0)=\\infty,"} />
+
+<p>and by the fundamental theorem of recurrence, <Formula tex={"\\P_0(\\tau_0^+<\\infty)=1"} />, hence <Formula tex={"0"} /> is recurrent.</p>
+
+<Statement kind="theorem" id="theorem-6.10">
+<span slot="title">Theorem 6.10</span>
+
+<p>The SSRW <Formula tex={"(S_n:n\\geq 0)"} /> is null recurrent.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"\\tau:=\\tau_0^+ = \\inf\\{n\\geq 1: S_n=0\\}"} />. Suppose, for a contradiction that <Formula tex={"\\E_0[\\tau]<\\infty"} />. Recall that both <Formula tex={"(S_n:n\\geq0),(S_n^2-n:n\\geq0)"} /> are martingales (Examples <a href="/posts/probability-5-04/#example-5.2">5.2</a>,<a href="/posts/probability-5-04/#example-5.3">5.3</a>) with respect to the natural filtration. Since <Formula tex={"\\tau\\wedge n"} /> is a bounded stopping time, by the optimal stopping theorem,</p>
+
+<Formula display tex={"\\E_0[S^2_{\\tau\\wedge n} - (\\tau\\wedge n)] = \\E_0[S_0^2]=0,"} />
+
+<p>therefore</p>
+
+<Formula display tex={"\\E_0[S^2_{\\tau\\wedge n}] = \\E_0[\\tau\\wedge n] \\leq\\E_0[\\tau]<\\infty,"} />
+
+<p>and in particular <Formula tex={"\\sup_{n\\geq 0}\\E_0|S_{\\tau\\wedge n}|^2<\\infty"} />. Thus <Formula tex={"(S_{\\tau\\wedge n}:n\\geq 0)"} /> is an <Formula tex={"L^2"} /> bounded martingale. By the <Formula tex={"L^2"} /> martingale convergence theorem, there exists a random variable <Formula tex={"Y\\in L^2"} /> such that <Formula tex={"S_{\\tau\\wedge n} \\overset{L^2}{\\to} Y"} />.<br/></p>
+
+<p>On the other hand, since <Formula tex={"\\tau<\\infty"} /> almost surely, <Formula tex={"S_{\\tau\\wedge n} \\overset{a.s.}{\\to} S_\\tau=0"} />. Hence by uniqueness of limit, <Formula tex={"Y=0"} /> almost surely. Therefore <Formula tex={"\\lim_{n\\to\\infty} \\E_0[S_{\\tau\\wedge n}^2]=0"} />. However, by monotone convergence theorem,</p>
+
+<Formula display tex={"\\E_0[\\tau] = \\lim_{n\\to\\infty} \\E_0[\\tau\\wedge n] = \\lim_{n\\to\\infty} \\E_0[S^2_{\\tau\\wedge n}] = 0,"} />
+
+<p>which leads to a contradiction since <Formula tex={"\\tau\\geq 2"} /> almost surely.</p>
+
+</details>
+
+</Statement>
+</Chapter>

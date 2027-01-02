@@ -1,0 +1,26 @@
+\begin{theorem}[\textbf{Absolute continuity of Lebesgue integral}]
+\label{thm:absLeb}
+Let $(E,\EE,\mu)$ be a measure space and $f\in L^1(\mu)$. Then for every $\epsilon>0$, there exists $\delta>0$ such that for every $A\in\EE$,
+\[
+\mu(A)<\delta \implies\int_A|f|d\mu<\epsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\epsilon>0$. Observe that $|f|\mathbf{1}_{|f|>M} \to 0$ as $M\to\infty$, also $|f|\mathbf{1}_{|f|>M} \in L^1(\mu)$. By dominated convergence theorem,
+\[
+\lim_{M\to\infty}\int_E |f|\mathbf{1}_{|f|>M}d\mu = \int_E \lim_{M\to\infty} |f|\mathbf{1}_{|f|>M}d\mu=0.
+\]
+
+Consequently, choose $M$ sufficiently large such that
+\[
+\int_E |f|\mathbf{1}_{|f|>M} d\mu = \int_{\{|f|>M\}} |f|d\mu <\frac{\epsilon}{2},
+\]
+and let $\delta:=\frac{\epsilon}{2M}$. Then for every $A\in\EE$ such that $\mu(A)<\frac{\epsilon}{2M}$, we have
+\begin{align*}
+\int_A|f|d\mu &= \int_{A\cap\{|f|\leq M\}} |f|d\mu + \int_{A\cap\{|f|>M\}} |f|d\mu\\
+&\leq \mu(A)\cdot M +\int_{\{|f|> M\}}|f|d\mu\\
+&\leq \mu(A)\delta + \frac{\epsilon}{2}\\
+&=\epsilon.
+\end{align*}
+\end{proof}

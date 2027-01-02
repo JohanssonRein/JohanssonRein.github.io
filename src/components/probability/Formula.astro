@@ -16,6 +16,7 @@ const statistics = {
 const pde = {...macros,...statistics,"\\la":"\\langle","\\ra":"\\rangle","\\loc":"\\text{loc}","\\bs":"\\setminus","\\tr":"\\text{trace}","\\wc":"\\Rightarrow","\\Pr":"\\mathbf{P}"};
 const calculus = {"\\vec":"\\boldsymbol{#1}", "\\epsilon":"\\varepsilon"};
 const functional = {...calculus,"\\phi":"\\varphi","\\oldepsilon":"ϵ","\\subset":"\\subseteq","\\bm":"\\boldsymbol{#1}","\\bmathbb":"\\bm{\\mathbb{#1}}","\\P":"\\bmathbb{P}","\\E":"\\bmathbb{E}"};
-const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#eq-\d+\.\d+$/.test(ctx.url),macros:profile==="math565" ? functional : profile==="pde" ? pde : profile==="calculus" ? calculus : profile==="math357" ? statistics : macros,throwOnError:true});
+const probability = {...pde,"\\as":"\\text{a.s.}","\\tk":"\\rightsquigarrow","\\Id":"\\mathbf{I}","\\com":"\\leftrightarrow"};
+const html = katex.renderToString(tex,{displayMode:display,trust:ctx=>ctx.command==="\\href" && /^#(?:eq|lemma)-\d+\.\d+$/.test(ctx.url),macros:profile==="math565" ? functional : profile==="pde" ? pde : profile==="calculus" ? calculus : profile==="math357" ? statistics : probability,throwOnError:true});
 ---
 <span class={display ? 'display-formula' : 'inline-formula'} set:html={html} />

@@ -1,0 +1,671 @@
+\newpage
+\colorlet{boldcolor}{BurntOrange}
+\section{\textsc{Markov Chains}}
+
+
+
+In short, a \textbf{Markov chain} is a stochastic process $(X_n: n\geq 0)$ that restricts the amount of dependence of the future can have based on the past. Throughout this chapter, let $(X_n: n\geq 0)$ be a stochastic process starting from time $t=0$, adapted to the filtration $\{\F_n : n\geq 0\}$. We assume the stochastic process is defined on a standard Borel space  $(E,\EE)$ (or, a Polish space with its Borel-$\sigma$-algebra $(E,\B(E))$). The space $(E,\EE)$ is also known as the \textbf{state space}. The filtration $\{\F_n\}$ is taken to be the natural filtration defined by
+\[
+\F_n := \sigma(X_0,X_1,\cdots,X_n).
+\]
+
+For random variables $X,Y$, the conditional expectation of $Y$ given $X$ is defined as the conditional expectation of $Y$ given $\sigma(X)$. For concreteness, we shall denote
+\[
+\E[Y|X] = \E[Y|\sigma(X)].
+\]
+
+\subsection{Basic properties of a Markov chain}
+
+
+\begin{definition}[\textbf{Markov property}]
+An $E$ valued stochastic process $(X_n:n\geq 0)$ defined on $(\Omega,\H,\P)$ satisfies the \textbf{Markov property} (MP) if for every $n\geq 0$ and $A\in\EE$,
+\[
+\P(X_{n+1}\in A|\F_n) = \P(X_{n+1}\in A|X_n)\quad\text{almost surely.}
+\]
+
+A stochastic process is called a \textbf{Markov chain} if it satisfies the Markov property.
+\end{definition}
+
+If $E$ is countable, then $X$ has the Markov property if and only if for all $n\geq m$, $n,m\in\N_0$,
+\[
+\P(X_n=i | X_0=i_0,\cdots,X_m=i_m) = \P(X_n=i|X_m=i_m).
+\]
+
+In a more general setting, a stochastic process $(X_t)_{t\in I}$  satisfies Markov property if and only if for every $A\in\EE$, and all $s,t\in I$ with $s\leq t$, we have
+\[
+\P(X_t \in A|\F_s) = \P(X_t \in A| X_s).
+\]
+
+It turns out that to define these Markov chains, and to work with them, we just need to define the conditional probability laws.
+
+\begin{definition}
+A \textbf{Markov kernel} is a transition kernel $K: E \times\EE \to[0,1]$ such that
+\begin{itemize}
+\item[1] For every $x\in E$, $K(x,\cdot)$ is a probability measure on $(E,\EE)$;
+\item[2] For every $A\in \EE$, $K(\cdot,A)$ is $\EE$ measurable.
+\end{itemize}
+\end{definition}
+
+Note that a Markov kernel is also  called a probability kernel (We have introduced probability kernel before, but in this chapter let us use Markov kernel instead).
+
+\begin{definition}[\textbf{Markov chain}]
+A Markov chain $(X_n: n\geq 0)$ is time-homogeneous  if there exists a Markov kernel $K$ such that for every $n\geq 0$ and $A \in\EE$,
+\[
+\P(X_{n+1} \in A | \F_n ) = K(X_n, A) \quad\text{almost surely.}
+\]
+\end{definition}
+
+
+
+Hence for a time homogeneous Markov chain, its probability law is completely determined by the law of its initial state $\L_{X_0}$ and its Markov kernel. 
+
+\begin{proposition}
+Let $(X_n:n\geq 0)$ be an $E$ valued stochastic process with natural filtration $\{\F_n\}$. 
+
+The following are equivalent:
+\begin{itemize}
+\item[1] $(X_n:n\geq0)$ is a Markov chain;
+\item[2] For every $n\geq 1$, $\sigma(X_0,\cdots,X_{n-1})$ and $\sigma(X_{n+1})$ are conditionally independent given $\sigma(X_n)$. That is, the future is independent from the past given the current step;
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+The proof is a direct consequence of Theorem~\ref{thm:3.9}:\\
+
+(2 $\implies$ 1) Assume that $\sigma(X_0,\cdots,X_{n-1})$ and $\sigma(X_{n+1})$ are conditionally independent given $\sigma(X_n)$, then as a consequence of the theorem,
+\[
+\E[V|\F_n] = \E[V|\sigma(X_0,\cdots,X_{n-1}),\sigma(X_{n})]=\E[V|\sigma(X_n)]
+\]
+for all $V\in \sigma(X_{n+1})_+$. Therefore by letting $V:=\mathbf{1}_{X_{n+1}\in A}$, we have that
+\[
+\P(X_{n+1}\in A|\F_n) = \E[\mathbf{1}_{X_{n+1}\in A}|\F_n] = \E[\mathbf{1}_{X_{n+1}\in A}|\sigma(X_n)] = \P(X_{n+1}\in A|\sigma(X_n)).
+\]
+
+(1 $\implies$ 2) Conversely, assume
+if the Markov property holds. For any $B\in\sigma(X_{n+1})$, by definition $\sigma(X_{n+1}) = \{X^{-1}_{n+1}(A):A\in\EE\}$. Therefore there exists $A\in\EE$ such that $B=\{X_{n+1}\in A\}$ and therefore
+\[
+\E[\mathbf{1}_B | \F_n] = \P(X_{n+1}\in A|\F_n)  =\footnote{by Markov property} \P(X_{n+1}\in A|\sigma(X_n)) = \E[\mathbf{1}_B|\sigma(X_n)].
+\]
+
+For general measurable functions, we can approximate it by a sequence of increasing simple functions and apply monotone convergence theorem.
+\end{proof}
+
+If $(X_n:n\geq 0)$ is a Markov chain, then by Markov property,
+\[
+\P(X_{n+1} \in A | \F_n) = \P(X_{n+1}\in A|\sigma(X_n)) = \E[\mathbf{1}_{X_{n+1}\in A} | \sigma(X_n)].
+\]
+
+That is, $\P(X_{n+1}\in A|\F_n)$ is a version of the conditional expectation $\E[\mathbf{1}_{X_{n+1}\in A}|\sigma(X_n)]$, and hence $\P(X_{n+1}\in A|\F_n)$ is $\sigma(X_n)$-measurable. As a consequence of Doob-Dynkin lemma (Theorem~\ref{thm:DDlemma}), a random variable $Y \in \sigma(X)$ if and only if $Y=f(X)$ for some measurable $f$. Therefore to verify that a stochastic process $(X_n:n\geq 0)$ is a Markov chain, it suffices to show that for every $A\in\EE$ and $n\geq0$, there exists an $\EE$ measurable function $g_{n,A}:E\to[0,1]$ such that
+\[
+\P(X_{n+1} \in A | \F_n ) = g_{n,A}(X_n)\quad\text{a.s.}
+\]
+
+Since $\sigma(X_n)\subset\F_n$, by tower property, we have 
+\[
+\P(X_{n+1}\in A|\sigma(X_n)) = \E[\P(X_{n+1}\in A| \F_n) |\sigma(X_n)] = \E[g_{n,A}(X_n)|\sigma(X_n)] = g_{n,A}(X_n),
+\]
+hence
+\[
+\P(X_{n+1}\in A|\F_n) = \P(X_{n+1}\in A |\sigma(X_n)) \quad \text{a.s.}
+\]
+
+
+\begin{example}[\textbf{SSRW is a Markov chain}]
+We  claim that a simple symmetric random walk $\{S_n: n\geq 0\}$ is a (time-homogeneous) Markov chain.\\
+
+\begin{proof}
+Let $\F_n=\sigma(S_0,\cdots,S_n)$ be the natural filtration. Then for every $A \subset \mathbb{Z}$,
+\begin{align*}
+\P(S_{n+1}\in A|\F_n)&=\E[\mathbf{1}_A(S_n+X_{n+1})|\F_n]\\
+&=\E[\mathbf{1}_A(S_n+1)\mathbf{1}_{X_{n+1}=1} + \mathbf{1}_A(S_n-1)\mathbf{1}_{X_{n+1}=-1} |\F_n]\\
+&=\mathbf{1}_A(S_n+1)\P(X_{n+1}=1|\F_n) +\mathbf{1}_A(S_n-1)\P(X_{n+1}=-1|\F_n)\\
+&=\mathbf{1}_A(S_n+1)\P(X_{n+1}=1)+\mathbf{1}_A(S_n-1)\P(X_{n+1}=-1)\\
+(\ast)&=\frac{1}{2}\mathbf{1}_A(S_n+1) + \frac{1}{2}\mathbf{1}_A(S_n-1).
+\end{align*}
+
+Clearly, ($\ast$) is $\F_n$ measurable for a fixed $A$, and it is also a probability measure on $(\mathbb{Z}, 2^{\mathbb{Z}})$. Therefore $(S_n:n\geq 0)$ is a Markov chain with Markov kernel
+\[
+K(S_n,A):=\frac{1}{2}\mathbf{1}_A(S_n+1)+\frac{1}{2}\mathbf{1}_A(S_n-1)
+\]
+\end{proof}
+\end{example}
+
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} Recall from Proposition~\ref{prop: 1.7.1},\ref{prop: 1.7.2},\ref{prop:1.7.3} that, if $K: E\times\EE\to\R$ is a transition kernel, then we have the following:
+\begin{itemize}
+\item[\romannumeral 1] For an $\EE_+$ measurable function $f:E\to\R$, 
+\[
+Kf(x) := \int_E f(y)K(x,dy)
+\]
+is $\EE_+$ measurable. This result can further be extended to bounded measurable functions $f\in B_b(E)$;
+\item[\romannumeral 2] For a measure $\mu$ defined on $(E,\EE)$, 
+\[
+\mu K(A) = \int_E K(x,A)\mu(dx) = \int_E \left(\int_E\mathbf{1}_A(y) K(x,dy)\right)\mu(dx)
+\]
+is a measure on $(E,\EE)$;
+\item[\romannumeral 3] For another transition kernel $Q:E\times\EE\to\R$, the composition
+\[
+KQ(x,A) = \int_E Q(y,A)K(x,dy)
+\]
+is again a transition kernel $PQ: E\times\EE\to\R$.
+\end{itemize}
+\end{tcolorbox}
+
+
+\begin{definition}
+Let $K$ be a Markov kernel on $(E,\EE)$. For every $f\in B_b(E)$, define
+\[
+K f(x) :=\int_E f(y) K(x,dy).
+\]
+
+This is called the \textbf{Markov operator} associated with $K$.
+\end{definition}
+
+As a consequence of properties of a transition kernel, we naturally have the following:
+
+\begin{proposition}
+Let $P,Q,R$ be Markov kernels on $(E,\EE)$, $\mu\in\mathcal{P}(E)$, $f,g\in B_b(E)$. Then
+\begin{itemize}
+\item[1] $K(af+bg) = aK(f)+bK(g)$ for every $a,b\in\R$;
+\item[2] $(\mu K)f = \mu(Kf)$;
+\item[3] $(PQ)f = P(Qf)$;
+\item[4] $(\mu P)Q = \mu(PQ)$;
+\item[5] $(PQ)R = P(QR)$.
+\end{itemize}
+\end{proposition}
+
+
+\begin{definition}
+Let $K$ be a Markov kernel on $(E,\EE)$. For each $n\geq 0$, define
+\[
+K^0(x,A) :=\delta_x(A),\quad K^{n+1}(x,A) :=\int_E K(y,A) K^n(x,dy).
+\]
+
+$K^{n}$ is called the \textbf{$n$-step Markov kernel}.
+\end{definition}
+
+As a direct consequence, we have the following theorem:
+
+\begin{theorem}[\textbf{Chapman-Kolmogorov equation}]
+Let $K$ be a Markov kernel on $(E,\EE)$. Then for every $n,m\geq 0$, and every $x\in E, A\in\EE$,
+\[
+K^{n+m}(x,A) = \int_{E} K^m(y,A)K^n(x,dy).
+\]
+\end{theorem}
+
+
+\begin{proof}
+For a fixed $n$, first consider $m=0$, then trivially
+\[
+K^n(x,A) = \int_{E} K^0(y,A) K^n(x,dy) = \int_{E} \mathbf{1}_A(Y) K^n(x,dy) = K^n(x,A).
+\]
+
+Assume the equality holds for $0,1,\cdots,m-1$. Then by associativity of kernels,
+\begin{align*}
+K^{m+n}(x,A) = K^{(m-1)+n+1}(x,A)&=\int_E K^{m-1}(y,A) K^{n+1}(x,dy)\\
+&=\int_E K^{m-1}(y,A)\left(\int_E K^n(y,A)K(x,dy)\right)\\
+&=\int_E\underbrace{\left(\int_E K^{m-1}(y,A)K(z,dy)\right)}_\text{$K^m(z,A)$}K^n(x,dz)\\
+&=\int_E K^m(z,A)K^n(x,dz).
+\end{align*}
+\end{proof}
+
+\begin{tcolorbox}
+\textbf{Remark.} The Chapman-Kolmogorov equation can also be written as
+\[
+K^{n+m}=K^nK^m = K^mK^n
+\]
+where the "multiplication" denotes the \textbf{composition} of Markov kernels. More precisely,
+\[
+(K^nK^m)(x,A):=\int_E K^m(y,A) K^n(x,dy)=\int_E K^n(y,A)K^m(x,dy).
+\]
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{theorem}
+\label{thm:6.2}
+Let $\{X_n:n\geq 0\}$ be a Markov chain with Markov kernel $K$. Then for every $m,n\geq 0$ and $f\in B_b(E)$,
+\[
+\E[f(X_{m+n})|\F_n] = K^m f(X_n) \quad\text{a.s.}
+\]
+\end{theorem}
+
+\begin{proof}
+First, suppose $f=\mathbf{1}_A$ for some $A\in\EE$. By the Markov property,
+\[
+\E[f(X_{n+1})\mid\F_n]
+=\P(X_{n+1}\in A\mid\F_n)
+=K(X_n,A)
+=Kf(X_n).
+\]
+
+By linearity, simple function approximation and the conditional monotone convergence theorem, the identity holds for every nonnegative measurable function $f$; Decomposing $f=f^+-f^-$, the result extends to every \(f\in B_b(E)\).
+
+We next prove this theorem by induction. For a fixed $n$, first consider $m=0$. Then by definition
+\[
+\E[f(X_n)|\F_n] = f(X_n) = K^0 f(X_n).
+\]
+
+Assume the theorem holds for $0,1,\cdots,m-1$ and every $f\in B_b(E)$. By the tower property of conditional expectation,
+\begin{align*}
+\E[f(X_{n+m})|\F_n] = \E[\E[f(X_{n+m})|\F_{n+m-1}]|\F_n] &= \E[Kf(X_{n+m-1})|\F_n]\\
+&=K^{m-1}(Kf)(X_n)\\
+&=K^{m}f(X_n).
+\end{align*}
+\end{proof}
+
+\begin{theorem}[\textbf{Finite dimensional distributions of a Markov chain}]
+\label{thm:6.3}
+Let $(X_n:n\geq0)$ be a time homogeneous Markov chain with initial distribution $\L_{X_0}=\mu$ and Markov kernel $K$. Then for every $n\geq0$, and $A_0,\cdots,A_n\in\EE$,
+\[
+\P(X_0\in A_0,\cdots,X_n\in A_n) = \int_{A_0}\mu(dx_0)\int_{A_1} K(x_0,dx_1)\cdots\int_{A_n} K(x_{n-1},dx_n).
+\]
+\end{theorem}
+
+\begin{proof}
+We prove this theorem by establishing a stronger result: For every $f_0,\cdots,f_n\in B_b(E)$,
+\[
+\E\left[\prod_{k=0}^n f_k(X_k)\right] = \int_E f_0(x_0)\mu(dx_0)\int_{E}f_1(x_1)K(x_0,dx_1)\cdots\int_E f_n(x_n)K(x_{n-1},dx_n).
+\]
+
+Using induction, if $n=0$, then this is an immediate result from the change of variable formula:
+\[
+\E[f_0(X_0)] = \int_\Omega f_0(X_0(\omega)) d\P(\omega) = \int_E f_0(x_0)\mu(dx_0).
+\]
+
+Suppose the result holds for $0,1,\cdots,n-1$. Since $\prod_{k=0}^{n-1} f_k(X_k)$ is $\F_{n-1}$ measurable, by the tower property and Theorem~\ref{thm:6.2},
+\begin{align*}
+\E\left[\prod_{k=0}^n f_k(X_k)\right] = \E\left[\E\left[\prod_{k=0}^n f_k(X_k)\Bigg|\F_{n-1}\right]\right] &= \E\left[\prod_{k=0}^{n-1} f_k(X_k)\E[f_n(X_n)|\F_{n-1}]\right]\\
+&=\E\left[\prod_{k=0}^{n-1} f_k(X_k) Kf_n(X_{n-1})\right].
+\end{align*}
+
+Define $g_{n-1}(x):=f_{n-1}(x)Kf_n(x)$, then $g_{n-1}\in B_b(E)$, and by induction hypothesis,
+\begin{align*}
+\E\left[\prod_{k=0}^n f_k(X_k)\right] &=\int_E f_0(x_0)\mu(dx_0)\cdots\int_E g_{n-1}(x_{n-1})K(x_{n-2},dx_{n-1})\\
+&=\int_E f_0(x_0)\mu(dx_0) \cdots\int_E f_{n-1}(x_{n-1})K(x_{n-2},dx_{n-1})\cdot\int_E f_n(x_n)K(x_{n-1},dx_n).
+\end{align*}
+\end{proof}
+
+\begin{theorem}[\textbf{Uniqueness of Markov chain}]
+Two time homogeneous Markov chains $(X_n:n\geq 0), (Y_n: n\geq 0)$ having the same initial distribution $\mu$ and Markov kernel $K$ have the same law on $(E^{\N_0}, \EE^{\otimes \N_0})$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:6.3}, $(X_n:n\geq0),(Y_n:n\geq0)$ have identical finite dimensional distributions. Since the collection of measurable rectangles forms a $p$-system generating $\EE^{\otimes\N_0}$, the result follows from monotone class theorem.
+\end{proof}
+
+\begin{theorem}[\textbf{Existence of Markov chain}]
+Let $(E,\EE)$ be a standard Borel space, $\mu\in\mathcal{P}(E)$, and $K$ a Markov kernel on $E$. Then there exists a unique probability measure $\P_\mu$ defined on $(\Omega,\H):=(E^{\N_0},\EE^{\otimes \N_0})$ such that the coordinate process 
+\[
+X_n(\omega):=\omega_n, \quad \omega=(\omega_0,\omega_1,\cdots),\quad\omega_n\in E
+\]
+is a time homogeneous Markov chain with initial distribution $\mu$ and Markov kernel $K$.
+\end{theorem}
+
+\begin{proof}
+We shall omit the proof at this stage. It is a direct application of \textbf{Ionescu-Tulcea extension theorem}.
+\end{proof}
+
+From the existence \& uniqueness theorem of Markov chain, for every $x\in E$, let $\mu=\delta_x$, and write
+\[
+\P_x:=\P_{\delta_x}.
+\]
+
+Similarly, we denote by $\E_x := \E_{\delta_x}$ as the expectation of $\P_x$.
+That is, $\P_x$ is the law of the Markov chain with the same Markov kernel $K$ but starting from state $x$. Consequently $\P_x(X_0=x)=1$. Then for every $n\geq 0$ and $A\in\EE$,
+\[
+\P_x(X_n\in A) = \E_x[K^n(X_0,A)]=K^n(x,A).
+\]
+
+More generally, for an arbitray initial distribution $\mu\in\mathcal{P}(E)$,
+\[
+\P_\mu(X_n\in A) = \int_E K^n(x,A)\mu(dx)=\int_E\P_x(X_n\in A)\mu(dx).
+\]
+
+
+
+
+
+
+
+Recall from the section on martingale that, a random variable $\tau:\Omega\to\{0,1,\cdots\}$ is a \textbf{stopping time} with respect to $\{\F_n\}_{n\geq 0}$ if $\{\tau\leq n\} \in\F_n$ for every $n$.
+
+\begin{definition}
+Let $(X_n:n\geq 0)$ be an $E$ valued stochastic process. The (first) \textbf{hitting time} of $A \subset E$ is defined by
+\[
+\tau_A:= \inf\{n\geq 0: X_n\in A\}.
+\]
+
+We also define the (first) \textbf{positive hitting time} by
+\[
+\tau_A^+ := \inf\{n\geq 1: X_n\in A\}.
+\]
+\end{definition}
+
+In the case when $X_0\in A$, we say $\tau_A^+$ the (first) \textbf{return time} of $A$.
+
+
+\begin{tcolorbox}
+\textbf{Remark.} Based on the definition, hitting time is also a stopping time with respect to the natural filtration $\{\F_n\}$. To see this, note that for every $n\geq 0$,
+\[
+\{\tau_A\leq n\} :=\inf\{n\geq 0: X_n\in A\} = \bigcup_{k=0}^n \{X_k\in A\}.
+\]
+
+Since $X_k$ is $\F_k$ measurable and $\F_k\subset\F_n$ whenever $k\leq n$, it follows that $\{\tau_A\leq n\}\in\F_n$. Similarly we can show that positive hitting time is also a stopping time.
+\end{tcolorbox}
+
+\begin{theorem}[\textbf{Strong Markov property}]
+Let $(X_n:n\geq0)$ be an $E$ valued time homogeneous Markov chain with Markov kernel $K$, and natural filtration $\{F_n\}$. Let $\tau$ be a stopping time. Then for every $m\geq 0$ and $f\in B_b(E)$,
+\[
+\E\big[\mathbf{1}_{\tau<\infty} f(X_{\tau+m})|\F_\tau\big] = \mathbf{1}_{\tau<\infty} K^m f(X_\tau) \quad\text{a.s.}
+\]
+\end{theorem}
+The both sides of the equation above is defined to be zero on the set $\{\tau=\infty\}$.
+\begin{proof}
+Since $K^mf$ is measurable and $X_\tau$ is $\F_\tau$ measurable on $\{\tau<\infty\}$, the random variable $\mathbf{1}_{\tau<\infty} K^m f(X_\tau)$ is $\F_\tau$ measurable. Furthermore, it is integrable because $|K^m f(X_\tau)|\leq\Vert f\Vert_\infty$ on $\{\tau<\infty\}$. For an arbitrary $A\in\F_\tau$, we have $A\cap\{\tau=n\} \in\F_n$ for every $n\geq0$. By Theorem~\ref{thm:6.2}, we have that
+\begin{align*}
+\E\big[\mathbf{1}_A\mathbf{1}_{\tau<\infty} f(X_{\tau+m})\big] &=\sum_{n=0}^\infty \E\big[\mathbf{1}_{A\cap\{\tau=n\}} f(X_{n+m})\big]\\
+&=\sum_{n=0}^m\E\big[\mathbf{1}_{A\cap\{\tau=n\}}\E[f(X_{n+m})|\F_n]\big]\\
+&=\sum_{n=0}^\infty \E\big[\mathbf{1}_{A\cap\{\tau=n\}} K^m f(X_n)\big]\\
+&=\sum_{n=0}^\infty\E\big[\mathbf{1}_{A\cap\{\tau=n\}} K^m f(X_n)\big]\\
+&=\E\big[\mathbf{1}_A\mathbf{1}_{\tau<\infty}K^m f(X_\tau)\big]
+\end{align*}
+where the last equation is obtained by using dominated convergence theorem since $K^m f(X)$ is bounded. The result follows from the definition of conditional expectation.
+\end{proof}
+
+\begin{tcolorbox}
+\textbf{Remark.} Informally, the strong Markov property allows us to "restart" a Markov chain at a stopping time $\tau$. Conditioning on $X_\tau=x$ and $\tau<\infty$, the process $(X_{\tau+n}:n\geq 0)$ evolves according to the same probability law as a Markov chain starting at $x$, independently of the history up to time $\tau$.
+\end{tcolorbox}
+
+\begin{theorem}[\textbf{Reflection principle}]
+Let $\{Y_n\}_{n\geq 1}$ be i.i.d real valued random variables such that $Y_1$ is symmetric. i.e., $\L_{Y_1}=\L_{-Y_1}$. Define $X_0=0$, $X_n=\sum_{i=1}^n Y_i$ for all $n\in\N$. Then for every $n\geq0$ and $a>0$,
+\[
+\P\left(\sup_{m\leq n} X_m \geq a \right) \leq 2\P(X_n\geq a) - \P(X_n=a).
+\]
+
+\end{theorem}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{THFS and THCS Markov chains}
+
+In this section we investigate two classes of Markov chains. Namely, \textbf{time homogeneous finite state} (THFS) Markov chains and \textbf{time homogeneous countable state} (THCS) Markov chains. In these cases the Markov kernel $K$ can be encoded entirely in a square matrix (In the THCS case the matrix will be infinite dimensional).
+
+\begin{definition}[\textbf{Transition probability matrix}]
+Let $E$ be a finite or countably infinite set equipped with the discrete $\sigma$-algebra $\EE=2^{E}$. Let $K$ be a Markov kernel on $(E,\EE)$. The matrix $\Pr := (\Pr_{x,y})_{x,y\in E}$ defined by
+\[
+\Pr_{x,y} := K(x,\{y\})
+\]
+is called the \textbf{transition probability matrix} (TPM) associated with $K$.
+\end{definition}
+
+Given a THFS (or THCS) Markov chain $(X_n:n\geq 0)$, with transition probability matrix $\Pr$, the Markov property can be expressed as
+\[
+\P(X_{n+1}=y|\F_n) = \Pr_{X_n,y}\quad\text{a.s.,}
+\]
+and in particular, whenever $\P(X_n=x)>0$,
+\[
+\Pr_{x,y} := \P(X_{n+1}=y|X_n=x).
+\]
+
+Similar to a Markov kernel, we want the "measure" of the entire space to be $1$, and $\Pr_{x,y}$ is nonnegative.
+
+\begin{definition}[\textbf{Stochastic matrix}]
+A matrix $\Pr$ indexed by elements of $E$ is called a stochastic matrix if:
+\begin{itemize}
+\item[1] $\Pr_{x,y}\geq0$ for all $x,y\in E$;
+\item[2] $\sum_{y\in E} \Pr_{x,y}=1$ for all $x\in E$. That is, the row sums of $\Pr$ are all $1$.
+\end{itemize}
+\end{definition}
+
+Conversely, we may construct a Markov kernel based on a stochastic matrix $\Pr$. For each $x\in E, A\in\EE=2^{E}$, define
+\[
+K(x,A)=\sum_{y\in A} \Pr_{x,y}.
+\]
+
+Then $K$ is a Markov kernel on $(E,\EE)$. Obviously, the properties of a Markov kernel apply here.
+
+\begin{proposition}
+Let $K$ be a Markov kernel on a finite (or countable) state space $E$ with associated transition probability matrix $\Pr$. Then for every $n\geq0$, and $x,y\in E$,
+\[
+K^n(x,\{y\}) = (\Pr^n)_{x,y}.
+\]
+\end{proposition}
+\begin{proof}
+We proceed by induction. When $n=0$, we have
+\[
+K^0(x,\{y\}) = \delta_x(\{y\}) = \mathbf{1}_{x=y}=\Id
+\]
+where $\Id$ is the identity matrix. Suppose now the equality holds for $0,1,\cdots,n-1$, by Chapman-Kolmogorov equation and induction hypothesis,
+\begin{align*}
+K^{n+1}(x,\{y\}) &= \int_E K(z,\{y\}) K^n(x,dz)\\
+&=\sum_{z\in E} K(z,\{y\}) K^n(x,\{z\})\\
+&=\sum_{z\in E} (\Pr^n)_{x,z} \Pr_{z,y}\\
+&=(\Pr^n \Pr)_{x,y}\\
+&=(\Pr^{n+1})_{x,y}.
+\end{align*}
+\end{proof}
+
+We call $\Pr^n$ the \textbf{$n$-step transition probability matrix}. Its $(x,y)$th entry represents the probability that the Markov chain visits state $y$ at time $n$, given that it starts from state $x$. That is,
+\[
+(\Pr^n)_{x,y} = \P(X_n=y|X_0=x).
+\]
+
+
+\begin{example}[\textbf{Two-state Markov chain}]
+Let $E=\{A,B\}$, $\EE=2^{\{A,B\}}$. Consider the following two-state model:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/2StateMC.png}
+    \caption{A two-state THFS Markov chain}
+    \label{fig:2stataMC}
+\end{figure}
+
+$A,B$ are two nodes, and the arrow in the graph represents transition probabilities. Denote $\Pr_{A,A}$, $\Pr_{A,B}$, $\Pr_{B,A}$, $\Pr_{B,B}$ as the transition probabilities from $A$ to $A$; $A$ to $B$; $B$ to $A$; $B$ to $B$ respectively. Then we have that
+\[
+\Pr_{A,A}=1-p,\quad\Pr_{A,B}=p;\quad\Pr_{B,A}=q,\quad\Pr_{B,B}=1-q,
+\]
+assuming that $p,q\in[0,1], p+q>0$.
+We claim that it is a THFS Markov chain with transition probability matrix
+\[
+\Pr=\begin{pmatrix} 1-p & p \\ q & 1-q\end{pmatrix}.
+\]
+
+Assume the current state is at $A$, and we are interested in the probability that after $2$ steps the state is still at $A$. According to the graph, there are two possible ways: $A\to A \to A$ and $A\to B\to A$, which yields a probability
+\[
+(1-p)^2 + pq.
+\]
+
+On the other hand, we see that
+\[
+\Pr^2 = \begin{pmatrix} 1-p & p \\ q & 1-q\end{pmatrix}\cdot\begin{pmatrix} 1-p & p \\ q & 1-q\end{pmatrix} = \begin{pmatrix} (1-p)^2+pq & p(2-p-q)\\ q(2-p-q) & (1-q)^2+pq \end{pmatrix},
+\]
+where $(\Pr^2)_{A,A} = (1-p)^2+pq$.
+\end{example}
+
+\begin{definition}[\textbf{Communication}]
+A state $j$ is said to be \textbf{accessible} from state $i$ if there exists an $m\in\N$ such that $\Pr^m_{i,j}>0$. Two states $i,j$ of a Markov chain is said to \textbf{communicate}, denote as $i\com j$, if there exist $m,n\in\N$ such that
+\[
+\Pr^m_{i,j}>0 \hspace{0.1cm}\text{and}\hspace{0.1cm}\Pr^n_{j,i}>0.
+\]
+\end{definition}
+
+Equivalently, two states communicate if and only if each state has a positive probability of eventually being reached by a chain starting in the other state.
+
+\begin{theorem}
+The communication $\com$ is an equivalence relation on the state space $E$.  
+\end{theorem}
+
+\begin{proof}
+We verify the three properties of an equivalence relation.
+\begin{itemize}
+\item[Reflexivity] By definition, $\Pr^0=\Id$, therefore $(\Pr^0)_{i,i}=1>0$ for every $i\in E$;
+\item[Symmetry] This follows from the definition;
+\item[Transitivity] Assume that $i\com j$ and $j\com k$ where $i,j,k\in E$, such that $(\Pr^m)_{i,j}>0$ and $(\Pr^n)_{j,k}>0$.
+By Chapman-Kolmogorov equation and the fact that $\Pr$ is a stochastic matrix, 
+\[
+(\Pr^{m+n})_{i,k} = \sum_{\l\in E} (\Pr^m)_{i,\l} (\Pr^n)_{\l,k} \geq (\Pr^m)_{i,j}(\Pr^n)_{j,k}>0.
+\]
+\end{itemize}
+\end{proof}
+
+\begin{definition}
+The equivalence classes induced by the communication relation are called \textbf{communicating classes}. A Markov chain is said to be \textbf{irreducible} if its state space consists of a single communicating class. That is, for every $i,j\in E$, we have $i\com j$.
+\end{definition}
+
+
+\begin{itemize}
+\item We say a communicating class $C\subset E$ is \textbf{closed} if $(\Pr)_{i,j}=0$ for all $i\in C, j\notin C$ (That is, "no way out" once entered);
+\item We say a state $i\in E$ is \textbf{absorbing} if $(\Pr)_{i,i}=1$.
+\end{itemize}
+
+\begin{example}[\textbf{Example of communicating classes}]
+Consider the following state space, where transition probabilities are labelled on the directed graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/com_classes.png}
+    %\caption{A}
+    \label{fig:com_class}
+\end{figure}
+
+There are $3$ communicating classes: $C_1=\{1,2\}$; $C_2=\{3,4\}$, $C_3=\{5\}$. Note that $C_1,C_3$ are closed; state $5$ is absorbing.
+
+\end{example}
+
+\begin{definition}
+For every $i\in E$, define
+\[
+D(i):=\{n\geq 1: (\Pr^n)_{i,i}>0\}.
+\]
+
+The \textbf{period} of state $i$ is defined by $d(i):=\text{gcd} D(i)$ (assume $\text{gcd}(\varnothing)=0$). A state $i\in E$ is said to be \textbf{aperiodic} if $d(i)=1$. A Markov chain is said to be aperiodic if every state is aperiodic.
+\end{definition}
+
+Periodicity is a class property, that is, if $i\com j$ and $i,j\in E$, then $d(i)=d(j)$.\\
+
+Recall that for every $x\in E$, the hitting time and return time of $x$ are defined by
+\[
+\tau_x :=\inf\{n\geq 0: X_n=x\};\quad\tau_x^+:=\inf\{n\geq 0: X_n=x\},
+\]
+with the convention that $\inf(\varnothing)=\infty$. Also $\P_x$ is the probability law of the Markov chain. Under $\P_x$, we know that $X_0=x$ almost surely, therefore $\tau_x=0$ a.s.
+
+\begin{definition}
+Let $(X_n:n\geq0)$ be a THFS or THCS Markov chain on a state space $E$. A state $x\in E$ is said to be
+\begin{itemize}
+\item[1]\textbf{Recurrent} if $\P_x(\tau_x^+ <\infty)=1$;
+\item[2] \textbf{Transient} if $\P_x(\tau_x^+<\infty)<1$.
+\end{itemize}
+Moreover, a recurrent state $x\in E$ is said to be
+\begin{itemize}
+\item[1]  \textbf{Positive recurrent} if $\E_x[\tau_x^+]<\infty$;
+\item[2]  \textbf{Null recurrent} if $\E_x[\tau_x^+]=\infty$.
+\end{itemize}
+\end{definition}
+
+Intuitively speaking, a state $x$ is recurrent if a Markov chain starting from $x$ eventually returns to $x$ almost surely. We can immediately conclude that every absorbing state is recurrent, and moreover positive recurrent since $\P_x(\tau_x^+=1)\equiv 1$, and therefore $\E_x[\tau_x^+]=1$. To better characterise recurrence and transience, for every $x\in E$, we define
+\[
+N_x := \sum_{n=0}^\infty \mathbf{1}_{X_n=x}
+\]
+as the number of visits to state $X$.
+
+\begin{lemma}
+For every $x\in E$, let $r_x:=\P_x(\tau_x^+<\infty)$. Then for every $k\geq 1$,
+\[
+\P_x(N_x\geq k) = r_x^{k-1}.
+\]
+\end{lemma}
+\begin{proof}
+We proceed by induction. Since $X_0=x$ almost surely under $\P_x$, we have
+\[
+\P_x(N_x\geq 1)=1.
+\]
+
+Now assume the equality holds for some $k\geq 1$...
+\end{proof}
+
+\begin{theorem}[\textbf{Fundamental theorem of recurrence}]
+Let $(X_n:n\geq 0)$ be a THFS or THCS Markov chain with transition probability matrix $\Pr$. For every $x\in E$, the following are equivalent.
+\begin{itemize}
+\item[1] $x$ is transient;
+\item[2] $\displaystyle{\E_x[N_x]=\sum_{n=0}^\infty (\Pr^n)_{x,x}<\infty}$;
+\item[3] $N_x<\infty$ ($\P_x$) almost surely.
+\end{itemize}
+\end{theorem}
+
+
+
+
+
+\begin{example}[\textbf{SSRW is null recurrent}]
+Again, consider a sequence of i.i.d random variables $(X_n:n\geq 1)$ such that $\P(X_1=-1)=\P(X_1=-1)=\frac{1}{2}$. Define $(S_n:n\geq 0)$ by $S_0=0$, $S_n = \sum_{i=1}^n X_i$. We have previously shown that $(S_n:n\geq 0)$ is a Markov chain. First we show $(S_n:n\geq0)$ is recurrent. Note that the random walk can only return to the origin after an even number of steps, and
+\[
+\P_0(S_{2n}=0) = \binom{2n}{n}\frac{1}{2^{2n}}=\frac{(2n)!}{(n!)^2 4^n},
+\]
+using Stirling's formula 
+\[
+n! \sim \sqrt{2\pi n} \left(\frac{n}{e}\right)^n,
+\]
+we have that
+\[
+\P_0(S_{2n}=0)  \sim \frac{1}{\sqrt{\pi n}}.
+\]
+
+Therefore
+\[
+\sum_{n=0}^\infty \P_0(S_n=0)\geq\sum_{n=1}^\infty\P_0(S_{2n}=0)=\infty,
+\]
+and by the fundamental theorem of recurrence, $\P_0(\tau_0^+<\infty)=1$, hence $0$ is recurrent.
+
+\begin{theorem}
+The SSRW $(S_n:n\geq 0)$ is null recurrent.
+\end{theorem}
+
+\begin{proof}
+Let $\tau:=\tau_0^+ = \inf\{n\geq 1: S_n=0\}$. Suppose, for a contradiction that $\E_0[\tau]<\infty$. Recall that both $(S_n:n\geq0),(S_n^2-n:n\geq0)$ are martingales (Examples~\ref{ex:5.2},\ref{ex:5.3}) with respect to the natural filtration. Since $\tau\wedge n$ is a bounded stopping time, by the optimal stopping theorem,
+\[
+\E_0[S^2_{\tau\wedge n} - (\tau\wedge n)] = \E_0[S_0^2]=0,
+\]
+therefore
+\[
+\E_0[S^2_{\tau\wedge n}] = \E_0[\tau\wedge n] \leq\E_0[\tau]<\infty,
+\]
+and in particular $\sup_{n\geq 0}\E_0|S_{\tau\wedge n}|^2<\infty$. Thus $(S_{\tau\wedge n}:n\geq 0)$ is an $L^2$ bounded martingale. By the $L^2$ martingale convergence theorem, there exists a random variable $Y\in L^2$ such that $S_{\tau\wedge n} \overset{L^2}{\to} Y$.\\
+
+On the other hand, since $\tau<\infty$ almost surely, $S_{\tau\wedge n} \overset{a.s.}{\to} S_\tau=0$. Hence by uniqueness of limit, $Y=0$ almost surely. Therefore $\lim_{n\to\infty} \E_0[S_{\tau\wedge n}^2]=0$. However, by monotone convergence theorem,
+\[
+\E_0[\tau] = \lim_{n\to\infty} \E_0[\tau\wedge n] = \lim_{n\to\infty} \E_0[S^2_{\tau\wedge n}] = 0,
+\]
+which leads to a contradiction since $\tau\geq 2$ almost surely.
+\end{proof}
+\end{example}
+
+\subsection{Stationary distributions and convergence}
+

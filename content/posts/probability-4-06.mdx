@@ -1,0 +1,414 @@
+---
+title: "4.6 Central limit theorem"
+description: "Probability Theory I · Weak Convergence · 4.6 Central limit theorem"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Weak Convergence" slug="weak-convergence" total="6" index="6" previous={{"title": "4.5 Lévy's continuity theorem", "href": "/posts/probability-4-05/"}} next={{"title": "Exercises for Chapter 4", "href": "/posts/probability-4-exercises/"}}>
+<Statement kind="proposition" id="proposition-4.10">
+<span slot="title">Proposition 4.10</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n\\geq 1}"} /> be i.i.d real valued random variables with <Formula tex={"\\E[X_1]=\\mu"} /> and <Formula tex={"\\Var(X_1)=\\sigma^2\\in(0,\\infty)"} />. We define the normalised partial sum to be</p>
+
+<Formula display tex={"S_n^* :=\\frac{1}{\\sqrt{n}\\sigma} \\sum_{i=1}^n (X_i-\\mu)."} />
+
+<p>and let <Formula tex={"\\phi_{S_n^*}"} /> be the characteristic function of <Formula tex={"S_n^*"} />. Then for all <Formula tex={"\\xi\\in\\R"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\phi_{S_n^*}(\\xi) = e^{-\\xi^2/2}."} />
+
+</Statement>
+
+<aside>
+
+<p><strong>Remark.</strong> As a direct consequence of Lévy's continuity theorem, the proposition tells us that</p>
+
+<Formula display tex={"S_n^* \\overset{d}{\\to} N(0,1), \\text{ a standard normal random variable.}"} />
+
+</aside>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Proposition <a href="/posts/probability-4-03/#proposition-4.8">4.8</a>, we know <Formula tex={"\\phi_X"} /> is twice continuously differentiable, therefore as a consequence,</p>
+
+<Formula display tex={"\\phi_X(\\xi) = 1 +i\\xi\\E[X]-\\frac{\\xi^2}{2}\\E[X^2]+o(\\xi^2)."} />
+
+<p>Let <Formula tex={"\\phi:= \\phi_{X_1-\\mu}"} />. Since <Formula tex={"\\E[X_1-\\mu]=0,\\E|X_1-\\mu|^2 = \\sigma^2"} />, we have that</p>
+
+<Formula display tex={"\\phi(\\xi)=1-\\frac{\\sigma^2\\xi^2}{2}+\\epsilon(\\xi)\\xi^2,"} />
+
+<p>where <Formula tex={"\\epsilon(\\xi)\\to0"} /> as <Formula tex={"\\xi\\to0"} />. By independence of <Formula tex={"\\{X_n-\\mu\\}"} />, we have</p>
+
+<Formula display tex={"\\phi_{S^*_n}(\\xi) = \\E\\left[\\exp\\left(\\frac{i\\xi}{\\sqrt{n}\\sigma} \\sum_{j=1}^n(X_j-\\mu)\\right)\\right] = \\prod_{j=1}^n \\E\\Big[e^{i\\xi(X_j-\\mu)/(\\sqrt{n}\\sigma)}\\Big] = \\left[\\phi\\left(\\frac{\\xi}{\\sqrt{n}\\sigma}\\right)\\right]^n."} />
+
+<p>Since <Formula tex={"\\phi \\in C^2(\\R;\\mathbb{C})"} />, a Taylor expansion yields</p>
+
+<Formula display tex={"\\phi\\left(\\frac{\\xi}{\\sqrt{n}\\sigma}\\right) = 1-\\frac{\\xi^2}{2n} + \\frac{\\xi^2}{n\\sigma^2}\\epsilon\\left(\\frac{\\xi}{\\sqrt{n}\\sigma}\\right)."} />
+
+<p>Observe that for sufficiently large <Formula tex={"n"} />, we have</p>
+
+<Formula display tex={"\\begin{aligned}\\left| \\phi_{S^*_n}(\\xi) -\\left(1-\\frac{\\xi^2}{2n}\\right)^n\\right| = \\left| \\left[ \\phi\\left(\\frac{\\xi}{\\sqrt{n}\\sigma}\\right)\\right]^n - \\left( 1-\\frac{\\xi^2}{2n}\\right)^n\\right| &\\leq n\\left| \\phi\\left(\\frac{\\xi}{\\sqrt{n}\\sigma}\\right) - \\left(1-\\frac{\\xi^2}{2n}\\right)\\right|\\\\\n&=\\frac{\\xi^2}{\\sigma^2}\\left|\\epsilon\\left(\\frac{\\xi}{\\sqrt{n}\\sigma}\\right)\\right| \\to 0.\\end{aligned}"} />
+
+<p>Finally, since</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\left(1-\\frac{\\xi^2}{2n}\\right)^n = e^{-\\xi^2/2},"} />
+
+<p>therefore</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\phi_{S^*_n}(\\xi) = e^{-\\xi^2/2}"} />
+
+<p>and the result follows from Lévy's continuity theorem.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.12">
+<span slot="title">Theorem 4.12 | <strong>Lindberg-Lévy Central Limit Theorem</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n\\geq 1}"} /> be i.i.d real valued random variables with <Formula tex={"\\mu=\\E[X_1]"} />, <Formula tex={"\\sigma^2 = \\Var(X_1)<\\infty"} />. Let <Formula tex={"S_n = \\sum_{i=1}^n X_i"} />, then</p>
+
+<Formula display tex={"\\frac{S_n - n\\mu}{\\sigma\\sqrt{n}} \\overset{d}{\\to} N(0,1)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is an immediate result from the proposition.</p>
+
+</details>
+
+<p>As a consequence of Lindberg-Lévy Central Limit Theorem, we have that</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\P(S^*_n \\in [a,b]) = \\frac{1}{\\sqrt{2\\pi}}\\int_a^b e^{-t^2/2}dt = \\Phi(b)-\\Phi(a),"} />
+
+<p>where</p>
+
+<Formula display tex={"\\Phi(x) = \\int_{-\\infty}^x \\frac{1}{\\sqrt{2\\pi}}e^{-t^2/2}dt"} />
+
+<p>is the distribution function of a standard normal random variable.</p>
+
+<p>The conditions on Lindberg-Lévy Central Limit Theorem is rather strong since we require i.i.d random variables. We would like to weaken the assumption by proposing another central limit theorem. Before that we need to establish some theory.</p>
+
+<Statement kind="definition" id="definition-4.10">
+<span slot="title">Definition 4.10</span>
+
+<p>For every <Formula tex={"n\\in\\mathbb{N}"} />, let <Formula tex={"k_n\\in\\mathbb{N}"} />, we say</p>
+
+<Formula display tex={"(X_{n,l}) := (X_{n,l} : l=1,\\cdots,k_n) = (X_{n,1},\\cdots,X_{n,n_k})"} />
+
+<p>is an <strong>array of random variables</strong>. For each fixed <Formula tex={"n"} />, its <strong>row sum</strong> is defined by</p>
+
+<Formula display tex={"S_n = \\sum_{l=1}^{k_n} X_{n,l}."} />
+
+</Statement>
+
+<p>In the special case when <Formula tex={"k_n=n"} />, the array of random variables can be viewed as follow:</p>
+
+<Formula display tex={"\\begin{matrix}\nX_{1,1} &  &  &  &  &   \\\\\nX_{2,1} & X_{2,2} &  &  &  &  \\\\\nX_{3,1} & X_{3,2} & X_{3,3} &  &  \\\\\nX_{4,1} & X_{4,2} & X_{4,3} & X_{4,4} &  \\\\\nX_{5,1} & X_{5,2} & X_{5,3} & X_{5,4} & X_{5,5} & \\\\\n\\vdots  & \\vdots  & \\vdots  & \\vdots  & \\vdots  & \\ddots\n\\end{matrix}"} />
+
+<p>The array of random variables <Formula tex={"(X_{n,l})"} /> is called</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><strong>Independent</strong>, if for every <Formula tex={"n\\in N"} />, the family <Formula tex={"(X_{n,l}) = (X_{n,1},\\cdots,X_{n,k_n})"} /> is independent. Note that we only assume independence within each row, so <Formula tex={"X_{1,1}"} /> and <Formula tex={"X_{2,1}"} /> are not necessarily independent;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><strong>Centred</strong>, if <Formula tex={"X_{n,l}\\in L^1(\\P)"} /> and <Formula tex={"\\E[X_{n,l}]=0"} /> for all <Formula tex={"n\\in\\mathbb{N}, l\\in\\{1,\\cdots,k_n\\}"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p><strong>Normed</strong>, if <Formula tex={"X_{n,l}\\in L^2(\\P)"} /> for all <Formula tex={"n\\in\\mathbb{N}, l\\in\\{1,\\cdots,k_n\\}"} /> and</p>
+
+<Formula display tex={"\\sum_{l=1}^{k_n} \\Var(X_{n,l})=1,"} />
+
+<p>for all <Formula tex={"n\\in \\mathbb{N}"} />.</p>
+
+</li>
+</ul>
+
+<Statement kind="definition" id="definition-4.11">
+<span slot="title">Definition 4.11 | <strong>Null array</strong></span>
+
+<p>A centred array of random variables <Formula tex={"(X_{n,l})"} /> is called a null array if its individual components are asymptotically negligible. That is, for every <Formula tex={"\\epsilon>0"} />, and every <Formula tex={"n\\in\\N, l\\in\\{1,\\cdots,k_n\\}"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\max_{1\\leq l \\leq k_n} \\P\\big(|X_{n,l}|>\\epsilon\\big)=0."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-4.12">
+<span slot="title">Definition 4.12 | <strong>Lindeberg condition</strong></span>
+
+<p>Let <Formula tex={"(X_{n,l})"} /> be a sequence of array of random variables. Assume <Formula tex={"X_{n,l} \\in L^2(\\P)"} /> for every <Formula tex={"n\\in\\N, l\\in\\{1,\\cdots,k_n\\}"} />. Then <Formula tex={"(X_{n,l})"} /> is said to satisfy the <strong>Lindeberg condition</strong> if for every <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"L_n(\\epsilon):=\\frac{1}{\\Var(S_n)}\\sum_{l=1}^{k_n} \\E\\Big[ X_{n,l}^2\\cdot\\mathbf{1}_{\\{X_{n,l}^2 > \\epsilon^2\\Var(S_n)\\}} \\Big] \\to 0"} />
+
+<p>as <Formula tex={"n\\to\\infty"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-4.13">
+<span slot="title">Theorem 4.13 | <strong>Lindeberg-Feller Central Limit Theorem</strong></span>
+
+<p>Let <Formula tex={"(X_{n,l})"} /> be an independent and centred and normed array of real valued random variables. For every <Formula tex={"n\\in N"} />, let <Formula tex={"S_n = X_1+\\cdots+X_{n,k_n}"} />. Then the following are equivalent:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>The Lindeberg condition holds;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p><Formula tex={"(X_{n,l})"} /> is a null array and <Formula tex={"S_n \\overset{d}{\\to} N(0,1)"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<p>We will establish some lemmas for the proof of Lindeberg-Feller central limit theorem.</p>
+
+<Statement kind="lemma" id="lemma-4.3">
+<span slot="title">Lemma 4.3</span>
+
+<p>If the Linderberg condition holds for <Formula tex={"(X_{n,l})"} />, then <Formula tex={"(X_{n,l})"} /> is a null array.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Assume the Linderberg condition holds, then for every <Formula tex={"\\epsilon>0"} />, by Chebychev's inequality, we see that</p>
+
+<Formula display tex={"\\sum_{l=1}^{k_n} \\P(|X_{n,l}|>\\epsilon)\\leq\\frac{1}{\\epsilon} \\sum_{l=1}^{k_n}\\E\\big[X^2_{n,l}\\cdot\\mathbf{1}_{\\{ |X_{n,l}|>\\epsilon\\}}\\big] = \\frac{1}{\\epsilon^2} L_n(\\epsilon)\\to 0,"} />
+
+<p>therefore</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty}\\max_{1\\leq l\\leq k_n}\\P\\big(|X_{n,l}|>\\epsilon\\big) = 0."} />
+
+</details>
+
+<p>Now, let <Formula tex={"\\phi_{n,l}"} /> denote the characteristic function of <Formula tex={"X_{n,l}"} />, <Formula tex={"\\phi_n"} /> denote the characteristic function of <Formula tex={"S_n"} />.</p>
+
+<Statement kind="lemma" id="lemma-4.4">
+<span slot="title">Lemma 4.4</span>
+
+<p>For every <Formula tex={"n\\in\\N"} />, <Formula tex={"\\xi\\in\\R"} />, we have</p>
+
+<Formula display tex={"\\sum_{l=1}^{k_n} |1-\\phi_{n,l}(\\xi)|\\leq\\frac{\\xi^2}{2}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"x\\in\\R"} /> and every <Formula tex={"\\xi\\in\\R"} />, by Taylor's theorem,</p>
+
+<Formula display tex={"|e^{i\\xi x} - 1 - i\\xi x| \\leq\\frac{\\xi^2 x^2}{2}."} />
+
+<p>Since <Formula tex={"\\E[X_{n,l}]=0"} />, we furthermore have</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{l=1}^{k_n} |\\phi_{n,l}(\\xi)-1| &=\\sum_{l=1}^{k_n} \\Big| \\E\\big[ e^{i\\xi X_{n,l}} -1\\big] \\Big|\\\\\n&\\leq\\sum_{l=1}^{k_n} \\E\\Big[\\big| e^{i\\xi X_{n,l}} - i\\xi X_{n,l} -1 \\big|\\Big] + \\Big| \\E[i\\xi X_{n,l}]\\Big|\\\\\n&\\leq\\sum_{l=1}^{k_n} \\frac{\\xi^2}{2} \\E[X^2_{n,l}] = \\frac{\\xi^2}{2}.\\end{aligned}"} />
+
+</details>
+
+<Statement kind="lemma" id="lemma-4.5">
+<span slot="title">Lemma 4.5</span>
+
+<p>If the Lindeberg condition holds for <Formula tex={"(X_{n,l})"} />, then for every <Formula tex={"\\xi\\in\\R"} />,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty}\\left|\\log\\phi_n(\\xi) - \\sum_{l=1}^{k_n} \\E\\Big[e^{i\\xi X_{n,l}} - 1\\Big]\\right|=0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For each <Formula tex={"\\xi\\in\\R"} />, let</p>
+
+<Formula display tex={"m_n :=\\max_{1\\leq l\\leq k_n} |\\phi_{n,l}(\\xi)-1|."} />
+
+<p>Note that for all <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"|e^{i\\xi x}-1| \\leq\\begin{cases} 2x^2/\\epsilon^2 &\\text{ if $|x|>\\epsilon$} \\\\ \\epsilon|\\xi| &\\text{ if $|x|\\leq\\epsilon$}\n\\end{cases},"} />
+
+<p>thus</p>
+
+<Formula display tex={"\\begin{aligned}|\\phi_{n,l}(\\xi)-1| &\\leq\\E\\Big[\\big|e^{i\\xi X_{n,l}} -1\\big| \\mathbf{1}_{\\{|X_{n,l}|\\leq\\epsilon\\}} \\Big] + \\E\\Big[ \\big| e^{i\\xi X_{n,l}}-1\\big|\\mathbf{1}_{\\{|X_{n,l}>\\epsilon\\}} \\Big]\\\\\n&\\leq\\epsilon\\xi + \\frac{2}{\\epsilon^2} \\E\\Big[X_{n,l}^2 \\mathbf{1}_{|X_{n,l}| >\\epsilon} \\Big].\\end{aligned}"} />
+
+<p>Hence for all <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\limsup_{n\\to\\infty} m_n \\leq \\limsup_{n\\to\\infty} (\\epsilon\\xi + 2\\epsilon^{-2}L_n(\\epsilon))=\\epsilon \\xi."} />
+
+<p>That is, <Formula tex={"\\lim_{n} m_n=0"} />. Observe that for all <Formula tex={"z\\in\\mathbb{C}"} /> such that <Formula tex={"|z-1|\\leq\\frac{1}{2}"} />,</p>
+
+<Formula display tex={"|\\log(z) - (z-1)| \\leq |z-1|^2."} />
+
+<p>Hence for sufficiently large <Formula tex={"n"} /> such that <Formula tex={"m_n<\\frac{1}{2}"} />, we have that</p>
+
+<Formula display tex={"\\begin{aligned}\\left| \\log\\phi_n(\\xi) - \\sum_{l=1}^{k_n}\\E\\big[e^{i\\xi X_{n,l}} -1\\big]\\right| &=\\left| \\sum_{l=1}^{k_n}\\left( \\log(\\phi_{n,l}(\\xi)) - (\\phi_{n,l}(\\xi)-1)\\right)\\right|\\\\\n&\\leq\\sum_{l=1}^{k_n}|\\phi_{n,l}(\\xi)-1|^2\\\\\n&\\leq m_n\\sum_{l=1}^{k_n}|\\phi_{n,l}(\\xi)-1|\\\\\n\\text{By }\\href{#lemma-4.4}{\\text{Lemma 4.4}}&\\leq\\frac{1}{2}m_n\\xi^2 \\overset{n\\to\\infty}{\\to} 0.\\end{aligned}"} />
+
+</details>
+
+<p>Now, for each <Formula tex={"\\xi\\in\\R"} />, define</p>
+
+<Formula display tex={"f_\\xi(x) = \\begin{cases} \\displaystyle{\\frac{1}{x^2}\\left( e^{i\\xi x}-1-i\\xi x\\right)} & \\text{ if $x\\neq 0$} \\\\ \\\\ \\displaystyle{-\\frac{\\xi^2}{2}} & \\text{ if $x=0$}\n\\end{cases}."} />
+
+<Statement kind="lemma" id="lemma-4.6">
+<span slot="title">Lemma 4.6</span>
+
+<p>For every <Formula tex={"\\xi\\in\\R"} />, <Formula tex={"f_\\xi \\in C_b(\\R)"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Clearly, <Formula tex={"f_\\xi"} /> is continuous on <Formula tex={"\\R\\setminus\\{0\\}"} />. On the other hand, for <Formula tex={"|x|\\geq 1"} />, we have that</p>
+
+<Formula display tex={"|f_\\xi(x)| \\leq |e^{i\\xi x}|+1+ \\left|\\frac{\\xi}{x}\\right| \\leq |\\xi|+2 <\\infty."} />
+
+<p>Since continuous function on a compact set is bounded, hence it suffices to show <Formula tex={"f_\\xi"} /> is continuous at <Formula tex={"0"} />. By Taylor's theorem,</p>
+
+<Formula display tex={"e^{i\\xi x} -1-i\\xi x = -\\frac{\\xi^2 x^2}{2} + R(\\xi x)"} />
+
+<p>where <Formula tex={"R(\\xi x)"} /> is the remainder term satisfying</p>
+
+<Formula display tex={"|R(\\xi x)| \\leq\\frac{1}{6}|\\xi x|^3."} />
+
+<p>Hence</p>
+
+<Formula display tex={"\\lim_{x\\to 0} f_\\xi(x) = -\\frac{\\xi^2}{2} + \\lim_{x\\to 0} \\frac{R(\\xi x)}{x^2} = f_\\xi(0)."} />
+
+</details>
+
+<p>We also define the measures</p>
+
+<Formula display tex={"\\nu_n(A) := \\sum_{l=1}^{k_n} \\int_A x^2 \\L_{X_{n,l}}(dx)."} />
+
+<p>where <Formula tex={"\\L_{X_{n,l}}"} /> is the distribution of <Formula tex={"X_{n,l}"} />.</p>
+
+<Statement kind="lemma" id="lemma-4.7">
+<span slot="title">Lemma 4.7</span>
+
+<p>If the Lindeberg condition holds for <Formula tex={"(X_{n,l})"} />, then <Formula tex={"\\nu_n \\wc \\delta_0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>For every <Formula tex={"n\\in\\N"} />, <Formula tex={"\\nu_n"} /> is finite since</p>
+
+<Formula display tex={"\\nu_n(\\R) = \\sum_{l=1}^{k_n} \\int_A x^2 \\L_{X_{n,l}}(dx) =\\sum_{l=1}^{k_n} \\E\\big[ X_{n,l}^2\\mathbf{1}_{X_{n,l}\\in A}\\big]=1."} />
+
+<p>On the other hand, for <Formula tex={"\\epsilon>0"} />, <Formula tex={"\\nu_n([-\\epsilon,\\epsilon]^C) =L_n(\\epsilon) \\to 0"} /> by assumption. Hence <Formula tex={"\\nu_n \\wc\\delta_0"} />.</p>
+
+</details>
+
+<Statement kind="lemma" id="lemma-4.8">
+<span slot="title">Lemma 4.8</span>
+
+<p>If the Lindeberg condition holds for <Formula tex={"(X_{n,l})"} />, then</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty}\\int f_\\xi d\\nu_n =-\\frac{\\xi^2}{2}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By Lemma <a href="/posts/probability-4-06/#lemma-4.6">4.6</a>, <Formula tex={"f_\\xi\\in C_b(\\R)"} />, and by Lemma <a href="/posts/probability-4-06/#lemma-4.7">4.7</a>, we have <Formula tex={"\\nu_n\\wc\\delta_0"} />. As a direct consequence,</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty}\\int f_\\xi d\\nu_n = f_\\xi(0) = -\\frac{\\xi^2}{2}."} />
+
+</details>
+
+<p>Now we are ready to prove Linderberg-Feller central limit theorem.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of Theorem <a href="/posts/probability-4-06/#theorem-4.13">4.13</a></summary>
+
+<p>We proceed the proof as follow:</p>
+
+<ul>
+
+<li class="marked" data-mark="1 ⇒ 2">
+
+<p>We have to show that <Formula tex={"\\lim_n \\phi_n(\\xi)=-\\frac{\\xi^2}{2}"} /> for every <Formula tex={"\\xi\\in\\R"} />. By Lemma <a href="/posts/probability-4-06/#lemma-4.5">4.5</a>, it is equivalent to showing</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\sum_{l=1}^{k_n}(\\phi_{n,l}(\\xi)-1)=-\\frac{\\xi^2}{2}."} />
+
+<p>Note that</p>
+
+<Formula display tex={"f_\\xi(x) x^2 +i\\xi x = e^{i\\xi x}-1,\\quad \\int i\\xi x\\L_{X_{n,l}}(dx) = i\\xi \\E[X_{n,l}]=0,"} />
+
+<p>we have</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{l=1}^{k_n}(\\phi_{n,l}(\\xi)-1) &=\\sum_{l=1}^{k_n}\\int \\Big( f_\\xi(x)x^2+i\\xi x\\Big)\\L_{X_{n,l}}(dx)=\\underbrace{\\sum_{l=1}^{k_n}\\int f_\\xi(x)x^2\\L_{X_{n,l}}(dx)}_\\text{$\\ast$}\\end{aligned}"} />
+
+<p>where by Lemma <a href="/posts/probability-4-06/#lemma-4.8">4.8</a> and monotone convergence theorem,</p>
+
+<Formula display tex={"\\ast = \\sum_{l=1}^{k_n}\\int f_t d\\nu_n \\to -\\frac{t^2}{2}."} />
+
+</li>
+
+<li class="marked" data-mark="2 ⇒ 1">
+
+<p>This implication is trivial according to our lemmas.</p>
+
+</li>
+</ul>
+
+</details>
+
+<Statement kind="proposition" id="proposition-4.11">
+<span slot="title">Proposition 4.11</span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of i.i.d real valued random variables such that</p>
+
+<Formula display tex={"\\E[X_1]=0,\\quad\\Var(X_1)=1."} />
+
+<p>Let <Formula tex={"(a_{n,l}), n\\in\\N,1\\leq l\\leq k_n"} /> be a sequence of triangular array such that for each <Formula tex={"n\\in\\N"} />,</p>
+
+<Formula display tex={"\\sum_{l=1}^{k_n} a_{n,l}^2=1,\\quad \\max_{1\\leq l\\leq k_n} |a_{n,l}|\\to 0."} />
+
+<p>Then</p>
+
+<Formula display tex={"\\sum_{l=1}^{k_n} a_{n,l} X_l \\overset{d}{\\to} N(0,1)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Define a sequence of triangular array of random variables by <Formula tex={"Y_{n,l} = a_{n,l} X_l"} />, where <Formula tex={"n\\in\\N"} />, <Formula tex={"1\\leq l\\leq k_n"} />. Then <Formula tex={"(Y_{n,l})"} /> is centred, and row-wise independent, and for each <Formula tex={"n\\in\\N"} />,</p>
+
+<Formula display tex={"\\sum_{l=1}^{n_k} \\Var(Y_{n,l}) = \\sum_{l=1}^{k_n} a_{n,l}^2 = 1."} />
+
+<p>Hence it suffices to show that <Formula tex={"(Y_{n,l})"} /> satisfies Linderberg condition. For each <Formula tex={"n"} />, let</p>
+
+<Formula display tex={"b_n :=\\max_{1\\leq l\\leq k_n} |a_{n,l}|,"} />
+
+<p>then for every <Formula tex={"\\epsilon>0"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\sum_{l=1}^{k_n} \\E\\Big[ Y_{n,l}^2\\mathbf{1}_{\\{|Y_{n,l}|>\\epsilon\\}}\\Big] &= \\sum_{l=1}^{k_n} a_{n,l}^2 \\E\\Big[ X_l^2 \\mathbf{1}_{\\{|a_{n,l}X_l|>\\epsilon\\}} \\Big]\\\\\n&\\leq\\sum_{l=1}^{k_n} a_{n,l}^2\\E\\Big[X_1^2\\mathbf{1}_{\\{ |X_1|>\\epsilon/b_n\\}}\\Big]\\\\\n&=\\E\\Big[X_1^2\\mathbf{1}_{\\{ |X_1|>\\epsilon/b_n\\}}\\Big]\\to 0\\end{aligned}"} />
+
+<p>since <Formula tex={"b_n\\to0"} />.</p>
+
+</details>
+</Chapter>

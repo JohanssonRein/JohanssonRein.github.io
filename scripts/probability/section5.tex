@@ -1,0 +1,1608 @@
+\newpage
+\colorlet{boldcolor}{WildStrawberry}
+\section{\textsc{Conditioning and Martingales}}
+
+
+\subsection{Conditional Expectations}
+
+
+Let $(\Omega,\H,\P)$ be a probability space. Let $H$ be an event, then the \textbf{conditional expectation} of a random variable $X$ given $H$ is
+\[
+\E[X|H] = \frac{1}{\P(H)}\int_H Xd\P = \frac{1}{\P(H)} \E X\mathbf{1}_H.
+\]
+
+We may interpret $\E[X|H]$ as the average value of $X$ over the event $H$.
+
+Now suppose that two events $\{H_1,H_2\}$ form a partition of $\Omega$ with $\P(H_1),\P(H_2)>0$. If we know which of the two events has occurred, it is natural to approximate $X$ by its average value over the corresponding event. That is:
+\[
+Y:=\E[X|H_1]\mathbf{1}_{H_1} + \E[X|H_2]\mathbf{1}_{H_2}.
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/conditioning.png}
+    \caption{A graphical illustration of conditional expectation}
+    \label{fig:conditioning}
+\end{figure}
+
+
+\begin{definition}
+Let $(\Omega,\H,\P)$ be a probability space and $\F \subset \H$ be a sub-$\sigma$-algebra. The \textbf{conditional expectation} of a random variable $X$ given $\F$, denote as $\E[X|\F]$, is a random variable $Y=\E[X|\F]$ such that:
+\begin{itemize}
+\item[1] $Y$ is $\F$ measurable,
+\item[2] For every $H \in \F$, $\E[\mathbf{1}_H X] = \E[\mathbf{1}_H Y]$.
+\end{itemize}
+
+We also say $Y$ is a \textbf{version} of $\E[X|\F]$
+\end{definition}
+
+The first condition ensures that the value of $Y$ can be determined from the information contained in $\F$; The second condition ensures that $X$ and $Y$ have the same integral over every observable event under $\F$.
+
+The second condition is also equivalent to the condition that $\E[V X]=\E[VY]$ for all positive measurable random variable $V \in m\F$: Since one can apply Monotone convergence theorem and extend it from indicators to arbitrary positive random variables.
+
+\begin{theorem}
+Assume $X\in L^1(\P)$, then $\E[X|\F]$ exists and is unique (up to equality almost surely).
+\end{theorem}
+
+\begin{proof}
+For uniqueness, suppose $Y, Y'$ both satisfy the two conditions for conditional expectation. let $A = \{ Y> Y'\}$, then $A \in \F$. Then 
+\[
+\E[\mathbf{1}_AY]-\E[\mathbf{1}_AY']=\E[\mathbf{1}_A(Y-Y')]=0.
+\]
+
+Hence $\P(A)=0$, $Y \leq Y'$ almost surely. Do the same on $B=\{ Y' > Y\}$, we have $Y' \leq Y$ almost surely. So $Y=Y'$ almost surely.\\
+
+For existence, write $X=X^+-X^-$. For every $A\in\F$, define
+\[
+\nu_1(A) :=\E[X^+\mathbf{1}_A];\quad\nu_2(A):=\E[X^-\mathbf{1}_A].
+\]
+
+Since $X\in L^1(\P)$, both $\nu_1,\nu_2$ are finite measures on $(\Omega,\F)$.  Clearly $\nu_1\ll \P$ and $\nu_2\ll\P$. By Radon-Nikodym theorem, there exist non-negative, $\F$-measurable random variables $Y_1,Y_2$ such that for every $A\in\F$,
+\[
+\nu_1(A)=\int_A Y_1d\P,\quad \nu_2(A)=\int_A Y_2d\P.
+\]
+
+Take $A=\Omega$, we have $\E[Y_1]=\E[X^+]$, $\E[Y_2]=\E[X^-]$, and they are both finite. Set $Y=Y_1-Y_2$, then $Y$ is $\F$ measurable and $Y\in L^1(\P)$. Furthermore
+\[
+\E[Y\mathbf{1}_A] = \E[Y_1\mathbf{1}_A] - \E[Y_2\mathbf{1}_A] = \E[X^+\mathbf{1}_A]-\E[X^-\mathbf{1}_A]=\E[X\mathbf{1}_A].
+\]
+
+Hence $Y$ is a version of $\E[X|\F]$.
+\end{proof}
+
+\begin{proposition}
+If $X$ is integrable, then $\E[X|\F]$ is also integrable.
+\end{proposition}
+
+\begin{proof}
+Note that by triangle inequality,
+\[
+|\E[X|\F]|\leq |\E[X^+|\F] +|\E[X^-|\F]|=\E[|X| |\F].
+\]
+\end{proof}
+
+
+Conditional expectation has similar properties to expectations (hence integration with respect to measure):
+
+\begin{theorem}
+Let $(\Omega,\H,\P)$ be a probability space, $\F\subset\G\subset\H$ be sub-$\sigma$-algebras. Suppose $X,Y \in L^1(\Omega,\H,\P)$, then
+\begin{itemize}
+\item[1] \textbf{Linearity:} For every $a,b\in\R$, $\E[aX+bY|\F] = a\E[X|\F]+b\E[Y|\F]$.
+\item[2] \textbf{Monotonicity:} If $X \geq Y$ almost surely, then $\E[X|\F] \geq \E[Y|\F]$ almost surely.
+\item[3] Suppose $W$ is $\F$ measurable, and $WX \in L^1(\P)$, then
+\[
+\E[WX|\F]=W\E[X|\F]
+\]
+\item[4]\textbf{Tower property:} $\E[\E[X|\F] | \G] = \E[\E[X|\G] |\F] = \E[X|\F]$.
+\item[5] \textbf{Conditional Monotone convergence theorem:} If $\{ X_n \} \geq 0$, and $X_n \nearrow X$, then $\lim_{n\to\infty}\E[X_n|\F]= \E[X | \F]$.
+\item[6] \textbf{Conditional Dominated convergence theorem:} Assume $Y \in L^1(\P), Y\geq 0$, and $\{ X_n \}$ is a sequence of random variables with $|X_n|\leq Y$ for all $n\in\mathbb{N}$ and $X_n \to X$. Then $\lim_{n\to\infty} \E[X_n|\F] = \E[X|\F]$ almost surely;
+\item[7] \textbf{Conditional Jensen's inequality:} Suppose $\phi:\R\to\R$ is convex and $\phi(X)\in L^1(\P)$, then $\phi(\E[X|\F])\leq\E[\phi(X)|\F]$ almost surely.
+\end{itemize}
+\end{theorem}
+
+We give few of them a proof:
+
+\begin{proof}[Proof of 2]
+Let $\bar{X}=\E[X|\F], \bar{Y} = \E[Y|\F]$. Then we want to show $\bar{X}\geq\bar{Y}$ almost surely. Using the definition of conditional expectation, for all $B \in \F$,
+\[
+\E[\mathbf{1}_B X] = \E[\mathbf{1}_B \bar{X}];\qquad \E[\mathbf{1}_B Y] = \E[\mathbf{1}_B \bar{Y}].
+\]
+
+By monotonicity of $\E$, we have
+\[
+\E[\mathbf{1}_B \bar{X}] \geq \E[\mathbf{1}_B\bar{Y}]
+\]
+almost surely. Taking $B=\{\bar{X}<\bar{Y}\} \in\F$, we obtain 
+$0\leq\E[(\bar{X}-\bar{Y})\mathbf{1}_B]\leq0$. That is, $\P(B)=0$, hence $\bar{X}\geq\bar{Y}$ almost surely.
+\end{proof}
+
+\begin{proof}[Proof of 3]
+Let $Y=\E[X|\F]$, then by definition of conditional expectation $Y$ is $\F_+$ measurable and further
+\[
+\E[\mathbf{1}_H X]=\E[\mathbf{1}_H Y]
+\]
+for all $H \in \F$. Also the product $WX$ is measurable, so to show $\E[WX|\F]=W\E[X|\F]$, it suffices to show $W\E[X|\F]=WY$ is a version of the conditional expectation $\E[WX|\F]$, which is, showing
+\[
+\E[\mathbf{1}_H WX] = \E[\mathbf{1}_H WY]
+\]
+for all $H \in \F$, since measurability is already proven. If $W$ is an indicator, let $W=\mathbf{1}_B$, $B \in\F$ then
+\[
+\E[\mathbf{1}_H \mathbf{1}_B X] = \E[\mathbf{1}_H \mathbf{1}_B Y]
+\]
+trivially holds since $H\cap B \in\F$ and $Y=\E[X|\F]$. Using the linearity of expectation, the result also holds for $W$ being simple functions. Finally if $W$ is a positive measurable function, it is the limit of an increasing simple functions, hence monotone class theorem applies.
+\end{proof}
+
+\begin{proof}[Proof of tower property]
+Let $Y=\E[X|\F], Z=\E[X|\G]$, we want to show that
+\[
+\E[Y|\G]=\E[Z|\F]=Y.
+\]
+
+Let us first show $\E[Y|\G]=Y$. Note that $\F \subset \G$, so
+\[
+\E[Y|\G] = \E[\E[X|\F] | \G] = \E[X|\F]:=Y
+\]
+which is because $Y=\E[X|\F] \in \F_+ $, and hence $\G_+$ measurable.\footnote{It sounds counter-intuitive at first, that if $\F\subset\G$ then $\F$-measurability implies $\G$-measurability. Interpret $\sigma$-algebra in this case as the available information. We say $X$ is $\F$ measurable if knowing $\F$ is enough to determine $X$. Hence knowing more than $\F$ would definitely be able to determine $X$, and hence measurability applies.}
+
+Next we show $\E[Z|\F]=Y$. By construction on $Y$, it is $\F_+$ measurable. For any $B \in \F$, we have $B \in \G$, hence
+\[
+\E[\mathbf{1}_B Z ] = \E[\mathbf{1}_B X] = \E[\mathbf{1}_B Y],
+\]
+meaning $Y$ is a version of $Z$.
+\end{proof}
+
+
+\begin{theorem}[\textbf{Conditional Expectation as projection}]
+Let $(\Omega,\H,\P)$ be a probability space, $\F \subset \H$ be a sub-$\sigma$-algebra and $X$ be a random variable such that $\E|X|^2<\infty$. Then $\E[ X|\F]$ is the orthogonal projection of $X$ onto $L^2(\Omega,\F,\P)$. That is, for any $Y \in \F$ with $\E|Y|^2<\infty$,
+\[
+\E[(X-Y)^2] \geq \E[(X-\E[X|\F])^2],
+\]
+the inequality obtains "$=$" if and only if $Y = \E[X|\F]$.
+\end{theorem}
+
+\begin{proof}
+See end of chapter exercise.
+\end{proof}
+
+What if we want to condition on a random variable? Let $(\Omega,\H,\P)$ be a probability space, $Y:\Omega \to \mathbb{R}$ is a random variable. Recall that the $\sigma$-algebra generated by $Y$ is
+\[
+\sigma(Y) := \{ Y^{-1}(B) : B \in\mathcal{B}(\mathbb{R})\}.
+\]
+
+Again, recall that, if $Z \in \sigma(Y)$, then there exists a $\mathcal{B}(\mathbb{R})$ measurable function $f$ such that $Z = f \circ Y$.
+
+
+\begin{theorem}
+Let $(\Omega,\H,\P)$ be a probability space, $X \in\H_+$, let $Y$ be a random variable taking values in some measurable space $(E,\EE)$. Let $\F = \sigma(Y)$, $Z = \E[X|\F]$ be a version of the conditional expectation of $X$ given $\sigma(Y)=\F$, then $Z = f\circ Y$ for some $\EE_+$ measurable $f$. Conversely $f\circ Y$ is a version of $\E[X|\F]$ if and only if $\E[f\circ Y h\circ Y] = \E[X \cdot h\circ Y]$ for every $h \in \EE_+$.
+\end{theorem}
+
+
+
+
+
+
+
+
+\subsection{Conditional distributions}
+
+\begin{definition}
+Let $(\Omega,\H,\P)$ be a probability space. Let $\F \subset\H$ be a sub-$\sigma$-algebra. For each $H \in \H$, the \textbf{conditional probability} of $H$ given $\F$ is defined by
+\[
+\P(H | \F) = \E[\mathbf{1}_H | \F].
+\]
+
+For events $H,G$, the conditional probability of $H$ given $G$ is
+\[
+\P(H|G) =\frac{\P(H \cap G)}{\P(G)},
+\]
+which is unique when $\P(G) >0$.
+\end{definition}
+
+To define conditional distribution of a random variable $X(\omega) : \Omega \to \mathbb{R}$ given a sub-$\sigma$-algebra $\F \subset \H$, we start by 
+a probability space $(\Omega,\H,\P)$, then for each $H \in \H$, let
+$
+Q(\omega,H)
+$
+be a version (conditional expectation) of $\P(H|\F) = \E[\mathbf{1}_H | \F]$, with dependence on $\omega$. It turns out that $Q(\omega,\H)$ is a \textbf{probability kernel}. If $K : \Omega \times \H \to \overline{\mathbb{R}}_+$ is a probability kernel, then
+\begin{itemize}
+\item[1] $\forall H \in \H$, $K(\cdot,H)$ is $\H$ measurable;
+\item[2] $\forall \omega \in \Omega$, $K(\omega,\cdot)$ is a measure on $(\Omega,\H)$.
+\end{itemize}
+
+By the definition of conditional expectation, $Q(\omega, H) = \P(H|\F)=\E[\mathbf{1}_H |\F]$ is $\F$ measurable, and is hence $\H$ measurable. To verify $Q(\omega,\cdot)$ is a measure, first note that
+\[
+Q(\omega,\varnothing) = \P(\varnothing | \F) = \E[\mathbf{1}_{\varnothing}|\F] \equiv 0,
+\]
+and similarly $Q(\omega,\Omega)=1$. For a sequence of disjoint $\{ H_n\}_{n=1}^\infty \subset \H$,
+\begin{align*}
+Q\left(\omega,\bigcup_n H_n \right) &= \P\left( \bigcup_{n} H_n \Big| \F\right)=\sum_n \P(H_n | \F)=\sum_n Q(\omega,H_n).
+\end{align*}
+
+\begin{definition}
+We say $Q$ is a \textbf{regular version} of $\P(\cdot|\F)$ if $Q(\cdot , H)$ is a version of $\P(H|\F)$ for every $H \in \H$, and $Q$ is a transition kernel from $(\Omega,\F)$ to $(\Omega,\H)$.
+\end{definition}
+
+
+Using the previous definition, $Y$ is a version of $\P(H|\F)$ if $Y$ is $\F_+$ measurable, and for every $V \in \F_+$,
+\[
+\E[V \mathbf{1}_H ] = \E[VY].
+\]
+
+\begin{theorem}
+If $(\Omega,\H)$ is a standard measurable space, then $\P(\cdot|\F)$ has a regular version. Denote $Q$ as the regular version of $\P(\cdot|\F)$, then for for every random variable $X$ with $\E|X|<\infty$,
+\[
+(QX)(\omega) = \int  X(\omega')Q(\omega,d\omega').
+\]
+is a version of $\E[X|\F]$.
+\end{theorem}
+
+The proof on existence of regular version is omitted.
+
+\begin{proof}
+$Q$ is a regular version of $\P(\cdot|\F)$, applying the definition yields
+\[
+\E[ V\cdot Q(\omega,H) ] = \E[ V \mathbf{1}_H]
+\]
+for all $V \in (\F)_+$ and $H \in \H$, First suppose that $X = \mathbf{1}_H$, then using the definition of a kernel,
+\[
+Q\mathbf{1}_H(\omega) = \int   \mathbf{1}_H(\omega')\cdot Q(\omega,d\omega') := Q(\omega, H)
+\]
+hence
+\[
+\E[V(Q\mathbf{1}_H)] = \E[ V Q(\omega,H)]=\E[V\mathbf{1}_H]
+\]
+i.e, $Q\mathbf{1}_H$ is a version of $\E[\mathbf{1}_H|\F]$. For general $X$ (positive), approximate by a sequence of simple functions and apply monotone convergence theorem.
+\end{proof}
+
+
+
+
+
+
+
+
+\begin{definition}
+Let $(\Omega,\H,\P)$ be a probability space. Let $Y$ be a random variable taking values in a measurable space $(E,\EE)$. The \textbf{conditional distribution} of $Y$ given $\F \subset \H$ is a transition probability kernel $K$ from $(\Omega,\F)$ to $(E,\EE)$ such that
+for every $B \in\EE$, $K(\cdot, B)$ is a version of $\P(\{Y \in B\} | \F)$.
+
+\end{definition}
+
+If $\P(\cdot|\F)$ has a regular version $Q$, then the conditional distribution of $Y$ given $\F$ exists, and one version of it is given by
+\[
+K(\omega, B) = Q(\omega, Y^{-1}B).
+\]
+
+\begin{theorem}
+If $(E,\EE)$ is a standard measurable space, then there exists a version of the conditional distribution of $Y$ given $\F$.
+\end{theorem}
+
+The proof of this theorem is omitted.
+
+\begin{theorem}
+\label{thm:3.7}
+Let $X,Y$ be random variables taking values in $D$, $E$ respectively. Let $K$ be a probability kernel from $(D,\mathcal{D})$ to $(E,\EE)$, assume the joint distribution of $X,Y$ satisfies
+\[
+\pi(A \times B) = \int \mathbf{1}_A(x) K(x,B)\mu(dx),
+\]
+for any $A \in \mathcal{D}$ and $B \in \EE$, and $\mu$ a probability measure on $(D,\mathcal{D})$\footnote{$\mu$ is in fact the marginal distribution of $X$}. Then
+\[
+L(\omega, B) = K(X(\omega),B)
+\]
+is a version of the conditional distribution of $Y$ given $\F = \sigma(X)$, and for every $f \in (\mathcal{D}\otimes \EE)_+$,
+\[
+\E[f(X,Y)|\F] = \int_E  f(X,y)K(X,dy).
+\]
+\end{theorem}
+
+In practice, joint distributions are often specified using densities. The proposition below shows us how to derive the conditional distribution of $Y$ given $X$.
+
+\begin{proposition}
+Let $X,Y$ be random variables taking values in $D,E$ respectively. Suppose the joint distribution of $X,Y$, denote as $\pi$, satisfies
+\[
+\pi(dx,dy) =  p(x,y)\mu_0(dx) \nu_0(dy)
+\]
+with $\mu_0,\nu_0$ being $\sigma$-finite. Then the marginal distribution of $X$ is given by
+\[
+\mu_0(dx)\cdot\int_E  p(x,y)\nu_0(dy).
+\]
+
+A version of the conditional distribution of $Y$ given $X$ is 
+\[
+\nu_0(dy)\cdot \frac{p(x,y)}{\int_E  p(x,y)\nu_0(dy)}
+\]
+whenever $0<\int_E \nu_0(dy) p(x,y) <\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $m(x) = \int_E p(x,y)\nu_0(dy)$, $k(x,y) = p(x,y)/m(x)$. Define
+\[
+\mu(dx) = m(x)\mu_0(dx),\qquad K(x,dy)=k(x,y)\nu_0(dy)
+\]
+we first claim that $\mu$ is a measure, $K$ is a kernel. Note that
+\[
+\int_D m(x)\mu_0(dx) = \int_D\mu_0(dx)\int_E  p(x,y) \nu_0(dy)= \int_{D \times E} p(x,y) \nu_0(dy)\mu_0(dx)= \int \pi(dx,dy)=1
+\]
+where we applied Fubini-Tonelli theorem in the end. Hence $\mu$ is a \textbf{probability measure}. Also we have
+\begin{align*}
+\int K(x,dy) = \int  k(x,y) \nu_0(dy)&= \int \frac{p(x,y)}{m(x)}\cdot\mathbf{1}_{(0,\infty)}(m(x))\nu_0(dy)\\
+&=m(x)^{-1}\cdot\mathbf{1}_{(0,\infty)}(m(x))\int  p(x,y)\nu_0(dy)\\
+&=m(x)^{-1}\cdot m(x) \equiv 1
+\end{align*}
+hence $K$ is a \textbf{probability kernel}. Now, let $\tilde{\pi}(dx,dy) = K(x,dy)\mu(dx)$, we will show that $\tilde{\pi} = \pi$ almost surely. To show two measures are almost surely the same, it suffices to check if they agree on a $p$-system of measurable rectangles $A \times B \in \D \otimes \EE$ generating the space. Note that
+\begin{align*}
+\tilde{\pi}(A\times B) &= \int_{A\times B}  K(x,dy)\mu(dx)\\
+&=\int_{A\times B} m(x)  k(x,y)\mu_0(dx)\nu_0(dy)\\
+\text{(by Fubini-Tonelli)} &=\int_A m(x)\mu_0(dx) \int_B  k(x,y)\nu_0(dy)\\
+&=\int_A  m(x)\mu_0(dx) \int_B \frac{p(x,y)}{m(x)}\nu_0(dy) \\
+&=\int_A \mu_0(dx) \int_B  p(x,y)\nu_0(dy)\\
+&=\int_{A\times B}p(x,y) \mu_0(dx)\nu_0(dy)\\
+&=\pi(A\times B).
+\end{align*}
+
+Hence we have $\pi(dx,dy) = K(x,dy)\mu(dx)$. Now by Theorem~\ref{thm:3.7}, $K(X,\cdot) = k(X,y)\nu_0(dy)$ is a version of the conditional distribution of $Y$ given $X$, and $\mu(dx) = m(x)\mu_0(dx)$ is the marginal distribution of $X$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+Next, we want to establish the fact that if $X$ and $Y$ are random variables, and $Y$ takes values in a
+standard measurable space, then the joint distribution of $X,Y$ can be written as the product of the marginal
+distribution of $X$ and the conditional distribution of $Y$ given $X$. This is known as \textbf{disintegration}.
+
+\begin{theorem}
+Let $\pi$ be a probability measure on the product space $(D\times E,\mathcal{D} \otimes \EE)$ and suppose $(E,\EE)$ is standard. Then there exists a probability measure $\mu$ on $(D,\mathcal{D})$ and a probability kernel $K$ from $(D,\mathcal{D})$ to $(E,\EE)$ such that
+\[
+\pi(dx,dy) = \mu(dx)K(x,dy)
+\]
+\end{theorem}
+
+\begin{proof}
+Assume $X,Y$ are random variables taking values in $D,E$, respectively. Since $Y \in \EE$ and $(E,\EE)$ is standard, there exists a version $L(\omega,B)$ of the conditional distribution of $Y$ given $\sigma(X)$. For each $B$, $L(\omega,B)$ is $\sigma(X)$ measurable, and 
+\[
+L(\omega,B) = K(X(\omega),B)
+\]
+for some $K$. Let $\mu(A) = \pi(A\times E)$, let $\F=\sigma(X)$, then
+\begin{align*}
+\pi(A\times B) &= \E\mathbf{1}_A(X(\omega))\mathbf{1}_B(Y(\omega))\\
+&=\E\Big[ \E[\mathbf{1}_A(X(\omega))\mathbf{1}_B(Y(\omega)) | \F]\Big]\\
+&=\E\mathbf{1}_A(X(\omega)) \cdot\P(Y\in B|\F)\\
+&\equiv \E\mathbf{1}_A X(\omega) K(X(\omega),B).
+\end{align*}
+
+Which is,
+\[
+\pi(A\times B) = \int\mathbf{1}_A \mu(dx) \int\mathbf{1}_B K(x,dy)
+\]
+on a $p$-system.
+\end{proof}
+
+\begin{proposition}
+Let $X,Y$ be random variables taking values in $D,E$, and assume $X,Y$ are independent. Suppose $Z = h(X,Y)$ for some measurable function $h$, then the conditional distribution of $Z$ given $X$ is
+\[
+\P(h(x,Y) \in B) = K(x,B)
+\]
+for all $B \in \EE$.
+\end{proposition}
+
+
+\begin{proof}
+Let $\mu,\nu$ be the densities of $X,Y$ respectively. For each fixed $x$, let $h_x = h(x,\cdot)$, a function of $y$ on $E$. Then $\nu \circ h_x^{-1}$ is the \textbf{pushforward measure} on $(E,\EE)$.
+Denote $\pi$ as the joint distribution of $X,Z$, where
+\[
+\pi(A \times B) = \int \mathbf{1}_A(x)\mathbf{1}_B(h(x,y))\mu(dx)\nu(dy) = \int_A \mu(dx) \int_B (\nu\circ h^{-1}_x)(dz).
+\]
+
+For each fixed $B \in \EE$,
+\[
+(\nu \circ h^{-1}_x)(B) = \nu( h^{-1}_x(B)) = \int \mathbf{1}_B(h(x,y)) \nu(dy)
+\]
+which is a measurable function of $x$. Hence 
+\[
+K(x,B) := \int_B (\nu \circ h_x^{-1})(dz)=\int v(dy) \mathbf{1}_B(h(x,y)) = \P(h(x,Y)\in B)
+\]
+is a probability kernel, and
+\[
+\pi(A\times B) = \int \mathbf{1}_A(x)\mathbf{1}_B(h(x,y)) \mu(dx)\nu(dy) = \int_A \mu(dx) K(x,B).
+\]
+
+Hence $K(x,B)=\P(h(x,Y)\in B)$ is a version of the conditional distribution of $Z$ given $X$.
+\end{proof}
+
+The take away of the proposition above is that, the conditional distribution of $Z = h(X,Y)$ given $X$ for some measurable $h$ is the pushforward measure. 
+
+\begin{tcolorbox}[breakable]
+\textbf{Remark.} In a more familiar setting, consider $X,Y:\Omega \to\mathbb{R}^+$ be real-valued random variables on $(\Omega,\H,\P)$. Then the \textbf{joint distribution function} of $(X,Y)$ is denoted as $F_{(X,Y)}(\cdot,\cdot)$ that satisfies
+\[
+F_{(X,Y)}(x,y) := \P(X\leq x, Y\leq y).
+\]
+\begin{itemize}
+\item[1] We denote $\L_{(X,Y)}$ as the joint distribution of $(X,Y)$. It is a probability measure on $(\mathbb{R}^2,\mathcal{B}(\mathbb{R}^2))$ such that
+\[
+\L_{(X,Y)}(A) = \P((X,Y) \in A),\quad \forall A \in \mathcal{B}(\mathbb{R}^2).
+\]
+\item[2] If $\L_{(X,Y)}$ is absolutely continuous with respect to the Lebesgue measure on $(\mathbb{R}^2,\mathcal{B}(\mathbb{R}^2))$, denote as
+$\text{Leb}^2 = dxdy$, then according to Radon-Nikodym theorem we know there exists a unique $\mathcal{B}(\mathbb{R}^2)$ measurable function $f_{(X,Y)}$, such that
+\[
+f_{(X,Y)} = \frac{d\L_{(X,Y)}}{dxdy},
+\]
+and $f_{(X,Y)}$ is in fact the \textbf{joint probability density function} of $(X,Y)$. 
+\end{itemize}
+Suppose $(X,Y)$ has joint pdf $f_{(X,Y)}$, then
+\begin{itemize}
+\item[1] For all $x\in\mathbb{R}$,
+\[
+f_X(x) := \int_{\mathbb{R}} f_{(X,Y)}(x,y) dy
+\]
+is the \textbf{marginal density of $X$};
+\item[2] Similarly, for all $y\in\mathbb{R}$,
+\[
+f_Y(y) := \int_{\mathbb{R}} f_{(X,Y)}(x,y) dx
+\]
+is the \textbf{marginal density of $Y$}. 
+\end{itemize}
+
+To see this, let $\L_X$ denote the marginal density of $X$, then for all $B \in \mathcal{B}(\mathbb{R})$,
+\begin{align*}
+\L_X(B) = \P(X\in B) = \P(X\in B, Y\in\mathbb{R}) = &\iint_{B\times\mathbb{R}} f_{(X,Y)}(x,y)dxdy\\
+\text{by Fubini-Tonelli's theorem} &=\int_B \left( \int_{\mathbb{R}} f_{(X,Y)}(x,y) dy \right)dx\\
+&=\int_B f_X(x)dx.
+\end{align*}
+\end{tcolorbox}
+
+
+\subsection{Conditional independence}
+
+Recall that, for a probability space $(\Omega,\H,\P)$ and sub-$\sigma$-algebras $\F_1,\cdots,\F_n \subset \H$, we say $\F_1,\cdots,\F_n$ are \textbf{independent}  if
+\[
+\P (A_1\cap\cdots\cap A_n) = \P (A_1)\cdots\P(A_n)
+\]
+for every $A_i \in \F_i$. An arbitrary collection of sub-$\sigma$-algebra $\{ \F_t : t\in T\}$ is independent if any finite subset is independent.
+
+In this section, we will establish the independence based on conditioning.
+
+\begin{definition}
+Let $\F_1,\cdots,\F_n$ and $\F$ be sub-$\sigma$-algebras of $\H$. We say $\F_1,\cdots,\F_n$ are \textbf{conditional independent} given $\F$, if
+\[
+\E[ V_1\cdots V_n | \F] = \E[V_1|\F] \cdots\E[V_n|\F]
+\]
+for all positive and measurable random variables $V_i \in \F$. Similarly, for an arbitrary collection $\{ \F_t:t\in T\}$ of sub-$\sigma$-algebras, they are independent if every finite subcollection is independent.
+\end{definition}
+
+Rigorously speaking, the above equality should be almost surely, since conditional expectations are equivalent up to almost surely unique.
+
+Same as usual independence, we can determine conditional independence just by checking the $p$-systems generating the relevant $\sigma$-algebras.
+
+\begin{proposition}
+Let $\F_1,\cdots,\F_n$ and $\F$ be sub-$\sigma$-algebras, let $\C_i$ be a $p$-system containing $\Omega$ that generates $\F_i$. Then $\F_1,\cdots,\F_n$ are conditional independent given $\F$ if and only if
+\[
+\P(H_1\cap\cdots\cap H_n | \F) = \P(H_1|\F) \cdots \P(H_n|\F)
+\]
+for all $H_i \in \C_i$.
+\end{proposition}
+
+\begin{proposition}[\textbf{Coarsening}]
+A collection $\{\F_t : t\in T\}$ is conditional independent given $\F$ if and only if $\{ \G_t : t\in T\}$ is conditionally independent given $\F$ for every $\G_t \subset \F_t$.
+\end{proposition}
+
+\begin{proof}
+Direction ($\Longleftarrow$) is easy by letting $\G_t \equiv \F_t$. For the other direction, we know that 
+\[
+\E[V_{t_1},\cdots,V_{t_n} |\F] = \E[V_{t_1}|\F]\cdots\E[V_{t_n}|\F]
+\]
+for every finite subcollection $\{ \F_{t_1},\cdots,\F_{t_n}\} \subset \F_t$ where $V_{t_i} \in \F_{t_i}$.
+For any finite subcollection $\{ F_{t_1},\cdots,F_{t_m} \} \subset \G_t$, naturally such a collection is in $\{\F_t\}$ so the formula above also applies, meaning $\{\G_t:t\in T\}$ is conditionally independent given $\F$.
+
+
+\end{proof}
+
+\begin{proposition}[\textbf{Subgrouping}]
+A collection $\{ \F_t: t\in T\}$ is conditional independent given $\F$ if and only if for every subpartition $\{ T_s: s\in S\}$, $\{ \widetilde{\F}_s: s\in S\}$ is conditionally independent given $\F$, where $\widetilde{\F}_s = \lor_{t\in T_s} \F_t$.
+\end{proposition}
+
+The notation is a bit confusing, let us be more clear. Each $\widetilde{\F}_s$ is a collection of $\sigma$-algebras in $T_s$ where each $T_s$ is a subcollection from $T$. 
+
+\begin{proof}
+Direction ($\Longleftarrow$) is easy by letting the partition to be $T_s := \{s\}$, $S=T$. For the other direction ($\Longrightarrow$), to show conditional independence of an arbitrary collection $\{\widetilde{\F}_s:s\in S\}$ it suffices to show that for any finite sub-collections $\{ \widetilde{\F}_{s_1},\cdots,\widetilde{\F}_{s_n} \} \subset \{ \widetilde{\F}_s: s\in S\}$, we have
+\[
+\P(H_1\cap\cdots \cap H_m |\F)=\P(H_1|\F)\cdots \P(H_m|\F)
+\]
+for $H_i \in \C_i$, a $p$-system generating $\widetilde{\F}_{s_i}$\footnote{also we require $\Omega \in \C_i$}. For each Define $\C_i$ as the collection of intersections of \textbf{finitely} many sets with unique indices from $\bigcup_{t \in T_{s_i}} \F_t$, that is, 
+\[
+\C_i := \left\{ \bigcap_{j=1}^k A_j : k \in \mathbb{N}, j \in T_{s_i}, A_j \in \F_j, \text{  $j=1,\cdots,k$ are distinct} \right\}.
+\]
+
+
+Then $\C_i$ is a $p$-system generating $\widetilde{\F}_{s_i}$ and containing $\Omega$. Therefore, each $H_1\cap\cdots\cap H_n$ is an intersection of finitely many sets with unique indices from $\{\F_t:t\in T\}$. The conditional independence of $\{\F_t:t\in T\}$ applies here to yield the desired result. 
+\end{proof}
+
+
+\begin{proposition}[\textbf{Augmentation}]
+A collection $\{ \F_t : t\in T\}$ is conditionally independent given $\F$ if and only if $\{ \F_t \lor \F : t \in T\}$ is conditionally independent given $\F$.
+\end{proposition}
+
+\textit{Here the "$\lor$" sign stands for the "union of $\sigma$-algebras", not minimum}
+
+\begin{proof}
+($\Longleftarrow$) is easy by applying the coarsening property because $\F_t \subset \F_t \lor \F$. For ($\Longrightarrow$), it suffices to show that
+\[
+\{\F_{t_1}\lor\F, \cdots, \F_{t_n}\lor\F\}
+\]
+is conditionally independent given $\F$ for any such finite subcollection. Define
+\[
+\C_i = \{ H_i := A_i \cap B_i : A_i \in \F_{t_i}, B_i \in \F \},
+\]
+then it is easy to check that $\C_i$ is a $p$-system, and $\Omega \in\C_i$, $\sigma(\C_i) = \F_{t_i} \lor \F_t$. Hence
+\begin{align*}
+\P(H_1 \cap \cdots \cap H_n |\F) &= \E[\mathbf{1}_{A_1\cap B_1} \cdots \mathbf{1}_{A_n\cap B_n} | \F]\\
+&=\mathbf{1}_{B_1}\cdots\mathbf{1}_{B_n} \E[\mathbf{1}_{A_1}\cdots\mathbf{1}_{A_n}|\F]\\
+&=\mathbf{1}_{B_1}\cdots\mathbf{1}_{B_n} \E[\mathbf{1}_{A_1}|\F]\cdots\E[\mathbf{1}_{A_n}|\F]\\
+&=\E[\mathbf{1}_{A_1\cap B_1}|\F]\cdots\E[\mathbf{1}_{A_n\cap B_n}|\F]\\
+&\equiv \P(H_1|\F)\cdots\P(H_n|\F).
+\end{align*}
+where the second line is obtained by conditional determinism since $B_i \in \F$; the third line is obtained because $\F_i$ are independent given $\F$ by assumption.
+\end{proof}
+
+
+\begin{theorem}
+\label{thm:3.9}
+Let $\F_1,\F_2$, $\F$ be sub-$\sigma$-algebras. Then TFAE:
+
+\begin{itemize}
+\item[1] $\F_1,\F_2$ are conditionally independent given $\F$;
+\item[2] For all $V_2 \in (\F_2)_{+}$, $\E[V_2|\F,\F_1]=\E[V_2|\F]$;
+\item[3] For all positive $V_2\in(\F_2)_+$, $\E[V_2|\F,\F_1] \in\F$
+\end{itemize}
+
+\end{theorem}
+
+
+\begin{proof}
+(1) $\implies$ (2): Assume $\F_1,\F_2$ are conditionally independent given $\F$. Let $Z = \E[V_2|\F,\F_1]$, $Y = \E[V_2|\F]$. We want to show $Y=Z$ almost surely. First by augmentation property of conditional expectation, $\{\F,\F_1\}$ and $\F_2$ are conditionally independent given $\F$. Hence for all $V_1 \in (\F \lor \F_1)_+$, $V_2 \in (\F_2)_+$,
+\begin{align*}
+\E[V_1V_2|\F]=\E[V_1|\F]\E[V_2|\F] = \E[V_1 \E[V_2|\F]|\F]
+\end{align*}
+where the last equality is obtained by conditional determinism since $\E[V_2|\F] \in \F_+$. Taking expectations of the expression above, we have
+\[
+\E[V_1V_2] = \E[V_1Y],\qquad Y:=\E[V_2|\F].\eqtag{eq:3.3.1}
+\]
+
+By definition of $Z$, it is $(\F \lor \F_1)_+$ measurable, and for all $V_1 \in (\F\lor\F_1)_+$,
+\[
+\E[V_1 Z]=\E[V_1V_2].\eqtag{eq:3.3.2}
+\]
+
+Hence by \eqref{eq:3.3.1} and \eqref{eq:3.3.2} we have
+$
+\E[V_1Y]=\E[V_1Z],
+$
+meaning $Y=Z$ almost surely.
+
+(2) $\implies$ (3): This is easy by the definition of conditional expectation.
+
+(3) $\implies$ (1): Let $V_2 \in (\F_2)_+$, assume $\E[V_2|\F,\F_1]$ is $\F_+$ measurable, then
+\[
+\E[V_2|\F,\F_1]=\E[\E[V_2|\F,\F_1]|\F]=\E[V_2|\F]
+\]
+since $\E[V_2|\F,\F_1]$ is $(\F\lor\F_1)_+$ measurable. For any $V_1 \in (\F_1)_+$,
+\begin{align*}
+\E[V_1V_2|\F]= \E[\E[V_1V_2|\F,\F_1]|\F]&=\E[V_1\E[V_2|\F,\F_1]|\F]\\
+&:=\E[V_1|\F]\E[V_2|\F].
+\end{align*}
+\end{proof}
+
+We can use the theorem above to examine some examples:
+\begin{example}.
+
+\begin{itemize}
+\item Suppose $X,Y$ are non-atomic positive i.i.d random variables, let $Z=X+Y$, then $X,Y$ are not conditionally independent given $Z$, but they are independent. To see this,
+\[
+\E[Y|\sigma(Z)] = \E[Z-X|\sigma(Z)] = Z-\E[X|\sigma(Z)]
+\]
+since $Z \in \sigma(Z)$ and we applied conditional determinism. Because $X,Y$ have exactly the same distribution, $\E[Y|\sigma(Z)]=\E[X|\sigma(Z)]$ so we  therefore get
+\[
+\E[Y|\sigma(Z)] + \E[X|\sigma(Z)] = 2\E[X|\sigma(Z)]=2\E[Y|\sigma(Z)]=Z,
+\]
+so $\E[X|\sigma(Z)]=\E[Y|\sigma(Z)]=Z/2$. On the other hand, let $\F= \sigma(\sigma(Z) \cup \sigma(X))$, then
+\[
+\E[Y|\F] = \E[Z-X|\F]=Z-X.
+\]
+
+Notice that by Theorem~\ref{thm:3.9} if $X,Y$ are conditionally independent given $Z$, we should have $\E[Y|\F]=\E[Y|\sigma(Z)]$, but the calculations above give the contradiction. Also by construction, $X, Y$ are independent.
+\item Suppose $Z,V,W$ are non-atomic i.i.d random variables with mean zero and finite second moment. Let $X=Z+V, Y=Z+W$, then $X,Y$ are conditionally independent given $Z$, but $X,Y$ are not independent. To see this, we first notice that $\sigma(Z),\sigma(V),\sigma(W)$ are independent, hence $\sigma(Z),\sigma(V),\sigma(W)$ are conditionally independent given $\sigma(Z)$, hence $\sigma(V),\sigma(W)$ are conditionally independent given $\sigma(Z)$, so $\sigma(V) \lor \sigma(Z)$ and $\sigma(W) \lor \sigma(Z)$ are conditionally independent given $\sigma(Z)$, which means $X,Y$ are conditionally independent given $Z$. On the other hand,
+\begin{align*}
+\E[XY] &= \E[(Z+V)(Z+W)]\\
+&=\E[Z^2] + \E[ZW]+\E[VZ]+\E[VW] := \E[Z^2] >0
+\end{align*}
+while
+\[
+\E[X]\E[Y] = (\E[Z+V])(\E[Z+W]) \equiv 0.
+\]
+\end{itemize}
+\end{example}
+
+
+
+\subsection{Martingales}
+
+\begin{definition}[\textbf{Filtration}]
+Given a probability space $(\Omega,\H,\P)$, if $\{\F_n\}_{n\geq 0}$ is a sequence of sub-$\sigma$-algebras of $\H$ such that $\F_0\subset\F_1\subset\cdots\H$. Then 
+\begin{itemize}
+\item $\{\F_n\}_{n\geq 0}$ is called a \textbf{filtration}, and $(\Omega,\H,\{\F_n\},\P)$ is called a \textbf{filtered space};
+\item If $\{X_n\}_{n\geq 0}$ is a sequence of random variables on a filtered space $(\Omega,\H,\{\F_n\},\P)$ such that for each $n\geq 0$, $X_n$ is $\F_n$ measurable, then we say $\{X_n\}$ is \textbf{adapted with respect to the filtration $\{\F_n\}$}.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[\textbf{Martingale}]
+Given a filtered space $(\Omega,\H,\{F_n\},\P)$ and a sequence of random variables (also called a process) $\{X_n\}_{n\geq 0}$, we say $\{X_n\}$ is a \textbf{martingale} with respect to the filtration $\{\F_n\}$ if
+\begin{itemize}
+\item[1] $\{X_n\}$ is adapted with respect to $\{\F_n\}$;
+\item[2] $X_n \in L^1(\P)$ for all $n\geq 0$;
+\item[3] $\E[X_{n+1} | \F_n] = X_n$ for all $n\geq 0$.
+\end{itemize}
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} We say $\{X_n\}$ is a
+\begin{itemize}
+\item \textbf{Supermartingale}: If 1 and 2 hold for $\{X_n\}$, and
+\[
+\E[X_{n+1}|\F_n] \leq X_n, \quad \forall n\geq 0;
+\]
+\item \textbf{Submartingale}: If 1 and 2 hold for $\{X_n\}$, and
+\[
+\E[X_{n+1}|\F_n] \geq X_n, \quad \forall n\geq 0;
+\]
+\end{itemize}
+\end{tcolorbox}
+
+\begin{proposition}
+\label{prop:5.11}
+If $\{X_n\}_{n\geq 0}$ is a martingale with respect to the filtration $\{\F_n\}_{n\geq 0}$, then for all $m\geq n$,
+\[
+\E[X_m |\F_n]=X_n.
+\]
+\end{proposition}
+
+\begin{proof}
+The proof is immediate by applying the tower property repeatedly.
+\end{proof}
+
+As a direct consequence, take expectation on both sides and apply the tower property, we have
+\[
+\E[\E[X_m|\F_n]] = \E[X_m] = \E[X_n],\quad\forall m\geq n.
+\]
+
+By taking $n=0$, we have that $\E[X_m]=\E[X_0]$ for all $m\geq 0$,
+i.e., \textbf{every martingale has constant expectation}.
+
+\begin{example}
+\label{ex:5.2}
+Let $\{Y_n\}$ be a sequence of independent random variables on $(\Omega,\H,\P)$ such that $\E[Y_n]=0$ for all $n\in\N$. Let $S_0\equiv0, S_n:=\sum_{j=1}^n Y_j$. Set $\F_0=\{\varnothing,\Omega\}$ and $\F_n=\sigma(\{Y_1,\cdots,Y_n\})$. Then we claim that $S_n$ is a martingale with respect to $\{\F_n\}$.
+
+\begin{proof}
+We will individually verify the $3$ properties a martingale have:
+\begin{itemize}
+\item[1] Clearly, $0\in m\F_0$, for each $n\geq 1$, $S_n=Y_1+\cdots+Y_n$ is $\F_n$ measurable;
+\item[2] Since $\E[Y_n]=0$, clearly $X_n \in L^1(\P)$, hence $S_n\in L^1(\P)$ for all $n\in\N$;
+\item[3] By independence,
+\[
+\E[S_{n+1}|\F_n]=\E[S_n+Y_{n+1}|\F_n]=\E[S_n|\F_n]+\E[Y_{n+1}|\F_n] = S_n+0
+\]
+\end{itemize}
+Hence $\{S_n\}$ is a martingale.
+\end{proof}
+\end{example}
+\begin{example}
+\label{ex:5.3}
+Let $\{Y_n\}$ be a sequence of independent random variables on $(\Omega,\H,\P)$ such that $\E[y_N]=0$, $\E[Y_n^2]=1$ for all $n\in\N$. Let $S_0\equiv0, S_n:=\sum_{j=1}^n Y_j$. Set $\F_0=\{\varnothing,\Omega\}$ and $\F_n=\sigma(\{Y_1,\cdots,Y_n\})$. Then we claim that $\{S_n^2-n\}$ is a martingale with respect to $\{\F_n\}$.\\
+
+\begin{proof}
+Again, we will verify the $3$ properties:
+\begin{itemize}
+\item[1] Clearly, $0\in m\F_0$, and $S_n^2-n$ is $\F_n$ measurable;
+\item[2] Since $\E[Y_n^2]=1$, hence $Y_n\in L^1(\P)$, then
+\[
+S_n^2 = \left(\sum_{j=1}^n Y_j\right)^2 <\infty
+\]
+hence $S_n^2\in L^1(\P)$.
+\item[3] By direct computation,
+\begin{align*}
+\E[S_{n+1}^2-(n+1)|\F_n] &=\E[(S_n^2+Y_{n+1})^2|\F_n] -(n+1)\\
+&=\E[S_n^2|\F_n]+2\E[S_nY_n|\F_n]+\E[Y_{n+1}^2|\F_{n}]-(n+1)\\
+&=S_n^2+2S_{n}\E[Y_{n+1}]+\E[Y_{n+1}^2]-(n+1)\\
+&=S_n^2-n.
+\end{align*}
+\end{itemize}
+\end{proof}
+\end{example}
+
+\begin{theorem}
+Given a filtered space $(\Omega,\H,\{\F_n\},\P)$ and a process $\{X_n\}$ adapted with respect to $\{\F_n\}$. Let $f:\R\to\R$ be a convex function such that $f(X_n)\in L^1(\P)$ for all $n\geq 0$.If either $\{X_n\}$ is a martingale or $\{X_n\}$ is a submartingale and $f$ is increasing, then $\{f(X_n)\}$ is a submartingale.
+\end{theorem}
+
+\begin{proof}
+It is easy to verify that $\{ f(X_n)\}$ is adapted to $\{\F_n\}$. By Jensen's inequality,
+\[
+\E[f(X_{n+1})|\F_n] \geq f(\E[X_{n+1}|\F_n]) = \begin{cases} = f(X_n) &\text{if $\{X_n\}$ is a martingale} \\ \geq f(X_n) & \text{ if $\{X_n\}$ is a submartingale} \end{cases},
+\]
+and in either case $\{f(X_n)\}$ is a submartingale.
+\end{proof}
+
+\begin{tcolorbox}
+\textbf{Remark.} From the theorem above, we know that
+\begin{itemize}
+\item If $\{X_n\}$ is a martingale and $X_n\in L^p(\P)$, then $\{X_n|^p\}$ is a submartingale for all $p\geq 1$;
+\item If $\{X_n\}$ is a submartingale, then $\{|X_n|^p\}$ is a submartingale given that $X_n\geq 0$;
+\item If $\{X_n\}$ is a submartingale, then $X_n^+$ is a submartingale.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{theorem}[\textbf{Doob's decomposition theorem}]
+Given $(\Omega,\H,\{\F_n\},\P)$ and a submartingale $\{X_n\}$, there exists a (almost surely unique) process $\{Y_n\}_{n\geq 0}$ such that the following hold:
+\begin{itemize}
+\item[1] $Y_0\equiv 0$, $Y_n \in L^1(\P)$, $Y_{n+1}\in m\F_n$ for all $n\geq 0$. We say $\{Y_n\}$ is \textbf{previsible} with respect to the filtration $\{\F_n\}$;
+\item[2] $Y_{n+1}\geq Y_n$ for all $n\geq 0$;
+\item[3] $M_n:= X_n-Y_n$ is a martingale with respect to $\{\F_n\}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+For uniqueness, assume the processes $\{Y_n\},\{W_n\}$ both satisfy the three properties above. Set
+$\Delta_n=Y_n-W_n$, then by construction $\Delta_n=0,\Delta_{n+1}\in m\F_n$. Also, $\Delta_n = (X_n-W_n) - (X_n-Y_n)$, so $\{\Delta_n\}$ is a martingale with respect to $\{\F_n\}$. Thus $\Delta_{n+1} = \E[\Delta_{n+1}|\F_n]=\Delta_n$ for all $n\geq 0$, therefore $\Delta\equiv 0$ a.s., proving uniqueness.\\
+
+Set $Y_0\equiv 0$, and
+\[
+Y_n := \sum_{j=0}^{n-1} (\E[X_{j+1}|\F_j] - X_j )\quad,\forall n\geq 1.
+\]
+
+By construction $Y_n\geq 0, Y_{n+1}\geq Y_n$, $Y_{n+1}\in m\F_n$. Furthermore,
+\begin{align*}
+\E[M_{n+1}|\F_n] &= \E[X_{n+1} - Y_{n+1}|\F_n]\\
+&=\E[X_{n+1}|\F_n] - Y_{n+1}\\
+&=\E[X_{n+1}|\F_n] - (\E[X_{n+1}|\F_n] - X_n ) - Y_n\\
+&=X_n-Y_n := M_n.
+\end{align*}
+\end{proof}
+
+\subsection{Stopping times}
+
+\begin{definition}
+Given $(\Omega,\H,\{\F_n\},\P)$, a non-negative random variable $\tau:\Omega \to \{0,1,2,\cdots\}\cup\{\infty\}$ is a \textbf{stopping time} if for all $n\geq 0$, we have $\{\tau\leq n\} \in \F_n$.
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} Stopping time tells us "the moment we quit the game". From its definition, it tells us that we shouldn't need to look into the future to decide when we quit. $\tau$ is a stopping time if and only if $\{\tau=n\}\in\F_n$ for all $0\leq n\leq\infty$. To see this, first note that
+\[
+\{\tau=n\} = \{\tau\leq n\} \setminus \{\tau\leq n-1\} \in \F_n
+\]
+because $\F_n$ is a $\sigma$-algebra. When $n=\infty$, we have
+\[
+\{\tau=\infty\} = \bigcap_{n=1}^\infty \{\tau\geq n\} \in\F_{\infty} := \bigvee_{n=0}^\infty \F_n.
+\]
+On the other hand,
+\[
+\{\tau\leq n\} = \bigcup_{j=0}^n \{\tau=j\} \in\F_n.
+\]
+\end{tcolorbox}
+
+\begin{example}
+Suppose $\{X_n\}_{n\geq 0}$ is adapted with respect to $\{\F_n\}_{n\geq 0}$. Let $a,b\in\R$ be such that $a<b$. Set $\tau_0\equiv0$, $\tau_1:=\inf\{n\geq 0: X_n\leq a\}$; $\tau_2:=\inf\{ n\geq \tau_1: X_n>b\}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/stopping_time_ex.png}
+    %\caption{Enter Caption}
+    \label{fig:stoppingtimeex}
+\end{figure}
+
+Then we claim that $\tau_1$ is a stopping time. To confirm this, we check its definition. For each fixed $n\in\N_0$,
+\[
+\{\tau_1=n\} := \{X_0>a,X_1>a,\cdots,X_{n-1}>a,X_n\leq a\} \in\F_n,
+\]
+and when $n$ is infinite, we also have
+\[
+\{\tau_1=\infty\} = \{X_n>a,\forall n\geq 0\} \in\F_\infty.
+\]
+
+Similarly, $\tau_2$ is also a stopping time, because
+\[
+\{\tau_2\leq n\} = \bigcup_{k=0}^n\left(\{\tau_1=k\} \cap\bigcup_{j=k}^n\{X_j>b\}\right)\in\F_n,
+\]
+where $\{\tau_1=k\}\in\F_k\subset\F_n$, $\{X_j>b\}\in\F_j\subset\F_n$.
+\end{example}
+
+\begin{proposition}[\textbf{Properties of stopping times}]
+Let $\tau,\sigma$ be stopping times with respect to a filtration $\{F_n\}_{n\geq0}$. Then
+\begin{itemize}
+\item[1] For every $n\geq0$, $\{\tau=n\},\{\tau>n\},\{\tau\leq n\} \in\F_n$;
+\item[2] For every $N\in\N_0$, $\tau\wedge N:=\min\{\tau,N\}$ is a stopping time;
+\item[3] Both $\tau\wedge \sigma$ and $\tau\lor\sigma:=\max\{\tau,\sigma\}$ are stopping times;
+\item[4] $\tau+\sigma$ is a stopping time.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+The first property follows immediately from the definition. Note that
+\[
+\{\tau\wedge\sigma\leq n\} = \{\tau\leq n\}\cup\{\sigma\leq n\};\quad\{\tau\lor\wedge\} = \{\tau\leq n\}\cap\{\sigma\leq n\}.
+\]
+
+Since $\tau,\sigma$ are stopping times, it follows that $\tau\wedge\sigma,\tau\lor\sigma$ are stopping times. In particular, by letting $\sigma=N\in\N_0$, $\tau\wedge N$ is also a stopping time. Finally,
+\[
+\{\tau+\sigma\leq n\} = \bigcup_{k=0}^\infty (\{\tau=k\} \cap\{\sigma\leq n-k\})\in\F_n.
+\]
+\end{proof}
+
+\begin{definition}[\textbf{Stopped $\sigma$-algebra}]
+Given $(\Omega,\H,\{\F_n\},\P)$ and a stopping time $\tau$, define the \textbf{stopped $\sigma$-algebra} $\F_\tau$ associated with $\tau$ by
+\[
+\F_\tau:=\{A\in\H : A\cap\{\tau\leq n\}\in\F_n,\forall n\geq 0\}.
+\]
+\end{definition}
+
+Intuitively speaking, an event $A\in\F_\tau$ means that whenever we stop, we have sufficient information to determine whether $A$ has occurred.
+
+
+It is straightforward to verify that $\F_\tau$ is indeed a $\sigma$-algebra on $\Omega$. Because
+\begin{itemize}
+\item Trivially,
+\[
+\Omega \cap \{\tau\leq n\} = \{\tau\leq n\}\in\F_n;
+\]
+\item Let $A\in\H, A\in \F_n$, then
+\[
+A^C\cap\{\tau\leq n\} = \{\tau\leq n\}\setminus (A\cap\{\tau\leq n\}) \in\F_n;
+\]
+\item Let $\{A_n\}\subset\H$, $A_n\in\F_\tau$ for all $n$. Then
+\[
+\left(\bigcup_k A_k \right)\cap \{\tau\leq n\} = \bigcup_{k}\left( A_k \cap \{\tau\leq n\} \right)\in\F_n
+\]
+\end{itemize}
+
+Equivalently, the stopped $\sigma$-algebra can also be written as
+\[
+\F_\tau:=\{A\in\H : A\cap\{\tau= n\}\in\F_n,\forall n\geq 0\}.
+\]
+
+
+\begin{proposition}
+Let $\tau,\sigma$ be stopping times with respect to a filtration $\{\F_n\}_{n\geq0}$. Then
+\begin{itemize}
+\item[1] $\tau$ is $\F_\tau$ measurable;
+\item[2] If $\sigma\leq\tau$, then $\F_\sigma\subset\F_\tau$;
+\item[3] If $\{X_n\}_{n\geq0}$ is a real valued stochastic process adapted to $\{\F_n\}$ and $\tau<\infty$ almost surely, then $X_\tau$ is $\F_\tau$ measurable, where we define $X_\tau=0$ when $\tau=\infty$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+We proceed the proof as follow
+\begin{itemize}
+\item[1] Since $\tau$ takes values in $\{0,1,2,\cdots,\}$, to show it measurability it suffices to show $\{\tau \leq m\} \in\F_\tau$ for every $m\geq 0$. Now for every $m,n\geq0$, note that
+\[
+\{\tau\leq m\} \cap \{\tau\leq n\} = \{\tau\leq m\wedge n\}\in\F_{m\wedge n} \in \F_n,
+\]
+hence $\{\tau\leq m\}\in\F_\tau$ for every $m\geq0$. The intuition behind this property is that, once the game is stopped, we certainly know what time we stopped;
+\item[2] Let $A\in\F_\sigma$. Since $\sigma\leq\tau$, we have $\{\tau\leq n\}\subset\{\sigma\leq n\}$, so $\{\tau\leq n\} = \{\sigma\leq n\}\cap\{\tau\leq n\}$, therefore
+\[
+A\cap\{\tau\leq n\} = \underbrace{(A\cap\{\sigma\leq n\})}_\text{$\in\F_n$}\cap\underbrace{\{\tau\leq n\}}_\text{$\in\F_n$} \in\F_n.
+\]
+The intuition behind this property is that all information available at an earlier stopping time remains available at a later stopping time;
+\item[3] By the definition of measurability, we need to show that for every $B\in\B(\R)$, $\{X_\tau\in B\}\in\F_\tau$. Use the definition of stopped $\sigma$-algebra, it suffices to show that for every $n\geq0$,
+\[
+\{X_\tau\in B\}\cap\{\tau=n\}\in\F_n\equiv\{X_n\in B\}\cap\{\tau=n\}.
+\]
+
+Since $\{X_n\}$ is adapted to $\{\F_n\}$, meaning $\{X_n\in B\}\in\F_n$, and by the definition of a stopping time, $\{\tau=n\}\in\F_n$, hence the result follows. The intuition behind this property is that, when we stop observing a stochastic process, we know the value at the moment we stopped.
+\end{itemize}
+\end{proof}
+
+
+\begin{definition}[\textbf{Stopped process}]
+Let $\{X_n\}$ be a stochastic process adapted to a filtration $\{\F_n\}$. Let $\tau$ be a stopping time. The stochastic process $(X_{n\wedge \tau})_{n\geq 0}$ defined by
+\[
+X_{n\wedge\tau} = \begin{cases} X_n & n<\tau \\ X_\tau & n\geq\tau \end{cases}
+\]
+is called the \textbf{stopped process} associated with $\tau$.
+\end{definition}
+
+\begin{tcolorbox}
+\textbf{Remark.} The stopped process agrees with the original process until time $\tau$, after which it remains constant.
+\end{tcolorbox}
+
+\begin{theorem}[\textbf{Doob's stopping time theorem}]
+\label{thm:DoobST}
+Let $\{X_n\}_{n\geq0}$ be a martingale with respect to a filtration $\{\F_n\}_{n\geq0}$, and let $\tau$ be a stopping time. Then the stopped process $\{X_{n\wedge\tau}\}_{n\geq0}$ is again a martingale with respect to the same filtration.
+\end{theorem}
+\begin{proof}
+We first observe that
+\[
+X_{n\wedge\tau} = X_n\mathbf{1}_{\tau>n} + \sum_{k=0}^n X_k\mathbf{1}_{\tau=k}.
+\]
+
+Since $X_k,\mathbf{1}_{\tau=k}$ are $\F_k$ measurable, and $\F_k\subset\F_n$ for every $k\leq n$, it follows that $X_{n\wedge\tau}$ is $\F_n$ measurable. Moreover by triangle inequality
+\[
+\E|X_{n\wedge\tau}| \leq \sum_{k=0}^n \E|X_k|<\infty
+\]
+since $X_k\in L^1(\P)$. It suffices to verify the martingale property. Note that
+\[
+X_{(n+1)\wedge\tau} - X_{n\wedge\tau} = \mathbf{1}_{\tau>n}(X_{n+1}-X_n).
+\]
+
+Since $\{\tau>n\}\in\F_n$, we have that
+\begin{align*}
+\E[X_{(n+1)\wedge\tau} - X_{n\wedge\tau}|\F_n]&=\E[\mathbf{1}_{\tau>n}(X_{n+1}-X_n)|\F_n]\\
+&=\mathbf{1}_{\tau>n} \E[X_{n+1}-X_n|\F_n]\\
+&\equiv0.
+\end{align*}
+
+Therefore $\E[X_{(n+1)\wedge\tau}|\F_n]=X_{n\wedge\tau}$.
+\end{proof}
+
+In fact, Doob's stopping time theorem also holds for supermartingales and submartingales. If $\{X_n\}$ is a supermartingale, then so is $\{X_{n\wedge\tau}\}$; If $\{X_n\}$ is a submartingale then so is $\{X_{n\wedge\tau}\}$.
+
+\begin{corollary}
+Let $\{X_n\}_{n\geq0}$ be a martingale and $\tau$ a stopping time, then
+\[
+\E[X_{n\wedge\tau}]=\E[X_0],\forall n\geq0.
+\]
+\end{corollary}
+\begin{proof}
+Since $\{X_{n\wedge\tau}\}$ is a martingale, hence by Proposition~\ref{prop:5.11},
+\[
+\E[X_{n\wedge\tau}] = \E[X_{0\wedge\tau}]=\E[X_0].
+\]
+\end{proof}
+
+Note that in general, this does not imply $\E[X_\tau]=\E[X_0]$. 
+
+\begin{theorem}[\textbf{Gambler's ruin problem}\footnote{The problem dates back to the correspondence between
+Blaise Pascal and Pierre de Fermat in the seventeenth
+century. A version of the problem was subsequently
+published by Christiaan Huygens in his 1657 treatise
+\textit{De Ratiociniis in Ludo Aleae}. In short, it tells us even in a fair game, the one with less money has higher probability of losing them  all.}]
+Let $\{X_n\}_{n\geq 1}$ be i.i.d random variables such that
+\[
+\P(X_1=1)=\P(X_1=-1)=\frac{1}{2}.
+\]
+
+Set $S_0\equiv0, S_n=\sum_{i=1}^n X_i$. We say $\{S_n\}_{n\geq0}$ is a \textbf{simple symmetric random walk} (SSRW). For $a,b\in\N$, define
+\[
+\tau :=\inf\{n\geq 0: S_n=-a \hspace{0.1cm}\text{or}\hspace{0.1cm}S_n=b\}.
+\]
+
+Then
+\begin{itemize}
+\item[1] $\P(\tau<\infty)=1$;
+\item[2] $\displaystyle{\P(S_\tau=b)=\frac{a}{a+b},\quad\P(S_\tau=-a)=\frac{b}{a+b}}.$
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let $\{\F_n\}_{n\geq0}$ be the natural filtration with respect to $\{S_n\}_{n\geq0}$. Firstly note that $\tau$ is a stopping time. Set $N=a+b$, which is the distance between $a$ and $b$. Hence by this construction regardless of the current position, $N$ consecutive upward steps guarantee $S$ to reach $b$. So for each $k\geq 1$, define
+\[
+A_k:=\bigcap_{j=(k-1)N+1}^{kN} \{X_j=1\}.
+\]
+
+By independence, $\{A_k\}$ are independent with probability $\P(A_k)=2^{-N}$. Then by Borel-Cantelli lemma (BC2)
+\[
+\sum_{k=1}^\infty \P(A_k) = \infty \implies \P(A_k \text{ i.o.})=1.
+\]
+
+In particular, since 
+\[
+\{A_k \text{ i.o.}\} =\bigcap_{n=1}^\infty\bigcup_{k\geq n} A_k \subset \bigcup_{k=1}^\infty A_k \subset \{\tau<\infty\},
+\]
+we conclude that $\P(\tau<\infty)=1$.\\
+
+Since we already know $\{S_n\}_{n\geq0}$ is a martingale, then $\E[S_{n\wedge\tau}]=\E[S_0]=0$, and since $\tau<\infty$ almost surely, we have $S_{n\wedge\tau}\overset{a.s.}{\to} S_\tau$. By construction, $|S_{n\wedge\tau}|<\max\{a,b\}$, therefore by dominated convergence theorem,
+\[
+\E[S_\tau] = \lim_{n\to\infty}\E[S_{n\wedge\tau}]=0.
+\]
+
+On the other hand, we have
+\begin{align*}
+0 =\E[S_\tau]&=b\P(S_\tau=b) - a\P(S_\tau=a)\\
+&=b\P(S_\tau=b) - a(1-\P(S_\tau=b))\\
+&=(a+b)\P(S_\tau=b)-a.
+\end{align*}
+
+Rearranging the equation above yields
+\[
+\P(S_\tau=b)=\frac{a}{a+b},\quad\P(S_\tau=-a)=\frac{b}{a+b}.
+\]
+\end{proof}
+
+
+\begin{example}
+\label{ex:5.5}
+Again, consider the simple symmetric random walk (SSRW), and define the natural filtration $\F_0=\{\varnothing,\Omega\}$, $\F_n=\sigma(X_1,\cdots,X_n)$. We have shown that $\{S_n\}_{n\geq0}$ is a martingale adapted to filtration $\{\F_n\}$. Let
+\[
+\tau:=\inf\{n\geq0: S_n=1\},
+\]
+where we claim that $\tau$ is a stopping time since
+\[
+\{\tau\leq n\} = \bigcup_{k=0}^n \{S_k=1\} \in\F_n.
+\]
+
+Hence $\{S_{n\wedge\tau}\}$ is a martingale, therefore $\E[S_{n\wedge\tau}] = \E[S_0] \equiv0$.\\
+
+However, we claim that $S_\tau=1$ almost surely. To see this, for each $m\in\N$, define
+\[
+\tau_{-m} :=\inf\{n\geq0:S_n=-m\}.
+\]
+
+By Gambler's ruin theorem, choose $a=m,b=1$, we have that
+\[
+\P(\tau<\tau_{-m})=\frac{m}{m+1}.
+\]
+
+On the other hand, $\{\tau<\tau_{-m}\}\subset\{\tau<\infty\}$, so
+\[
+1\geq\P(\tau<\infty)\geq\P(\tau<\tau_{-m})=\frac{m}{m+1}.
+\]
+
+Letting $m\to\infty$, we have $\P(\tau<\infty)=1$, therefore $S_\tau=1$ almost surely.
+
+\end{example}
+
+
+From this example, we see that in general having a finite stopping time does not imply $\E[S_\tau] = \E[S_0]$. We now establish several sufficient conditions under which the optional stopping identity remains valid for unbounded stopping times.
+
+\begin{theorem}[\textbf{Hunt's theorem I}]
+\label{thm:Hunt1}
+Let $\{X_n\}_{n\geq0}$ be a martingale adapted to a filtration $\{\F_n\}_{n\geq0}$. Let $\tau,\sigma$ be two stopping times such that $0\leq\sigma\leq\tau\leq N$ for some known constant $N\in\N_0$. Then $X_\sigma, X_\tau\in L^1(\P)$ and $\E[X_\tau|\F_\sigma]=X_\sigma$ almost surely. In particular,
+\[
+\E[X_\tau]=\E[X_\sigma] = \E[X_0].
+\]
+\end{theorem}
+
+\begin{proof}
+By Doob's stopping time theorem, we already know that $Y_n:=X_{n\wedge\tau}$ is a martingale adapted to $\{\F_n\}$. Since $\sigma\leq\tau\leq N$, both $X_\sigma, X_\tau$ are integrable.
+Furthermore, $X_\sigma$ is also $\F_\sigma$ measurable. Hence it suffices to show that for every $A\in\F_\sigma$,
+\[
+\E[\mathbf{1}_A X_\tau] = \E[\mathbf{1}_A X_\sigma].
+\]
+
+Let $A\in\F_\sigma$. By definition, for every $0\leq k\leq N$, $A\cap\{\sigma=k\}\in\F_k$, Consequently,
+\begin{align*}
+\E[\mathbf{1}_A X_\tau] &= \E[\mathbf{1}_A Y_N]\\
+&=\sum_{k=0}^N \E[\mathbf{1}_{A\cap\{\sigma=k\}} Y_N]\\
+&=\sum_{k=0}^N \E\big[\mathbf{1}_{A\cap\{\sigma=k\}}\E[Y_N|\F_k]\big]\\
+&=\sum_{k=0}^N \E[\mathbf{1}_{A\cap\{\sigma=k\}} Y_k]\\
+&=\sum_{k=0}^N \E[\mathbf{1}_{A\cap\{\sigma=k\}} X_{k\wedge\tau}]\\
+&=\sum_{k=0}^N\E[\mathbf{1}_{A\cap\{\sigma=k\}} X_{k\wedge\tau}]\\
+&=\sum_{k=0}^\infty \E[\mathbf{1}_{A\cap\{\sigma=k\}} X_\sigma] \equiv \E[\mathbf{1}_AX_\sigma].
+\end{align*}
+\end{proof}
+
+
+
+
+\begin{theorem}[\textbf{Optional stopping theorem}]
+Let $\{X_n\}_{n\geq0}$ be a martingale adapted to a filtration $\{\F_n\}_{n\geq0}$. Let $\tau$ be a stopping time such that $\tau<\infty$ almost surely. Suppose that at least one of the following conditions holds:
+\begin{itemize}
+\item[1] $\tau$ is bounded;
+\item[2] There exists a nonnegative random variable $Y\in L^1(\P)$ such that for every $n\geq 0$,
+\[
+|X_{n\wedge\tau}|\leq Y \text{ a.s.} ;
+\]
+\item[3] There exists a constant $C>0$ such that for every $n\geq0$,
+\[
+|X_{n+1}-X_n|\leq C\text{ a.s.};
+\]
+\item[4] The family $\{X_{n\wedge\tau}\}$ is uniformly integrable.
+\end{itemize}
+
+Then $X_\tau\in L^1(\P)$ and $\E[X_\tau] = \E[X_0]$.
+\end{theorem}
+
+
+\begin{proof}
+By the previous corollary, we already know that $\E[X_{n\wedge\tau}]=\E[X_0]$. Since $\E[\tau]<\infty$, we have $\tau<\infty$ almost surely. Consequently $X_{n\wedge\tau}\overset{a.s.}{\to}X_\tau$. 
+
+\begin{itemize}
+\item[1] This follows directly from Hunt's theorem I (Theorem~\ref{thm:Hunt1}) by taking $\sigma=0$;
+\item[2] By dominated convergence theorem,
+\[
+\E[X_\tau] = \lim_{n\to\infty}\E[X_{n\wedge \tau}] = \E[X_0];
+\]
+\item[3] Observe that
+\begin{align*}
+|X_{n\wedge\tau}| &=\left|X_0+\sum_{k=1}^{n\wedge\tau} (X_k-X_{k-1})\right|\\
+&\leq|X_0|+\sum_{k=1}^{n\wedge\tau} |X_k-X_{k-1}|\\
+&\leq|X_0|+C(n\wedge\tau)\\
+&\leq |X_0|+C\tau.
+\end{align*}
+
+By assumption, $\E[|X_0| + C\tau]<\infty$, hence $X_\tau\in L^1(\P)$. By dominated convergence theorem,
+\[
+\E[X_\tau] = \lim_{n\to\infty}\E[X_{n\wedge\tau}]=\E[X_0];
+\]
+\item[4] Since $X_{n\wedge \tau} \overset{a.s.}{\to} X_{\tau}$ and uniform integrability, by Vitali convergence theorem (Theorem~\ref{thm:VC}) we have $X_{n\wedge \tau}\overset{L^1}{\to} X_\tau$, hence
+\[
+\E[X_\tau]=\lim_{n\to\infty} \E[X_{n\wedge\tau}]=\E[X_0].
+\]
+\end{itemize}
+\end{proof}
+
+\begin{example}[\textbf{Expected stopping time of SSRW}]
+From Example~\ref{ex:5.5}, we conclude that
+\[
+\tau:=\inf\{n\geq0:S_n=1\}
+\]
+is an almost surely finite stopping time. However we claim that $\E[\tau]=\infty$. To see this, assume for a contradiction, $\E[\tau]<\infty$. Since $|S_{n+1}-S_n|=1$, then by optional stopping theorem, $1=\E[S_\tau]=\E[S_0]=0$, which is a contradiction.
+\end{example}
+
+\subsection{Martingale inequalities}
+
+\begin{definition}[\textbf{Maximal process}]
+Let $\{X_n\}_{n\geq0}$ be a stochastic process, for each $n\geq0$, define
+\[
+X_n^* :=\max_{0\leq k\leq n} |X_k|,
+\]
+then the process $\{X^*_n\}_{n\geq0}$ is called the maximal process associated with $\{X_n\}$.
+\end{definition}
+
+Recall that by Markov's inequality, for every $n\geq0$ and $\lambda>0$,
+\[
+\P(|X_n|>t)\leq\frac{\E|X_n|}{t}.
+\]
+
+The first martingale inequality is similar to Markov's inequality:
+
+\begin{theorem}[\textbf{Doob's maximal inequality}]
+Let $\{X_n\}_{n\geq0}$ be a nonnegative submartingale adapted to a filtration $\{\F_n\}_{n\geq0}$. Then for every $n\geq0$ and $\lambda>0$,
+\[
+\P\big(X_n^* \geq \lambda\big) \leq \frac{\E[X_n]}{\lambda}.
+\]
+\end{theorem}
+\begin{proof}
+Fix $n\geq0,\lambda>0$, define $\tau:=\inf\{k\geq0: X_k\geq\lambda\}$. Clearly $\tau$ is a stopping time because
+\[
+\{\tau\leq k\} = \bigcup_{j=0}^k\{X_j \geq\lambda\} \in\F_k.
+\]
+
+Because $\{X_n\}$ is nonnegative, we have
+\[
+\{X_n^* \geq\lambda\} = \left\{ \max_{0\leq k\leq n} X_k \geq\lambda\right\} =\{\tau\leq n\} = \bigcup_{k=0}^n \{\tau=k\}.
+\]
+
+Because the event $\{\tau=k\}$ are pairwise disjoint, we have
+\[
+\P(X^*_n\geq\lambda) = \P(\tau\leq n)=\sum_{k=0}^n {\P(\tau=k)} = \sum_{k=0}^n \E[\mathbf{1}_{\tau=k}].
+\]
+
+Note that on the event $\{\tau=k\}$ we have $X_k\geq\lambda$, therefore
+\begin{align*}
+\lambda\P(X_n^*\geq\lambda) \leq \sum_{k=0}^n\E[X_k\mathbf{1}_{\tau=k}].
+\end{align*}
+
+Using the fact that $\{X_n\}$ is a submartingale and $\{\tau=k\}\in\F_k$, we have
+\[
+\E[X_k\mathbf{1}_{\tau=k}]\leq\E[\E[X_n|\F_k]\mathbf{1}_{\tau=k}]=\E[\E[X_n\mathbf{1}_{\tau=k}|\F_k]]=\E[X_n\mathbf{1}_{\tau=k}].
+\]
+
+Therefore combing the above inequalities yields
+\[
+\lambda\P(X^*_n\geq\lambda)\leq\sum_{k=0}^n\E[X_n\mathbf{1}_{\tau=k}] = \E[X_n\mathbf{1}_{\tau\leq n}] = \E[X_n\mathbf{1}_{X_n^*\geq\lambda}]\leq\E[X_n].
+\]
+\end{proof}
+
+\begin{corollary}
+Let $\{X_n\}_{n\geq0}$ a martingale such that $X_n\in L^p(\P)$ for some $p\geq 1$. Then for every $n\geq0$ and $\lambda>0$,
+\[
+\P(X_n^*\geq\lambda)\leq\frac{\E|X_n|^p}{\lambda^p}.
+\]
+\end{corollary}
+\begin{proof}
+Since $f(x)=|x|^p$ is convex, hence $\{|X_n|^p\}_{n\geq0}$ is a submartingale, and the result follows from Doob's maximal inequality.
+\end{proof}
+
+Choose $p=2$, we have
+\[
+\P(\max_{0\leq k\leq n} |X_k| \geq\lambda) \leq\frac{\E|X_n|^2}{\lambda^2},
+\]
+which is precisely Kolmogorov inequality introduced in Lemma~\ref{lem:3.3}.
+
+\begin{theorem}[\textbf{Doob's $L^p$ maximal inequality}]
+\label{thm:DoobLp}
+Let $\{X_n\}_{n\geq0}$ be either a martingale or a submartingale. Suppose $X_n\in L^p(\P)$ for some $p>1$. Then for every $n\geq0$,
+\[
+\Vert X^*_n\Vert_p \leq\frac{p}{p-1}\Vert X_n\Vert_p
+\]
+where
+\[
+\Vert X\Vert_p := \big(\E|X^p|\big)^{1/p}.
+\]
+\end{theorem}
+
+Equivalently, we have
+\[
+\E\left[\max_{0\leq k\leq n} |X_k|^p\right] \leq\left(\frac{p}{p-1}\right)^p\cdot\E|X_n|^p.
+\]
+
+\begin{proof}
+Since the absolute function $|\cdot|$ is convex, hence in either case $\{|X_n|\}$ is a submartingale. By Doob's maximal inequality, for every $\lambda>0$,
+\[
+\lambda\P(X^*_n\geq\lambda)\leq\E[|X_n|\mathbf{1}_{X_n*\geq\lambda}].
+\]
+
+Recall that (Question 5 of Exercises for Chapter 2) for any nonnegative random variable $Y$ and $p>0$, we have
+\[
+\E[Y^p] = p\int_0^\infty \lambda^{p-1} \P(Y\geq\lambda)d\lambda
+\]
+(here we deal with Lebesgue integral). Consequently,
+\begin{align*}
+\E[(X^*_n)^p] &=p\int_0^\infty \lambda^{p-1}\P(X^*_n\geq\lambda)d\lambda\\
+&=p\int_0^\infty \lambda^{p-2}(\lambda\P(X^*_n\geq\lambda))d\lambda\\
+&\leq p\int_0^\infty \lambda^{p-2}\E\big[|X_n|\mathbf{1}_{X_n^*\geq\lambda}\big]d\lambda\\
+\textbf{(Fubini-Tonelli) }&=p\E\left[|X_n|\int_0^\infty\lambda^{p-2}\mathbf{1}_{X_n^*\geq\lambda}d\lambda\right]\\
+&=p\E\left[ |X_n| \int_0^{X_n^*}\lambda^{p-2}d\lambda\right]\\
+&=\frac{p}{p-1}\E\big[|X_n|\cdot(X_n^*)^{p-1}\big].
+\end{align*}
+
+Let $q=\frac{p}{p-1}$, and by Hölder's inequality,
+\begin{align*}
+\E[(X^*_n)^p] &\leq\frac{p}{p-1}\Vert X_n\Vert_p\Vert(X_n^*)^{p-1}\Vert_q\\
+&=\frac{p}{p-1}\Vert X_n\Vert_p\Big(\E\big[(X^*_n)^{(p-1)/q}\big]\Big)^{1/q}\\
+&=\frac{p}{p-1}\Vert X_n\Vert_p\Big(\E\big[(X^*_n)^p\big]\Big)^{(p-1)/p}\\
+&=\frac{p}{p-1}\Vert X_n\Vert_p\Vert X^*_n\Vert_p^{p-1}
+\end{align*}
+
+If $\Vert X_n^*\Vert_p=0$, then the result is trivial. Otherwise dividing both sides by $\Vert X^*_n\Vert_p^{p-1}$ yields
+\[
+\Vert X_n^*\Vert_p \leq\frac{p}{p-1}\Vert X_n\Vert_p.
+\]
+
+
+\end{proof}
+
+\begin{definition}[\textbf{Upcrossing}]
+Let $\{X_n\}_{n\geq0}$ be a stochastic process adapted to a filtration $\{\F_n\}_{n\geq0}$. Fix $a,b\in\R$ such that $a<b$, define
+\[
+\sigma_1:=\inf\{n\geq0: X_n\leq a\},\quad\tau_1:=\inf\{n>\sigma_1: X_n\geq b\},
+\]
+and for $k\geq 2$, define
+\[
+\sigma_k:= \inf\{n>\tau_{k-1} : X_n\leq a\},\quad \tau_k:=\inf \{n>\sigma_k: X_n\geq b\}.
+\]
+
+Then each pair $(\sigma_k,\tau_k)$ with $\tau_k<\infty$ is called an \textbf{upcrossing} of $[a,b]$. 
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/upcrossing.png}
+    \caption{An illustration of upcrossing}
+    \label{fig:upcrossing}
+\end{figure}
+
+For every $n\geq0$, define
+\[
+U_n(a,b) :=\sum_{k=1}^\infty \mathbf{1}_{\tau_k \leq n}
+\]
+to be the number of completed upcrossings of $[a,b]$ by time $n$, and $U_\infty(a,b)=\lim_{n\to\infty} U_n(a,b)$ as the total number of upcrossings.
+
+\begin{theorem}[\textbf{Doob's upcrossing inequality}]
+Let $\{X_n\}_{n\geq0}$ be a submartingale adapted to a filtration $\{\F_n\}_{n\geq0}$. Then for every $a<b$ and $n\geq0$,
+\[
+\E[U_n(a,b)] \leq\frac{\E[(X_n-a)^+]}{b-a}.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $Y_n:=(X_n-a)^+$ for all $n\geq0$. Since the function $(x-a)^+$ is increasing and convex, so $\{Y_n\}_{n\geq0}$ is a submartingale. In addition, $Y_{\sigma_k}=0$, 
+$Y_{\tau_{k}}\geq b-a>0$ for all $k\geq 1$. It follows that
+\[
+1\leq\frac{Y_{\tau_k} - Y_{\sigma_k}}{b-a}.
+\]
+
+Fix $n\geq 1$, and for $k\geq 1$, consider the following cases:
+\begin{itemize}
+\item[1] If $\tau_k\leq n$, then the $k$th upcrossing has been completed. Therefore
+\[
+Y_{\tau_k\wedge n} - Y_{\sigma_k\wedge n} = Y_{\tau_k} - Y_{\sigma_k} = b-a;
+\]
+\item[2] If $\sigma_k \leq n<\tau_k$, then the $k$th upcrossing is incomplete. Therefore
+\[
+Y_{\tau_k\wedge n} - Y_{\sigma_k\wedge n} = Y_n - Y_{\sigma_k} = Y_n \geq 0;
+\]
+\item[3] If $n<\sigma_k$, then the $k$th upcrossing has yet to begin. Therefore
+\[
+Y_{\tau_k\wedge n} - Y_{\sigma_k\wedge n} = Y_n-Y_n=0.
+\]
+\end{itemize}
+
+Hence we have that
+\begin{align*}
+U_n(a,b) &=\sum_{k=1}^{U_n(a,b)} 1\\
+&\leq\frac{1}{b-a}\sum_{k=1}^{U_n(a,b)}(Y_{\tau_k}-Y_{\sigma_k})\\
+&\leq\frac{1}{b-a}\sum_{k=1}^n (Y_{\tau_k\wedge n} - Y_{\sigma_k\wedge n}).
+\end{align*}
+
+By rearranging the summation,
+\begin{align*}
+\sum_{k=1}^n (Y_{\tau_k\wedge n} - Y_{\sigma_k\wedge n}) &= (Y_{\tau_1\wedge n} - Y_{\sigma_1\wedge n}) +\cdots+(Y_{\tau_n\wedge n}-Y_{\sigma_n\wedge n})\\
+&=(Y_{\tau_n\wedge n} - Y_{\sigma_1\wedge n}) - (Y_{\sigma_2\wedge n}-Y_{\tau_1\wedge n}) - \cdots - (Y_{\sigma_n\wedge n} - Y_{\tau_{n-1}\wedge n})\\
+&=Y_{\tau_n\wedge n} - Y_{\sigma_1\wedge n} - \sum_{k=2}^n (Y_{\sigma_k\wedge n} - Y_{\tau_{k-1}\wedge n}).
+\end{align*}
+
+Since each completed upcrossing requires at least one time step, we have $\tau_n\geq n$, therefore $Y_{\tau_n\wedge n} = Y_n$. Moreover, $Y_{\sigma_1\wedge n} \geq 0$, so
+\begin{align*}
+(b-a)U_n(a,b) &\leq Y_{\tau_n\wedge n} - Y_{\sigma_1\wedge n} - \sum_{k=2}^n (Y_{\sigma_k\wedge n} - Y_{\tau_{k-1}\wedge n})\\
+&\leq Y_n - \sum_{k=2}^n (Y_{\sigma_k\wedge n} - Y_{\tau_{k-1}\wedge n}).
+\end{align*}
+
+Taking expectations on both sides, we have
+\[
+(b-a)\E[U_n(a,b)]\leq\E[Y_n] - \sum_{k=2}^\infty (\E[Y_{\sigma_k\wedge n} ] - \E[Y_{\tau_{k-1}\wedge n}]).\eqtag{eq:5.6.1}
+\]
+
+Since both $\tau_{k-1}\wedge n$ and $\sigma_k\wedge n$ are bounded stopping times, and $\{Y_n\}$ is a submartingale, by Hunt's theorem,
+\[
+\E[Y_{\sigma_k\wedge n} | \F_{\tau_{k-1}\wedge n} ] \geq Y_{\tau_{k-1}\wedge n}\text{ a.s.},
+\]
+therefore $\E[Y_{\sigma_k\wedge n}]\geq\E[Y_{\tau_{k-1}\wedge n}]$. By \eqref{eq:5.6.1}, we have
+\[
+(b-a)\E[U_n(a,b)] \leq \E[Y_n] = \E[(X_n-a)^+]
+\]
+as desired.
+
+\end{proof}
+
+\begin{tcolorbox}
+\textbf{Remark.} In Doob's upcrossing inequality, if in particular, $\sup_{n\geq 0}\E[X_n^+]<\infty$, then
+\[
+U_\infty(a,b)<\infty \text{ almost surely}.
+\]
+
+The above is a direct consequence of monotone convergence theorem. Since $U_n(a,b)\nearrow U_\infty(a,b)$, so
+\[
+\E[U_\infty(a,b)] = \lim_{n\to\infty}\E[U_n(a,b)]\leq\sup_{n\geq 0} \frac{\E[(X_n-a)^+]}{b-a}\leq\frac{\sup_{n\geq 0}\E[X_n^+] + |a|}{b-a}
+\]
+which is finite.
+\end{tcolorbox}
+
+\subsection{Martingale convergence theorems}
+
+
+\begin{theorem}[\textbf{Martingale convergence theorem I}]
+\label{thm:MarCT1}
+Given $(\Omega,\H,\{\F_n\},\P)$ and a submartingale $\{X_n\}_{n\geq0}$ such that $\sup_n \E[X_n^+]<\infty$. Then there exists an $X\in L^1(\P)$ such that $X_n\overset{a.s.}{\to} X$.
+\end{theorem}
+
+\begin{proof}
+First we show that $\lim_n X_n$ exists almost surely in $\overline{\R}$. For any $a,b\in\mathbb{Q}, a<b$, by Doob's upcrossing inequality,
+\[
+\P(U_\infty(a,b)=\infty)=0.
+\]
+
+Therefore by countable subadditivity
+\[
+\P\left(\bigcup_{a,b\in\mathbb{Q},a<b} \{U_\infty(a,b)=\infty\}\right)\leq\sum_{a,b\in\mathbb{Q},a<b}\P(U_\infty(a,b)=\infty)=0.
+\]
+
+Suppose $\omega\in\Omega$ satisfies
+\[
+\liminf_{n\to\infty} X_n(\omega)<\limsup_{n\to\infty}X_n(\omega),
+\]
+by density of $\mathbb{Q}$, there exist $p,q\in\mathbb{Q}$ such that
+\[
+\liminf_{n\to\infty} X_n(\omega)<p<q<\limsup_{n\to\infty} X_n(\omega),
+\]
+hence by definition both $\{X_n(\omega)<p\}$ and $\{X_n(\omega)\geq q\}$ happen infinitely often. Consequently, we may choose $n_1<m_1<n_2<m_2<\cdots$ such that for all $k\geq 1$, 
+\[
+X_{n_k}(\omega)\leq a,\quad X_{m_k}(\omega)\geq b,
+\]
+hence $U_\infty(a,b)=\infty$, so
+\[
+\left\{ \liminf_{n\to\infty} X_n < \limsup_{n\to\infty} X_n\right\} \subset \bigcup_{a,b\in\mathbb{Q}, a<b} \{U_\infty(a,b)=\infty\}.
+\]
+
+Hence we have
+\[
+\P\left(\liminf_{n\to\infty} X_n(\omega)<\limsup_{n\to\infty}X_n(\omega)\right)=0\implies 
+\P\left(\liminf_{n\to\infty} X_n(\omega)=\limsup_{n\to\infty}X_n(\omega)\right)=1
+\]
+which establishes the existence of $X:=\lim_n X_n$.\\
+
+Now it suffices to show that $X\in L^1(\P)$. Since $X_n=X_n^+ - X_n^-$, $|X_n|=X_n^+ + X_n^-$, we have that $|X_n|=2X_n^+ - X_n$. Because $\{X_n\}$ is a submartingale, by tower property, for every $n\geq0$,
+\[
+\E[X_n]\geq\E[X_0].
+\]
+
+Hence
+\begin{align*}
+\E|X_n| &\leq 2\E[X_n^+] - \E[X_0] \leq 2\sup_{k\geq 0} \E[X_k^+] - \E[X_0]<\infty.
+\end{align*}
+
+By Fatou's lemma,
+\begin{align*}
+\E|X|=\E\left[\liminf_{n\to\infty}|X_n|\right] &\leq \liminf_{n\to\infty} \E|X_n|\\
+&\leq 2\sup_{n\geq 0} \E[X_n^+] - \E[X_0]\\
+&<\infty.
+\end{align*}
+
+In particular, $X$ is finite almost surely, hence $X\in L^1(\P)$.
+\end{proof}
+
+\begin{corollary}
+Let $\{X_n\}_{n\geq0}$ be a nonnegative supermartingale. Then there exists a nonnegative random variable $X\in L^1(\P)$ such that $X_n\overset{a.s.}{\to} X$. Furthermore, $\E[X]\leq\E[X_0]$.
+\end{corollary}
+\begin{proof}
+Because $\{X_n\}$ is a supermartingale, it follows that $\{-X_n\}$ is a submartingale. Since $\{X_n\}$ is nonnegative, therefore $(-X_n)^+=0<\infty$. The result follows by applying martingale convergence theorem I.
+\end{proof}
+\begin{tcolorbox}
+\textbf{Remark.} In particular, every nonnegative martingale converges almost surely to an integrable random variable.
+\end{tcolorbox}
+
+\begin{example}[\textbf{Gambler's ruin revisited}]
+Let $\{M_n\}_{n\geq0}$ be a nonnegative integer-valued martingale. For example it could be a SSRW. In this example, we assume $M_n$ is the wealth of a gambler after $n$ rounds of fair game against the casino. By the above corollary, there exists $M\in L^1(\P)$ such that 
+\[
+M_n\overset{a.s.}{\to} M.
+\]
+
+Since every convergent sequence in $\R$ is Cauchy, it follows that for every $\omega\in\Omega$, there exists an integer $N=N(\omega)$ such that for all $m,n\geq N$,
+\[
+|M_n(\omega)-M_m(\omega)|<1.
+\]
+
+Because $\{M_n\}$ is integer valued, it means that
+\[
+M_n(\omega)=M_m(\omega),\quad\forall m,n\geq N.
+\]
+
+That is, the gambler's wealth eventually becomes constant almost surely. Now, suppose that the gambler choose to bet one dollar when his wealth is still positive, then $|M_{n+1}-M_n|=1$, and the only possible value at which the process can become constant is zero, i.e., $\P(M=0)=1$.\\
+
+This provides another explanation of the gambler's ruin phenomenon. A gambler with finite initial captial who continues to play a fair game against a casino with unlimited capital will eventually go bankrupt.
+\end{example}
+
+\begin{theorem}[\textbf{Martingale convergence theorem II}]
+\label{thm:MarCT2}
+Let $\{X_n\}_{n\geq0}$ be a martingale adapted to a filtration $\{\F_n\}_{n\geq0}$, further assume that $\{X_n\}$ is uniformly integrable. Then there exists $X\in L^1(\P)$ such that
+\begin{itemize}
+\item[1] $X_n\overset{a.s.}{\to} X$ and $X_n\overset{L^1}{\to} X$;
+\item[2] For every $n\geq0$, $\E[X|\F_n]=X_n$ almost surely.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Since $\{X_n\}$ is uniformly integrable, it is hence bounded in $L^1(\P)$. By martingale convergence theorem I (Theorem~\ref{thm:MarCT1}), there exists an $X\in L^1(\P)$ such that $X_n\overset{a.s.}{\to} X$, therefore $X_n\overset{\P}{\to} X$. By Vitali convergence theorem (Theorem~\ref{thm:VC}) $X_n\overset{L^1}{\to} X$. For the second statement, fix $n\geq0$. For every $m\geq n$, we have $\E[X_m|\F_n]=X_n$, by conditional Jensen's inequality,
+\begin{align*}
+\E\big[|\E[X|\F_n]-X_n|\big] &\leq \E\big[\E[|X-X_m| |\F_n]\big] = \E|X-X_m|  \to 0.
+\end{align*}
+therefore $\E[X|\F_n]=X_n$ almost surely.
+\end{proof}
+
+\begin{theorem}[\textbf{Martingale convergence theorem III}]
+\label{thm:MarCT3}
+Let $\{X_n\}_{n\geq0}$ be a martingale adapted to a filtration $\{\F_n\}_{n\geq0}$. Suppose that for some $p>1$, $\sup_{n}\Vert X_n\Vert_p<\infty$. Then there exists $X\in L^p(\P)$ such that 
+\begin{itemize}
+\item[1] $X_n\overset{a.s.}{\to} X$ and $X_n\overset{L^p}{\to} X$;
+\item[2] For every $n\geq0$, $\E[X|\F_n]=X_n$ almost surely.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Since $p>1$, boundedness in $L^p(\P)$ implies uniform integrability. Therefore by martingale convergence theorem II (Theorem~\ref{thm:MarCT2}), there exists $X\in L^1(\P)$ such that $X_n\overset{\as}{\to} X$ and $\E[X|\F_n]=X_n$ almost surely. Hence it suffices to show convergence in $L^p$. Set $X^* :=\sup_n |X_n|$, by monotone convergence theorem and Doob's $L^p$ maximal inequality (Theorem~\ref{thm:DoobLp}),
+\[
+\E[(X^*)^p] = \lim_{n\to\infty}\E\left[\max_{0\leq k\leq n} |X_k|^p \right] \leq\left(\frac{p}{p-1}\right)^p \sup_{n\geq0}\E|X_n|^p<\infty,
+\]
+so $X^*\in L^p(\P)$. Since $X_n\overset{\as}{\to} X$, we have $|X|\leq X^*$ almost surely, and in particular $X\in L^p(\P)$. Moreover,
+\begin{align*}
+|X_n-X|^p \leq (|X_n| + |X|)^p \leq (2X^*)^p = 2^p(X^*)^p\in L^1(\P),
+\end{align*}
+hence by dominated convergence theorem,
+\[
+\lim_{n\to\infty}\E\big[|X_n-X|^p\big]=\E\left[\lim_{n\to\infty}|X_n-X|^p\right]=0.
+\]
+
+Therefore $X_n\overset{L^p}{\to} X$.
+\end{proof}
+
+From those martingale convergence theorems, we know that every uniformly integrable martingale $\{X_n\}$ admits a representation of the form $X_n=\E[X|\F_n]$ where $X=\lim_n X_n$, and $X\in L^1(\P)$. It is natural to ask what is the limit $X$, since we only established its existence so far.
+
+\begin{theorem}[\textbf{Lévy's upward theorem}]
+Let $(\Omega,\H,\{\F_n\},\P)$ be a filtered space, define
+\[
+\F_\infty :=\bigvee_{n=0}^\infty \F_n = \sigma\left(\bigcup_{n=0}^\infty \F_n\right).
+\]
+
+Then for every $X\in L^1(\P)$, $\E[X|\F_n] \to \E[X|\F_\infty]$ almost surely, and in $L^1(\P)$.
+\end{theorem}
+
+\begin{proof}
+The proof of this theorem is treated as an end of chapter exercise with guidance.
+\end{proof}
+
+\begin{corollary}[\textbf{Lévy's 0-1 law}]
+Let $\{\F_n\}_{n\geq0}$ be a filtration, then for every $A\in\F_\infty$, $\P(A|\F_n) \overset{\as}{\to} \mathbf{1}_A$.
+\end{corollary}
+
+In particular, if $A\in\F_\infty$, then
+\[
+\lim_{n\to\infty} \P(A|\F_n) = \begin{cases} 1 & \omega\in A \\ 0 & \omega\notin A\end{cases}\quad\text{a.s.}
+\]
+
+Which means, as more information becomes available, the uncertainty about whether $A$ has occurred or not eventually vanishes.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\newpage
+\begin{center}
+{\Large{\textbf{\textsc{Exercises for Chapter 5}}}}
+\end{center}
+
+Below, denote $(\Omega,\H,\P)$ as a probability space.
+
+\begin{enumerate}
+\item (\textbf{Uniform integrability of conditional expectations}) Let $X$ be a random variable and $X\in L^1(\P)$, $\{\G_n\}_{n\geq1}$ is a collection of sub-$\sigma$-algebras of $\H$. The goal of this exercise is to conclude that $\{\E[X|\G_n]\}_{n\geq 1}$ is uniformly integrable.
+\begin{itemize}
+\item[\romannumeral 1] First, define $Y_n:=\E[X|\G_n]$. Prove that for every $n\geq 1$, $Y_n\in L^1(\P)$.
+\item[\romannumeral 2] For every $M>0$, further define $A_{n,M}:=\{|Y_n|>M\}$. Use Markov's inequality to prove that
+\[
+\P(A_{n,M}) \leq \frac{\E|X|}{M}.
+\]
+\item[\romannumeral 3] Conclude that for every $\epsilon>0$, there exists $M_0>0$ such that for every $M\geq M_0$,
+\[
+\E\big[|Y_n| \mathbf{1}_{|Y_n|>M}\big] <\epsilon
+\]
+and therefore $\{Y_n\}$ is uniformly integrable. \textsc{Hint}: Use Theorem~\ref{thm:absLeb}.
+\end{itemize}
+\item (\textbf{Conditional expectation as projection}) Let $\F\subset\H$ be a sub-$\sigma$-algebra, $X\in L^2(\Omega,\H,\P)$. Define $Z:=\E[X|\F]$.
+\begin{itemize}
+\item[\romannumeral 1] Prove that $Z \in L^2(\Omega,\F,\P)$.
+\item[\romannumeral 2] Define the operator $\la \cdot ,\cdot\ra$ by
+\[
+\la X, Y\ra := \E[XY],\quad X,Y\in L^2(\P).
+\]
+Prove that $\la\cdot,\cdot\ra$ defines an inner product.
+\item[\romannumeral 3] Let $Y \in L^2(\Omega,\F,\P)$. Prove that $\la X-Z,Y\ra=0$.
+\item[\romannumeral 4] Prove that
+\[
+\E\big[(X-Y)^2\big]\geq\E\big[(X-Z)^2\big],
+\]
+and hence deduce that
+\[
+Z=\E[X|\F]=\argmin_{Y\in L^2(\Omega,\F,\P)} \E\big[(X-Y)^2\big].
+\]
+
+\end{itemize}
+\item (\textbf{Conditional variance}) Let $X$ be a random variable and $X\in L^2(\P)$, $\G\subset\H$ is a sub-$\sigma$-algebra. The conditional variance of $X$ given $\G$ is defined by
+\[
+\Var(X|\G) :=\E\big[(X-\E[X|\G])^2 | \G\big].
+\]
+\begin{itemize}
+\item[\romannumeral 1] Prove that
+\[
+\Var(X|\G) = \E[X^2|\G] - (\E[X|\G])^2.
+\]
+\item[\romannumeral 2] Suppose $\F\subset\H$ is also a sub-$\sigma$-algebra and $\F\subset\G\subset\H$. Prove that
+\[
+\E\big[\Var(X|\G)\big]\leq\E\big[\Var(X|\F)\big].
+\]
+\end{itemize}
+
+\end{enumerate}

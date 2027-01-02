@@ -1,0 +1,217 @@
+---
+title: "5.3 Conditional independence"
+description: "Probability Theory I · Conditioning and Martingales · 5.3 Conditional independence"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Conditioning and Martingales" slug="martingales" total="7" index="3" previous={{"title": "5.2 Conditional distributions", "href": "/posts/probability-5-02/"}} next={{"title": "5.4 Martingales", "href": "/posts/probability-5-04/"}}>
+<p>Recall that, for a probability space <Formula tex={"(\\Omega,\\H,\\P)"} /> and sub-<Formula tex={"\\sigma"} />-algebras <Formula tex={"\\F_1,\\cdots,\\F_n \\subset \\H"} />, we say <Formula tex={"\\F_1,\\cdots,\\F_n"} /> are <strong>independent</strong> if</p>
+
+<Formula display tex={"\\P (A_1\\cap\\cdots\\cap A_n) = \\P (A_1)\\cdots\\P(A_n)"} />
+
+<p>for every <Formula tex={"A_i \\in \\F_i"} />. An arbitrary collection of sub-<Formula tex={"\\sigma"} />-algebra <Formula tex={"\\{ \\F_t : t\\in T\\}"} /> is independent if any finite subset is independent.</p>
+
+<p>In this section, we will establish the independence based on conditioning.</p>
+
+<Statement kind="definition" id="definition-5.5">
+<span slot="title">Definition 5.5</span>
+
+<p>Let <Formula tex={"\\F_1,\\cdots,\\F_n"} /> and <Formula tex={"\\F"} /> be sub-<Formula tex={"\\sigma"} />-algebras of <Formula tex={"\\H"} />. We say <Formula tex={"\\F_1,\\cdots,\\F_n"} /> are <strong>conditional independent</strong> given <Formula tex={"\\F"} />, if</p>
+
+<Formula display tex={"\\E[ V_1\\cdots V_n | \\F] = \\E[V_1|\\F] \\cdots\\E[V_n|\\F]"} />
+
+<p>for all positive and measurable random variables <Formula tex={"V_i \\in \\F"} />. Similarly, for an arbitrary collection <Formula tex={"\\{ \\F_t:t\\in T\\}"} /> of sub-<Formula tex={"\\sigma"} />-algebras, they are independent if every finite subcollection is independent.</p>
+
+</Statement>
+
+<p>Rigorously speaking, the above equality should be almost surely, since conditional expectations are equivalent up to almost surely unique.</p>
+
+<p>Same as usual independence, we can determine conditional independence just by checking the <Formula tex={"p"} />-systems generating the relevant <Formula tex={"\\sigma"} />-algebras.</p>
+
+<Statement kind="proposition" id="proposition-5.4">
+<span slot="title">Proposition 5.4</span>
+
+<p>Let <Formula tex={"\\F_1,\\cdots,\\F_n"} /> and <Formula tex={"\\F"} /> be sub-<Formula tex={"\\sigma"} />-algebras, let <Formula tex={"\\C_i"} /> be a <Formula tex={"p"} />-system containing <Formula tex={"\\Omega"} /> that generates <Formula tex={"\\F_i"} />. Then <Formula tex={"\\F_1,\\cdots,\\F_n"} /> are conditional independent given <Formula tex={"\\F"} /> if and only if</p>
+
+<Formula display tex={"\\P(H_1\\cap\\cdots\\cap H_n | \\F) = \\P(H_1|\\F) \\cdots \\P(H_n|\\F)"} />
+
+<p>for all <Formula tex={"H_i \\in \\C_i"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-5.5">
+<span slot="title">Proposition 5.5 | <strong>Coarsening</strong></span>
+
+<p>A collection <Formula tex={"\\{\\F_t : t\\in T\\}"} /> is conditional independent given <Formula tex={"\\F"} /> if and only if <Formula tex={"\\{ \\G_t : t\\in T\\}"} /> is conditionally independent given <Formula tex={"\\F"} /> for every <Formula tex={"\\G_t \\subset \\F_t"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Direction (<Formula tex={"\\Longleftarrow"} />) is easy by letting <Formula tex={"\\G_t \\equiv \\F_t"} />. For the other direction, we know that</p>
+
+<Formula display tex={"\\E[V_{t_1},\\cdots,V_{t_n} |\\F] = \\E[V_{t_1}|\\F]\\cdots\\E[V_{t_n}|\\F]"} />
+
+<p>for every finite subcollection <Formula tex={"\\{ \\F_{t_1},\\cdots,\\F_{t_n}\\} \\subset \\F_t"} /> where <Formula tex={"V_{t_i} \\in \\F_{t_i}"} />. For any finite subcollection <Formula tex={"\\{ F_{t_1},\\cdots,F_{t_m} \\} \\subset \\G_t"} />, naturally such a collection is in <Formula tex={"\\{\\F_t\\}"} /> so the formula above also applies, meaning <Formula tex={"\\{\\G_t:t\\in T\\}"} /> is conditionally independent given <Formula tex={"\\F"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-5.6">
+<span slot="title">Proposition 5.6 | <strong>Subgrouping</strong></span>
+
+<p>A collection <Formula tex={"\\{ \\F_t: t\\in T\\}"} /> is conditional independent given <Formula tex={"\\F"} /> if and only if for every subpartition <Formula tex={"\\{ T_s: s\\in S\\}"} />, <Formula tex={"\\{ \\widetilde{\\F}_s: s\\in S\\}"} /> is conditionally independent given <Formula tex={"\\F"} />, where <Formula tex={"\\widetilde{\\F}_s = \\lor_{t\\in T_s} \\F_t"} />.</p>
+
+</Statement>
+
+<p>The notation is a bit confusing, let us be more clear. Each <Formula tex={"\\widetilde{\\F}_s"} /> is a collection of <Formula tex={"\\sigma"} />-algebras in <Formula tex={"T_s"} /> where each <Formula tex={"T_s"} /> is a subcollection from <Formula tex={"T"} />.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Direction (<Formula tex={"\\Longleftarrow"} />) is easy by letting the partition to be <Formula tex={"T_s := \\{s\\}"} />, <Formula tex={"S=T"} />. For the other direction (<Formula tex={"\\Longrightarrow"} />), to show conditional independence of an arbitrary collection <Formula tex={"\\{\\widetilde{\\F}_s:s\\in S\\}"} /> it suffices to show that for any finite sub-collections <Formula tex={"\\{ \\widetilde{\\F}_{s_1},\\cdots,\\widetilde{\\F}_{s_n} \\} \\subset \\{ \\widetilde{\\F}_s: s\\in S\\}"} />, we have</p>
+
+<Formula display tex={"\\P(H_1\\cap\\cdots \\cap H_m |\\F)=\\P(H_1|\\F)\\cdots \\P(H_m|\\F)"} />
+
+<p>for <Formula tex={"H_i \\in \\C_i"} />, a <Formula tex={"p"} />-system generating <Formula tex={"\\widetilde{\\F}_{s_i}"} /><sup><a id="fnref-1" href="#fn-1">1</a></sup>. For each Define <Formula tex={"\\C_i"} /> as the collection of intersections of <strong>finitely</strong> many sets with unique indices from <Formula tex={"\\bigcup_{t \\in T_{s_i}} \\F_t"} />, that is,</p>
+
+<Formula display tex={"\\C_i := \\left\\{ \\bigcap_{j=1}^k A_j : k \\in \\mathbb{N}, j \\in T_{s_i}, A_j \\in \\F_j, \\text{  $j=1,\\cdots,k$ are distinct} \\right\\}."} />
+
+<p>Then <Formula tex={"\\C_i"} /> is a <Formula tex={"p"} />-system generating <Formula tex={"\\widetilde{\\F}_{s_i}"} /> and containing <Formula tex={"\\Omega"} />. Therefore, each <Formula tex={"H_1\\cap\\cdots\\cap H_n"} /> is an intersection of finitely many sets with unique indices from <Formula tex={"\\{\\F_t:t\\in T\\}"} />. The conditional independence of <Formula tex={"\\{\\F_t:t\\in T\\}"} /> applies here to yield the desired result.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-5.7">
+<span slot="title">Proposition 5.7 | <strong>Augmentation</strong></span>
+
+<p>A collection <Formula tex={"\\{ \\F_t : t\\in T\\}"} /> is conditionally independent given <Formula tex={"\\F"} /> if and only if <Formula tex={"\\{ \\F_t \\lor \\F : t \\in T\\}"} /> is conditionally independent given <Formula tex={"\\F"} />.</p>
+
+</Statement>
+
+<p><em>Here the "<Formula tex={"\\lor"} />" sign stands for the "union of <Formula tex={"\\sigma"} />-algebras", not minimum</em></p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) is easy by applying the coarsening property because <Formula tex={"\\F_t \\subset \\F_t \\lor \\F"} />. For (<Formula tex={"\\Longrightarrow"} />), it suffices to show that</p>
+
+<Formula display tex={"\\{\\F_{t_1}\\lor\\F, \\cdots, \\F_{t_n}\\lor\\F\\}"} />
+
+<p>is conditionally independent given <Formula tex={"\\F"} /> for any such finite subcollection. Define</p>
+
+<Formula display tex={"\\C_i = \\{ H_i := A_i \\cap B_i : A_i \\in \\F_{t_i}, B_i \\in \\F \\},"} />
+
+<p>then it is easy to check that <Formula tex={"\\C_i"} /> is a <Formula tex={"p"} />-system, and <Formula tex={"\\Omega \\in\\C_i"} />, <Formula tex={"\\sigma(\\C_i) = \\F_{t_i} \\lor \\F_t"} />. Hence</p>
+
+<Formula display tex={"\\begin{aligned}\\P(H_1 \\cap \\cdots \\cap H_n |\\F) &= \\E[\\mathbf{1}_{A_1\\cap B_1} \\cdots \\mathbf{1}_{A_n\\cap B_n} | \\F]\\\\\n&=\\mathbf{1}_{B_1}\\cdots\\mathbf{1}_{B_n} \\E[\\mathbf{1}_{A_1}\\cdots\\mathbf{1}_{A_n}|\\F]\\\\\n&=\\mathbf{1}_{B_1}\\cdots\\mathbf{1}_{B_n} \\E[\\mathbf{1}_{A_1}|\\F]\\cdots\\E[\\mathbf{1}_{A_n}|\\F]\\\\\n&=\\E[\\mathbf{1}_{A_1\\cap B_1}|\\F]\\cdots\\E[\\mathbf{1}_{A_n\\cap B_n}|\\F]\\\\\n&\\equiv \\P(H_1|\\F)\\cdots\\P(H_n|\\F).\\end{aligned}"} />
+
+<p>where the second line is obtained by conditional determinism since <Formula tex={"B_i \\in \\F"} />; the third line is obtained because <Formula tex={"\\F_i"} /> are independent given <Formula tex={"\\F"} /> by assumption.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-5.9">
+<span slot="title">Theorem 5.9</span>
+
+<p>Let <Formula tex={"\\F_1,\\F_2"} />, <Formula tex={"\\F"} /> be sub-<Formula tex={"\\sigma"} />-algebras. Then TFAE:</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p><Formula tex={"\\F_1,\\F_2"} /> are conditionally independent given <Formula tex={"\\F"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>For all <Formula tex={"V_2 \\in (\\F_2)_{+}"} />, <Formula tex={"\\E[V_2|\\F,\\F_1]=\\E[V_2|\\F]"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>For all positive <Formula tex={"V_2\\in(\\F_2)_+"} />, <Formula tex={"\\E[V_2|\\F,\\F_1] \\in\\F"} /></p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(1) <Formula tex={"\\implies"} /> (2): Assume <Formula tex={"\\F_1,\\F_2"} /> are conditionally independent given <Formula tex={"\\F"} />. Let <Formula tex={"Z = \\E[V_2|\\F,\\F_1]"} />, <Formula tex={"Y = \\E[V_2|\\F]"} />. We want to show <Formula tex={"Y=Z"} /> almost surely. First by augmentation property of conditional expectation, <Formula tex={"\\{\\F,\\F_1\\}"} /> and <Formula tex={"\\F_2"} /> are conditionally independent given <Formula tex={"\\F"} />. Hence for all <Formula tex={"V_1 \\in (\\F \\lor \\F_1)_+"} />, <Formula tex={"V_2 \\in (\\F_2)_+"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\E[V_1V_2|\\F]=\\E[V_1|\\F]\\E[V_2|\\F] = \\E[V_1 \\E[V_2|\\F]|\\F]\\end{aligned}"} />
+
+<p>where the last equality is obtained by conditional determinism since <Formula tex={"\\E[V_2|\\F] \\in \\F_+"} />. Taking expectations of the expression above, we have</p>
+
+<span id="eq-5.1"><Formula display tex={"\\E[V_1V_2] = \\E[V_1Y],\\qquad Y:=\\E[V_2|\\F].\\tag{5.1}"} /></span>
+
+<p>By definition of <Formula tex={"Z"} />, it is <Formula tex={"(\\F \\lor \\F_1)_+"} /> measurable, and for all <Formula tex={"V_1 \\in (\\F\\lor\\F_1)_+"} />,</p>
+
+<span id="eq-5.2"><Formula display tex={"\\E[V_1 Z]=\\E[V_1V_2].\\tag{5.2}"} /></span>
+
+<p>Hence by (<a href="/posts/probability-5-03/#eq-5.1">5.1</a>) and (<a href="/posts/probability-5-03/#eq-5.2">5.2</a>) we have <Formula tex={"\\E[V_1Y]=\\E[V_1Z],"} /> meaning <Formula tex={"Y=Z"} /> almost surely.</p>
+
+<p>(2) <Formula tex={"\\implies"} /> (3): This is easy by the definition of conditional expectation.</p>
+
+<p>(3) <Formula tex={"\\implies"} /> (1): Let <Formula tex={"V_2 \\in (\\F_2)_+"} />, assume <Formula tex={"\\E[V_2|\\F,\\F_1]"} /> is <Formula tex={"\\F_+"} /> measurable, then</p>
+
+<Formula display tex={"\\E[V_2|\\F,\\F_1]=\\E[\\E[V_2|\\F,\\F_1]|\\F]=\\E[V_2|\\F]"} />
+
+<p>since <Formula tex={"\\E[V_2|\\F,\\F_1]"} /> is <Formula tex={"(\\F\\lor\\F_1)_+"} /> measurable. For any <Formula tex={"V_1 \\in (\\F_1)_+"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\E[V_1V_2|\\F]= \\E[\\E[V_1V_2|\\F,\\F_1]|\\F]&=\\E[V_1\\E[V_2|\\F,\\F_1]|\\F]\\\\\n&:=\\E[V_1|\\F]\\E[V_2|\\F].\\end{aligned}"} />
+
+</details>
+
+<p>We can use the theorem above to examine some examples:</p>
+
+<Statement kind="example" id="example-5.1">
+<span slot="title">Example 5.1</span>
+
+<p>.</p>
+
+<ul>
+
+<li>
+
+<p>Suppose <Formula tex={"X,Y"} /> are non-atomic positive i.i.d random variables, let <Formula tex={"Z=X+Y"} />, then <Formula tex={"X,Y"} /> are not conditionally independent given <Formula tex={"Z"} />, but they are independent. To see this,</p>
+
+<Formula display tex={"\\E[Y|\\sigma(Z)] = \\E[Z-X|\\sigma(Z)] = Z-\\E[X|\\sigma(Z)]"} />
+
+<p>since <Formula tex={"Z \\in \\sigma(Z)"} /> and we applied conditional determinism. Because <Formula tex={"X,Y"} /> have exactly the same distribution, <Formula tex={"\\E[Y|\\sigma(Z)]=\\E[X|\\sigma(Z)]"} /> so we therefore get</p>
+
+<Formula display tex={"\\E[Y|\\sigma(Z)] + \\E[X|\\sigma(Z)] = 2\\E[X|\\sigma(Z)]=2\\E[Y|\\sigma(Z)]=Z,"} />
+
+<p>so <Formula tex={"\\E[X|\\sigma(Z)]=\\E[Y|\\sigma(Z)]=Z/2"} />. On the other hand, let <Formula tex={"\\F= \\sigma(\\sigma(Z) \\cup \\sigma(X))"} />, then</p>
+
+<Formula display tex={"\\E[Y|\\F] = \\E[Z-X|\\F]=Z-X."} />
+
+<p>Notice that by Theorem <a href="/posts/probability-5-03/#theorem-5.9">5.9</a> if <Formula tex={"X,Y"} /> are conditionally independent given <Formula tex={"Z"} />, we should have <Formula tex={"\\E[Y|\\F]=\\E[Y|\\sigma(Z)]"} />, but the calculations above give the contradiction. Also by construction, <Formula tex={"X, Y"} /> are independent.</p>
+
+</li>
+
+<li>
+
+<p>Suppose <Formula tex={"Z,V,W"} /> are non-atomic i.i.d random variables with mean zero and finite second moment. Let <Formula tex={"X=Z+V, Y=Z+W"} />, then <Formula tex={"X,Y"} /> are conditionally independent given <Formula tex={"Z"} />, but <Formula tex={"X,Y"} /> are not independent. To see this, we first notice that <Formula tex={"\\sigma(Z),\\sigma(V),\\sigma(W)"} /> are independent, hence <Formula tex={"\\sigma(Z),\\sigma(V),\\sigma(W)"} /> are conditionally independent given <Formula tex={"\\sigma(Z)"} />, hence <Formula tex={"\\sigma(V),\\sigma(W)"} /> are conditionally independent given <Formula tex={"\\sigma(Z)"} />, so <Formula tex={"\\sigma(V) \\lor \\sigma(Z)"} /> and <Formula tex={"\\sigma(W) \\lor \\sigma(Z)"} /> are conditionally independent given <Formula tex={"\\sigma(Z)"} />, which means <Formula tex={"X,Y"} /> are conditionally independent given <Formula tex={"Z"} />. On the other hand,</p>
+
+<Formula display tex={"\\begin{aligned}\\E[XY] &= \\E[(Z+V)(Z+W)]\\\\\n&=\\E[Z^2] + \\E[ZW]+\\E[VZ]+\\E[VW] := \\E[Z^2] >0\\end{aligned}"} />
+
+<p>while</p>
+
+<Formula display tex={"\\E[X]\\E[Y] = (\\E[Z+V])(\\E[Z+W]) \\equiv 0."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> also we require <Formula tex={"\\Omega \\in \\C_i"} /></aside>
+</Chapter>

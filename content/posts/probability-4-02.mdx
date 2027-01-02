@@ -1,0 +1,234 @@
+---
+title: "4.2 Convergence in distribution"
+description: "Probability Theory I · Weak Convergence · 4.2 Convergence in distribution"
+publishDate: "2026-12-27T12:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter title="Weak Convergence" slug="weak-convergence" total="6" index="2" previous={{"title": "4.1 Weak convergence on metric spaces", "href": "/posts/probability-4-01/"}} next={{"title": "4.3 Characteristic functions", "href": "/posts/probability-4-03/"}}>
+<Statement kind="definition" id="definition-4.6">
+<span slot="title">Definition 4.6 | <strong>Convergence in distribution</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n\\geq 1}"} /> and <Formula tex={"X"} /> be <Formula tex={"E"} />-valued random variables with respective distributions <Formula tex={"\\{\\mu_n\\}_{n\\geq 1}, \\mu"} />. We say that <Formula tex={"X_n"} /> converges in distribution (or convergence in law) to <Formula tex={"X"} />, denoted by <Formula tex={"X_n\\overset{d}{\\to} X"} />, if <Formula tex={"\\mu_n \\wc \\mu"} />.</p>
+
+</Statement>
+
+<p>As an immediate consequence of the change of variable formula, <Formula tex={"X_n \\overset{d}{\\to} X"} /> if and only if</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\E\\big[f(X_n)\\big] = \\E\\big[f(X)\\big]"} />
+
+<p>for every <Formula tex={"f\\in C_b(E)"} />.<br/></p>
+
+<aside>
+
+<p><strong>Remark.</strong> Unlike almost sure convergence, convergence in probability and convergence in <Formula tex={"L^p"} />, convergence in distribution does not require the random variables <Formula tex={"\\{X_n\\}"} /> to be defined on a common probability space. Suppose</p>
+
+<Formula display tex={"X_n: (\\Omega_n,\\H_n,\\P_n) \\to(E,\\B(E)),\\quad X:(\\Omega,\\H,\\P)\\to(E,\\B(E)),"} />
+
+<p>then <Formula tex={"X_n\\overset{d}{\\to} X"} /> if and only if</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty}\\int_{\\Omega_n} f(X_n(\\omega))\\P_n(d\\omega) = \\int_\\Omega f(X(\\omega))\\P(d\\omega)"} />
+
+<p>for every <Formula tex={"f\\in C_b(E)"} />.</p>
+
+</aside>
+
+<Statement kind="corollary" id="corollary-4.4">
+<span slot="title">Corollary 4.4</span>
+
+<p>Suppose <Formula tex={"X_n\\overset{d}{\\to}X"} /> and <Formula tex={"Y_n\\overset{d}{\\to}Y"} />, then <Formula tex={"X\\overset{d}{=}Y"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof follows immediately from the uniqueness of weak convergence.</p>
+
+</details>
+
+<p>Weak convergence of random variables is in fact the "weakest" condition among the other three types of convergence. Because every other type of convergence will imply weak convergence:</p>
+
+<Statement kind="proposition" id="proposition-4.4">
+<span slot="title">Proposition 4.4</span>
+
+<p>Let <Formula tex={"\\{X_n\\}"} /> be a sequence of random variables.</p>
+
+<ul>
+
+<li class="marked" data-mark="1">
+
+<p>If <Formula tex={"X_n \\overset{a.s}{\\to} X"} />, then <Formula tex={"X_n \\overset{d}{\\to} X"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="2">
+
+<p>If <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then <Formula tex={"X_n \\overset{d}{\\to} X"} />;</p>
+
+</li>
+
+<li class="marked" data-mark="3">
+
+<p>If <Formula tex={"X_n \\overset{L^p}{\\to} X"} />, then <Formula tex={"X_n \\overset{d}{\\to} X"} />.</p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that almost sure convergence and convergence in <Formula tex={"L^p"} /> implies convergence in probability, hence we only need to establish the proof for convergence in probability.</p>
+
+<p>Assume <Formula tex={"X_n \\overset{\\P}{\\to} X"} />, then for any subsequence <Formula tex={"\\{ X_{n_k} \\}_{k=1}^\\infty"} />, <Formula tex={"X_{n_k} \\overset{\\P}{\\to} X"} />. Then for each fixed subsequence <Formula tex={"\\{ X_{n_k}\\}_{k=1}^\\infty"} />, there exists a further subsubsequence <Formula tex={"\\{ X_{n_{k_j}}\\}_{j=1}^\\infty"} /> such that <Formula tex={"X_{n_{k_j}} \\overset{a.s}{\\to} X"} />, and by continuity of <Formula tex={"f"} />, <Formula tex={"f(X_{n_{k_j}}) \\overset{a.s}{\\to} f(X)"} />. Since <Formula tex={"f"} /> is bounded, dominated convergence theorem yields</p>
+
+<Formula display tex={"\\lim_{j\\to\\infty} \\E f(X_{n_{k_j}}) = \\E \\lim_{j\\to\\infty} f(X_{n_{k_j}}) =\\E[f(X)]."} />
+
+<p>Hence, any subsequence of <Formula tex={"\\E f(X_n)"} /> has a further subsequence <Formula tex={"\\E f(X_{n_{k_j}})"} /> that converges to <Formula tex={"\\E f(X)"} />, therefore <Formula tex={"\\E f(X_n)\\to \\E f(X)"} />, therefore <Formula tex={"X_n \\overset{d}{\\to} X"} />.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark.</strong> In general, knowing <Formula tex={"X_n \\overset{d}{\\to} X"} /> do not imply convergence in probability, almost surely, and in <Formula tex={"L^p"} />. See the counterexample below:<br/></p>
+
+<p>Let <Formula tex={"X"} /> be a random variable satisfying</p>
+
+<Formula display tex={"\\P(X=1)=\\P(X=-1)=\\frac{1}{2},"} />
+
+<p>and for each <Formula tex={"n"} />, let <Formula tex={"X_n := -X"} />. By symmetry, we have <Formula tex={"\\L_X = \\L_{X_n}"} /> for every <Formula tex={"n"} />, hence <Formula tex={"X_n\\overset{d}{\\to} X"} />. However</p>
+
+<Formula display tex={"\\P(|X_n-X|>1) = \\P(2|X|>1):=1,"} />
+
+<p>which implies <Formula tex={"X_n \\overset{\\P}{\\not\\to} X"} />.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-4.5">
+<span slot="title">Proposition 4.5</span>
+
+<p>Let <Formula tex={"\\{X_n\\}_{n\\geq 1}"} /> be a sequence of random variables, and <Formula tex={"c\\in\\R"} /> a constant. Then <Formula tex={"X_n\\overset{\\P}{\\to} c"} /> if and only if <Formula tex={"X_n\\overset{d}{\\to} c"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) is obvious by Proposition <a href="/posts/probability-4-02/#proposition-4.4">4.4</a>.<br/></p>
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Conversely, suppose <Formula tex={"X_n \\overset{d}{\\to} c"} />, define <Formula tex={"f(x) := 1\\wedge |x-c|"} />, where <Formula tex={"f\\in C_b(\\R)"} />. Hence</p>
+
+<Formula display tex={"\\E[1\\wedge|X_n-c|] \\to f(c) = 0,"} />
+
+<p>and the result follows from Proposition <a href="/posts/probability-2-05/#proposition-2.18">2.18</a>.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.5">
+<span slot="title">Theorem 4.5 | <strong>Characterisation of convergence in distribution</strong></span>
+
+<p>Let <Formula tex={"\\{X_n\\},X"} /> be real valued random variables with distribution functions <Formula tex={"F_n, F"} />, respectively. Then</p>
+
+<Formula display tex={"X_n \\overset{d}{\\to} X \\quad \\text{if and only if}\\quad F_n(x)\\to F(x)"} />
+
+<p>for every continuity point <Formula tex={"x"} /> of <Formula tex={"F"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(<Formula tex={"\\Longrightarrow"} />) Suppose <Formula tex={"X_n \\overset{d}{\\to} X"} />. Let <Formula tex={"x"} /> be a continuity point of <Formula tex={"F"} />. By definition,</p>
+
+<Formula display tex={"\\P(X=x) = F(x) - F(x-) = 0."} />
+
+<p>Let <Formula tex={"\\L_{X_n},\\L_X"} /> be the law of <Formula tex={"X_n,X"} /> respectively, since <Formula tex={"\\pl(-\\infty,x] = \\{x\\}"} />, the set <Formula tex={"(-\\infty,x]"} /> is an <Formula tex={"\\L_X"} />-continuity set. By Portmanteau theorem,</p>
+
+<Formula display tex={"F_n(x) = \\L_{X_n}(-\\infty,x] \\to \\L_X(-\\infty,x]=F(x)."} />
+
+<p>(<Formula tex={"\\Longleftarrow"} />) Let <Formula tex={"D"} /> denote the collection of continuity points of <Formula tex={"F"} />. Since <Formula tex={"F"} /> is nondecreasing, its discontinuity set is at most countable, hence <Formula tex={"D"} /> is dense in <Formula tex={"\\R"} />. For every <Formula tex={"a,b\\in D"} /> with <Formula tex={"a<b"} />, by assumption</p>
+
+<Formula display tex={"\\P(a<X_n\\leq b) = F_n(b)-F_n(a) \\to F(b)-F(a)=\\P(a\\leq X\\leq b)."} />
+
+<p>Let <Formula tex={"G\\subset\\R"} /> be open, since <Formula tex={"\\R"} /> is second countable and <Formula tex={"\\overline{D}=\\R"} />, we have that</p>
+
+<Formula display tex={"G = \\bigcup_{k=1}^\\infty (a_k,b_k],\\quad a_k,b_k\\in D."} />
+
+<p>Fix <Formula tex={"m\\in\\N"} />, define <Formula tex={"G_m:=\\bigcup_{k=1}^m (a_k,b_k]"} />, then <Formula tex={"\\L_{X_n}(G_m)\\to \\L_X(G_m)"} />. Since <Formula tex={"G_m \\subset G"} />, by monotonicity <Formula tex={"\\L_{X_n}(G)\\geq\\L_{X_n}(G_m)"} /> for all <Formula tex={"n\\in \\N"} />. Taking liminf on both sides yields</p>
+
+<Formula display tex={"\\liminf_{n\\to\\infty} \\L_{X_n}(G) \\geq \\liminf_{n\\to\\infty} \\L_{X_n}(G_m) = \\lim_{n\\to\\infty} \\L_{X_n}(G_m) = \\L_X(G_m)."} />
+
+<p>Letting <Formula tex={"m\\to\\infty"} />, we have that</p>
+
+<Formula display tex={"\\liminf_{n\\to\\infty} \\L_{X_n}(G) \\geq \\sup_{m\\geq 1} \\L_X(G_m) =\\lim_{m\\to\\infty} \\mu(G_m) = \\mu(G),"} />
+
+<p>and the result follows from Portmenteau theorem.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.6">
+<span slot="title">Theorem 4.6 | <strong>Pólya's theorem</strong></span>
+
+<p>Let <Formula tex={"X_n,X"} /> be reall valued random variables with respective distribution functions <Formula tex={"F_{X_n}, F_X"} />. Suppose that <Formula tex={"X_n\\overset{d}{\\to} X"} /> and <Formula tex={"F"} /> is continuous on <Formula tex={"\\R"} />. Then</p>
+
+<Formula display tex={"\\lim_{n\\to\\infty} \\sup_{x\\in\\R} |F_n(x)-F(x)|=0."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Fix <Formula tex={"\\epsilon>0"} />. Since <Formula tex={"F"} /> is nondecreasing on <Formula tex={"\\R"} />, <Formula tex={"F(-\\infty)=0, F(\\infty)=1"} />, and continuous, we can choose</p>
+
+<Formula display tex={"-\\infty = x_0 < x_1<\\cdots<x_m=\\infty"} />
+
+<p>such that <Formula tex={"F(x_i) - F(x_{i-1})<\\epsilon"} /> for every <Formula tex={"i=1,\\cdots,m"} />. By assumption, <Formula tex={"F_n(x_i) \\to F(x_i)"} />, hence there exists <Formula tex={"N\\in\\N"} /> such that for every <Formula tex={"n\\geq N"} />,</p>
+
+<Formula display tex={"\\max_{0\\leq i\\leq m} |F_n(x_i) - F(x_i)|<\\epsilon."} />
+
+<p>For any <Formula tex={"x\\in[x_{i-1},x_i]"} />, by monotonicity,</p>
+
+<Formula display tex={"F_n(x)-F(x) \\leq F_n(x_i) - F(x_{i-1}) = F_n(x_i)-F(x_i) + F(x_i) - F(x_{i-1}) <2\\epsilon,"} />
+
+<p>and similarly <Formula tex={"F(x)-F_n(x)<2\\epsilon"} />, hence <Formula tex={"\\sup_x |F_n(x)-F(x)|<2\\epsilon"} />.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-4.7">
+<span slot="title">Theorem 4.7 | <strong>Helly's selection theorem</strong></span>
+
+<p>Let <Formula tex={"\\{F_n\\}_{n\\geq 1}"} /> be a sequence of cumulative distribution functions on <Formula tex={"(\\R,\\B(\\R))"} />. Then there exists a subsequence <Formula tex={"\\{F_{n_k}\\}_{k\\geq 1}"} /> and a nondecreasing right continuous function <Formula tex={"F"} /> (not necessarily a cumulative distribution function) such that</p>
+
+<Formula display tex={"\\lim_{k\\to\\infty} F_{n_k}(x)=F(x)"} />
+
+<p>for every continuity point of <Formula tex={"F"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"\\mathbb{Q}"} /> is countable, enumerate it by <Formula tex={"\\mathbb{Q}=\\{q_1,q_2,\\cdots\\}"} />. By definition <Formula tex={"0\\leq F_n(q_1)\\leq 1"} /> for every <Formula tex={"n\\in\\N"} />. We choose a subsequence <Formula tex={"\\{n_k^{(1)}\\}_{k\\geq 1}"} /> of <Formula tex={"\\N"} /> along which <Formula tex={"\\lim_k F_{n_k^{(1)}}(q_1)"} /> exists. From that subsequence further choose a subsubsequence <Formula tex={"n_k^{(2)}"} /> along which <Formula tex={"\\lim_{k\\to\\infty} F_{n_k^{(2)}}(q_2)"} /> exists and so on. Then define the diagonal sequence</p>
+
+<Formula display tex={"n_k := n_k^{(k)}"} />
+
+<p>so that <Formula tex={"G(q_j) := \\lim_{k\\to\\infty} F_{n_k}(q_j)"} /> exists for all <Formula tex={"j\\in\\N"} /> according to our construction, and <Formula tex={"G:\\mathbb{Q}\\to[0,1]"} />. Define</p>
+
+<Formula display tex={"F(x) = \\inf\\{ G(q) : q\\in\\mathbb{Q}, q>x\\},"} />
+
+<p>clearly <Formula tex={"F(x)"} /> is nondecreasing and right continuous. It now suffices to show <Formula tex={"\\lim_{n_k\\to\\infty} F_{n_k}(x) = F(x)"} /> at every continuity point <Formula tex={"x"} /> of <Formula tex={"F"} />. Let <Formula tex={"x\\in\\R"} /> be a continuity point of <Formula tex={"F"} />, let <Formula tex={"\\epsilon>0"} />, by continuity, there exist <Formula tex={"r,u,s\\in\\mathbb{Q}"} /> so that</p>
+
+<Formula display tex={"r<u<x<s,\\quad F(x)-\\epsilon < F(r) \\leq F(u) \\leq F(x) \\leq F(s)< F(x)+\\epsilon."} />
+
+<p>Since <Formula tex={"G"} /> is nondecreasing, we have <Formula tex={"F(q)\\geq G(q)"} /> for all <Formula tex={"q\\in\\R"} />, and</p>
+
+<Formula display tex={"\\begin{aligned}F(x)-\\epsilon &\\leq F(r) = \\inf_{q>r,q\\in\\mathbb{Q}} G(q) = \\inf_{q>r,q\\in\\mathbb{Q}}\\liminf_{k\\to\\infty} F_{n_k}(q)\\\\\n&\\leq\\liminf_{k\\to\\infty} F_{n_k}(u)\\\\\n&\\leq\\liminf_{k\\to\\infty} F_{n_k}(x)\\\\\n&\\leq\\limsup_{k\\to\\infty} F_{n_k}(x) \\leq\\limsup_{k\\to\\infty} F_{n_k}(s) = G(s)\\\\\n&\\leq F(s)\\leq F(x)+\\epsilon.\\end{aligned}"} />
+
+</details>
+</Chapter>
