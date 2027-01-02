@@ -1,0 +1,780 @@
+\newpage
+
+\section{Theory of Point Estimation}
+
+
+
+\subsection{Unbiased Estimator}
+
+In what follows we mainly focus on parametric inference, $X \sim F_{\theta}$ given by
+\[
+\mathcal{F} := \{ F_{\theta} : \vec \theta \in \Theta \subset \mathbb{R}^d\} \hspace{0.2cm} \vec \theta = \begin{pmatrix} \theta_1 \\ \theta_2 \\ \vdots \\ \theta_n \end{pmatrix}
+\]
+
+where $\Theta$ is the parameter space and $X_1,\cdots,X_n \overset{i.i.d}{\sim} F$ to be the random sample.\\
+
+\begin{definition}
+We define $\hat{\theta}(X_1,\cdots,X_n) \equiv \hat{\theta}_n$ is an estimator of a parameter $\theta$ if it is a statistic, that is it does not depend on any unknown parameter.
+\end{definition}
+
+Thus an estimator $\hat{\theta}$ is also a random variable.\\
+
+\textbf{Remark:} Here our key assumption is that $n>>d$, that is, the sample size is really large compared to the known data. We define $\hat{\theta}(x_1,\cdots,x_n)$ (post experimental data) to be an estimate of $\theta$, and $\hat{\theta}(X_1,\cdots,X_n)$ to be an estimator of $\theta$.\\
+
+\textbf{Example: 1} Let $X$ be a random selected chip from a large sample and denote
+\[
+X = \begin{cases} 1 &\text{if the chip is operational} \\ 0 & \text{otherwise} \end{cases}
+\]
+
+We may assume $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$ and $\theta$ is the probability that the randomly selected chip is operational. In this case we have the following possible estimators of $\theta$, as long as it is a function of $X_1,\cdots,X_n$:
+
+\[
+\overline{X}_n ; \frac{X_1+X_2}{2};X_5
+\]
+
+But $X_1+\theta$ is not an estimator! Since it is also a function of $\theta$.\\
+
+We may come up with many possible estimators for a parameter $\theta$, but how do we choose the good estimators? In general, we would like to choose estimators that work well on average. For example, consider the two estimations below:\\
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{estimators.jpeg}
+    \caption{In this figure, the blue curve represents the distribution of $\hat{\theta}_n$, and $\theta$ is the target parameter, the pink cross is all possible values of $\hat{\theta}_n$.}
+    \label{fig:enter-label}
+\end{figure}
+
+We would prefer the estimator on the left. And thus our first criterion based on which we could choose an estimator is called ``unbiased-ness''.\\
+
+\begin{definition}
+An estimator $\hat{\theta}_n = \hat{\theta}_n(X_1,\cdots,X_n)$ is an ``unbiased'' estimator of $\theta$ if $\forall \theta \in \Theta$, $\E_{\theta}\{ \hat{\theta}_n \} = \theta$.
+\end{definition}
+
+
+We also define the biased estimator to be
+\[
+Bias(\hat{\theta}_n) = \E_{\theta} \{ \hat{\theta}_n \} - \theta.
+\]
+
+Recall from the previous example where we have $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$, and the estimators we introduced before, i.e $\overline{X}_n ; \displaystyle{\frac{X_1+X_2}{2}}, X_5$ are all unbiased indeed!
+
+
+\textbf{Example 2:} Suppose we have $X_1,\cdots,X_n \overset{i.i.d}{\sim} F_{\theta}$ where $\theta = \begin{pmatrix} \mu \\ \sigma^2 \end{pmatrix}, \mu = \E X_i, \sigma^2 = \Var(X_i)$, then\\
+
+$\bullet$ $\displaystyle{\hat{\mu}_n = \overline{X}_n = \frac{1}{n} \sum_{i=1}^n X_i}$ is an unbiased estimator of $\mu$.\\
+
+$\bullet$ $\displaystyle{\hat{\sigma}_n^2 = S_n^2 = \frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X}_n)^2}$ is  an unbiased estimator of $\sigma^2$. To see this, we have
+\begin{align*}
+S_n^2 = \frac{1}{n} \sum_{i=1}^n (X_i - \overline{X}_n)^2
+\end{align*}
+
+Thus
+\begin{align*}
+\E_{\theta}\{ \hat{\sigma}_n^2\} &= \frac{1}{n-1} \E_{\theta} \left\{ \sum_{i=1}^n X_i^2 - n\overline{X}_n^2 \right\}\\
+&= \frac{1}{n-1} \left\{ \sum_{i=1}^n \E_{\theta}(X_i^2) - n \E_{\theta}(\overline{X}_n^2) \right\}\\
+&= \frac{1}{n-1} \left\{ \sum_{i=1}^n (\sigma^2+\mu^2) - n \left[ \frac{\sigma^2}{n} + \mu^2 \right] \right\}\\
+&= \frac{n-1}{n-1}\sigma^2 = \sigma^2.
+\end{align*}
+
+\textbf{Remark:} $\displaystyle{\frac{1}{n}\sum_{i=1}^n} (X_i - \overline{X}_n)^2$ is also a good estimator for the variance, but this estimator is biased!\\
+
+\textbf{Example 3:} Suppose we have $X_1,\cdots,X_n \overset{i.i.d}{\sim} Uniform(0,\theta)$, $\theta>0$ is out target parameter, then the estimator $\hat{\theta}_{n,1} = 2X_3, \hat{\theta}_{n,2} = 2\overline{X}_n$ are all unbiased, but $\hat{\theta}_{n,3} = X_{(n)} := \max_{1 \leq i \leq n}(X_1,\cdots,X_n)$ is biased, since $\E\{\hat{\theta}_{n,3}\} = \frac{n}{n+1}\theta$. A way to correct the bias of $\hat{\theta}_{n,3}$ would be $\hat{\theta}_{n,4} = \frac{n+1}{n} X_{(n)}$.\\
+
+As we see from the previous examples, for a parameter $\theta \in \Theta \subset \mathbb{R}^d$ we could come up with unbiased estimators. Another criterion that we could bring into our assessment of an estimator is its variance $\Var_{\theta}\{ \hat{\theta}_n \}$, if exists.\\
+
+In the class of unbiased estimator, we could choose the one that has the smallest variance.\\
+
+Another criterion is MSE (Mean Square Error), namely
+\[
+MSE_{\theta}(\hat{\theta}_n) = \E_{\theta}[(\hat{\theta}_n^2 - \theta)^2].
+\]
+
+Note that
+\[
+MSE_{\theta}(\hat{\theta}_n) = \E_{\theta}[(\hat{\theta}_n - \E_{\theta}(\hat{\theta}_n) + \E_{\theta}(\hat{\theta}_n)-\theta)^2] = \Var_{\theta}(\hat{\theta}_n) + [Bias(\hat{\theta}_n)]^2.
+\]
+
+\begin{definition}
+An estimator $\hat{\theta}_n$ of $\theta$ is called consistent if $\hat{\theta} \overset{P}{\to} \theta$ as $n \to \infty$.
+\end{definition}
+
+
+\newpage
+
+\subsection{Uniformly Minimum Variance Unbiased Estimator (UMVUE)}
+
+Now we would like to focus on the class of unbiased estimators of a real valued parameter $\tau(\theta)$, $\tau : \Theta \to \mathbb{R}$. We would like to introduce the method of Uniformly Minimum Variance Unbiased Estimator (UMVUE):\\
+
+Let $\vec X = \begin{pmatrix} X_1 \\ X_2 \\ \vdots \\ X_n \end{pmatrix}$ be a random vector with a joint pdf (pmf) given by $p_{\theta}(x_1,\cdots,x_n) = p_{\theta}(\vec x)$, and the vectoer $\vec x$ given by $\vec x = \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}$.\\
+
+\begin{definition}
+An estimator $T(\vec X)$ of a real valued parameter $\theta \in \Theta \subset \mathbb{R}^d$ where $\tau(\theta) : \Theta \to \mathbb{R}$ is said to be a UMVUE of $\tau(\theta)$ if:\\
+
+\textcircled{1} $\E_{\theta}\{ T(\vec X)\} = \tau(\theta), \forall \theta \in \Theta$;\\
+
+\textcircled{2} For any other unbiased estimator of $\tau(\theta)$, call it $T^*(\vec X)$, where $\E_{\theta}\{ T^*(\vec X)\} = \tau(\theta),\forall \theta \in \Theta$, and
+\[
+\Var_{\theta}\{T(\vec X)\} \leq \Var_{\theta}\{ T^*(\vec X)\}, \forall \theta \in \Theta.
+\]
+\end{definition}
+
+
+How do we actually find a UMVUE? There are two ways, one is by Cramér-Rao Lower Bound, one is by Rao-Blackwell \& Lehmann-Scheffé theorem. We first introduce the Cramér-Rao Lower Bound (CRLB). Assume $d=1$, $\Theta \subset \mathbb{R}$, $\vec X \sim p_{\theta}$ (joint pdf / pmf).\\
+
+(\romannumeral 1) Assume that the family $\{ p_{\theta} : \theta \in \Theta \subset \mathbb{R} \}$ has a common support, i.e
+\[
+\mathcal{S} := \left\{ \vec x = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} : p_{\theta}(\vec x) > 0 \right\}
+\]
+and does not depend on $\theta$. (In this case $Uniform(0,\theta)$ is excluded);\\
+
+(\romannumeral 2) Furthermore, assume for $\vec x \in \mathcal{S}$, $\theta \in \Theta \subset \mathbb{R}$, $\displaystyle{\frac{d}{d\theta}\log p_{\theta}(\vec x)}$ exists;\\
+
+(\romannumeral 3) Also, assume for any statistics $h(\vec X)$ with $\E\{ | h(\vec X) | \} < +\infty, \forall \theta \in \Theta$ we have
+\[
+\frac{d}{d\theta} \int_{\mathcal{S}} h(\vec x) p_{\theta}(\vec x) d\vec x = \int_{\mathcal{S}} h(\vec x) \frac{d}{d\theta} p_{\theta}(\vec x)d\vec x
+\]
+whenever the $R.H.S$ is finite.\\
+
+\begin{theorem}
+(Cramér-Rao Lower Bound)\\
+
+Assume (\romannumeral 1),(\romannumeral 2),(\romannumeral 3) hold, let $T(\vec X)$ be such that 
+\[
+\Var_{\theta}(T(\vec X))<+\infty, \E_{\theta}\{ T(\vec X)\} = \tau(\theta),\forall \theta \in \Theta,
+\]
+then if $\displaystyle{0<\E_{\theta}\left\{ \left[ \frac{d}{d\theta} \log p_{\theta}(\vec x) \right]^2 \right\}<+\infty,\forall \theta \in \Theta}$, then
+\[
+\Var_{\theta}(T(\vec X)) \geq \frac{[\tau'(\theta)]^2}{\displaystyle{\E_{\theta}\left\{ \left[ \frac{d}{d\theta} \log p_{\theta}(\vec x) \right]^2 \right\}}}.
+\]
+\end{theorem}
+
+Here, we denote $I(\theta) = \displaystyle{\E_{\theta}\left\{ \left[ \frac{d}{d\theta} \log p_{\theta}(\vec x) \right]^2 \right\}}$, it is called the \textit{Fisher Information}.
+
+
+\begin{proof}
+$W.L.O.G$, we will only prove the continuous case. Note $\tau(\theta) = \E_{\theta}\{ T(\vec X)\}, \forall \theta \in \Theta$, so
+\begin{align*}
+\frac{d}{d\theta} \tau(\theta) &= \frac{d}{d\theta} \left\{ \E_{\theta}[T(\vec X)] \right\}\\
+&=\frac{d}{d\theta} \left\{ \int_{\mathcal{S}} T{(\vec x)} p_{\theta}(\vec x) d\vec x \right\}\\
+&= \int_{\mathcal{S}} T(\vec x) \cdot \frac{d}{d\theta} p_{\theta}(\vec x) d \vec x\\
+&= \int_{\mathcal{S}} T(\vec x) \frac{d}{d\theta} [ \log p_{\theta}(\vec x) ]p_{\theta}(\vec x) d\vec x.
+\end{align*}
+Therefore, 
+\[
+\tau'(\theta) = \E_{\theta}\left\{ T(\vec X) \frac{d}{d\theta} [\log p_{\theta}(\vec x)] \right\}, \forall \theta \in \Theta.
+\]
+
+On the other hand, by (\romannumeral 3), if $h(\vec x) \equiv 1$, then
+\[
+0 = \int_{\mathcal{S}} \frac{d}{d\theta} p_{\theta}(\vec x) d\vec x= \int_{\mathcal{S}} \left[ \frac{d}{d\theta} \log p_{\theta}(\vec x) \right] p_{\theta}(\vec x) d\vec x, \forall \theta \in \Theta.
+\]
+Thus we have
+\[
+\E_{\theta} \left\{ \frac{d}{d\theta} \log p_{\theta}(\vec x) \right\}=0, \forall \theta \in \Theta.
+\]
+
+The equation above is also known as the Bartlett Identity.\\
+
+So now we have
+\[
+\tau'(\theta) = \mathbf{Cov}\left( T(\vec X), \frac{d}{d\theta} \log p_{\theta}(\vec x) \right), \forall \theta \in \Theta
+\]
+
+and hence by Cauchy-Schwarz inequality, we have
+\begin{align*}
+[\tau'(\theta)]^2 & = \Cov^2\left( T(\vec X), \frac{d}{d\theta} \log p_\theta (\vec x) \right)\\
+& \leq \Var_\theta (T(\vec X)) \cdot \Var_\theta \left( \frac{d}{d\theta} \log p_\theta (\vec x) \right).
+\end{align*}
+
+Now using Bartlett's identity, we have
+\[
+[\tau'(\theta)]^2 \leq \Var_\theta(T(\vec X)) \cdot \E_\theta \left\{ \left[ \frac{d}{d\theta} \log p_\theta(\vec x)\right]^2 \right\}.
+\]
+
+\end{proof}
+
+
+
+Note that if we have $X_1,\cdots,X_n \overset{i.i.d}{\sim} f(x,\theta)$, then by definition
+\[
+p_\theta(\vec x) = \prod_{i=1}^n f(\theta,x_i)
+\]
+
+
+hence in this case
+\[
+\E\left\{ \left[ \frac{d}{d\theta} \log p_\theta(\vec x) \right]^2\right\} = n \E\left\{ \left[ \frac{d}{d\theta} \log f(\theta,x_i) \right]^2\right\}.
+\]
+
+and now
+\[
+\Var_\theta(T(\vec X)) \geq \frac{[\tau'(\theta)]^2}{n I_i(\theta)}
+\]
+
+
+sometimes it is easier to compute the Fisher information for one sample, we may do so and multiply by $n$ in the end, with the assumption that we are working with random sample (i.i.d).\\
+
+
+\begin{corollary}
+(Second Bartlett's Identity) We have
+\[
+\E\left\{ \left[ \frac{d}{d\theta} \log p_\theta (\vec x) \right]^2\right\} = -\E\left\{ \frac{d^2}{d\theta^2} \log p_\theta (\vec x) \right\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Using Chain rule, we have
+\[
+\frac{d^2}{d\theta^2} \log p_\theta(\vec x) = \frac{p^{''}_\theta (\vec x)}{p_\theta (\vec x)} - \left[ \frac{d}{d\theta} \log p_\theta(\vec x) \right]^2
+\]
+
+and taking expectation on both sides, we have
+\[
+\E\left\{ \frac{d^2}{d\theta^2} \log p_\theta (\vec x)\right\} = \E\left\{ \frac{p^{''}_\theta(\vec x)}{p_\theta(\vec x)} \right\} - \E\left\{ \left[ \frac{d}{d\theta} \log p_\theta (\vec x) \right]^2\right\}
+\]
+
+where the first term on the right hand side of the equation equals $0$, because
+\[
+\frac{d}{d\theta} \E\left\{ \frac{d}{d\theta} \log p_\theta(\vec x) \right\} = \int_\mathcal{S} \frac{d}{d\theta} \left\{ \frac{d}{d\theta} \log p_\theta (\vec x)\right\} p_\theta(\vec x) dx.
+\]
+\end{proof}
+
+\textbf{Example: } Suppose we have a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$, its probability mass function is given by $f(x,\theta) = \theta^x (1-\theta)^{1-x}, x \in \{0,1\}$ and $\theta \in (0,1)$. Find the CRLB of all unbiased estimator of $\tau(\theta) = \theta$.\\
+
+\textbf{Solution: } We first find the Fisher information. We investigate the function
+\[
+\log f(\theta,x_i) = x_i \log\theta + (1-x_i) \log(1-\theta)
+\]
+
+and
+\[
+\frac{d}{d\theta} \log f (\theta,x_i) = \frac{x_i}{\theta} - \frac{1-x_i}{1-\theta}, \hspace{0.3cm}\frac{d^2}{d\theta^2} \log f(\theta,x_i) = -\frac{x_i}{\theta^2} + \frac{1-x_i}{(1-\theta)^2}
+\]
+
+
+by Bartlett's identity, we have
+\[
+I_i(\theta) = -\E\left\{ -\frac{X_i}{\theta^2} + \frac{1-X_i}{(1-\theta)^2}\right\} = \frac{1}{\theta(1-\theta)}.
+\]
+
+
+Now $\tau(\theta) = \theta$ so $[\tau'(\theta)]^2 = 1$ hence the CRLB is given by
+\[
+\Var_\theta(T(\vec X)) \geq \frac{1}{n I_i(\theta)} = \frac{\theta(1-\theta)}{n}.
+\]
+
+
+
+
+An unbiased estimator of $\tau(\theta)$ might be the UMVUE, but its variance could be larger than the CRLB. That is, CRLB is not a sharp lower bound.
+
+\begin{theorem}
+Suppose that $\vec X =(X_1,\cdots,X_n)$ and we have a joint pdf $p_\theta(\vec x)$, and $T(\vec X)$ be unbiased for $\tau(\theta)$, then $T(\vec X)$ attains the CRLB if and only if
+\[
+a(\theta) \cdot \{ T(\vec X) - \tau(\theta)\} = \frac{d}{d\theta} \log p_\theta(\vec x)
+\]
+
+for some function $a(\theta)$ and for all $\theta \in \Theta$.
+\end{theorem}
+
+
+\textbf{Example:} We say $f_\theta(x)$ belongs to  exponential family \textit{(note that you may find me use $f_\theta(x), f(x,\theta), f(x|\theta)$, they are all the same notation, meaning $\theta$ is our parameter, but the density function is a function of $x$)}, if its density function takes the form
+\[
+f_\theta(x) = h(x) \cdot c(\theta) \cdot \exp\{ \omega(\theta) \cdot T(x)\}
+\]
+
+for some non-negative function $h(x)$ of $x$ and $c(\theta)$ of $\theta$, and $T(x)$ is a function of $x$, also its support does not depend on $\theta$. Then show that if a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} f_\theta(x)$ where $f_\theta(x)$ belongs to exponential family, then
+\[
+T(\vec x) = \frac{1}{n} \sum_{i=1}^n T(x_i)
+\]
+
+is the UMVUE of $\tau(\theta) = -c'(\theta) / (c(\theta) \omega'(\theta))$.\\
+
+
+\textbf{Solution:} Fist of all, the joint pdf of the sample takes the form
+\[
+p_\theta(\vec x) = \left( \prod_{i=1}^n h(x_i) \right) c(\theta)^n \cdot \exp\left\{ \omega(\theta) \cdot \sum_{i=1}^n T(x_i) \right\}
+\]
+
+so we have
+\[
+\frac{d}{d\theta} \log p_\theta(\vec x) = n \cdot \frac{c'(\theta)}{c(\theta)} + \omega'(\theta) \cdot \sum_{i=1}^n T(x_i) = \omega'(\theta) \cdot \left\{ \sum_{i=1}^n T(x_i) - \frac{-n c'(\theta)}{c(\theta) \omega'(\theta)}\right\}.
+\]
+
+By the previous theorem, it suffies to check $T(\vec X)$ is unbiased. Using Bartlett's identity, we know that $\displaystyle{\E\left\{ \frac{d}{d\theta} \log p_\theta(\vec x)\right\} = 0}$, which means
+\[
+\E\left\{ \sum_{i=1}^n T(\vec X_i)\right\} = n \tau(\theta)
+\]
+
+
+hence $T(\vec X) = \displaystyle{\frac{1}{n} \sum_{i=1}^n T(X_i)}$ is unbiased, and by the previous theorem, it is the UMVUE.\\
+
+\textbf{Example:} Let a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Poisson(\theta)$ with density $\displaystyle{f(x,\theta) = e^{-\theta} \frac{\theta^x}{x!}}$, $x \in \mathbb{N}_0$.\\
+
+(\romannumeral 1) find the UMVUE of $\theta$.\\
+
+(\romannumeral 2) Find the CRLB of all estimates of $\theta$.\\
+
+\textbf{Solution:}\\
+
+(\romannumeral 1) We rewrite the density of Poisson distribution as
+\[
+f(x,\theta) = \frac{e^{-\theta}}{x!} e^{x \log\theta}
+\]
+
+let $h(x) = 1/x! , c(\theta) = e^{-\theta}, \omega(\theta) = \log(\theta), T(x) = x$, and its support $x \in \mathbb{N}_0$ does not depend on $\theta$, so it belongs to exponential family, then we use the result from the previous example, now $\tau(\theta) = \theta$, so the UMVUE is just the sample mean, given by
+\[
+\textbf{UMVUE}(\theta) = \frac{1}{n} \sum_{i=1}^n X_i.
+\]
+
+
+(\romannumeral 2) By direct computation, we have
+\[
+\frac{d}{d\theta} \log f(x,\theta) = -1 + \frac{x}{\theta}, \frac{d^2}{d\theta^2} \log f(x,\theta) = -\frac{x}{\theta^2}
+\]
+
+so using Bartlett's identity, the Fisher information of one sample is given by
+\[
+I(\theta) = -\E\left\{ \frac{d^2}{d\theta^2} \log f(X,\theta)\right\} = \E\left\{ -\frac{X}{\theta^2}\right\} = \frac{1}{\theta}
+\]
+
+since $X \sim Poisson(\theta)$, hence the CRLB can be computed by
+\[
+\textbf{CRLB} = \frac{[\tau'(\theta)]^2}{nI(\theta)} = \frac{\theta}{n}.
+\]
+
+
+\subsection{Sufficiency}
+
+Often times, our raw data can be very large and long, and it would be inefficient to work with them directly. We may think of some kind of data reduction to compress our large data into a short and manageable way without losing any information. A statistic $T(\vec X)$ is a form of data reduction or summary, thus we are interested in those statistics that do not discard important information about an unknown parameter $\theta$. That's why we introduced the sufficiency principle.
+
+\begin{definition}
+Suppose the random sample $X_1,\cdots,X_n$ has a joint pdf (pmf) $p_\theta(\vec x)$, $\theta \in \Theta$, a statistic $T(\vec X)$ is sufficient of $\theta$, if the conditional distribution of $X_1,\cdots,X_n$ given $T(\vec X) = t$ for any $\theta \in \Theta$, $t \in S_T$ such that $f_{\vec X| T(\vec X) = t} (x_1,\cdots,x_n)$ does not depend on $\theta$.
+\end{definition}
+
+
+In general, the distribution $p_\theta(\vec x \in \mathcal{X} | T(\vec X) = t)$ does not depend on $\theta$.\\
+
+\textbf{Example:} Let $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$, we claim that $T(\vec X) = \displaystyle{\sum_{i=1}^n X_i}$ is a sufficient statistic of $\theta$, this is because
+\begin{align*}
+f_\theta(x_1,\cdots,x_n | T(\vec X) = t) &= \frac{p_\theta(X_1=x_1,\cdots,X_n = x_n , \sum X_i = t)}{p_\theta (\sum X_i = t)}\\
+&= \frac{\prod_{i=1}^n \theta^{x_i} (1-\theta)^{n-x_i}}{\binom{n}{t} \theta^t (1-\theta)^{n-t}}\\
+&=\begin{cases} \frac{1}{\binom{n}{t}} & \sum_{i=1}^n X_i = t \\ 0 & \text{elsewhere} \end{cases}
+\end{align*}
+
+we see that the conditional distribution does not depend on $\theta$.\\
+
+Note that a sufficient statistic can also be a vector. For example, later we will see if $X_1,\cdots,X_n \overset{i.i.d}{\sim} N(\mu,\sigma^2)$, a sufficient statistic of $(\mu,\sigma^2)$ is
+\[
+\left( \sum_{i=1}^n X_i , \sum_{i=1}^n (X_i - \bar{X}_n)^2 \right).
+\]
+
+
+
+\begin{corollary}
+Let $T(\vec X)$ be a sufficient statistic of $\theta$, $g$ be a one-to-one transformation, then $g(T(\vec X))$ is a sufficient statistic of $\theta$.
+\end{corollary}
+
+
+So in the previous Bernoulli example, $T(\vec X) =  \displaystyle{\frac{1}{n}\sum_{i=1}^n X_i}$ is also a sufficient statistic of $\theta$.\\
+
+\begin{theorem}
+(Neyman-Fisher Factorization Theorem) Let a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} f$ with a joint pdf (pmf) $p_\theta(\vec x) = p_\theta(x_1,\cdots,x_n)$, a statistic $T(\vec X)$ is sufficient of $\theta$ if and only if
+\[
+p_\theta(x_1,\cdots,x_n) = g( T(\vec x), \theta) \cdot h(x_1,\cdots,x_n)
+\]
+
+for all $\theta \in \Theta$, and function $g$ depends on $T(\vec x), \theta$ while $h(\vec x)$ does not depend on $\theta$.
+\end{theorem}
+
+
+The proof of this theorem is omitted.\\
+
+\textbf{Example:} Find a sufficient statistic of the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$.\\
+
+\textbf{Solution:} We derive
+\begin{align*}
+p_\theta(x_1,\cdots,x_n) &= \prod_{i=1}^n \theta^{x_i} (1-\theta)^{1-x_i}, x_i \in \{0,1\}\\
+&= \theta^{\sum X_i} \cdot (1-\theta)^{n - \sum x_i} \cdot \prod_{i=1}^n \mathbf{1}\{ X_i\}
+\end{align*}
+
+we let the first term to be $g(T(\vec x),\theta)$ and the second term to be $h(\vec x)$, and we apply Neyman-Fisher theorem, $\displaystyle{T(\vec X) = \sum_{i=1}^n X_i}$ is a sufficient statistic of $\theta$.\\
+
+\textit{Note: A sufficient statistic doesn't mean a good (unbiased) estimator!}\\
+
+\textbf{Example:} Find a sufficient statistic of the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Uniform(0,\theta)$, $\theta>0$.\\
+
+\textbf{Solution:} The pdf of a uniform distribution is given by
+\[
+f(x) = \begin{cases} \frac{1}{\theta} & x \in (0,\theta) \\ 0 & \text{otherwise} \end{cases}
+\]
+
+
+then we derive
+\begin{align*}
+p_\theta(\vec x) &= \prod_{i=1}^n \frac{1}{\theta} \cdot \chi\{ 0 < x_i < \theta\}\\
+&=\left( \frac{1}{\theta} \right)^n \cdot \mathbf{1}\{ 0 < X_{(n)} < \theta \} \cdot \mathbf{1}\{ 0 < X_{(1)}\}
+\end{align*}
+
+where $X_{(n)} = \max\{ X_1,\cdots,X_n\}, X_{(1)} = \min\{ X_1,\cdots,X_n\}$, and let the first two terms to be $g(T(\vec X),\theta)$ and the last term to be $h(\vec x)$, then by Neyman-Fisher theorem, $T(\vec X) = X_{(n)}$ is a sufficient statistic of $\theta$.\\
+
+
+\begin{corollary}
+If $X_1,\cdots,X_n \overset{i.i.d}{\sim} f(\theta,x)$ where $f$ belongs to exponential family, then a sufficient statistic of $\theta$ is $T(\vec X) = \displaystyle{\sum_{i=1}^n X_i}$.
+\end{corollary}
+
+\begin{proof}
+Verify it yourself.
+\end{proof}
+
+\textbf{Example:} Find a sufficient statistic of the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} N(\mu,\sigma^2)$.\\
+
+\textbf{Solution:} Note that the joint pdf can be derived as
+\begin{align*}
+p_\theta(\vec x) &= \prod_{i=1}^n \frac{1}{\sqrt{2\pi} \sigma} \exp \left( -\frac{(x_i - \mu)^2}{2\sigma^2} \right)\\
+&= \left( \frac{1}{\sqrt{2\pi} \sigma} \right)^n \cdot \exp \left( -\frac{1}{2\sigma^2} \sum_{i=1}^n\left[ x_i^2 - 2x_i \mu + \mu^2 \right] \right)\\
+&= \left( \frac{1}{\sqrt{2\pi} \sigma} \right)^n \cdot \exp \left( -\frac{1}{2\sigma^2} \left[ \sum_{i=1}^n x_i^2 - 2\mu \sum_{i=1}^n x_i + n\mu^2 \right] \right)
+\end{align*}
+
+here, the sufficient statistic takes a vector form, since we have 2 parameters so it makes sense that we have two terms in our sufficient statistic. We let 
+\[
+T(\vec X) = \left( \sum_{I=1}^n X_i , \sum_{i=1}^n X_i^2 \right)
+\]
+
+to be the sufficient statistic of $\vec\theta = (\mu,\sigma^2)$.\\
+
+\textit{Note that we cannot separate them, we can't say $\sum X_i$ is a sufficient statistic of $\mu$ because in this case Neyman-Fisher won't work.}\\
+
+In fact there are many ways to describe a sufficient statistic, for example recall the Bernoulli example, we can make
+\[
+T(\vec X) = \left( \sum_{i=1}^m X_i , \sum_{j=m+1}^n X_i \right), 1 \leq m \leq n-1
+\]
+
+as our sufficient statistic. So although sufficient statistic is a form of data reduction, but it matters how far we can make our reduction. We would want to make as much reductions as possible, and hence we shall introduce minimum sufficient statistic.\\
+
+\begin{definition}
+A statistic $T(\vec X)$ is a minimal sufficient statistic of $\theta$ if and only if:\\
+
+(\romannumeral 1) $T(\vec X)$ is sufficient;\\
+
+(\romannumeral 2) For any other sufficient statistic $T^*(\vec X)$ of $\theta$, $T(\vec X)$ is a function of $T^*(\vec X)$, i.e. $T(\vec X) = \varphi(T^*(\vec X))$ where $\varphi$ is some measurable function.
+\end{definition}
+
+The following theorem can verify minimal sufficient statistic easily:
+
+\begin{theorem}
+(Lehmann-Scheffe) For a random sample $X_1,\cdots,X_n$ with joint density $p_\theta(\vec x)$, suppose a statistic $T(\vec X)$ is such that $\forall \vec x, \vec y \in \mathcal{X} \subset \mathbb{R}^n$, $T(\vec x) = T(\vec y) $ if and only if $\displaystyle{\frac{p_\theta(\vec x)}{p_\theta(\vec y)}}$ does not depend on $\theta$, then $T(\vec X)$ is a minimum sufficient statistic of $\theta$.
+\end{theorem}
+
+The proof of this theorem is omitted.\\
+
+\textbf{Example:} Find a minimal sufficient statistic of the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Uniform(0,\theta)$.\\
+
+\textbf{Solution:} Previously, we had shown that a sufficient statistic is given by $T(\vec X) = X_{(n)}$, and the joint distribution is given by
+\[
+p_\theta(\vec x) = \left( \frac{1}{\theta} \right)^n \cdot \mathbf{1}\{ X_{(n)} < \theta\}\cdot \mathbf{1}\{ X_{(1)} > 0\}.
+\]
+
+Now $\forall \vec x, \vec y$ in our sample space, we compute the ratio
+\[
+\frac{p_\theta(\vec x)}{p_\theta(\vec y)} = \frac{\mathbf{1}\{ X_{(n)} < \theta\}\cdot \mathbf{1}\{ X_{(1)} > 0\}}{\mathbf{1}\{ Y_{(n)} < \theta\}\cdot \mathbf{1}\{ Y_{(1)} > 0\}}
+\]
+
+which we see will not depend on $\theta$ if and only if $X_{(n)} = Y_{(n)}$, which means $T(\vec X) = T(\vec Y)$ and $T(\vec X)$ is the sufficient statistic, hence $T(\vec X) = X_{(n)}$ is a minimal sufficient statistic.\\
+
+
+\textbf{Exercise:} Try to use similar method to verify that
+\[
+T(\vec X) = \left( \sum_{i=1}^n X_i , \sum_{i=1}^n X_i^2\right)
+\]
+
+is a minimal sufficient statistic of the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} N(\mu,\sigma^2)$.\\
+
+\begin{corollary}
+If $T(\vec X)$ is a minimal sufficient statistic of $\theta$, then for any one-to-one function $g$, $g(T(\vec X))$ is also a minimal sufficient statistic of $\theta$.
+\end{corollary}
+
+\begin{proof}
+This proof is trivial.
+\end{proof}
+
+
+\begin{definition}
+Let $X$ be a random variable with pdf (pmf) belonging to a parametric family $\mathcal{F}:= \{ f_\theta : \theta \in \Theta\}$, this family is said to be complete, if for any measurable function $g$ with $\E [g(\vec X)]$ exists, we have $\E[g(\vec X)] = 0 \implies \P\{ g(X) = 0\} = 1$ almost surely. A statistic $T(\vec X)$ is complete, if the family of its distributions is complete.
+\end{definition}
+
+\textbf{Example:} Show that the statistic $T(\vec X) = \displaystyle{\sum_{i=1}^n X_i}$ in a Bernoulli random sample is complete.\\
+
+\textbf{Solution:} Set $\E[g(T(\vec X))] = 0$, by definition we have
+\begin{align*}
+&\sum_{t=0}^n g(t) \binom{n}{t} \theta^t (1-\theta)^{n-t} = 0, \forall \theta \in (0,1)\\
+&\implies \sum_{t=0}^n g(t) \binom{n}{t} \left( \frac{\theta}{1-\theta} \right)^t = 0, \forall \theta \in (0,1)\\
+&\implies g(t) \binom{n}{t} = 0\\
+&\implies g(t) = 0, \text{ almost surely}.
+\end{align*}
+
+and hence $T(\vec X)$ is a complete statistic.\\
+
+\textbf{Example:} Show that the statistic $T(\vec X) = X^2$ where $X \sim N(0,\theta)$, $\theta>0$ is complete.\\
+
+\textbf{Solution:} We first claim that $\displaystyle{\frac{X^2}{\theta} \sim \chi_{(1)}^2}$, it can be shown using the transformation of functions of random variables introduced in \textbf{MATH 356}. Then let $\E[g(T(\vec X))] = 0$ where we have $g(x) = x^2$, and by definition it implies that
+\begin{align*}
+&\int_0^\infty g(t) f_{T(\vec X)}(t,\theta)dt = 0\\
+&\implies \int_0^\infty \frac{1}{\sqrt{2\pi} \theta} g(t) t^{-1/2} e^{-\frac{t}{2\theta}} dt = 0,
+\end{align*}
+
+which further implies $g(t) \equiv 0$.\\
+
+\begin{corollary}
+Let a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} f(\theta,x)$ where $f$ belongs to exponential family, then $\displaystyle{T(\vec X) = \sum_{i=1}^n X_i }$ is a complete statistic of $\theta$.
+\end{corollary}
+
+\subsection{Two More Methods for UMVUE: Rao-Blackwell and Lehmann-Scheffe}
+
+In this section we propose two more methods to compute the UMVUE.\\
+
+\begin{theorem}
+(Rao-Blackwell) Let $U(\vec X)$ be an unbiased estimator of $\tau(\theta)$ if exists, let $T(\vec X)$ be a sufficient statistic of the parameter family, set
+\[
+\delta(t) = \E\{ U(\vec X) | T(\vec X) = t\}
+\]
+
+then we claim that:\\
+
+(\romannumeral 1) $\delta(T(\vec X))$ is a statistic, also an unbiased estimator of $\tau(\theta)$;\\
+
+(\romannumeral 2) $\Var\{ \delta(T(\vec X)) \leq \Var(U(\vec X))\}$.\\
+
+Furthermore, if $T(\vec X)$ is complete, then the resulting $\delta(T(\vec X))$ is the UMVUE of the parameter family.
+\end{theorem}
+
+\begin{proof}
+Firstly since $T(\vec X)$ is sufficient, so it is easy to verify $\E\{ U(\vec X | \vec T(\vec X))\}$ does not depend on $\theta$ and is hence a statistic, then
+\[
+\E\{ \delta(\vec X)\} = \E\{\E\{U(\vec X|T(\vec X))\}\} = \E\{ U(\vec X)\} = \tau(\theta)
+\]
+
+which means $\delta(\vec X)$ is unbiased. Finally
+\begin{align*}
+\Var\{ U(\vec X)\} &= \Var\{ \E\{ U(\vec X) | T(\vec X)\}\} + \E\{\Var\{ U(\vec X) | T(\vec X)\}\}\\
+&= \Var\{ \delta(T(\vec X))\} + \E\{ \Var(U(\vec X| T(\vec X)))\}\\
+& \geq \Var\{ \delta(T(\vec X))\}.
+\end{align*}
+\end{proof}
+
+
+Rao-Blackwell theorem says that, by conditioning ant unbiased estimator on a sufficient statistic will result in a uniform improvement in terms of variance, and if we condition on a complete sufficient statistic, we would result in UMVUE.\\
+
+\textbf{Example:} Consider a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(p)$, $0<p<1$. For $n \geq 4$, find the UMVUE of $\tau(p) = p^4$.\\
+
+\textbf{Solution:} Firstly, since $\E X_i = p$, so $T^*(\vec X) = X_i$ is simply an unbiased estimator of $p$, and by independence, we can easily see that $X_1X_2X_3X_4$ is an unbiased estimator for $p^4$. Now since the joint pdf of the random sample is given by
+\[
+f(\vec x,p) = p^{n\overline{x}_n}(1-p)^{n-n\overline{x}_n} = \left( \frac{p}{1-p} \right)^{n\overline{x}_n} \cdot(1-p)^n
+\]
+
+so by Neyman-Fisher theorem, $T(\vec X)$ is a sufficient statistics, and furthermore it is complete (because it belongs to exponential family and we have established some properties before). So by Rao-Blackwell theorem, the UMVUE for $p^4$ is given by
+\begin{align*}
+\delta(\vec X) &= \E\left[ X_1X_2X_3X_4 \Bigg| \sum_{i=1}^n X_i = t \right]\\
+&=1\times \P\left( X_1X_2X_3X_4 = 1 \Bigg| \sum_{i=1}^n X_i = t \right) + 0 \times \P\left( X_1X_2X_3X_4 = 0 \Bigg| \sum_{i=1}^n X_i = t \right)\\
+&=\frac{\displaystyle{\P\left( X_1X_2X_3X_4 = 1 , \sum_{i=1}^n X_i = t \right)}}{\displaystyle{\P\left(\sum_{i=1}^n X_i = t \right)}}\\
+&=\frac{\displaystyle{p^4 \cdot \binom{n-4}{t-4}p^{t-4}(1-p)^{n-t}}}{\displaystyle{\binom{n}{t}p^t(1-p)^{n-t}}}\\
+&=\frac{\displaystyle{\binom{n-4}{t-4}}}{\displaystyle{\binom{n}{t}}}
+\end{align*}
+
+where $\displaystyle{t = \sum_{i=1}^n X_i}$. This is the UMVUE of $\tau(\theta) = p^4$.\\
+
+
+\textbf{Remark: } \textit{It is completely doable if I make $\tau(\theta) = p^{2025}$!}\\
+
+\textbf{Example: (Hard)} Consider a random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(p)$, then define
+\[
+h(p) = \P\left( \sum_{i=1}^{n-1} X_i > X_n \right),
+\]
+
+find the UMVUE of $h(p)$.\\
+
+\textbf{Solution:} First we define the estimator as the indicator function
+\[
+T(\vec X) = \mathbf{1}\left\{ \sum_{I=1}^{n} X_i > X_{n+1} \right\} = \begin{cases} 1 & X_1+\cdots+X_{n} > X_{n+1} \\ 0 & \text{otherwise} \end{cases}
+\]
+
+It is easy to show $T(\vec X)$ is unbiased, since 
+\[
+\E[T(\vec X)] = 1\times \P(T(\vec X) = 1) +0\times \P(T(\vec X) = 0)) = h(p).
+\]
+
+Then from the previous example we already showed that $\displaystyle{\sum_{i=1}^{n} X_i}$ is a complete sufficient statistics of $p$, then by Rao-Blackwell theorem, the UMVUE s given by
+\begin{align*}
+\delta(\vec X) &= \E\left[ h(p) \Bigg| \sum_{i=1}^n X_i = t \right]\\
+&= \P\left( \sum_{i=1}^n X_i > X_{n+1} \bigg| \sum_{i=1}^n X_i = t \right)\\
+&= \frac{\P\left(\displaystyle{\sum_{i=1}^n X_i > X_{n+1},\sum_{i=1}^n X_i = t}\right)}{\P\left(\displaystyle{\sum_{i=1}^n X_i = t}\right)}\\
+&=\frac{\displaystyle{\P\left(\displaystyle{\sum_{i=1}^n X_i > X_{n+1},\sum_{i=1}^n X_i = t}\right)}}{\displaystyle{\binom{n}{t}p^t(1-p)^{n-t}}}
+\end{align*}
+
+
+We will now investigate the numerator, denote the numerator to be $N$\\
+
+If $t=0$, then $N=0$;\\
+
+If $t=1$, then
+\[
+N = \binom{n}{1}p(1-p)^{n-1} \times(1-p)
+\]
+
+If $t \geq 2$, then
+\[
+N = \binom{n}{t} p^t(1-p)^{n-t} \times (1-p) + \binom{n}{t}p^t(1-p)^{n-t}\times p
+\]
+
+So in all, we have
+\[
+\delta(\vec X) = 
+\begin{cases}
+0 & t=0\\
+\\
+\displaystyle{\frac{\binom{n}{1}p(1-p)^{n-1} \times(1-p)}{\binom{n}{t}p^t(1-p)^{n-t}} = \frac{\binom{n}{1}}{\binom{n}{t}}} & t=1\\
+\\
+\displaystyle{\frac{\binom{n}{t} p^t(1-p)^{n-t} \times (1-p) + \binom{n}{t}p^t(1-p)^{n-t}\times p}{\binom{n}{t}p^t(1-p)^{n-t}}} = 1 & t\geq 2
+\end{cases}
+\]
+
+where $\displaystyle{t= \sum_{i=1}^n X_i}$, and this is the UMVUE.\\
+
+
+
+Another way to find UMVUE is proposed as follows:
+
+\begin{theorem}
+(Lehmann-Scheffe) Let $U(\vec X)$ be an unbiased estimator of the parameter family, if $U(\vec X)  = g(T(\vec X))$ for some measurable function $g$ and a complete sufficient statistic $T(\vec X)$, then $U(\vec X)$ is the UMVUE of the parameter family.
+\end{theorem}
+
+That is, as long as we could write the unbiased estimator as a function of complete sufficient statistic, then the unbiased estimator is the UMVUE.\\
+
+\textbf{Example:} Again let's consider the Bernoulli random sample, we have shown that $\displaystyle{T(\vec X) = \sum_{i=1}^n X_i}$ is a complete and sufficient statistic, also we have
+\[
+\E\left[ \frac{X_1+\cdots+X_n}{n} \right] = p
+\]
+
+which is unbiased. Note that inside the expected value is a function of the complete and sufficient statistic, so by using Lehmann-Scheffe directly, the UMVUE of $p$ is just $\displaystyle{U(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i }$.\\
+
+
+\textbf{Example:} Again onsider the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$, find the UMVUE of $\tau(\theta) = \theta(1-\theta)$.\\
+
+\textbf{Solution:} By the properties of Bernoulli random variables, we know that $\Var(X_i) = \theta(1-\theta)$. Furthermore it can be estimated by the sample variance (unbiased):
+\[
+S_n^2 = \frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X}_n)^2
+\]
+
+we may simplify the sample variance:
+\[
+S_n^2 = \frac{1}{n-1} \left( \sum_{i=1}^n X_i^2 + n \overline{X}_n^2 \right) = \frac{1}{n-1} \left( \sum_{I=1}^n X_i + n \left( \frac{X_1+\cdots+X_n}{n} \right)^2 \right)
+\]
+
+and this is because $X_i$ takes only $0,1$. Also we have shown that in a Bernoulli random sample, $\displaystyle{T(\vec X) = \sum_{i=1}^n X_i}$ is a complete sufficient statistic, then by Lehmann-Scheffe, the sample variance is the UMVUE of $\theta(1-\theta)$, and by some computation, we have
+\[
+U(\vec X) = \frac{n}{n-1} \overline{X}_n (1-\overline{X}_n)
+\]
+
+as the UMVUE of $\theta(1-\theta)$.\\
+
+
+
+\begin{definition}
+An estimator $\delta(\vec X)$ is called an unbiased estimator of zero of $\E\{ \delta(\vec X)\} = 0$.
+\end{definition}
+
+
+Here we propose a theorem that can be used to investigate the existence of a UMVUE or to determine that an estimator is not a UMVUE:
+
+\begin{theorem}
+An unbiased estimator $U(\vec X)$ of $\tau(\theta)$ is the UMVUE if and only if $U(\vec X)$ is uncorrelated with all unbiased estimators $\delta(\vec X)$ of zero. That is,
+\[
+\Cov\left( U(\vec X) , \delta(\vec X) \right) = 0.
+\]
+\end{theorem}
+
+
+\textbf{Example:} Let $\displaystyle{X\sim Uniform\left( \theta-\frac{1}{2},\theta+\frac{1}{2}\right)}, \theta\in\mathbb{R}$. Then show that if $\tau(\theta)$ is not a constant function then the UMVUE of $\tau(\theta)$ doesn't exist.\\
+
+\textbf{Solution:} Assume $\delta(X)$ is an unbiased estimator of zero, hence $\E[\delta(X)] = 0$. So we have
+\[
+\int_{\theta-1/2}^{\theta+1/2} \delta(X) = 0
+\]
+
+and by Fundamental Theorem of Calculus we have we have
+\[
+\delta\left(\theta+\frac{1}{2}\right) -\delta\left( \theta-\frac{1}{2}\right) = \frac{d}{d\theta} \int_{\theta-1/2}^{\theta+1/2} \delta(X) = 0
+\]
+
+Hence we have $\delta(x) = \delta(x+1)$. Now let $U(X)$ be the UMVUE of $\tau(\theta)$, then it is easy to see that $U(X)\delta(X)$ is also an unbiased estimator of zero, and by the previous theorem, we have
+\[
+\Cov(U(X),\delta(X)) = \E\{ U(X)\delta(X)\} = 0
+\]
+
+So now we actually have $U(x)\delta(x) = U(x+1)\delta(x+1)$. Hence $U(x) = U(x+1)$, and by definition,
+\[
+\E[U(X)] = \int_{\theta-1/2}^{\theta+1/2} U(X) dx = \tau(\theta)
+\]
+
+and we use Fundamental Theorem of calculus to get
+\[
+U\left(\theta+\frac{1}{2}\right) - U\left( \theta-\frac{1}{2} \right) = \tau'(\theta)
+\]
+
+and we know that $\tau'(\theta) = 0$, meaning $\tau(\theta) = C$ where it is a constant! So there is no UMVUE of $\tau(\theta)$ for any non-constant function $\tau(\theta)$.\\
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

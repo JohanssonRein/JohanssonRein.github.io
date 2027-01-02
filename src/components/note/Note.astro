@@ -13,7 +13,7 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 
 const { as: Tag = "div", note, isPreview = false } = Astro.props;
 const { Content, headings } = await render(note);
-const course = !isPreview && (["probability2", "pde", "functional", "statstheory", "regression", "ode"] as const).find(id => id === note.id);
+const course = !isPreview && (["probability2", "pde", "functional", "statstheory", "regression", "ode", "stats"] as const).find(id => id === note.id);
 const showMenu = course || (note.id === "books" && !isPreview);
 ---
 

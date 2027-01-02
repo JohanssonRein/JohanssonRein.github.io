@@ -12,6 +12,10 @@ course = "MATH 565" if functional else "MATH 475"
 date = "2026-11-28T10:55:00-08:00" if functional else "2026-11-27T22:30:00-08:00"
 regression = "--math533" in sys.argv
 ode = "--math325" in sys.argv
+honors = "--math357" in sys.argv
+if honors:
+    series,home,course,date="math357","stats","MATH 357","2026-12-31T12:00:00Z"
+    here=root/"scripts/math357"
 if ode:
     series,home,course,date="math325","ode","MATH 325","2026-11-28T10:30:00-08:00"
     here=root/"scripts/math325"
@@ -31,6 +35,18 @@ def roman(m):
 
 def convert(i,body):
     tokens, blocks, stack = [], [], []
+    if honors:
+        body=body.replace(r'\begin{center}','').replace(r'\end{center}','')
+        body=body.replace(r'\begin{tcolorbox}','').replace(r'\end{tcolorbox}','')
+        body=re.sub(r'\\textcircled{([12])}',lambda m:chr(9311+int(m[1])),body)
+        body=re.sub(r'\\begin{proof}\s*\\end{proof}','',body)
+        body=re.sub(r'(\\begin{(?:definition|theorem|corollary)})\s+\[',r'\1[',body)
+        body=re.sub(r'\\textbf{Solution\s*:\s*}(.*?)(?=\\textbf{(?:Example|Exercise|Remark)|\\begin{(?:definition|theorem|corollary)}|\Z)',
+                    r'\\begin{solution}\1\\end{solution}',body,flags=re.S)
+        body=re.sub(r'\\end{exercise}(.*?)(?=\\begin{(?:exercise|theorem)}|\Z)',
+                    r'\\end{exercise}\\begin{solution}\1\\end{solution}',body,flags=re.S)
+        body=body.replace(r'\begin{exercise}',r'\begin{example}').replace(r'\end{exercise}',r'\end{example}')
+        body=body.replace("``",'“')
     if ode:
         # The source marks worked solutions with bold prose, not environments.
         body=re.sub(r'\\textbf{Solution\s*:\s*}(.*?)(?=\\textbf{Example|\\vspace|\\begin{theorem}|\Z)',
@@ -82,6 +98,7 @@ def convert(i,body):
     body=re.sub(r'\\romannumeral\s*(\d)',roman,body)
     body=re.sub(r'\\\[(.*?)\\\]|\\begin{align}(.*?)\\end{align}|\\begin{align\*}(.*?)\\end{align\*}|\$((?:\\text\{(?:[^{}]|\{[^{}]*\})*\}|[^$])*?)\$',math,body,flags=re.S)
     def inline(s):
+        if honors:s=s.replace(r'\%','%')
         if regression:
             s=re.sub(r'\\text{\\textcolor{(\w+)}{(\w+)}}',lambda m:token(f'<Formula profile="math533" tex={{'+json.dumps(r'\textcolor{'+m[1]+r'}{\text{'+m[2]+'}}')+'} />'),s)
         s=re.sub(r'\\text\{([^{}]*)\}',r'\1',s)
@@ -173,7 +190,15 @@ chapters=[]
 labels={}
 posts=[]
 def sources():
-    if ode:
+    if honors:
+        for n in range(1,6):
+            source=re.sub(r'(?<!\\)%.*','',(here/f'C{n}.tex').read_text(encoding='utf8'))
+            title=re.search(r'\\section{([^}]+)}',source)
+            parts=re.split(r'\\subsection{([^}]+)}',source[title.end():])
+            if len(parts)==1:parts=['',title[1],parts[0]]
+            parts[1::2]=[t.replace('$','') for t in parts[1::2]]
+            yield f'chapter-{n}',title[1],parts
+    elif ode:
         source=re.sub(r'(?<!\\)%.*','',(here/'main.tex').read_text(encoding='utf8'))
         source=source.split(r'\begin{document}')[1].split(r'\end{document}')[0]
         source=source.replace(r'\hrulefill\\','').replace(r'\newpage','')
@@ -220,6 +245,9 @@ for chapter,(key,heading,parts) in enumerate(sources(),1):
     parts[1]=intro+'\n'+parts[1]
     pages=[dict(title=f'{chapter}.{i} {t}',href=f'/posts/{series}-{chapter}-{i:02}/') for i,t in enumerate(parts[::2],1)]
     chapters.append(dict(slug=key,title=f'Chapter {chapter} · {heading}',sections=pages))
+    if honors and chapter==1:
+        # The combined t/F heading has no text. Preserve the two original section numbers.
+        chapters[-1]['sections']=[p for p in pages if p['title']!='1.2 t Distribution and F distribution' or parts[3].strip()]
     if not functional:counts=Counter()
     for i,body in enumerate(parts[1::2],1):
         if not body.strip():
@@ -230,6 +258,8 @@ for chapter,(key,heading,parts) in enumerate(sources(),1):
 for j,(page,heading,key,i,total,body) in enumerate(posts):
     nav=' '.join(k+'={'+json.dumps(posts[n][0],ensure_ascii=False)+'}' for k,n in [('previous',j-1),('next',j+1)] if 0<=n<len(posts))
     title=json.dumps(page['title'].replace('Corresponding to Different','for Different'),ensure_ascii=False)
+    if honors:
+        title=title.replace('Two More Methods for UMVUE: ', 'UMVUE: ')
     text=f"""---
 title: {title}
 description: "{course} · {heading}"
@@ -245,6 +275,8 @@ import Formula from "../../src/components/probability/Formula.astro";
 {body}
 </Chapter>
 """
+    if honors:
+        text=text.replace('profile="math357"', 'profile="honors"')
     text=re.sub(r'§ref:([^§]+)§',link,text)
     assert '§' not in text
     (root/'content/posts'/(page['href'].split('/')[-2]+'.mdx')).write_text(text,encoding='utf8',newline='\n')

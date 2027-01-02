@@ -1,0 +1,144 @@
+---
+title: "1.1 Random Samples"
+description: "MATH 357 · From Probability to Statistics"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/stats/#chapter-1" title="From Probability to Statistics" slug="math357" index="1" total="5" next={{"title": "1.3 t Distribution", "href": "/posts/math357-1-03/"}}>
+<p>Suppose we seek information about certain characteristic of a group or a collection of elements or units, called population. Due to cost, we may not be able to study every unit of a population, and we restrict to a “random sample" from a population. Then the purpose of statistics is to make “inference" or educated guess about the characteristics of interest. <br/></p>
+
+<p>In general, there are two types of statistical inference, namely parametric inference and non-parametric inference. In a parametric inference, we assume that we already know the functional form of the distribution of the random sample <Formula profile="honors" tex={"X"} /> up to some unknown parameter <Formula profile="honors" tex={"\\vec \\theta"} />, for example we may know <Formula profile="honors" tex={"X"} /> is normal with parameters <Formula profile="honors" tex={"\\vec \\theta = (\\mu,\\sigma^2)^T"} />, or <Formula profile="honors" tex={"X \\sim Exp(\\theta)"} /> with <Formula profile="honors" tex={"\\theta >0"} />. In this case, we would make inference about <Formula profile="honors" tex={"\\theta"} /> based on our random sample. In a non-parametric inference, we basically know nothing about the function form of the distribution.<br/></p>
+
+<Statement kind="definition" id="definition-1.1">
+<span slot="title">Definition 1.1</span>
+
+<p>Let <Formula profile="honors" tex={"X_1,X_2,\\cdots,X_n"} /> be independent and identically distributed random variables with a common distribution <Formula profile="honors" tex={"F"} />, written as <Formula profile="honors" tex={"X_1,X_2,\\cdots,X_n \\overset{i.i.d}{\\sim} F"} />. This collection <Formula profile="honors" tex={"X_1,X_2,\\cdots,X_n"} /> is called a random sample from the population of interest.</p>
+
+</Statement>
+
+<p>And our goal is to use <Formula profile="honors" tex={"X_1,\\cdots,X_n"} /> to make inference of <Formula profile="honors" tex={"F"} />. Here are some examples:<br/></p>
+
+<p><strong>Example 1: (Parametric Inference)</strong><br/></p>
+
+<p>Assume we have <Formula profile="honors" tex={"X \\sim N(\\mu,\\sigma^2)"} />, then we would like to find <Formula profile="honors" tex={"\\vec \\theta = \\begin{pmatrix} \\mu \\\\ \\sigma^2 \\end{pmatrix}"} /> such that it fits the sample best. We already know that</p>
+
+<Formula profile="honors" display tex={"F_{\\vec \\theta}(x) = \\P_{\\theta}(X \\leq x) = \\int_{-\\infty}^{x} \\frac{1}{\\sqrt{2\\pi} \\sigma}\\exp\\left( -\\frac{1}{2\\sigma^2}(x-\\mu)^2 \\right)dx"} />
+
+<p>And now if we have a random sample <Formula profile="honors" tex={"X_1,\\cdots X_n"} />, by WLLN (Weak Law of Large Numbers) and CMT (Continuous Mapping Theorem), we have</p>
+
+<Formula profile="honors" display tex={"\\hat{\\mu}_n = \\overline{X}_n = \\frac{1}{n} \\sum_{i=1}^n X_i \\overset{P}{\\to} \\mu,"} />
+
+<Formula profile="honors" display tex={"\\hat{\\sigma}_n^2 = S_n^2 =  \\frac{1}{n} \\sum_{i=1}^n (X_i - \\hat{\\mu}_n)^2 \\overset{P}{\\to} \\sigma^2."} />
+
+<p>So our inference is successful, and the guess is</p>
+
+<Formula profile="honors" display tex={"\\vec \\theta = \\begin{pmatrix} \\hat{\\mu}_n \\\\ \\\\\\hat{\\sigma}_n^2 \\end{pmatrix} = \\begin{pmatrix} \\overline{X}_n \\\\ \\\\S_n^2 \\end{pmatrix}."} />
+
+<p><strong>Example 2: (Non-parametric Inference)</strong><br/></p>
+
+<p>We may not assume any parametric form for <Formula profile="honors" tex={"F"} />, suppose all we know is <Formula profile="honors" tex={"X \\sim F, F(x) = \\P(X \\leq x), \\forall x \\in \\mathbb{R}"} />. Now in this random sample <Formula profile="honors" tex={"X_1, X_2,\\cdots,X_n \\overset{i.i.d}{\\sim} F"} />, we may define our Empirical CDF (ECDF) as</p>
+
+<Formula profile="honors" display tex={"F_n(x) = \\frac{1}{n} \\sum_{i=1}^n \\chi(X_i \\leq x), \\hspace{1cm} \\chi(X_i \\leq x) = \\begin{cases} 1 & X_i \\leq x \\\\ \\\\ 0 & \\text{otherwise} \\end{cases}"} />
+
+<p>Again, according to WLLN, we have <Formula profile="honors" tex={"F_n(x) \\overset{P}{\\to} F(x), \\forall x \\in \\mathbb{R}, n \\to \\infty"} />, and we actually have a stronger statement, by Glivenlco-Cantelli Theorem:</p>
+
+<Formula profile="honors" display tex={"\\sup_{x \\in \\mathbb{R}} \\Big\\vert F_n(x) - F(x) \\Big\\vert \\overset{a.s}{\\to} 0, n \\to \\infty."} />
+
+<Statement kind="definition" id="definition-1.2">
+<span slot="title">Definition 1.2</span>
+
+<p>Let <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} F"} /> and let</p>
+
+<Formula profile="honors" display tex={"T: \\mathbb{R}^d \\times \\mathbb{R}^d \\times \\cdots \\times \\mathbb{R}^d \\to \\mathbb{R}^k"} />
+
+<p>be a Borel measurable function. Then <Formula profile="honors" tex={"T(X_1,X_2,\\dots,X_n)"} /> is called a statistic provided that it does not depend on any unknown, i.e <Formula profile="honors" tex={"T"} /> only depends on <Formula profile="honors" tex={"X_1,X_2,\\cdots,X_n"} />.</p>
+
+</Statement>
+
+<p>For example, if <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} F"} />, then</p>
+
+<Formula profile="honors" display tex={"\\overline{X}_n = \\frac{1}{n} \\sum_{i=1}^n X_i; S_n^2 = \\frac{1}{n-1} \\sum_{i=1}^n (X_i - \\overline{X})^2; F_n(x) = \\frac{1}{n} \\sum_{i=1}^n \\chi(X_i \\leq x)"} />
+
+<p>are all statistics. But note that <Formula profile="honors" tex={"\\overline{X}_n - \\mu"} /> is not a statistic, since it is also a function of <Formula profile="honors" tex={"\\mu"} />, but it is still a random variable. We call <Formula profile="honors" tex={"T(x_1,x_2,\\cdots,x_n)"} /> an observed value of the statistic <Formula profile="honors" tex={"T(X-1,X_2,\\cdots,X_n)"} />.<br/></p>
+
+<p>We would like to discuss some general results:<br/></p>
+
+<Statement kind="theorem" id="theorem-1.1">
+<span slot="title">Theorem 1.1</span>
+
+<p>Let <Formula profile="honors" tex={"X_1,X_2,\\cdots,X_n \\overset{i.i.d}{\\sim} F"} /> and <Formula profile="honors" tex={"g: \\mathbb{R} \\to \\mathbb{R}"} /> be a Borel measurable function with <Formula profile="honors" tex={"\\Var(g(X_i)) < +\\infty"} />, then</p>
+
+<Formula profile="honors" display tex={"\\E\\left\\{ \\sum_{i=1}^n g(X_i) \\right\\} = n \\E(g(X_i)) \\hspace{0.2cm} \\text{and} \\hspace{0.2cm} \\Var\\left\\{ \\sum_{i=1}^n g(X_i) \\right\\} = n \\E\\{ ( g(X_i) - \\E(g(X_i)) )^2\\}"} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-1.2">
+<span slot="title">Theorem 1.2</span>
+
+<p>Let <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} F"} />, and <Formula profile="honors" tex={"\\mu = \\E X_i, \\sigma^2 = \\Var(X_i) < +\\infty"} />, then:<br/></p>
+
+<p>(i) <Formula profile="honors" tex={"\\E(\\overline{X}_n) = \\mu"} />;<br/></p>
+
+<p>(ii) <Formula profile="honors" tex={"\\displaystyle{\\Var(\\overline{X}_n) = \\frac{\\sigma^2}{n}}"} /><br/></p>
+
+<p>(iii) <Formula profile="honors" tex={"\\E(S_n^2) = \\sigma^2"} />, here <Formula profile="honors" tex={"\\displaystyle{S_n^2 = \\frac{1}{n-1} \\sum_{i=1}^n (X_i - \\overline{X})^2}"} /><br/></p>
+
+<p>(iv) <Formula profile="honors" tex={"\\displaystyle{M_{\\overline{X}_n}(t) = \\left[ M_{X_i} \\left( \\frac{t}{n} \\right) \\right]^n}"} /></p>
+
+</Statement>
+
+<p>An example is that if we have <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} N(\\mu,\\sigma^2)"} />, then <Formula profile="honors" tex={"\\overline{X}_n \\sim \\displaystyle{N\\left( \\mu, \\frac{\\sigma^2}{n} \\right)}"} />.<br/></p>
+
+<Statement kind="theorem" id="theorem-1.3">
+<span slot="title">Theorem 1.3</span>
+
+<p>Let <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} N(\\mu,\\sigma^2)"} />, then<br/></p>
+
+<p>(i) <Formula profile="honors" tex={"\\overline{X}_n \\sim \\displaystyle{N\\left( \\mu, \\frac{\\sigma^2}{n} \\right)}"} /><br/></p>
+
+<p>(ii) <Formula profile="honors" tex={"\\overline{X}_n"} /> and <Formula profile="honors" tex={"S_n^2"} /> are independent<br/></p>
+
+<p>(iii) <Formula profile="honors" tex={"\\displaystyle{\\frac{(n-1)S_n^2}{\\sigma^2} \\sim \\chi_{n-1}^2}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>(i) is easy, we will prove (ii) and (iii). For (ii), note that we have</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}S_n^2 = \\frac{1}{n-1} \\sum_{i=1}^n(X_i - \\overline{X}_n)^2 &= \\frac{1}{n-1} \\left\\{ \\sum_{i=2}^{n} (X_i - \\overline{X}_n)^2 + (X_1 -\\overline{X}_n)^2 \\right\\}\\\\\n&= \\frac{1}{n-1} \\left\\{ \\sum_{i=2}^n (X_i - \\overline{X}_n)^2 + \\left[ \\sum_{i=2}^n (X_i - \\overline{X}_n ) \\right]^2 \\right\\}\\end{aligned}"} />
+
+<p>So <Formula profile="honors" tex={"S_n^2"} /> is a function of <Formula profile="honors" tex={"(X_2 - \\overline{X}_n, \\cdots,X_n - \\overline{X}_n)"} />, and hence it is equivalent to show that <Formula profile="honors" tex={"\\overline{X}_n"} /> and <Formula profile="honors" tex={"(X_2 - \\overline{X}_n, \\cdots,X_n - \\overline{X}_n)"} /> are independent. We will include a transformation technique, let</p>
+
+<Formula profile="honors" display tex={"\\begin{cases}\nY_1 &= \\overline{X}_n \\\\\nY_2 &= X_2 - \\overline{X}_n\\\\\n&\\vdots\\\\\nY_n &= X_n - \\overline{X}_n\n\\end{cases}\n\\implies\n\\begin{cases}\nX_1 &= Y_1 - \\sum_{i=1}^n Y_i\\\\\nX_2 &= Y_2+Y_1\\\\\n&\\vdots\\\\\nX_n &= Y_n+Y_1\n\\end{cases}"} />
+
+<p>The Jacobian is given by</p>
+
+<Formula profile="honors" display tex={"\\vert J \\vert=\\det\n\\begin{pmatrix}\n1 & -1 & -1 & \\cdots & -1 \\\\\n1 & 1 & 0 & \\cdots & 0\\\\\n\\vdots &\\ddots & \\ddots & \\ddots & 0\\\\\n1 & 0 & 0 & \\cdots & 1\n\\end{pmatrix} = n"} />
+
+<p>Thus we have</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}f_{Y_1,Y_2,\\cdots,Y_n}(y_1,y_2,\\cdots,y_n) &= \\vert J \\vert \\cdot f_{X_1,X_2,\\cdots,X_n}(x_1(y_1,\\cdots,y_n),\\cdots,x_n(y_1\\cdots,y_n))\\\\\n&= n \\cdot \\prod_{i=1}^n \\frac{1}{\\sqrt{2\\pi} \\sigma} \\exp\\left\\{ -\\frac{1}{2\\sigma^2} \\left[ x_i(y_1,\\cdots,y_n) - \\mu \\right]^2 \\right\\}\\\\\n& = K\\cdot \\exp\\left( \\frac{-n(y_1-\\mu)^2}{2\\sigma^2} \\right) \\cdot \\exp\\left\\{ -\\frac{1}{2\\sigma^2} \\left[ \\left( \\sum_{i=2}^n y_i \\right)^2 +\\sum_{i=2}^n y_i^2 \\right] \\right\\},\\end{aligned}"} />
+
+<p>for some constant <Formula profile="honors" tex={"K"} />. Since their joint pdf splits, so <Formula profile="honors" tex={"\\overline{X}_n"} /> and <Formula profile="honors" tex={"S_n^2"} /> are independent.<br/></p>
+
+<p>For (iii), note that</p>
+
+<Formula profile="honors" display tex={"\\begin{aligned}\\sum_{i=1}^n \\left( \\frac{X_i - \\mu}{\\sigma} \\right)^2 &= \\frac{\\sum_{i=1}^n (X_i - \\overline{X}_n + \\overline{X}_n - \\mu )^2}{\\sigma^2} \\\\\n& = \\frac{\\sum_{i=1}^n (X_i - \\overline{X}_n)^2 + \\sum_{i=1}^n (\\overline{X}_n - \\mu)^2 +2\\sum_{i=1}^n(X_i - \\overline{X}_n)(\\overline{X}_n - \\mu)}{\\sigma^2}\\\\\n& = \\frac{\\sum_{i=1}^n(X_i - \\overline{X}_n)^2}{\\sigma^2} + \\frac{n(\\overline{X}_n - \\mu)^2}{\\sigma^2}.\\end{aligned}"} />
+
+<p>Here we use the fact that if <Formula profile="honors" tex={"X \\sim N(0,1)"} /> then <Formula profile="honors" tex={"X^2 \\sim \\chi_1^2"} />. So</p>
+
+<Formula profile="honors" display tex={"\\frac{\\sum_{i=1}^n (X_i -\\mu)^2}{\\sigma^2} \\sim \\chi_n^2; \\frac{n(\\overline{X}_n - \\mu)^2}{\\sigma^2}\\sim \\chi_1^2"} />
+
+<p>and thus</p>
+
+<Formula profile="honors" display tex={"\\frac{\\sum_{i=1}^n (X_i - \\overline{X}_n)^2}{\\sigma^2} \\sim \\chi_{n-1}^2 \\implies \\frac{(n-1)S_n^2}{\\sigma^2} \\sim \\chi_{n-1}^2."} />
+
+</details>
+</Chapter>

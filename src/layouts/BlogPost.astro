@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, render } from "astro:content";
+import { type CollectionEntry, render, getEntry } from "astro:content";
 import "katex/dist/katex.min.css";
 import Masthead from "@/components/blog/Masthead.astro";
 import "@/styles/reading-list.css";
@@ -14,12 +14,17 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const course = post.id.startsWith("math325-") ? "ode"
+const course = post.id.startsWith("math357-") ? "stats"
+    : post.id.startsWith("math325-") ? "ode"
     : post.id.startsWith("math533-") ? "regression"
     : post.id.startsWith("stat560-") ? "statstheory"
     : post.id.startsWith("math565-") ? "functional"
     : post.id.startsWith("pde-") ? "pde"
     : post.id.startsWith("probability-") ? "probability2" : undefined;
+const noteId = course ?? (post.id.startsWith("calculus-") ? "calculus" : undefined);
+const note = noteId && await getEntry("note", noteId);
+const pdf = note?.body?.match(/\]\((\/notes\/[^)]+\.pdf)\)/i)?.[1];
+const reviewPage = course === "stats" && !/^math357-\d/.test(post.id);
 const { ogImage, title, description, updatedDate, publishDate } = post.data;
 const socialImage = ogImage ?? `/og-image/${post.id}.png`;
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
@@ -36,7 +41,14 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 	}}
 >
 	<article class="grow break-words" data-pagefind-body>
-		<div id="blog-hero" class="mb-12"><Masthead content={post} readingTime={readingTime} /></div>
+		{note && (
+            <nav aria-label="Course navigation" class="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-base">
+                <a class="cactus-link font-semibold" href={`/notes/${note.id}/`}>← Return to course home</a>
+                {pdf && <a class="cactus-link" href={pdf}>Lecture notes (PDF)</a>}
+                {reviewPage && <a class="cactus-link" href="/math357/review.pdf">Final review (PDF)</a>}
+            </nav>
+        )}
+        <div id="blog-hero" class="mb-12"><Masthead content={post} readingTime={readingTime} /></div>
 	      <div class={course ? "reading-list" : "flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between"}>
 			{course ? <CourseMenu course={course} /> : !!headings.length && <TOC headings={headings} />}
 			<div

@@ -174,14 +174,10 @@ import Formula from "../../src/components/probability/Formula.astro";
 print(counts,len(formulas))
 
 # Keep the old address usable, including saved links to individual questions.
-index=out.parent/'notes/stats.md'
-text=index.read_text(encoding='utf8')
-start=text.index('## Final review')
-end=text.index('A PDF copy',start)
-menu=['## Final review','','[Part 1 · Summary of Concepts](/posts/math357-concepts/)','','### Part 2 · Exercises by topic','']
+review=[dict(title='Summary of Concepts',href='/posts/math357-concepts/')]
 first=1
 for last,slug,title in topics:
-    menu.append(f'- [{title}](/posts/math357-{slug}/) · Exercises {first}–{last}')
+    review.append(dict(title=f'{first}–{last} · {title}',href=f'/posts/math357-{slug}/'))
     first=last+1
-index.write_text(text[:start]+'\n'.join(menu)+'\n\n'+text[end:],encoding='utf8',newline='\n')
+(base/'review.json').write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 (base/'routes.json').write_text(json.dumps(routes,indent=2)+'\n',encoding='utf8')

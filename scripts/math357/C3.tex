@@ -1,0 +1,289 @@
+\newpage
+\section{Three Ways of Point Estimation}
+
+
+
+\subsection{Methods of Moments}
+
+In methods of moments, we simply match the $k$th moment with the $k$th sample moment. Let $X_1,\cdots,X_n \overset{i.i.d}{\sim} f(\theta,x)$ where $\theta \in \Theta \subset \mathbb{R}^d$, so our parameter of interest is $\vec\theta = (\theta_1,\cdots,\theta_d)^T$. With the assumption that $\E|X_i|^d$ exists, we denote the $j$th population moments as
+\[
+\mu_j(\vec\theta) = \E X_i^j
+\]
+
+and the $j$th sample moments as
+\[
+m_j(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i^j.
+\]
+
+\begin{definition}
+In methods of moment estimator, we will match each population moment and sample moment and solve the corresponding systems of equations. That is, we set
+\[
+m_j(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i^j \overset{\text{set}}{=} \mu_j(\vec\theta) = \E X_i^j
+\]
+
+where $j=1,\cdots,d$ and solve the corresponding system of equations.
+
+\end{definition}
+
+
+We need to note that in general $m_j(\vec X) \neq \mu_j(\vec\theta)$, it is only an estimate. Hence by solving the system of equations, we will have the estimate of $\theta_j$ as a function of $m_1,\cdots,m_d$:
+\[
+\hat{\theta}_j = g_j(m_1,\cdots,m_d)
+\]
+
+
+\textbf{Example:} Find the methods of moments estimator of a normal random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} N(\mu,\sigma^2)$.\\
+
+\textbf{Solution:} Here we have two parameters so we have $\vec\theta = (\mu,\sigma^2)^T$ and we match each sample moment with population moment up to $d=2$:
+\[
+m_1(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i = \mu_1(\vec\theta) = \E X_i = \mu;
+\]
+\[
+m_2(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i^2 = \mu_2(\vec\theta) = \E X_i^2 = \sigma^2 + \mu^2.
+\]
+
+So if we solve the above system of equations, we will get
+\[
+\begin{cases} 
+\hat{\mu} &= \displaystyle{\overline{X}_n}\\
+\\
+\hat{\sigma}^2 &=\displaystyle{ \frac{1}{n} \sum_{i=1}^n \left(X_i - \overline{X}_n\right)^2}
+\end{cases}
+\]
+
+as the methods of moments estimator. Notice here the estimate of $\sigma^2$ us biased, since we previously shown that $\displaystyle{\frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X}_n)^2 }$ is unbiased. But asymptotically, using weak law of large numbers and continuous mapping theorem, our methods of moments estimate will converge to real $\sigma^2$ in probability, that is $\hat{\sigma}^2 \overset{P}{\to} \sigma^2$.\\
+
+Methods of moments estimator may not always exist, since we need to assume the existence of $\E| X_i|^d$.
+
+
+\subsection{Bayesian Estimation}
+
+
+The idea of Bayesian estimation is to work with conditional probability, and we treat the parameter $\theta$ as another random variable having its owning distribution, called the \textit{prior distribution} of $\theta$, so in this case $p_\theta(\vec x)$ is the conditional distribution given $\theta$, usually denote as $p(\vec x| \theta)$.
+
+\begin{definition}
+Let the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} f(x,\theta)$ with joint density $p_\theta(\vec x)$, assume the prior distribution of $\theta$ is given by $\pi(\theta)$, then the posterior distribution of $\theta$ given data $\vec x$ is defined by
+\[
+\pi(\theta|\vec x) = \frac{p_\theta(\vec x) \cdot \pi(\theta)}{\displaystyle{\int_{\Theta} p_\theta(\vec x) \cdot\pi(\theta)d\theta}}.
+\]
+\end{definition}
+
+
+The prior distribution $\pi(\theta)$ reflects our original belief about $\theta$, it is pre-determined. Then the posterior distribution $\pi(\theta|\vec x)$ can be viewed as an update of our belief about $\theta$ given the observed sample using conditional probability.
+
+
+\begin{definition}
+Given data $\vec X = (X_1,\cdots,X_n)$, the loss function $L(\delta(\vec X), \theta)$ measures the loss when $\theta$ is estimated by $\delta(\vec X)$. The Bayes' risk of $\delta(\vec X)$ is defined by
+\[
+R(\delta(\vec X)) = \E_{\pi} \{ \E_{x|\theta} [L(\delta(\vec X),\theta)]\}.
+\]
+
+The Bayes estimator is given by $\hat{\delta(\vec X)}_{\text{Bayes}} = \arg \min_{\delta(\vec X)} R(\delta)$.
+\end{definition}
+
+By definition, we may compute $R(\delta(\vec X))$:
+\begin{align*}
+R(\delta(\vec X)) &= \int_{\Theta} \int_X L(\delta(\vec X), \theta) p_\theta(\vec x)d\vec x\pi(\theta) d\theta\\
+&=\int_X \int_{\Theta} L(\delta(\vec X),\theta) \pi(\theta | \vec x) d\theta p_\theta(\vec x) dx\\
+&=\int_\Theta L(\delta(\vec X),\theta) \pi(\theta|\vec x)d\theta
+\end{align*}
+
+
+One common loss function is squared-error loss: $L(\delta(\vec X) - \theta) = (\delta(\vec X) - \theta)^2$, using this loss function, we have
+\begin{align*}
+\hat{\delta(\vec X)}_{\text{Bayes}} &= \arg\min_{\delta(\vec X)} \left\{ \int_\Theta (\delta(\vec X) - \theta)^2 \pi(\theta|\vec x) d\theta\right\}
+\end{align*}
+
+now in order to find the $\delta(\vec X)$ that minimizes the term above, we differentiate with respect to $\delta(\vec X)$ and we have
+\[
+\frac{df}{d\delta(\vec X)} =  \int_\Theta 2(\delta(\vec X) - \theta) \pi(\theta|\vec x)d\theta
+\]
+
+
+set the derivative equal to $0$ and we solve for $\delta(\vec X)$:
+\[
+\delta(\vec X)\int_\Theta \pi(\theta|\vec x)d\theta = \int_\Theta \theta \pi(\theta|\vec x)d\theta
+\]
+
+while the integral on the left hand side is equal to $1$, and hence we have
+\[
+\delta(\vec X) = \int_\Theta \theta \pi(\theta|\vec x) d\theta = \E[\theta|\vec X = \vec x].
+\]
+
+
+Hence under square error loss, the Bayesian estimator of $\theta$ is simply the mean of the posterior function.\\
+
+\textbf{Example:} Consider the random sample $X_1,\cdots,X_n \sim Uniform(0,\theta)$, and the prior distribution for $\theta$ is given by
+\[
+\pi(\theta) = \frac{\alpha \beta^\alpha}{\theta^{\alpha+1}}, \alpha,\beta>0;\theta>1
+\]
+Find the Bayes estimator of $\theta$ under the squared error loss.\\
+
+\textbf{Solution: } Recall that the posterior distribution takes the form
+\[
+\pi(\theta|x) = \frac{p(x|\theta)\pi(\theta)}{\displaystyle{\int_\Theta p(x|\theta)\pi(\theta)d\theta}}
+\]
+
+where
+\begin{align*}
+p(x|\theta)\pi(\theta) &= \left(\frac{1}{\theta}\right)^n \cdot \chi\{ X_{(1)} >0\} \chi\{ X_{(n)} <\theta\} \cdot \frac{\alpha\beta^\alpha}{\theta^{\alpha+1}} \cdot \chi\{ \theta>1\}\\
+&=\theta^{-(n+\alpha+1)} \cdot \alpha \beta^\alpha \cdot \chi\{ \theta > \max\{1, X_{(n)}\}\} \cdot \chi\{ X_{(1)}>0\}.
+\end{align*}
+
+So it follows that 
+\begin{align*}
+\int_{\Theta} p(x|\theta) \pi(\theta)d\theta &= \int_{T(\vec X)}^\infty \theta^{-(n+\alpha+1)} \alpha \beta^\alpha \chi\{ X_{(1)} >0\}d\theta \hspace{0.2cm} \text{where $T(\vec X) = \max\{ 1, X_{(n)}\}$}\\
+&= \chi\{ X_{(1)}>0\} \alpha\beta^\alpha \left[ -\frac{1}{n+\alpha} \theta^{-(n+\alpha)} \right]\Bigg\vert_{\theta = T(\vec X)}^{\infty}\\
+&= \chi\{ X_{(1)} >0\} \alpha\beta^\alpha \left[ \frac{1}{n+\alpha} (T(\vec X))^{-(n+\alpha)} \right]
+\end{align*}
+
+so now the posterior distribution is the ratio of what we get, and we can simplify to
+\[
+\pi(\theta|x) = (n+\alpha) \cdot\left( \frac{1}{\theta}\right)^{n+\alpha+1} \cdot [T(\vec X)]^{-(n+\alpha)}; \theta>T(\vec X).
+\]
+
+Now, under the squared error loss, the Bayes estimator of $\theta$ is given by the expected value of the posterior distribution, hence
+
+\begin{align*}
+\hat\theta_{\text{Bayes}} = \E[\pi(\theta|x)] &= \int_{T(\vec X)}^\infty \theta \cdot (n+\alpha)\cdot \theta^{-(n+\alpha+1)} \cdot [T(\vec X)]^{-(n+\alpha)} d\theta\\
+&= (n+\alpha) \cdot [T(\vec X)]^{-(n+\alpha)} \int_{T(\vec X)}^\infty \theta^{-(n+\alpha)} d\theta\\
+&= \frac{n+\alpha}{-(n+\alpha)+1} [T(\vec X)]^{-(n+\alpha)} [ \theta^{-(n+\alpha)+1}]\Bigg\vert_{\theta = T(\vec X)}^\infty\\
+&= \frac{n+\alpha}{n+\alpha-1}T(\vec X).
+\end{align*}
+
+where $T(\vec X) = \max\{ 1, X_{(n)}\}$.\\
+
+\textbf{Example:} Consider the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Bernoulli(\theta)$, and the prior distribution of $\theta$ is $\pi(\theta) \sim Beta(\alpha,\beta), \alpha,\beta>0$. Under square error loss, find the Bayesian estimator of $\theta$. The Beta distribution has density
+\[
+\pi(\theta) \sim Beta(\alpha,\beta) = \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{\alpha-1} (1-\theta)^{\beta-1}.
+\]
+
+
+\textbf{Solution:} Note that in the formula
+\[
+\pi(\theta|x) = \frac{p(x|\theta)\pi(\theta)}{\displaystyle{\int_\Theta p(x|\theta)\pi(\theta)d\theta}},
+\]
+
+the denominator is independent of $\theta$, hence we have
+\begin{align*}
+\pi(\theta|\vec x) &\propto p_\theta(\vec x) \cdot \pi(\theta)\\
+&= \theta^{\sum x_i} (1-\theta)^{n-\sum x_i} \cdot \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{\alpha-1} (1-\theta)^{\beta-1}\\
+&= \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{n \overline{x}_n + \alpha-1} \cdot (1-\theta)^{n-n\overline{x}_n + \beta-1}
+\end{align*}
+
+
+which we see it takes the form of another Beta distribution, and if we match the coefficients, we would have the posterior distribution given by
+\[
+\pi(\theta|\vec x) \sim Beta(n\overline{x}_n+\alpha, n - n\overline{x}_n + \beta).
+\]
+
+Then under square error loss, the Bayes estimator is just the mean of the posterior distribution, given by
+\[
+\hat{\delta}(\vec X)_{\text{Bayes}} = \E[\pi(\theta|\vec x)] = \frac{n\overline{X}_n+\alpha}{n+\alpha+\beta}.
+\]
+
+
+
+
+\subsection{Maximum Likelihood Estimator}
+
+\begin{definition}
+Consider the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} f(\theta,x)$ with joint pdf (pmf) $p_\theta(\vec x)$, the likelihood function $L(\theta)$ is defined as $L(\theta) = p(\vec x,\theta)$, and the log-likelihood function is denote as $\l(\theta) = \log p(\vec x,\theta)$.
+\end{definition}
+
+
+The likelihood principle says that, in light of the data $\vec x$, the likelihood function contains all the information in the data about $\theta$, two likelihoods function contain the same information about $\theta$ if they are proportional to each other.
+
+\begin{definition}
+Given $\vec x = (x_1,\cdots,x_n)$, $\hat{\theta}_n$ which is a function of $\vec x$ is called the maximum likelihood estimate (MLE) of $\theta$ if it maximizes $L(\theta)$ or $\l(\theta)$, i.e
+\[
+\hat{\theta}_n = \hat{\theta}(x_1,\cdots,x_n) = \arg\max_{\theta \in \Theta} L(\theta) = \arg\max_{\theta \in\Theta} \l(\theta).
+\]
+
+the term $\hat{\theta}(X_1,\cdots,X_n)$ is called the maximum likelihood estimator.
+\end{definition}
+
+
+The interpretation of MLE is that we want to select a value of $\theta \in\Theta$ that maximizes the probability of observing what we observed as $\vec x$. Here are some remarks:\\
+
+(\romannumeral 1) The MLE of $\theta$ may not exist when $\Theta$ is open. It always exist over the closure of $\Theta$;\\
+
+(\romannumeral 2) If $\Theta$ is finite, then $\Theta = \bar{\Theta}$ and the MLE always exists and can be computed by comparing the values of the likelihood (log-likelihood) function;\\
+
+(\romannumeral 3) If $L(\theta)$ or $\l(\theta)$ is differentiable on $\Theta$, then possible candidates of MLE are values of $\theta \in \Theta$ such that the derivative of the likelihood (log-likelihood) function is zero, we may do a second derivative test to further verify if the function is twice differentiable. If the function is not differentiable, then extrema may occur at non-differentiable or discontinuity points, hence it is important to analyze the entire likelihood function to find its maximum.\\
+
+\textbf{Example:} Find the MLE of the random sample $X_1,\cdots,X_n \overset{i.i.d}{\sim} Poisson(\lambda), \lambda>0$.\\
+
+\textbf{Solution:} First the joint pdf is given by
+\[
+p_\lambda(\vec x) = \prod_{i=1}^n e^{-\lambda} \frac{\lambda^{x_i}}{x_i!}
+\]
+
+hence
+\[
+\l_n(\theta)=-\sum_{i=1}^n \log (x_i!) - n\theta + n \bar{x}_n \log\theta, \quad \frac{d}{d\theta} \l_n(\theta) = -n+n\bar{x}_n \frac{1}{\theta}
+\]
+
+set $\displaystyle{\frac{d}{d\theta} \l_n (\theta) = 0}$, we have $\hat{\theta}_n = \bar{x}_n$. By second derivative test, 
+\[
+\frac{d^2}{d\theta^2} \l_n(\theta)\Bigg|_{\theta=\bar{x}_n} = -\frac{n\bar{x}_n}{\theta^2}<0
+\]
+
+which means $\hat{\theta}_n = \bar{x}_n$ is the maximum likelihood estimate of the sample, then the maximum likelihood estimator is just $\hat{\theta}(X_1,\cdots,X_n) = \bar{X}_n$.\\
+
+Here are some remarks:\\
+
+(\romannumeral 1) The MLE of $\theta$ may not exist over $\Theta$ where it is open. It always exist over the closure of $\Theta$.\\
+
+(\romannumeral 2) If $\Theta$ is finite then $\Theta = \bar{\Theta}$ and the MLE always exists and can be computed by comparing the values of the likelihood function.\\
+
+(\romannumeral 3) If $\l_n(\theta)$ is differentiable on $int\Theta$ then possible candidates for MLE are values of $\theta \in int(\Theta)$ such that
+\[
+\frac{\partial}{\partial \theta} \l_n(\theta) = 0.
+\]
+
+If it is not differentiable, then it is important to analyze the entire likelihood function including discontinuity to find the MLE.\\
+
+\textbf{Example:} Find the MLE of $X_1,\cdots,X_n \overset{i.i.d}{\sim} Uniform(0,\theta),\theta>0$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

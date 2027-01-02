@@ -1,0 +1,56 @@
+---
+title: "3.1 Methods of Moments"
+description: "MATH 357 · Three Ways of Point Estimation"
+publishDate: "2026-12-31T12:00:00Z"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/stats/#chapter-3" title="Three Ways of Point Estimation" slug="math357" index="1" total="3" previous={{"title": "2.4 Two More Methods for UMVUE: Rao-Blackwell and Lehmann-Scheffe", "href": "/posts/math357-2-04/"}} next={{"title": "3.2 Bayesian Estimation", "href": "/posts/math357-3-02/"}}>
+<p>In methods of moments, we simply match the <Formula profile="honors" tex={"k"} />th moment with the <Formula profile="honors" tex={"k"} />th sample moment. Let <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} f(\\theta,x)"} /> where <Formula profile="honors" tex={"\\theta \\in \\Theta \\subset \\mathbb{R}^d"} />, so our parameter of interest is <Formula profile="honors" tex={"\\vec\\theta = (\\theta_1,\\cdots,\\theta_d)^T"} />. With the assumption that <Formula profile="honors" tex={"\\E|X_i|^d"} /> exists, we denote the <Formula profile="honors" tex={"j"} />th population moments as</p>
+
+<Formula profile="honors" display tex={"\\mu_j(\\vec\\theta) = \\E X_i^j"} />
+
+<p>and the <Formula profile="honors" tex={"j"} />th sample moments as</p>
+
+<Formula profile="honors" display tex={"m_j(\\vec X) = \\frac{1}{n} \\sum_{i=1}^n X_i^j."} />
+
+<Statement kind="definition" id="definition-3.1">
+<span slot="title">Definition 3.1</span>
+
+<p>In methods of moment estimator, we will match each population moment and sample moment and solve the corresponding systems of equations. That is, we set</p>
+
+<Formula profile="honors" display tex={"m_j(\\vec X) = \\frac{1}{n} \\sum_{i=1}^n X_i^j \\overset{\\text{set}}{=} \\mu_j(\\vec\\theta) = \\E X_i^j"} />
+
+<p>where <Formula profile="honors" tex={"j=1,\\cdots,d"} /> and solve the corresponding system of equations.</p>
+
+</Statement>
+
+<p>We need to note that in general <Formula profile="honors" tex={"m_j(\\vec X) \\neq \\mu_j(\\vec\\theta)"} />, it is only an estimate. Hence by solving the system of equations, we will have the estimate of <Formula profile="honors" tex={"\\theta_j"} /> as a function of <Formula profile="honors" tex={"m_1,\\cdots,m_d"} />:</p>
+
+<Formula profile="honors" display tex={"\\hat{\\theta}_j = g_j(m_1,\\cdots,m_d)"} />
+
+<p><strong>Example:</strong> Find the methods of moments estimator of a normal random sample <Formula profile="honors" tex={"X_1,\\cdots,X_n \\overset{i.i.d}{\\sim} N(\\mu,\\sigma^2)"} />.<br/></p>
+
+<details class="proof solution">
+<summary class="proof-title"><span class="show-proof">See the solution</span><span class="hide-proof">Hide the solution</span> · 3.1</summary>
+
+<p>Here we have two parameters so we have <Formula profile="honors" tex={"\\vec\\theta = (\\mu,\\sigma^2)^T"} /> and we match each sample moment with population moment up to <Formula profile="honors" tex={"d=2"} />:</p>
+
+<Formula profile="honors" display tex={"m_1(\\vec X) = \\frac{1}{n} \\sum_{i=1}^n X_i = \\mu_1(\\vec\\theta) = \\E X_i = \\mu;"} />
+
+<Formula profile="honors" display tex={"m_2(\\vec X) = \\frac{1}{n} \\sum_{i=1}^n X_i^2 = \\mu_2(\\vec\\theta) = \\E X_i^2 = \\sigma^2 + \\mu^2."} />
+
+<p>So if we solve the above system of equations, we will get</p>
+
+<Formula profile="honors" display tex={"\\begin{cases} \n\\hat{\\mu} &= \\displaystyle{\\overline{X}_n}\\\\\n\\\\\n\\hat{\\sigma}^2 &=\\displaystyle{ \\frac{1}{n} \\sum_{i=1}^n \\left(X_i - \\overline{X}_n\\right)^2}\n\\end{cases}"} />
+
+<p>as the methods of moments estimator. Notice here the estimate of <Formula profile="honors" tex={"\\sigma^2"} /> us biased, since we previously shown that <Formula profile="honors" tex={"\\displaystyle{\\frac{1}{n-1} \\sum_{i=1}^n (X_i - \\overline{X}_n)^2 }"} /> is unbiased. But asymptotically, using weak law of large numbers and continuous mapping theorem, our methods of moments estimate will converge to real <Formula profile="honors" tex={"\\sigma^2"} /> in probability, that is <Formula profile="honors" tex={"\\hat{\\sigma}^2 \\overset{P}{\\to} \\sigma^2"} />.<br/></p>
+
+<p>Methods of moments estimator may not always exist, since we need to assume the existence of <Formula profile="honors" tex={"\\E| X_i|^d"} />.</p>
+
+</details>
+</Chapter>
