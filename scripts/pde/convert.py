@@ -1,4 +1,4 @@
-"""Regenerate MATH 475 or MATH 565 (--math565) with Python 3.10+ from any directory."""
+"""Regenerate MATH 475, MATH 533 (--math533) or MATH 565 (--math565) with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
 import json, re, html, sys
@@ -10,6 +10,10 @@ series = "math565" if functional else "pde"
 home = "functional" if functional else "pde"
 course = "MATH 565" if functional else "MATH 475"
 date = "2026-11-28T10:55:00-08:00" if functional else "2026-11-27T22:30:00-08:00"
+regression = "--math533" in sys.argv
+if regression:
+    series,home,course,date="math533","regression","MATH 533","2026-11-27T23:00:00-08:00"
+    here=root/"scripts/math533"
 if functional:
     here = root/"scripts/math565"
 
@@ -41,7 +45,7 @@ def convert(i,body):
             rows=[]
             # Keep line breaks inside cases separate from top-level align rows.
             row=''
-            for part in re.findall(r'\\begin{cases}.*?\\end{cases}|\\\\|[^\\]+|\\.',tex,re.S)+[r'\\']:
+            for part in re.findall(r'\\begin{(?:cases|[pb]matrix)}.*?\\end{(?:cases|[pb]matrix)}|\\\\|[^\\]+|\\.',tex,re.S)+[r'\\']:
                 if part!=r'\\':
                     row+=part
                     continue
@@ -62,6 +66,8 @@ def convert(i,body):
     body=re.sub(r'\\romannumeral\s*(\d)',roman,body)
     body=re.sub(r'\\\[(.*?)\\\]|\\begin{align}(.*?)\\end{align}|\\begin{align\*}(.*?)\\end{align\*}|\$((?:\\text\{(?:[^{}]|\{[^{}]*\})*\}|[^$])*?)\$',math,body,flags=re.S)
     def inline(s):
+        if regression:
+            s=re.sub(r'\\text{\\textcolor{(\w+)}{(\w+)}}',lambda m:token(f'<Formula profile="math533" tex={{'+json.dumps(r'\textcolor{'+m[1]+r'}{\text{'+m[2]+'}}')+'} />'),s)
         s=re.sub(r'\\text\{([^{}]*)\}',r'\1',s)
         s=html.escape(s.replace(r"\&","&"),quote=False).replace('~',' ').replace("''",'"').replace('\\\\','<br/>')
         s=re.sub(r'\\text(bf|it)\{([^{}]*)\}',lambda m: '<strong>'+m[2]+'</strong>' if m[1]=='bf' else '<em>'+m[2]+'</em>',s)
@@ -86,7 +92,7 @@ def convert(i,body):
             global figure
             figure+=1
             file=re.search(r'\\includegraphics.*?{(?:figures/)?([^}]+)}',cmd)[1].replace(' ','%20')
-            caption=inline(re.search(r'\\caption{(.*)}\s*\\label',cmd,re.S)[1])
+            caption=inline(re.search(r'\\caption{(.*?)}\s*\\(?:label|end{figure})',cmd,re.S)[1])
             figure_num=f"{chapter}.{figure}" if functional else str(figure)
             blocks.append(f'<figure id="figure-{figure}"><img src="/{series}/{file}" alt="Figure {figure_num}"/><figcaption>Figure {figure_num}. {caption}</figcaption></figure>')
             continue
@@ -149,7 +155,21 @@ chapters=[]
 labels={}
 posts=[]
 def sources():
-    if functional:
+    if regression:
+        for key in ('c1','c2','c3','c4','c5'):
+            source=re.sub(r'(?<!\\)%.*','',(here/(key+'.tex')).read_text(encoding='utf8'))
+            title=re.search(r'\\section{([^}]+)}',source)
+            heading=title[1].replace(r'\&','and')
+            source=source[title.end():].replace(r'\begin{center}','').replace(r'\end{center}','')
+            source=re.sub(r'\\begin{proof}\s*\\end{proof}','',source)
+            source=re.sub(r'\\text{\\textcolor{(\w+)}{\$1\$}}',r'\\textcolor{\1}{1}',source)
+            source=source.replace(r'\textsc{',r'\textbf{').replace(r'\textcolor{Cyan}{',r'\textit{')
+            source=source.replace("``","“")
+            parts=re.split(r'\\subsection{([^}]+)}',source)
+            if len(parts)==1:parts=['',heading,source]
+            parts[1::2]=[t.replace('$','') for t in parts[1::2]]
+            yield key,heading,parts
+    elif functional:
         source=re.sub(r'(?<!\\)%.*','',(here/'main.tex').read_text(encoding='utf8'))
         source=source.split(r'\end{document}')[0]
         source=re.sub(r'\\begin{proof}\s*\\end{proof}','',source)

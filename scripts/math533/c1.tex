@@ -1,0 +1,530 @@
+\newpage
+
+\section{Linear Regression \& Regression Analysis}
+
+\subsection{An Introduction}
+
+Our basic set up: Let $(\vec x, y) \in \mathbb{R}^p \times \mathbb{R}$ be a random vector defined on the probability space $(\Omega,\mathcal{F},\P)$, let $\P_{\vec x, y}$ denote the joint distribution of $\vec x, y$. Without specification, all random variables are square-integrable, that is, $\E|X|^2<\infty$.\\
+
+\begin{definition}
+The coordinates of $\vec x$, denoted $\{ x_j \}_{j \in [p]}$ is called the \textbf{covariates}, or independent variables; $y$ is called the dependent variable, or the \textbf{response}, or the variable of interest; $p$ is the dimension of the covariates.
+\end{definition}
+
+In this course, we will consider all response $y$ are continuous. Recall that a numeric variable is said to be discrete if its support is at most countable; otherwise it is said to be continuous. The continuous response we can think of are income, weight. For covariates $\vec x$, it normally has the following types:\\
+
+(\romannumeral 1) Quantitative continuous covariates, like income, weight, etc.\\
+
+(\romannumeral 2) Transformations of quantitative inputs, like different functions of a original covariate. Say $x_2=x_1^2,x_3=\log(x_1)$, etc.\\
+
+(\romannumeral 3) Functions of original covariates, say $x_3 = x_1+x_2$.\\
+
+(\romannumeral 4) Categorical covariates, usually coded as dummy variables. Like for gender, we use $X=1$ for male and $X=0$ for female, for example.\\
+
+The goal of regression is to analysis and find the relation between the covariates $\vec x$ and the response $y$. We recall that $\P_{\vec x,y}$ is the joint distribution of $\vec x,y$, which can be written as
+\[
+\P_{\vec x,y} = \P_{\vec x} \cdot \P_{\vec y| \vec x}
+\]
+
+through a conditional probability argument, in above $\P_{\vec x}$ is the marginal distribution of all covariates and $\P_{y|\vec x}$ is the conditional distribution of $y$ given $\vec x$. It is not easy to find the conditional distribution, but we can work with conditional expectation $\E[y|\vec x]$ instead.
+
+\begin{theorem}
+Let $\mathcal{M}$ denote the set of measurable functions from $\mathbb{R}^p$ to $\mathbb{R}$ and denote by $m$ the function $m: \vec u \to \E[\vec y | \vec x = \vec u] \in \mathcal{M}$, then
+\[
+m = \arg\min_{f \in \mathcal{M}} \E\Big[ \{ y - f(\vec x) \}^2 \Big].
+\]
+\end{theorem}
+
+This is known as the best prediction property under the $L^2$ risk.\\
+
+\begin{proof}
+We have
+\begin{align*}
+\E\Big[ \{ y - f(\vec x) \}^2 \Big] &= \E\Big[ \{ y - m(\vec x) + m(\vec x) - f(\vec x) \}^2 \Big]\\
+&=\E\Big[\{y-m(\vec x)\}^2\Big] +\E\Big[ \{ m(\vec x) - f(\vec x) \}^2\Big] + 2\E\Big[ \{y -m(\vec x)\} \cdot \{ m(\vec x) - f(\vec x) \} \Big],
+\end{align*}
+
+where
+\begin{align*}
+\E\Big[ \{ y-m(\vec x) \}\cdot \{ m(\vec x) - f(\vec x) \} \Big] &= \E\Big[ \E\Big[ \{ y-m(\vec x) \}\cdot \{ m(\vec x) - f(\vec x) \} \Big|  \vec x \Big] \Big]\\
+&=\E\Big[ \{ m(\vec x) - f(\vec x)\} \cdot \E\Big[ \{ y - m(\vec x) \} \Big| \vec x \Big] \Big]\\
+&=\E\Big[ \{ m(\vec x) - f(\vec x) \} \cdot \Big( \E\Big[y \Big| \vec x\Big] - m(\vec x) \Big) \Big]
+\end{align*}
+
+and by definition, $m(\vec x) = \E[ y | \vec x]$ so the above term will become zero. Hence now we have
+\[
+\E\Big[ \{ y - f(\vec x) \}^2 \Big] =\E\Big[ \{ y - m(\vec x) \}^2 \Big] + \E\Big[ \{ m(\vec x) - f(\vec x) \}^2 \Big]
+\]
+
+as a function of $f$, so it is easy to see it will attain the minimum when $f(\vec x) = m(\vec x) = \E[y|\vec x]$.
+
+\end{proof}
+
+We can also prove the theorem using projection theorem:
+
+\begin{theorem}
+Let $\mathcal{H}$ be a Hilbert space, $\mathcal{W} \subset\mathcal{H}$ closed, and $\forall x \in \mathcal{H}$ there is a unique $P_{\mathcal{W}}(x) \in \mathcal{W}$ such that 
+\[
+||x-P_{\mathcal{W}}(x)|| = \inf_{y \in \mathcal{W}}||x-y||.
+\]
+\end{theorem}
+
+Then consider $\mathcal{M}$ denote the set of all measurable functions from $\mathbb{R}^p$ to $\mathbb{R}$, and $L^2(\mathcal{M}):=\{z = f(x), f:\mathbb{R}^p \to \mathbb{R} \} \subset L^2$, we know $L^2$ is a Hilbert space with inner product defined by $\lbrace Z_1,Z_2 \rbrace = \E[Z_1Z_2 ]$ and then using projection theorem $\E[(y-P_{\mathcal{M}}(y))f(x)]=0$ for all $f$, and we choose such $g$ and $m$ then $\E[(m(x) - g(x))f(x)]=0$, which is $\E[(m(x)-g(x))^2]=0$ which implies $m(x)=g(x)$ a.e.\\
+
+We may also write $y=m(\vec x) + (y-m(\vec x)) = m(\vec x) + \epsilon$ as a derivation, and $\epsilon$ is defined as the noise term, $m(\vec x)$ is the regression function, if $\epsilon=0$ almost surely, the model is said to be noiseless.\\
+
+In practice, we do not have access to the true conditional distribution $\P_{y|\vec x}$, what we have is an observable sample $D_n = \{ (\vec x_1,y_1),\cdots,(\vec x_n,y_n)\}$ of $n$ i.i.d random variables with joint distribution $\P_{\vec x,y}$. We say $D_n$ is the observed sample, and $n$ is the sample size. (Unless stated, we will assume $p<n$). The goal of regression is to estimate and understand the relationship between $\vec x$ and $y$, using only the observed sample.\\
+
+The covariates can choose to be either fixed or random. For fixed design the covariates are constant and they do not change; while in a random design the covariates are random. Both methods are valid in different contexts: Fixed design regression is especially appropriate when the data has been generated rather than observed; while random design regression allows for a more general treatment and is especially suitable for non-experimental sciences such as econometrics. A example is that, suppose we want to study the relationship between the person's age (covariate) and salary (the response $y$), then a fixed covariate design would be choose people from different ages by design; however a random design would be choose people at random and then we have accesss to their age. This selection process is treated as random.\\
+
+\subsection{Least Square Loss}
+Recall that if we want to use $f(\vec x)$ to model the response $y$, we have the mean squared error (MSE) defined by
+\[
+\E[(y-f(\vec x))^2]=\E[(y-m(\vec x))^2] +\E[(m(x)-f(x))^2]
+\]
+where $m(\vec x) = \E[y|\vec X = \vec x]$, then based on our observable data $\mathcal{D}_n$, how can we find such a function $f$? Note that the first term on the right hand side above does not depend on $f$ and it suffices to find
+\[
+f^* = \arg\min_{f \in \mathcal{M}} \E[(y-f(\vec x))^2]
+\]
+Also note that in reality we do not have access to the moment either, since we don't know the true distribution. But instead we can replace by its empirical estimate:
+\[
+\hat{f}:= \arg\min_{f \in \mathcal{M}} \frac{1}{n} \sum_{i=1}^n \Big(y_i - f(x_i)\Big)^2
+\]
+
+\begin{definition}
+Let $f \in\mathcal{M}$ be a given function, the least square loss of $f$ over $\mathcal{D}_n$ is
+\[
+\mathcal{L}_n(f):=\frac{1}{n} \sum_{i=1}^n \{ y_i - f(\vec x_i) \}^2.
+\]
+\end{definition}
+
+Now there is another issue: If $\P_{\vec x}$ is absolutely continuous with respect to the Lebesgue measure on $\mathbb{R}^p$, then $\P(\vec X_i \neq \vec X_j) =1$ almost surely for $i\neq j$. Then, each $\vec x_i$ must be distinct, and then we can in fact find a class of polynomials $\mathcal{P}$ such that each $p(x) \in \mathcal{P}$ will passes through all $\vec x_i$ exactly, then we can minimize the term to $0$ exactly. Then we might have some ``bumpy'' polynomials that jumps back and forth and hence it is not a good represent of our data. Remember our goal is to find such a $f$ such that, if we have a new input $\vec x_{n+1}$, what would be a good fit for its $y_{n+1}$, based on the model we designed. So by using those ``bumpy'' polynomials is absolutely not a good choice. This phenomenon is known as \textbf{overfitting}. To avoid the problem of interpolating functions, we can then define a subclass $\mathcal{C} \subset \mathcal{M}$ and indeed try to find a minimizing $f$ in the class $\mathcal{C}$. This class can depend on $n$. As we can see, if $\mathcal{C}_n$ gets closer and closer to $\mathcal{M}$, we will get more estimation errors because of the problem of overfitting I discussed; also if $\mathcal{C}_n$ is too small, then although we might be able to find $f$ under this class easily, but it might be a bad approximation and not we want. The following theorem tells us we can indeed bound the MSE by the ``estimation error'' and the ``approximation error":
+
+\begin{theorem}
+Let $\mathcal{C}_n$ be a class of functions depending on $\mathcal{D}_n$, if $\hat{m}_n := \hat{m}(\cdot, \mathcal{D}_n)$ satisfies
+\[
+\hat{m}( \cdot,\mathcal{D}_n) := \arg \min_{f \in \mathcal{C}} \frac{1}{n} \sum_{i=1}^n \{ y_i - f(\vec x_i,\mathcal{D}_n)\}^2,
+\]
+then
+\begin{align}
+\E\Big[ \{ \hat{m}_n(\vec x) - m(\vec x) \}^2 \Big| \mathcal{D}_n \Big] \leq& 2\sup_{f \in \mathcal{C}_n} \left| \frac{1}{n}\sum_{i=1}^n \{ y_i - f(\vec x_i) \}^2 - \E\Big[ \{ y - f(\vec x) \}^2\Big] \right|\notag\\
+&+\inf_{f \in \mathcal{C}_n} \E\Big[ \{ f(\vec x) - m(\vec x) \}^2 \Big].
+\end{align}
+\end{theorem}
+
+\begin{proof}
+By a similar argument , we can show that
+\begin{align}
+\E\Big[ \{ \hat{m}_n(\vec x)-m(\vec x)\}^2 \Big| \mathcal{D}_n \Big] &= \E\Big[ (y-\hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n\Big] - \E\Big[ (y -m(\vec x) )^2 \Big]\\
+&=\E\Big[ (y-\hat{m}_n(\vec x))^2\Big| \mathcal{D}_n \Big] - \inf_{f \in \mathcal{C}_n} \E\Big[ (y-f(\vec x))^2\Big]\notag\\
+&+\inf_{f \in \mathcal{C}_n} \left\{ \E\Big[(y-f(\vec x))^2 \Big] - \E\Big[ (y - m(\vec x))^2 \Big] \right\}\\
+&=\E\Big[ (y-\hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n \Big] - \inf_{f \in \mathcal{C}_n} \E\Big[ (y-f(\vec x))^2 \Big]\notag\\
+&+\inf_{f\in\mathcal{C}_n} \E\Big[ (f(\vec x) - m(\vec x))^2\Big]
+\end{align}
+
+Note we already obtained the last term in (2.10), now we continue to bound the rest:
+\begin{align}
+&\E\Big[ (y - \hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n \Big] - \inf_{f \in \mathcal{C}_n} \E\Big[ (y - f(\vec x))^2 \Big]\notag\\
+&=\sup_{f \in \mathcal{C}_n} \left\{ \E\Big[ (y - \hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n \Big] - \E\Big[ (y - f(\vec x))^2 \Big] \right\}\\
+&=\sup_{f \in \mathcal{C}_n} \Bigg( \E\Big[ y-\hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n \Big] - \frac{1}{n}\sum_{i=1}^n (y_i - \hat{m}_n(\vec x_i))^2+\frac{1}{n}\sum_{i=1}^n (y_i - \hat{m}_n(\vec x_i))^2\notag\\
+&-\frac{1}{n} \sum_{i=1}^n (y_i - f(\vec x_i))^2 +\frac{1}{n} \sum_{i=1}^n (y_i - f(\vec x_i))^2 - \E\Big[ (y-f(\vec x))^2 \Big] \Bigg)
+\end{align}
+
+Note that by definition $\hat{m}_n :=\arg\min_{f\in\mathcal{C}} f$ so it follows that
+\[
+\frac{1}{n}\sum_{i=1}^n (y_i - \hat{m}_n(\vec x_i))^2
+-\frac{1}{n} \sum_{i=1}^n (y_i - f(\vec x_i))^2 \leq 0
+\]
+
+and denote the right hand side of (2.15) by $I$, we now have
+\begin{align}
+I &\leq \sup_{f \in \mathcal{C}_n} \left| \E\Big[ (y - \hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n \Big] - \frac{1}{n} \sum_{i=1}^n( y_i - \hat{m}_n(\vec x_i))^2 +\frac{1}{n}\sum_{i=1}^n (y_i - f(\vec x_i))^2 - \E\Big[ (y - f(\vec x))^2\Big]\right|\notag\\
+&\leq \left| \E\Big[ (y-\hat{m}_n(\vec x))^2 \Big| \mathcal{D}_n \Big] - \frac{1}{n} \sum_{i=1}^n (y_i - \hat{m}_n(\vec x_i))^2 \right| + \sup_{f\in\mathcal{C}_n} \left| \frac{1}{n} \sum_{i=1}^n (y_i - f(\vec x_i))^2 - \E\Big[ (y-f(\vec x))^2 \Big] \right|\notag\\
+&\leq 2\sup_{f\in\mathcal{C}_n} \left| \frac{1}{n} \sum_{i=1}^n (y_i - f(\vec x_i))^2 - \E\Big[ (y - f(\vec x))^2 \Big] \right|.
+\end{align}
+\end{proof}
+
+\subsection{Linear Projection Coefficient}
+We may wonder which class $\mathcal{C}_n$ to choose from? If $\mathcal{C}_n$ is too large, overfitting may occur and the estimation error will likely increase; however if $\mathcal{C}_n$ is too small the estimation error may decrease but the approximation error is likely to increase. We will now focus on the class $\mathbb{L}$ of linear functions:
+\[
+\mathbb{L}:\Big\{ f: \mathbb{R}^p \to \mathbb{R}, \forall \vec x\in\mathbb{R}^p, \exists \vec{\beta} \in \mathbb{R}^p, f(\vec x) = \vec x^{\top}\vec{\beta} \Big\}
+\]
+
+
+\begin{definition}
+The best linear predictor of $y$ given $\vec x$ is, if it exists, the function $I^*$ satisfying
+\[
+I^* =\arg\min_{f \in \mathbb{L}} \E\Big[ \{ y - f(\vec x) \}^2 \Big].
+\]
+\end{definition}
+
+
+Since $I^* \in \mathbb{L}$, there exists $\vec\beta \in \mathbb{R}^p$ such that $I^*(\vec x) = \vec x^{\top} \vec\beta$, the vector $\vec\beta$ is called the \textbf{linear projection coefficient}. Note that if we have a function $f(\vec x) = \beta_0 + \beta_1 x + \beta_x x_2 + \beta_3 x_2^2$, then it is not linear if the covariates are chosen as $\vec x = (x_1, x_2)^{\top}$. But it would be linear if we choose the covariates to be $\vec x = (x_1,x_2,x_2^2)^{\top}$. So it is important to specify our covariates in advance, and we do not change them during the study. 
+
+
+\begin{theorem}
+Under regularity conditions:
+\begin{center}
+(H1) $\E[y^2] <\infty$; (H2) $\E[||\vec x||_2^2] <\infty$; (H3) $\E[\vec x \vec x^{\top} ]$ is positive definite.
+\end{center}
+Then the best linear predictor of $y$ given $\vec x$, denoted $I^*$ exists and is unique, and is fully determined by the unique linear projection coefficient
+\[
+\vec\beta:= \Big(\E\Big[\vec x \vec x^{\top} \Big] \Big)^{-1} \E[\vec xy ].
+\]
+\end{theorem}
+
+We first provide some technical lemma in convex optimization. We first say a set $\mathcal{C} \subset \mathbb{R}^p$ is \textbf{convex}, if $\forall \vec x,\vec y \in \mathcal{C}, t \in [0,1]$, we have $t\vec x + (1-t)\vec y \in \mathcal{C}$.
+
+\begin{definition}
+A function $f:\mathbb{R}^p \to \mathbb{R}^p$ defined on a convex domain is convex, if for all $\vec x,\vec y \in \mathcal{C}, t \in [0,1]$,
+\[
+f(t\vec x + (1-t)\vec y) \leq tf(\vec x) + (1-t)f(\vec y).
+\]
+If strict inequality holds then we say $f$ is strictly convex, $f$ is strictly concave if $-f$ is strictly convex.
+\end{definition}
+
+The theory we will use is that: if $f$ is convex, then any local minimizer is also a global minimizer, if $f$ is strictly convex, then the minimizer (if exists) is unique. Its gradient can be found by Taylor expansion:
+\[
+f(\vec u+\vec h) = f(\vec u) + \langle \vec h,\nabla f(\vec u) \rangle_2+o(||\vec h||_2).
+\]
+
+Hence we can easily find the gradient in this way, and solve for $\nabla f(\vec u)=0$. The sketch of the proof will be: First show $F:\mathbb{R}^p \to \mathbb{R}, \vec u \to \E\Big[ (y - \vec x^{\top} \vec u )^2\Big]$ is strictly convex and finite, then solve $\nabla F(\vec u) = 0$ and in this case $\vec u$ will be the $\arg\min$ by the theory we just developed.\\
+
+We first show $\vec \beta$ in the above theorem is indeed the minimizer.
+
+\begin{proof}
+Note that we have
+\[
+F(\vec u) = \underbrace{\E[y^2]}_\text{$F_1(\vec u)$} \underbrace{- 2\vec u \E[y\vec x^\top]}_\text{$F_2(\vec u)$}+ \underbrace{\vec u^\top \vec u \E[\vec x \vec x^\top]}_\text{$F_3(\vec u)$}
+\]
+
+We later will show $F$ is indeed finite and convex, but now it suffices to find the gradient for each term first and compute the minimizer. In $F_1$, since it is independent of $\vec u$ so the answer is simply zero. In $f_2$, we have
+\begin{align}
+F_2(\vec u+\vec h) &= -2\E[y\vec x^{\top}](\vec u+\vec h)\\
+&=-2\E[y\vec x^{\top} ]\vec u - 2\E[y\vec x^{\top}]\vec h\\
+&=F_2(\vec u) + \vec h^{\top} (-2\E[y\vec x])
+\end{align}
+
+where $\nabla F_2(\vec u) = -2\E[\vec x y]$, and similarly
+\begin{align}
+F_3(\vec u+\vec h) &= (\vec u+\vec h)^{\top} (\vec u+\vec h)\E[\vec x\vec x^{\top}]\\
+&=(\vec u^{\top}\vec u +2\vec u^{\top}\vec h + \vec h^{\top}\vec h)\E[\vec x\vec x^{\top}]\\
+&=\vec u^{\top}\vec u \E[\vec x\vec x^{\top}] + 2\vec u^{\top} \vec h \E[\vec x\vec x^{\top}]+o(||\vec h||_2)
+\end{align}
+
+and hence $\nabla F_3(\vec u) = 2\vec u \E[\vec x\vec x^{\top}]$, and finally we solve $\nabla F=0$, that is,
+\[
+-2\E[\vec xy] +2\E[\vec x \vec x^{\top}]\vec u = 0.
+\]
+
+By assumption $\E[\vec x\vec x^{\top}]$ is positive definite, so it is invertible and hence we have
+\[
+\vec u = \E[\vec x \vec x^{\top}]^{-1} \cdot \E[\vec x y].
+\]
+
+\end{proof}
+
+We then show $F$ is strictly convex and finite:
+
+\begin{proof}
+Note that, the function
+\[
+F(\vec u) = \E\Big[ (y - \vec x^{\top}\vec u)^2 \Big]
+\]
+can be written as
+\[
+F(\vec u) = \underbrace{\E[y^2]}_\text{$F_1(\vec u)$} \underbrace{- 2\vec u \E[y\vec x^\top]}_\text{$F_2(\vec u)$}+ \underbrace{\vec u^\top \vec u \E[\vec x \vec x^\top]}_\text{$F_3(\vec u)$}
+\]
+
+where by assumption the first term is already finite. In the second term, note that by Jensen's inequality we have
+\[
+||\E[\vec xy] ||_2 \leq \E[||\vec x y||_2] = \E[|y| \cdot||\vec x||_2]
+\]
+and by Cauchy-Schwarz inequality, where the inner product is defined by $\langle Z_1,Z_2 \rangle = \E[Z_1Z_2]$, we have
+\[
+\E[|y| \cdot ||\vec x||_2 ] \leq \E[|y|^2]^{1/2} \cdot \E[||\vec x||_2^2]^{1/2}
+\]
+which is finite by assumptions. Finally for the last term we again use Jensen's inequality,
+\[
+\vec u^{\top} \E[\vec x\vec x^{\top} ]\vec u \leq ||\vec u||_2^2 \cdot ||\E[\vec x\vec x^{\top}]||_2 \leq \E[||\vec x\vec x^{\top}||_2] = \E[||\vec x||_2^2] <\infty
+\]
+by assumption. Finally, $\forall \theta \in (0,1)$, we have
+\begin{align}
+F(\theta\vec u+(1-\theta)\vec v) &= \E\Big[(y - \theta\vec x^{\top} \vec u - (1-\theta)\vec x^{\top} \vec v)^2\Big]\\
+&=\E\Big[(\theta y + (1-\theta)y -\theta\vec x^{\top}\vec u - (1-\theta)\vec x^{\top} \vec v)^2\Big]\\
+&=\E\Big[\Big( \theta(y-\vec x^{\top}\vec u) + (1-\theta)(y-\vec x^{\top}\vec v)\Big)^2\Big]\\
+&\leq \E\Big[ \theta(y-\vec x^{\top}\vec u)^2 +(1-\theta)(y-\vec x^{\top} \vec v)^2 \Big]\\
+&=\theta \E\Big[ (y-\vec x^{\top}\vec u)^2\Big] +(1-\theta) \E\Big[(-\vec x^{\top}\vec v)^2\Big].
+\end{align}
+\end{proof}
+
+
+\begin{tcolorbox}
+\begin{center}
+\textsc{Remarks}
+\end{center}
+
+1. We assumed that $\vec x \in \mathbb{R}^p$ so in this case $\vec x^{\top} \vec x \in\mathbb{R}$ is a scalar and $\vec x\vec x^{\top}$ is a $p\times p$ matrix. The matrix $\E[\vec X \vec X^{\top}]$ is also known as the random matrix defined by
+\[
+\E[\vec X\vec X^{\top}] = \begin{pmatrix}
+\E[X_{11}] & \cdots & \E[X_{1n} ] \\
+\vdots & \ddots & \vdots\\
+\E[X_{n1}] & \cdots & \E[X_{nn}]
+\end{pmatrix}
+\]
+
+2. \textit{Jensen's inequality:} Let $f(x)$ be convex, then $f(\E[X]) \leq \E[f(x)]$, and if $f$ is concave we have $\geq$ sign. When $f$ is strictly convex/concave, we drop the equal sign.\\
+
+3. \textit{Cauchy-Schwarz inequality:} Let $\langle \cdot, \cdot\rangle$ be an inner product defined on the inner product space $V$. Then $\forall x,y \in V$, $|\langle x,y \rangle| \leq ||x||\cdot||y||$.
+\end{tcolorbox}
+
+\begin{proposition}
+With the same assumption in theorem 11, the linear projection coefficient
+\[
+\vec\beta = \Big(\E[\vec x \vec x^{\top}]\Big)^{-1} \cdot \E[\vec xy]
+\]
+also solves
+\[
+\vec\beta = \arg\min_{\vec u\in\mathbb{R}^p} \E\Big[\big(m(\vec x) - \vec x^{\top} \vec u \Big)^2\Big]
+\]
+where $m(\vec x) = \E[y|\vec x]$.
+\end{proposition}
+
+\begin{proof}
+The proof is straightforward. We need to know in fact $\E[Y]=\E[\E[Y|X]]$, then
+\begin{align}
+\E\Big[\Big(m(\vec x) - \vec x^{\top}\vec u \Big)^2\Big] &= \E\Big[ m(\vec x)^2 -2m(\vec x) \vec x^\top \vec u + (\vec x^\top \vec u)^2\Big]\\
+&=\E\Big[\E^2[y|\vec x] - 2\E[y|\vec x] \vec x^{\top} \vec u + (\vec x^\top\vec u)^2\Big]\\
+&=\E[\E^2[y|\vec x]] -2\E[\E[y|\vec x]\vec x^\top \vec u]  + \E[(\vec x^\top \vec u)^2]\\
+&=\E[y^2]-\E[\mathbb{V}(y|\vec x)] - 2\E[y\vec x^\top \vec u] + \E[(\vec x^\top \vec u)^2]\\
+&=\E\Big[(y-\vec x^\top\vec u)^2\Big] - \E[\mathbb{V}(y|\vec x)]
+\end{align}
+where the last term is independent of $\vec u$.
+\end{proof}
+
+With our linear coefficient $\vec x^\top \vec\beta$, we recall previously we defined
+\[
+y_i = m(\vec x_i)+\epsilon_i, \hspace{1cm} i=1,2,\cdots,n
+\]
+
+we now can write
+\[
+y_i = \vec x_i^\top \vec\beta +e_i, \hspace{1cm} i=1,2,\cdots,n
+\]
+
+where $e_i = y_i - \vec x_i^\top \vec\beta$, and it is denoted as the ``noise term''. \textit{(Note that our notation is kinda unclear, $\vec x_i$ is the $i$th sample, not covariates, since $i=[n]$ and $j=[p]$ for covariates.)}
+
+\begin{proposition}
+For $i=1,2,\cdots,n$, $\E[\vec x_i e_i] = \vec 0 \in \mathbb{R}^p$.
+\end{proposition}
+
+\begin{proof}
+By direct computation, we have
+\begin{align}
+\E[\vec x_i e_i] &= \E[\vec x_i (y_i - \vec x_i^\top \vec\beta)]\\
+&=\E[\vec x_i \vec y_i - \vec x_i \vec x_i^\top\vec\beta]\\
+&=\E[\vec x_iy_i] -  \E[\vec x_i \vec x_i^\top]\vec\beta\\
+&=\E[\vec x_i y_i ] -  \E[\vec x_i\vec x_i^\top]\E(\vec x_i\vec x_i^\top)^{-1} \E[\vec x_i y_i]\\
+&=\E[\vec x_iy_i]-\mathbf{1}_p \E[\vec x_i y_i]\\
+&=\vec 0_p.
+\end{align}
+\end{proof}
+
+\begin{definition}
+An intercept is any constant covariate $\vec x_j$, i.e, there exists $C \in \mathbb{R}$ such that $\vec x_j = C$ almost surely.
+\end{definition}
+
+From the previous proposition, we can see that
+\[
+\E[\vec x_i e_i] = \begin{pmatrix} \E[\vec x_{i1} e_i ]\\ \E[\vec x_{i2} e_i] \\ \vdots \\ \E[\vec x_{1p}e_i]\end{pmatrix} = \vec 0_p
+\]
+
+while if  $\vec x_{ij} = C$ for some covariates, then we can see $\E[e_i]=0$ must be true. Usually, with out loss of generality the intercept is usually taken to be equal to $1$ in the first position. Now consider another decomposition:
+\[
+y = \vec x^\top \vec\beta + \underbrace{(m(\vec x) - \vec x^\top \vec\beta)}_\text{$\eta(\vec x)$} +\underbrace{(y-m(\vec x))}_\text{$\epsilon$}
+\]
+
+where $m(\vec x) :=\E[y|\vec x]$, which takes the form $y = \vec x^\top \vec\beta + \eta(\vec x) +\epsilon$, we then study some properties of the form (2.59) with intercept introduced:
+
+\begin{proposition}
+(Weak Orthogonality) Let $x_j \in [p]$ be covariates, then $\E[\eta(\vec x) x_j]=0$ for all $j=[p]$.
+\end{proposition}
+
+\begin{proof}
+Previously we have shown that $\E[\vec x(y - \vec x^\top \vec\beta)]=\vec 0_p$, so it must also hold for $x_j$, so $\E[x_j(y-\vec x^\top \vec\beta)]=0$. Note that $y-\vec x^\top\vec\beta = \eta(x)+\epsilon$, so we have
+\begin{align}
+\E[x_j(y-\vec x^\top \vec\beta)] &= \E[x_j\eta(\vec x)] + \E[x_j \epsilon]=0,
+\end{align}
+where
+\[
+\E[x_j \epsilon] = \E[\E[x_j\epsilon|\vec x]]=\E[x_j \E[\epsilon|\vec x]]=\E[x_j \cdot 0] = 0,
+\]
+which implies $\E[\eta(\vec x) x_j]=0$ for all $j=[p]$.
+\end{proof}
+
+
+\begin{proposition}
+(Strong Orthogonality) For all $f \in L^2(\P_{\vec x})$, $\E[f(\vec x) \epsilon]=0$.
+\end{proposition}
+
+\begin{proof}
+From (2.59), we see that $\epsilon = y-\vec x^\top\vec\beta - m(\vec x) + \vec x^\top\vec\beta = y-m(\vec x)$, so we have
+\[
+\E[f(\vec x) \epsilon] = \E[f(\vec x)(y-m(\vec x))],
+\]
+also note that
+\[
+\E[f(\vec x)(y-m(\vec x))]=\E[\E[f(x)(y-m(\vec x))|\vec x]] = \E[f(x)(\E[y|\vec x]-m(\vec x))] \equiv 0
+\]
+where $m(\vec x):=\E[y|\vec x]$.
+\end{proof}
+
+
+
+
+\begin{proposition}
+Suppose intercept is included among the covariates, then in the decomposition
+\[
+y = \vec x^\top \vec\beta + \underbrace{(m(\vec x) - \vec x^\top \vec\beta)}_\text{$\eta(\vec x)$} +\underbrace{(y-m(\vec x))}_\text{$\epsilon$},
+\]
+we have $\E[\eta(\vec x)] = 0$ and $\E[\epsilon \eta(\vec x)]=0$.
+\end{proposition}
+
+\begin{proof}
+As we have shown before, if intercept is included then $\E[e]=0$ when $y=\vec x^\top \vec\beta+e$, in this case we have $e=m(\vec x)-\vec x^\top\vec\beta + y - m(\vec x) = y-\vec x^\top\vec\beta$ so $\E[y - \vec x^\top\vec\beta]=0$, then by a conditional argument we have
+\[
+\E[y-\vec x^\top\vec\beta] = \E[\E[y|\vec x]-\vec x^\top\vec\beta]:=\E[\eta(\vec x)]=0. \hspace{0.5cm} (m(\vec x):=\E[y|\vec x])
+\]
+
+As for the second statement, we have
+\begin{align}
+\E[\epsilon\eta(\vec x)]=\E[\E[\epsilon\eta(\vec x)|\vec x]]=\E[\eta(\vec x)\cdot\E[\epsilon|\vec x]]=\E[0\cdot 0] \equiv 0.
+\end{align}
+\end{proof}
+
+\begin{tcolorbox} 
+\begin{center}
+\textsc{Remarks}
+\end{center}
+We may think of expectation as an inner product. Consider a probability space $(\Omega,\mathcal{F},\P)$ we define $L^2:= L^2(\Omega,\mathcal{F},\P)$ as the space of square-integrable random variables with
+\[
+\E[X^2] = \int_{\Omega} X(\omega)^2 \P(d\omega)<\infty.
+\]
+
+We claim that $L^2$ defines a Hilbert space (a complete inner product space). Then the inner product is defined by $\langle X,Y\rangle:= \E[XY]$ and $\langle X,Y\rangle = 0$ if and only if $X,Y$ are independent (or called orthogonal). The norm equipped on $L^2$ is simply defined by $||X||_{L^2} := \E[X^2]^{1/2}$.\\
+
+In a Hilbert space $F$, let $E\subset F$ closed, then the projection theorem says that $\forall x \in F$, there is a unique element $P_E(x) \in E$ such that
+\[
+||x-P_E(x)|| = \inf_{y \in E} ||x-y||
+\]
+if $h \in E$, $\langle x-h,y\rangle=0$ for every $y \in E$, then $h=P_E(x)$, denote by the orthogonal projection of $x$ onto $E$. Based on that, we know every $x \in F$ has a unique decomposition $x=P_E(x)+P_{E^\perp}(x)$ where $P_E(x) \in E,P_{E^\perp}(x) \in E^\perp$. The mapping $\mathcal{P}:x \mapsto P_E(x)$ is called the orthogonal projection operator.\\
+\end{tcolorbox}
+
+
+Then we can use projection argument to prove the above propositions easily. Note that to show $\E[\vec x \epsilon ] =0$, recall our definition that $y = \vec x^\top \vec\beta + \epsilon$, it can also be viewed as a projection:
+\[
+y = \mathcal{P}_{\mathcal{L}}(y) + \mathcal{P}_{\mathcal{L^\perp}}(y)
+\]
+where $\mathcal{L}$ denotes the space of linear functions, and we can see that $\vec x^\top\vec\beta \in \mathcal{L}, \epsilon \in \mathcal{L}^\perp$ and we have
+\[
+\E[\vec x\epsilon]=\langle \vec x,\epsilon \rangle = \vec 0_p.
+\]
+And similarly for $\E[f(\vec x)\epsilon]$ we have
+\[
+y = \mathcal{P}_{\mathcal{G}}(y)+\mathcal{P}_{\mathcal{G}^\perp}(y)
+\]
+where $\mathcal{G}$ denotes the space of functions $f \in L^2(\P_{\vec x})$ and hence $\E[f(\vec x)\epsilon]=0$.
+
+
+\subsection{Design Matrix and Linear Models}
+
+\begin{definition}
+Given data $\mathcal{D}_n:= \{ (\vec x_1,y_1),\cdots,(\vec x_n,y_n)\}$, we say the model is homoscedastic if
+\[
+\Var(\epsilon|\vec x) = \sigma^2).
+\]
+If it is not a constant, the model is said to be heteroscedastic.
+\end{definition}
+
+Further, we may present the data $(\vec x_i,y_i)$ in a matrix form:
+
+\begin{definition}
+The covariates are stored in the design matrix $\vec X \in \mathcal{M}_{n,p}$ where $\vec X_{ij}$ denotes the value of covariate $j$ for observation $i \in [n]$, we have
+\[
+\vec X = 
+\begin{pmatrix}
+1 & X_{1,2} & \cdots & X_{1,p}\\
+\vdots & \ddots & & \vdots\\
+\vdots & & \ddots & \vdots\\
+1 & X_{n,2} & \cdots & X_{n,p}
+\end{pmatrix}
+\]
+where we assume intercept is included, and we put it as the first covariate. The response is represented by a vector $\vec y= (y_1,\cdots,y_n)^\top$.
+\end{definition}
+
+The design matrix $\vec X$ is said to be \textbf{full rank} if $\P[\text{rank}(\vec X)=p]=1$. The covariates are said to be \textbf{multicollinear} if it is not full rank, and in this case we may discard some of the covariates since they are considered as ``redundant'' information''. The good thing about full rank is that, if $\vec X$ is full rank, then $\vec X^\top\vec X$ will be invertible, which can make our life easier later.  In the setting of a random design, $\vec X$ is random; while in a fixed design $\vec X$ is deterministic, and the intercept column corresponds to a degenerate distribution at $1$. 
+
+\begin{definition}
+We denote $\mathcal{D}_n=\{(\vec x_1,y_1),\cdots,(\vec x_n,y_n)\}$ to be the i.i.d data set we get, we say the data follow a linear model if $\E[y|\vec x]=\vec x^\top \vec\beta$, i.e, $m(\vec x) \in \mathbb{L}$. The model is homoscedastic if $\Var(y|\vec x) = \Var(\epsilon|\vec x)=\sigma^2$ a constant, and the model is heteroscedastic if it is not a constant.
+\end{definition}
+
+\begin{proposition}
+If $\P_{\vec x}$ has a continuous distribution with respect to the Lebesgue measure on $\mathbb{R}^p$, then the design matrix $\vec X$ is full rank.
+\end{proposition}
+
+\begin{proof}
+
+\end{proof}
+
+We now introduce two different regression models, the \textbf{jointly Gaussian linear model} and \textbf{normal linear model}:\\
+
+\textbf{Jointly Gaussian linear model:} This model is often viewed as the main motivation for the full-rank, homoscedastic linear model. We assume $(\vec x,y)^\top$ is jointly Gaussian in the linear model 
+\[
+y=\vec x^\top \vec\beta+\epsilon
+\]
+
+where we have
+\[
+\Cov(\vec x,\epsilon) = \E[\vec x \epsilon] - \E[\vec x]\cdot\E[\epsilon]=\vec 0_p.
+\]
+
+This is because by definition $\E[\epsilon]=\E[\E[\epsilon|\vec x]]=\E[0]=0$ and furthermore
+\[
+\E[\vec x\epsilon] = \E[\E[\vec x\epsilon|\vec x]] = \E[\vec x\E[\epsilon|\vec x]] = \E[\vec x \cdot 0]=0.
+\]
+
+In a jointly Gaussian model, once we have the covariance is zero, we may conclude that $\vec x,\epsilon$ are independent, and since Gussianity is preserved under linear transformations, it follows that $(\vec x,\epsilon)^\top$ is also a jointly Gaussian, and by independence, $\Var(\epsilon|\vec x) = \Var(\epsilon)$ which means the model is homoscedastic.\\
+
+\textbf{Normal Linear Model:} This is a relaxation of the jointly Gaussian model, it assumes that the residuals are Gaussian, and the covariates are independent of the residuals. It is less restrictive then the jointly Gaussian model because here the covariates may follow any distribution, and normal linear model is therefore still  a particular case of a homoscedastic linear model.\\
+
+In the case of a linear model, one of the main focuses is to make inference about the unknown vector of coefficients $\vec\beta$.
+
+\begin{definition}
+A statistical model is a class of distributions $\{ \P_{\vec\theta} ; \vec\theta \in \Theta\}$ that we believe might have generated the data $\mathcal{D}_n$, the set $\Theta$ is called the parameter space and its elements are the parameters of the model.
+\end{definition}
+
+Parameters can often be partitioned as $\vec\theta = [ \vec\gamma^\top, \vec\eta^\top ]^\top$ where our primarily interest is called \textbf{parameter of interest} $\vec\gamma$ and the remaining component $\vec\eta$ is not of direct interest, but is still required to fully specify the distribution and it called a \textbf{nuisance parameter}. There are three models:\\
+
+(\romannumeral 1) If the parameter space is finite dimensional, the model is called \textbf{parametric};\\
+
+(\romannumeral 2) If the parameter of interest lies in a finite dimensional space, but there exists a nuisance parameter described by an infinite dimensional space, the model is called \textbf{semi-parametric};\\
+
+(\romannumeral 3) If the parameter of interest cannot be indexed by a finite dimensional space, the model is called \textbf{non-parametric}.\\
+
+\begin{proposition}
+A random design linear model is semi-parametric; A fixed design linear model with Gaussian residuals is a parametric model.
+\end{proposition}
+
+\subsection{Closing Remark}
+
+Linear regression analysis may have several objectives, for example:(\romannumeral 1) Estimate the regression function $m(\vec x)$; (\romannumeral 2) Make predictions on new/unobserved points, especially in random design;(\romannumeral 3) Recover the true signal $m(\vec x_i)$ from noisy observations $y_i = m(\vec x_i)+\epsilon_i$, and this is sometimes called denoising;(\romannumeral 4) Understand how a covariate $\vec X_j$ affects the response $y$.\\
+
+However, there are limitations of traditional linear models:
+(\romannumeral 1) The regression function may not be linear at all;
+(\romannumeral 2) The data may exhibit dependence;
+(\romannumeral 3) The data may not be identically distributed;
+(\romannumeral 4) The conditional variance may not be constant;
+(\romannumeral 5) The data may be high-dimensional where $p>>n$.\\
+
+That motivates us to continue our study on regression.
+
+

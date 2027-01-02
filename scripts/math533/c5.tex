@@ -1,0 +1,226 @@
+\newpage
+\section{Analysis of Variance}
+
+In this section, we will restrict our attention to the case where the covariates $ x_1,\cdots,x_p$ are \textbf{categorical}. We will use dummy variables to transform the covariates so the design matrix $\vec X$ is numerical. Assume that $p=1$ and $x$ is a categorical variables with $G$ categories, the covariate support is finite, with elements to be understood as \textbf{labels} :$Supp(x) = \{1,\cdots, G\}$. Then we may partition $Supp(x)$ by creating $G$ new covariates such that
+\[
+z_g = \mathbb{1}_{X=g}, g\in [G]
+\]
+
+and $\vec Z$ as he new design matrix with columns given by the new covariates $z_1,\cdots,z_p$. For example, with only one covariate, suppose the category is ``\text{\textcolor{red}{Bad}}, \text{\textcolor{Green}{Medium}}, \text{\textcolor{Orange}{Good}}'', and our observation (design matrix) conststing $4$ samples is given by
+\[
+\vec X = \begin{bmatrix} \text{\textcolor{Orange}{Good}} \\ \text{\textcolor{red}{Bad}} \\ \text{\textcolor{red}{Bad}} \\ \text{\textcolor{Green}{Medium}} \end{bmatrix}
+\]
+
+then under the transformation, the new design matrix $\vec Z$ is given by
+\[
+\vec Z = \begin{bmatrix}
+	0 & 0 & \text{\textcolor{Orange}{$1$}}\\ \text{\textcolor{red}{$1$}}  & 0 & 0 \\ \text{\textcolor{red}{$1$}}  & 0 & 0 \\ 0 & \text{\textcolor{Green}{$1$}} & 0
+\end{bmatrix}
+\]
+
+where the first column is the indicator for ``\text{\textcolor{red}{Bad}}'', second column for ``\text{\textcolor{Green}{Medium}}'' and third column for ''\text{\textcolor{Orange}{Good}}''. The $i$th row is just the $i$th observation. With intercept intrduced, we have
+\[
+\vec Z = \begin{bmatrix}
+	\text{\textcolor{Cyan}{$1$}}&0 & 0 & \text{\textcolor{Orange}{$1$}} \\ \text{\textcolor{Cyan}{$1$}}& \text{\textcolor{red}{$1$}} & 0 & 0 \\ \text{\textcolor{Cyan}{$1$}} & \text{\textcolor{red}{$1$}} & 0 & 0 \\ \text{\textcolor{Cyan}{$1$}} &0 & \text{\textcolor{Green}{$1$}}& 0
+\end{bmatrix}
+\]
+
+where the first column shown in blue is the intercept.
+
+\begin{proposition}
+	Under the transformation where $\vec Z$ is the new design matrix, with the intercept the matrix $\vec Z$ has rank $G$.
+\end{proposition}
+
+
+\begin{proof}
+	This is simply a linear algebra argument.
+\end{proof}
+
+So we see that if we assume intercept, then the design matrix $\vec Z$ is not full rank, this problem is often called the ``dummy variable trap''. To adoid this issue we may just delete one column. 
+
+Now the regression function $m(x)$ is defined on a finite set $\{1,\cdots,G\}$ and we have
+\[
+m(i) = \E[y|x=i] := \beta_i \quad i \in [G]
+\]
+
+
+which is the expectation of $y$ for elements in the group $i$. We define the group sizes by
+\[
+n_j=\sum_{i \in [n]} \mathbb{1}_{x_i = j}
+\]
+
+as the number of element in group $j$, $j \in [G]$.
+
+\begin{definition}
+	\textbf{One-way Classification} refers to the situation of one categorical covariate with a numeric response.
+\end{definition}
+
+Following the traditional literature, we sort the observations in the following manner:
+
+\begin{itemize}
+	\item We use the first $n_1$ rows to place elements in $g_1$
+    \item We use the rows $n_1$ up to $n_1+n_2$ to place $n_2$ elements in $g_2$, etc.
+\end{itemize}
+
+We use a double subscript to index the individual observations and merge responses with a common covariate value. We have $\vec y = (\vec y_1,\cdots,\vec y_G)^\top$ where
+\[
+\vec y_j = ( y_{j,1},\cdots,y_{j,n_j})^\top = (y_{n_1+\cdots+n_{j-1}+1}, \cdots, y_{n_1+\cdots+n_j})^\top \quad j \in [G]
+\]
+
+
+\begin{definition}
+	When only qualitative covariates are involved in a linear model, we refers to it as an \textbf{Analysis Of VAriance (ANOVA)} mode. In cases where both qualitative and quantitative covariates are involved, we refer to it as a \textbf{Analysis of COVAriance} model.
+\end{definition}
+
+An example: A health researcher wishes to compare the effects of fouranti-inflammatory drugs on arthritis patients. She takes a randomsample of patients and divides them randomly into four groups ofequal size, each of which receives one of the drugs. In the courseof the study several patients became seriously ill and had towithdraw, leaving four unequal-sized groups. We thus have fourindependent samples, each receiving a di!erent treatment.
+
+\begin{definition}
+	In the ANOVA literature, a categorical variable is often called a \textbf{factor}. The different categories of the covariate are called the \textbf{levels} of the factor.
+\end{definition}
+
+In the previous example, the drug is the factor, and the levelsare the four di!erent anti-inflammatory drugs. We can view the data as $G$ samples where in each sample $s_g$ we have access to the data $\{ y_{ig}\}_{i \in [n_g]}$. Each sample $s_g$ is then regarded as coming from its own underlying hypothetical population, distributed i.i.d. according to $\P_{y|\vec x = g}$. It is typically assumed that
+\[
+y_{ig} = \beta_g + \epsilon_{ig} , \quad i \in [n_g], g \in [G],\epsilon_{ig} \sim \mathcal{N}(0,\sigma^2).
+\]
+
+We may also write
+\[
+y_{ig} = \beta+\alpha_g + \epsilon_{ig}
+\]
+
+where $\alpha_g = \beta_g - \beta$. This can be seen as a linear model since for $i \in s_g$,
+\[
+y_i = \vec z_i^\top \vec\beta + \epsilon_i = \sum_{j=1}^G z_{ij} \beta_j + \epsilon_i = \beta_g + \epsilon_i.
+\]
+
+\begin{theorem}
+	For an ANOVA model, the followings hold:\\
+	
+	(\romannumeral 1) The best linear approximation coefficient is
+	\[
+	\vec\beta:=\E[\vec z_1\vec z_1^\top ]^{-1} \E[\vec z_1 y_1 ] = [m(1),m(2),\cdots,m(G)]^\top
+	\]
+	(\romannumeral 2) The design matrix is orthogonal, and the OLS estimator of $\vec\beta$ is given by
+	\[
+	\hat{\vec\beta} = \begin{pmatrix} \bar{y}_1 \\ \vdots \\ \bar{y}_G \end{pmatrix}
+	\]
+	
+	where $\bar{y}_g = n_g^{-1} \sum_{i \in s_g} y_i$.
+\end{theorem}
+
+\begin{proof}
+	For (\romannumeral 1), note that
+	\begin{align}
+		\vec z_1\vec z_1^\top &= \begin{pmatrix} \mathbb{1}_{\vec x_1 = 1} \\ \vdots \\ \mathbb{1}_{\vec x_1 = G} \end{pmatrix} \cdot \begin{pmatrix} \mathbb{1}_{\vec x_1=1} & \cdots & \mathbb{1}_{\vec x_1=G} \end{pmatrix}=\diag\begin{pmatrix} \mathbb{1}_{\vec x_1=1} & \cdots & \mathbb{1}_{\vec x_1=G} \end{pmatrix}
+	\end{align}
+	
+	also
+	\[
+	\vec z_1 y_1 = \begin{pmatrix} \mathbb{1}_{\vec x_1=1} \cdot y_1 \\ \vdots \\ \mathbb{1}_{\vec x_1 = G} \cdot y_1 \end{pmatrix}
+	\]
+	
+	so we have
+	\begin{align}
+		\E[\vec z_1 y_1] = \E[\E[\vec z_1 y_1| \vec x]]&= \E[\vec z_1 \cdot \E[\vec y_1|\vec x]]\\
+		&=\begin{pmatrix}
+			\E[\mathbb{1}_{\vec x_1=1} \cdot \E[y_1|\vec x ]] \\
+			\vdots\\
+			\E[\mathbb{1}_{\vec x_1=G} \cdot \E[y_1|\vec x]]
+		\end{pmatrix}\\
+		&=\begin{pmatrix}
+			\E[y_1|\vec x=1] \cdot \P(\vec x_1=1) \\
+			\vdots\\
+			\E[y_1| \vec x=G] \cdot \P(\vec x_1=G)
+		\end{pmatrix}.
+	\end{align}
+	
+	On the other hand,
+	\begin{align}
+	\E[\vec z_1\vec z_1^\top]^{-1}  &=  \diag \begin{pmatrix} \P(\vec x_1=1) & \cdots & \P(\vec x_1=G) \end{pmatrix}^{-1}\\
+	&=\diag\left( \frac{1}{\P(\vec x=1)} , \cdots, \frac{1}{\P(\vec x=G)} \right).
+	\end{align}
+	
+	Hence
+	\begin{align}
+	\vec\beta &= \E[\vec z_1\vec z_1^\top]^{-1} \E[\vec z_1 y_1]\\
+	&=\diag\left( \frac{1}{\P(\vec x=1)} , \cdots, \frac{1}{\P(\vec x=G)} \right)\cdot\begin{pmatrix}
+		\E[y_1|\vec x=1] \cdot \P(\vec x_1=1) \\
+		\vdots\\
+		\E[y_1| \vec x=G] \cdot \P(\vec x_1=G)
+	\end{pmatrix}\\
+	&=\begin{pmatrix} m(1) & \cdots & m(G) \end{pmatrix}^\top
+	\end{align}
+	
+	where $m(g) := \E[y | \vec x = g]$.\\
+	
+	Using the formula, the OLS estimate is simply
+	\begin{align}
+		\hat{\vec\beta} &= \left(\frac{1}{n} \sum_{i=1}^n \vec x_i \vec x_i^\top \right)^{-1}\cdot \frac{1}{n}\sum_{i=1}^n \vec x_i y_i
+	\end{align}
+\end{proof}
+
+\begin{theorem}
+	Assume a Gaussian homoskedastic linear model with $G$ dummy variables, then
+	\[
+	\hat{\vec\beta} | \vec Z \sim \mathcal{N}(\vec\mu,\sigma^2\vec V)
+	\]
+	
+	where $\vec\mu = [m(1),\cdots,m(G)]^\top$ and
+	\[
+	\vec V = \diag\left( \frac{1}{n_1}, \cdots,\frac{1}{n_G} \right)^\top
+	\]
+\end{theorem}
+
+
+The goal of ANOVA i to test whether the population means of each subpopulation are the same. We have the null hypothesis
+\[
+\mathcal{H}_0:\beta_1=\cdots=\beta_G
+\]
+
+against the alternative $\mathcal{H}_1:$ there exists a subpopulation with a different mean. Under null hypothesis, we may write
+\[
+\beta_2-\beta_1=0,\cdots,\beta_G-\beta_1=0
+\]
+
+and we define the following:\\
+
+\[
+TSS = \sum_{g \in [G]} \sum_{i \in [n_g]} (y_{g,i} - \bar{y})^2  \quad \text{(Total Sum of Squares (SS))}
+\]
+\[
+WSS = \sum_{g \in [G]}\sum_{i \in [n_g]} (y_{g,i} - \bar{y}_g)^2 \quad \text{(With group SS)}
+\]
+\[
+BSS = \sum_{g \in [G]} n_g (\bar{y}_g - \bar{y})^2 \quad \text{(Between group SS)}
+\]
+
+
+
+\begin{theorem}
+	$TSS=WSS+BSS$.
+\end{theorem}
+
+The proof is just some simple algebra.
+
+\begin{definition}
+	The $F$ statistic in a one-way ANOVA model is defined as
+	\[
+	F = \frac{BSS/(G-1)}{WSS/(n-G)}
+	\]
+	
+	and under $\mathcal{H}_0$, the one-way ANOVA statistic follows a Fisherdistribution $F(G-1,n-G)$.
+\end{definition}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

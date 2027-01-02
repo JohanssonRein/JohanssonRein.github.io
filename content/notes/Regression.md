@@ -9,11 +9,4 @@ This note is based on a linear regression course (MATH 533) I took at McGill Uni
 
 A pdf copy of my note is available [here](/notes/regression.pdf)
 
-Here is a brief summary of the topics included:
-
-* Chapter 1: Review of Asymptotic Statistics
-* Chapter 2: Linear Regression and Regression Analysis
-* Chapter 3: The Ordinary Least Squares Estimator
-* Chapter 4: Inference in the Gaussian Regression Model
-* Chapter 5: Asymptotic Properties and Inference
-* Chapter 6: Analysis of Variance
+Use the Table of Contents to browse the online notes. Select “See the proof” to open a proof as you read.

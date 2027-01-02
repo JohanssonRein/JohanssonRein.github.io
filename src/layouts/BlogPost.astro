@@ -14,7 +14,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const course = post.id.startsWith("stat560-") ? "statstheory"
+const course = post.id.startsWith("math533-") ? "regression"
+    : post.id.startsWith("stat560-") ? "statstheory"
     : post.id.startsWith("math565-") ? "functional"
     : post.id.startsWith("pde-") ? "pde"
     : post.id.startsWith("probability-") ? "probability2" : undefined;

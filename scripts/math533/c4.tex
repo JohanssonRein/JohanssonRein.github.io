@@ -1,0 +1,197 @@
+\newpage
+\section{Asymptotic Properties and Inference}
+
+In the previous chapter, we discussed the inference for Gaussian linear model, under the assumption that $\E[y|\vec x] = \vec x^\top \vec\beta$ and $\vec\epsilon \sim \mathcal{N}(0,\sigma^2)$. In this chapter, we want to know the same results as in the previous chapter, but we do not assume a Gaussian linear model. The main idea to allow such statements is to use the poewe of asymptotics.
+
+\begin{proposition}
+	Assume that (H1) $\E[y^2]<\infty$; (H2) $\E[||\vec x||_2^2] < \infty$; (H3) $\E[\vec x \vec x^\top]$ is positive definite. Then the followings hold:
+	\[
+	\frac{1}{n} \sum_{i\in[n]} \vec x_i \vec x_i^\top \overset{\P}{\to} \E\Big[ \vec x \vec x^\top \Big]
+	\]
+	\[
+	\frac{1}{n} \sum_{i \in [n]} \vec x_i y_i \overset{\P}{\to} \E[\vec x y]
+	\]
+	\[
+	\frac{1}{n} \sum_{i \in [n]} \vec x_i e_i \overset{\P}{\to} \E[\vec x e]
+	\]
+\end{proposition}
+
+The results follows directly from the law of large numbers and independence.
+
+\begin{theorem}[Convergence of OLS estimator]
+	Let $\{ \hat{\vec\beta}\}_{n \in \mathbb{N}}$ be a sequence of OLS estimators, then under (H1),(H2),(H3), we have
+	\[
+	\hat{\vec\beta}_n \overset{\P}{\to} \vec\beta := \E[\vec x \vec x^\top ]^{-1} \cdot \E[\vec x y ].
+	\]
+\end{theorem}
+
+\begin{proof}
+	We know that
+	\[
+	\hat{\vec\beta}:= (\vec X^\top \vec X)^{-1} \vec X^\top \vec y := \left( \frac{1}{n} \sum_{i \in [n]} \vec x_i \vec x_i^\top \right)^{-1} \cdot \left( \frac{1}{n} \sum_{i\in [n]} \vec x_i y \right)
+	\]
+	by using continuous mapping theorem and the previous proposition, we will have the desired result.
+\end{proof}
+
+Note that we don't even require a linear model! If the model is indeed truly linear, then
+\[
+\hat{m}_n(\vec x) := \vec x^\top \hat{\vec\beta}_n \overset{\P}{\to} \vec x^\top \vec\beta = m(\vec x),
+\]
+
+
+otherwise, we have the decomposition
+\[
+m(\vec x) = \underbrace{\vec x^\top \vec\beta}_\text{$I(\vec x)$} + \underbrace{m(\vec x) - \vec x^\top \vec\beta}_\text{$\eta(\vec x)$}
+\]
+
+and we have
+\[
+\hat{m}_n(\vec x) := \vec x^\top \hat{\vec\beta} \overset{\P}{\to} \vec x^\top \vec\beta := I(\vec x)
+\]
+
+where $I(\vec x)$ is the closest linear function of $\vec x$ to $y$ (or $m$) and $\eta$ represents non-linearity.
+
+\begin{theorem}
+	Let $\{ \hat{\vec\beta} \}_{n \in \mathbb{N}}$ be a sequenceof OLS estimators, assume an homoskedastic linear model and (H1),(H2),(H3), we have
+	\[
+	\sqrt{n}\Big( \hat{\vec\beta}_n - \vec\beta \Big) \overset{d}{\to} \mathcal{N}\Big( \vec 0_p , \sigma^2 \E\Big[ \vec x \vec x^\top \Big]^{-1} \Big).
+	\]
+\end{theorem}
+
+\begin{proof}
+	It can be shown that
+	\[
+	\sqrt{n}(\hat{\vec\beta}_n - \vec\beta) = \sqrt{n}(\vec X^\top \vec X)^{-1}\vec X^\top \vec\epsilon=\left( \frac{1}{n} \sum_{i=1}^n \vec x_i \vec x_i^\top \right)^{-1}\cdot \left( \frac{1}{\sqrt{n}} \sum_{i=1}^n \vec x_i \epsilon_i \right).
+	\]
+	Using central limit theorem and the fact that $\E[\vec x_i e_i ] =0$, we have
+	\[
+	\frac{1}{\sqrt{n}} \cdot \sum_{i=1}^n \vec x_i e_i  \overset{d}{\to} \mathcal{N}\Big( 0, \Var(\vec x_i \epsilon_i)\Big),
+	\]
+	and by some computations we have
+	\begin{align}
+		\Var(\vec x_i e_i ) = \E[\vec x_i \epsilon_i^2 \vec x_i^\top ] - \Big( \E[\vec x_i \epsilon_i] \Big)^2
+		=\E\Big[ \vec x_i \E[\epsilon_i^2|\vec x_i ] \vec x_i^\top \Big]
+		=\sigma^2 \E[\vec x_i \vec x_i^\top ]
+	\end{align}
+	so using Slutsky's theorem we will have
+	\[
+	\sqrt{n}(\hat{\vec\beta}_n - \vec\beta) \overset{d}{\to} \E\Big[ \vec x \vec x^\top \Big]^{-1} \cdot \mathcal{N} \Big(\vec 0_p ,\sigma^2 \E[\vec x \vec x^\top ] \Big) := \mathcal{N} \Big( \vec 0_p , \sigma^2 \E[\vec x\vec x^\top]^{-1} \Big).
+	\]
+\end{proof}
+
+
+
+Note that if we assume a Gaussian model, then we will have
+\[
+\hat{\vec\beta} - \vec\beta | \vec X \sim \mathcal{N}\Big( \vec 0_p , \sigma^2(\vec X^\top \vec X)^{-1} \Big).
+\]
+
+
+Now we will need to obtain a consistent variance estimator:
+
+\begin{theorem}
+	Let $\{ \hat{\sigma}_{naive}\}, \{ \hat{\sigma}_{cor} \}$ be sequences of naive and corrected variance estimators, and assume an homoskedastic linear model and (H1),(H2),(H3), then
+	\[
+	\hat{\sigma}_{naive} \overset{\P}{\to} \sigma^2 \quad \hat{\sigma}_{cor} \overset{\P}{\to} \sigma^2.
+	\]
+\end{theorem}
+
+Note that when $p$ is fixed, deviding by $n$ or $n-p$ does not matter so we only prove for $\hat{\sigma}_{naive}$.
+
+\begin{proof}
+	By direct computation we have that
+	
+	\begin{align}
+		\hat{\sigma}_{naive}^2&:= \frac{1}{n}\sum_{i\in[n]} (y_i - \vec x_i^\top \hat{\vec\beta})^2\\
+		&=\frac{1}{n} \sum_{i \in [n]} \Big(y_i - \vec x^\top \vec\beta - \vec x^\top(\vec\beta - \hat{\vec\beta})\Big)^2\\
+		&=\frac{1}{n}\sum_{i\in[n]} e_i^2 + (\vec\beta-\hat{\vec\beta})^\top \frac{2}{n} \sum_{i \in [n]} e_i \vec x_i + (\vec\beta - \hat{\vec\beta})^\top\left( \frac{1}{n}\sum_{i \in [n]} \vec x_i \vec x_i^\top \right) (\vec\beta - \hat{\vec\beta}).
+	\end{align}
+	In the first term, since $e_i$s are independent from our assumptions, so by WLLN, it will converge to $\E[e^2]=\sigma^2$ in probability. Also we know $\hat{\vec\beta} \to \vec\beta$ in probability so the second term and the third term will go to zero asymptotically. Hence $\hat{\sigma}_{naive}^2 \to \sigma^2$ in probability.
+\end{proof}
+
+Since we know that $\Var(\hat{\vec\beta}|\vec X) = \sigma^2(\vec X^\top \vec X)^{-1}$, so a natural choice of variance estimator is
+\[
+\hat{V} := \hat{\sigma}_{cor}^2 (\vec X^\top \vec X)^{-1}
+\]
+
+\begin{theorem}
+	Let $\{ \hat{V}_n\}$ be a sequence of variance estimators of the OLS, assume a homoskedastic model and (H1),(H2),(H3), we have
+	\[
+	n\hat{V}_n \overset{\P}{\to} \sigma^2 \E[\vec x\vec x^\top ]^{-1}
+	\]
+\end{theorem}
+
+
+\begin{proof}
+	We see that
+	\[
+	n\hat{V}_n = \left( \frac{1}{n} \sum_{i \in [n]} \hat{e}_i^2 \right)\cdot \left( \frac{1}{n} \sum_{i \in [n]} \vec x_i \vec x_i^\top \right)^{-1},
+	\]
+	then using the previous theorems, the result is immediate.
+\end{proof}
+
+Now, assume we are interested in some function (not necessarily linear) of $\vec\beta$, say $\theta := f(\vec\beta)$ for $f: \mathbb{R}^p \to \mathbb{R}$.
+
+\begin{theorem}
+	Let $\hat{\theta}_n = f(\hat{\vec\beta}_n)$, and $\{ \hat{\theta}_n\}$ be a sequence of estimators of $\theta$, assume a homoskedastic linear model and (H1), (H2), (H3), and furthermore $f \in \mathcal{C}^1(\vec\beta), \nabla_f(\vec\beta) \neq \vec 0_p$, then
+	\[
+	\sqrt{n}(\hat{\theta}_n - \theta) \overset{d}{\to} \mathcal{N}\Big( 0 , \sigma^2 \nabla_f(\vec\beta)^\top \E\Big[ \vec x \vec x^\top \Big]^{-1} \nabla_f(\vec\beta) \Big)
+	\]
+\end{theorem}
+
+We will first recall \textbf{mean value property} in $\mathbb{R}^p$: Let $f: \mathbb{R}^p \to \mathbb{R}$, $f \in \mathcal{C}^1([\vec a,\vec b])$ defined as $[\vec a,\vec b] := t\vec a+(1-t)\vec b, t \in (0,1)$, then $\exists c \in (\vec a,\vec b)$ such that $f(\vec a)-f(\vec b) = \nabla f(\vec c)^\top (\vec a-\vec b)$.
+
+\begin{proof}
+	Using mean value theorem, it can be shown that
+	\[
+	\hat{\theta}_n - \theta = \nabla f(\vec c_n)^\top (\hat{\vec\beta}_n - \vec\beta)
+	\]
+	for some $\vec c_n \in (\hat{\vec\beta}_n, \vec\beta)$. So we have
+	\begin{align}
+		\sqrt{n}(\hat{\theta}_n - \theta) &= \sqrt{n} (\hat{\vec\beta}_n - \vec\beta)^\top \nabla f(\vec\beta) + \sqrt{n}(\hat{\vec\beta}_n - \vec\beta)^\top (\nabla f(\vec c_n) - \nabla f(\vec\beta)).
+	\end{align}
+	
+	Using central limit theorem and slutsky's theorem, we have
+	\[
+	\sqrt{n}(\hat{\vec\beta}_n - \vec\beta)^\top \nabla f(\vec\beta) \to \nabla f(\vec\beta)^\top \mathcal{N}\Big( \vec0_p , \sigma^2 \E[\vec x \vec x^\top ]^{-1} \Big).
+	\]
+	
+	Also since $\vec c_n \in (\hat{\vec\beta}_n - \vec\beta)$, $\exists t \in [0,1]$ such that
+	\[
+	\vec c_n = t\hat{\vec\beta}_n + (1-t)\vec\beta \overset{\P}{\to} t\vec\beta+(1-t)\vec\beta = \vec\beta
+	\]
+	
+	by continuous mapping theorem, we have $\nabla f(\vec c_n) - \nabla f(\vec\beta) = o(1)$, so the result follows.
+	
+\end{proof}
+
+
+\begin{theorem}
+	Let $\{ \hat{V}_n\}$ be a sequence of variance estimators of $\theta$, assume an homoskedastic linear model and (H1),(H2),(H3), if $f \in \mathcal{C}^1(\vec\beta)$ and $\nabla f(\vec\beta) \neq \vec 0_p$, then
+	\[
+	n \hat{V}_n \overset{\P}{\to} \sigma^2 \nabla f(\vec\beta)^\top \E[\vec x \vec x^\top ]^{-1} \nabla f(\vec\beta)
+	\]
+\end{theorem}
+
+
+The proof is essentially a consequence of the previous theorem, together with continuous mapping theorem.
+
+\begin{theorem}
+	Let $\{ t_n\}$ be a sequence of $t$-statistics defined by
+	\[
+	t_\theta = \frac{\hat{\theta}_n - \theta}{\sqrt{\hat{V}_\theta}}
+	\]
+	then under the assumptions as before,
+	\[
+	t_{\theta,n} \overset{d}{\to} \mathcal{N}(0,1).
+	\]
+\end{theorem}
+
+
+
+
+
+
+
+
+

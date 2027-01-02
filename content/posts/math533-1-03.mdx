@@ -1,0 +1,300 @@
+---
+title: "1.3 Linear Projection Coefficient"
+description: "MATH 533 · Linear Regression and Regression Analysis"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c1" title="Linear Regression and Regression Analysis" slug="math533" index="3" total="5" previous={{"title": "1.2 Least Square Loss", "href": "/posts/math533-1-02/"}} next={{"title": "1.4 Design Matrix and Linear Models", "href": "/posts/math533-1-04/"}}>
+<p>We may wonder which class <Formula profile="math533" tex={"\\mathcal{C}_n"} /> to choose from? If <Formula profile="math533" tex={"\\mathcal{C}_n"} /> is too large, overfitting may occur and the estimation error will likely increase; however if <Formula profile="math533" tex={"\\mathcal{C}_n"} /> is too small the estimation error may decrease but the approximation error is likely to increase. We will now focus on the class <Formula profile="math533" tex={"\\mathbb{L}"} /> of linear functions:</p>
+
+<Formula profile="math533" display tex={"\\mathbb{L}:\\Big\\{ f: \\mathbb{R}^p \\to \\mathbb{R}, \\forall \\vec x\\in\\mathbb{R}^p, \\exists \\vec{\\beta} \\in \\mathbb{R}^p, f(\\vec x) = \\vec x^{\\top}\\vec{\\beta} \\Big\\}"} />
+
+<Statement kind="definition" id="definition-1.3">
+<span slot="title">Definition 1.3</span>
+
+<p>The best linear predictor of <Formula profile="math533" tex={"y"} /> given <Formula profile="math533" tex={"\\vec x"} /> is, if it exists, the function <Formula profile="math533" tex={"I^*"} /> satisfying</p>
+
+<Formula profile="math533" display tex={"I^* =\\arg\\min_{f \\in \\mathbb{L}} \\E\\Big[ \\{ y - f(\\vec x) \\}^2 \\Big]."} />
+
+</Statement>
+
+<p>Since <Formula profile="math533" tex={"I^* \\in \\mathbb{L}"} />, there exists <Formula profile="math533" tex={"\\vec\\beta \\in \\mathbb{R}^p"} /> such that <Formula profile="math533" tex={"I^*(\\vec x) = \\vec x^{\\top} \\vec\\beta"} />, the vector <Formula profile="math533" tex={"\\vec\\beta"} /> is called the <strong>linear projection coefficient</strong>. Note that if we have a function <Formula profile="math533" tex={"f(\\vec x) = \\beta_0 + \\beta_1 x + \\beta_x x_2 + \\beta_3 x_2^2"} />, then it is not linear if the covariates are chosen as <Formula profile="math533" tex={"\\vec x = (x_1, x_2)^{\\top}"} />. But it would be linear if we choose the covariates to be <Formula profile="math533" tex={"\\vec x = (x_1,x_2,x_2^2)^{\\top}"} />. So it is important to specify our covariates in advance, and we do not change them during the study.</p>
+
+<Statement kind="theorem" id="theorem-1.4">
+<span slot="title">Theorem 1.4</span>
+
+<p>Under regularity conditions:</p>
+
+<p>(H1) <Formula profile="math533" tex={"\\E[y^2] <\\infty"} />; (H2) <Formula profile="math533" tex={"\\E[||\\vec x||_2^2] <\\infty"} />; (H3) <Formula profile="math533" tex={"\\E[\\vec x \\vec x^{\\top} ]"} /> is positive definite.</p>
+
+<p>Then the best linear predictor of <Formula profile="math533" tex={"y"} /> given <Formula profile="math533" tex={"\\vec x"} />, denoted <Formula profile="math533" tex={"I^*"} /> exists and is unique, and is fully determined by the unique linear projection coefficient</p>
+
+<Formula profile="math533" display tex={"\\vec\\beta:= \\Big(\\E\\Big[\\vec x \\vec x^{\\top} \\Big] \\Big)^{-1} \\E[\\vec xy ]."} />
+
+</Statement>
+
+<p>We first provide some technical lemma in convex optimization. We first say a set <Formula profile="math533" tex={"\\mathcal{C} \\subset \\mathbb{R}^p"} /> is <strong>convex</strong>, if <Formula profile="math533" tex={"\\forall \\vec x,\\vec y \\in \\mathcal{C}, t \\in [0,1]"} />, we have <Formula profile="math533" tex={"t\\vec x + (1-t)\\vec y \\in \\mathcal{C}"} />.</p>
+
+<Statement kind="definition" id="definition-1.4">
+<span slot="title">Definition 1.4</span>
+
+<p>A function <Formula profile="math533" tex={"f:\\mathbb{R}^p \\to \\mathbb{R}^p"} /> defined on a convex domain is convex, if for all <Formula profile="math533" tex={"\\vec x,\\vec y \\in \\mathcal{C}, t \\in [0,1]"} />,</p>
+
+<Formula profile="math533" display tex={"f(t\\vec x + (1-t)\\vec y) \\leq tf(\\vec x) + (1-t)f(\\vec y)."} />
+
+<p>If strict inequality holds then we say <Formula profile="math533" tex={"f"} /> is strictly convex, <Formula profile="math533" tex={"f"} /> is strictly concave if <Formula profile="math533" tex={"-f"} /> is strictly convex.</p>
+
+</Statement>
+
+<p>The theory we will use is that: if <Formula profile="math533" tex={"f"} /> is convex, then any local minimizer is also a global minimizer, if <Formula profile="math533" tex={"f"} /> is strictly convex, then the minimizer (if exists) is unique. Its gradient can be found by Taylor expansion:</p>
+
+<Formula profile="math533" display tex={"f(\\vec u+\\vec h) = f(\\vec u) + \\langle \\vec h,\\nabla f(\\vec u) \\rangle_2+o(||\\vec h||_2)."} />
+
+<p>Hence we can easily find the gradient in this way, and solve for <Formula profile="math533" tex={"\\nabla f(\\vec u)=0"} />. The sketch of the proof will be: First show <Formula profile="math533" tex={"F:\\mathbb{R}^p \\to \\mathbb{R}, \\vec u \\to \\E\\Big[ (y - \\vec x^{\\top} \\vec u )^2\\Big]"} /> is strictly convex and finite, then solve <Formula profile="math533" tex={"\\nabla F(\\vec u) = 0"} /> and in this case <Formula profile="math533" tex={"\\vec u"} /> will be the <Formula profile="math533" tex={"\\arg\\min"} /> by the theory we just developed.<br/></p>
+
+<p>We first show <Formula profile="math533" tex={"\\vec \\beta"} /> in the above theorem is indeed the minimizer.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that we have</p>
+
+<Formula profile="math533" display tex={"F(\\vec u) = \\underbrace{\\E[y^2]}_\\text{$F_1(\\vec u)$} \\underbrace{- 2\\vec u \\E[y\\vec x^\\top]}_\\text{$F_2(\\vec u)$}+ \\underbrace{\\vec u^\\top \\vec u \\E[\\vec x \\vec x^\\top]}_\\text{$F_3(\\vec u)$}"} />
+
+<p>We later will show <Formula profile="math533" tex={"F"} /> is indeed finite and convex, but now it suffices to find the gradient for each term first and compute the minimizer. In <Formula profile="math533" tex={"F_1"} />, since it is independent of <Formula profile="math533" tex={"\\vec u"} /> so the answer is simply zero. In <Formula profile="math533" tex={"f_2"} />, we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F_2(\\vec u+\\vec h) &= -2\\E[y\\vec x^{\\top}](\\vec u+\\vec h)\\tag{1.8}\\\\\n&=-2\\E[y\\vec x^{\\top} ]\\vec u - 2\\E[y\\vec x^{\\top}]\\vec h\\tag{1.9}\\\\\n&=F_2(\\vec u) + \\vec h^{\\top} (-2\\E[y\\vec x])\\tag{1.10}\\end{align}"} />
+
+<p>where <Formula profile="math533" tex={"\\nabla F_2(\\vec u) = -2\\E[\\vec x y]"} />, and similarly</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F_3(\\vec u+\\vec h) &= (\\vec u+\\vec h)^{\\top} (\\vec u+\\vec h)\\E[\\vec x\\vec x^{\\top}]\\tag{1.11}\\\\\n&=(\\vec u^{\\top}\\vec u +2\\vec u^{\\top}\\vec h + \\vec h^{\\top}\\vec h)\\E[\\vec x\\vec x^{\\top}]\\tag{1.12}\\\\\n&=\\vec u^{\\top}\\vec u \\E[\\vec x\\vec x^{\\top}] + 2\\vec u^{\\top} \\vec h \\E[\\vec x\\vec x^{\\top}]+o(||\\vec h||_2)\\tag{1.13}\\end{align}"} />
+
+<p>and hence <Formula profile="math533" tex={"\\nabla F_3(\\vec u) = 2\\vec u \\E[\\vec x\\vec x^{\\top}]"} />, and finally we solve <Formula profile="math533" tex={"\\nabla F=0"} />, that is,</p>
+
+<Formula profile="math533" display tex={"-2\\E[\\vec xy] +2\\E[\\vec x \\vec x^{\\top}]\\vec u = 0."} />
+
+<p>By assumption <Formula profile="math533" tex={"\\E[\\vec x\\vec x^{\\top}]"} /> is positive definite, so it is invertible and hence we have</p>
+
+<Formula profile="math533" display tex={"\\vec u = \\E[\\vec x \\vec x^{\\top}]^{-1} \\cdot \\E[\\vec x y]."} />
+
+</details>
+
+<p>We then show <Formula profile="math533" tex={"F"} /> is strictly convex and finite:</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that, the function</p>
+
+<Formula profile="math533" display tex={"F(\\vec u) = \\E\\Big[ (y - \\vec x^{\\top}\\vec u)^2 \\Big]"} />
+
+<p>can be written as</p>
+
+<Formula profile="math533" display tex={"F(\\vec u) = \\underbrace{\\E[y^2]}_\\text{$F_1(\\vec u)$} \\underbrace{- 2\\vec u \\E[y\\vec x^\\top]}_\\text{$F_2(\\vec u)$}+ \\underbrace{\\vec u^\\top \\vec u \\E[\\vec x \\vec x^\\top]}_\\text{$F_3(\\vec u)$}"} />
+
+<p>where by assumption the first term is already finite. In the second term, note that by Jensen's inequality we have</p>
+
+<Formula profile="math533" display tex={"||\\E[\\vec xy] ||_2 \\leq \\E[||\\vec x y||_2] = \\E[|y| \\cdot||\\vec x||_2]"} />
+
+<p>and by Cauchy-Schwarz inequality, where the inner product is defined by <Formula profile="math533" tex={"\\langle Z_1,Z_2 \\rangle = \\E[Z_1Z_2]"} />, we have</p>
+
+<Formula profile="math533" display tex={"\\E[|y| \\cdot ||\\vec x||_2 ] \\leq \\E[|y|^2]^{1/2} \\cdot \\E[||\\vec x||_2^2]^{1/2}"} />
+
+<p>which is finite by assumptions. Finally for the last term we again use Jensen's inequality,</p>
+
+<Formula profile="math533" display tex={"\\vec u^{\\top} \\E[\\vec x\\vec x^{\\top} ]\\vec u \\leq ||\\vec u||_2^2 \\cdot ||\\E[\\vec x\\vec x^{\\top}]||_2 \\leq \\E[||\\vec x\\vec x^{\\top}||_2] = \\E[||\\vec x||_2^2] <\\infty"} />
+
+<p>by assumption. Finally, <Formula profile="math533" tex={"\\forall \\theta \\in (0,1)"} />, we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F(\\theta\\vec u+(1-\\theta)\\vec v) &= \\E\\Big[(y - \\theta\\vec x^{\\top} \\vec u - (1-\\theta)\\vec x^{\\top} \\vec v)^2\\Big]\\tag{1.14}\\\\\n&=\\E\\Big[(\\theta y + (1-\\theta)y -\\theta\\vec x^{\\top}\\vec u - (1-\\theta)\\vec x^{\\top} \\vec v)^2\\Big]\\tag{1.15}\\\\\n&=\\E\\Big[\\Big( \\theta(y-\\vec x^{\\top}\\vec u) + (1-\\theta)(y-\\vec x^{\\top}\\vec v)\\Big)^2\\Big]\\tag{1.16}\\\\\n&\\leq \\E\\Big[ \\theta(y-\\vec x^{\\top}\\vec u)^2 +(1-\\theta)(y-\\vec x^{\\top} \\vec v)^2 \\Big]\\tag{1.17}\\\\\n&=\\theta \\E\\Big[ (y-\\vec x^{\\top}\\vec u)^2\\Big] +(1-\\theta) \\E\\Big[(-\\vec x^{\\top}\\vec v)^2\\Big].\\tag{1.18}\\end{align}"} />
+
+</details>
+
+<aside>
+
+<p><strong>Remarks</strong></p>
+
+<p>1. We assumed that <Formula profile="math533" tex={"\\vec x \\in \\mathbb{R}^p"} /> so in this case <Formula profile="math533" tex={"\\vec x^{\\top} \\vec x \\in\\mathbb{R}"} /> is a scalar and <Formula profile="math533" tex={"\\vec x\\vec x^{\\top}"} /> is a <Formula profile="math533" tex={"p\\times p"} /> matrix. The matrix <Formula profile="math533" tex={"\\E[\\vec X \\vec X^{\\top}]"} /> is also known as the random matrix defined by</p>
+
+<Formula profile="math533" display tex={"\\E[\\vec X\\vec X^{\\top}] = \\begin{pmatrix}\n\\E[X_{11}] & \\cdots & \\E[X_{1n} ] \\\\\n\\vdots & \\ddots & \\vdots\\\\\n\\E[X_{n1}] & \\cdots & \\E[X_{nn}]\n\\end{pmatrix}"} />
+
+<p>2. <em>Jensen's inequality:</em> Let <Formula profile="math533" tex={"f(x)"} /> be convex, then <Formula profile="math533" tex={"f(\\E[X]) \\leq \\E[f(x)]"} />, and if <Formula profile="math533" tex={"f"} /> is concave we have <Formula profile="math533" tex={"\\geq"} /> sign. When <Formula profile="math533" tex={"f"} /> is strictly convex/concave, we drop the equal sign.<br/></p>
+
+<p>3. <em>Cauchy-Schwarz inequality:</em> Let <Formula profile="math533" tex={"\\langle \\cdot, \\cdot\\rangle"} /> be an inner product defined on the inner product space <Formula profile="math533" tex={"V"} />. Then <Formula profile="math533" tex={"\\forall x,y \\in V"} />, <Formula profile="math533" tex={"|\\langle x,y \\rangle| \\leq ||x||\\cdot||y||"} />.</p>
+
+</aside>
+
+<Statement kind="proposition" id="proposition-1.1">
+<span slot="title">Proposition 1.1</span>
+
+<p>With the same assumption in theorem 11, the linear projection coefficient</p>
+
+<Formula profile="math533" display tex={"\\vec\\beta = \\Big(\\E[\\vec x \\vec x^{\\top}]\\Big)^{-1} \\cdot \\E[\\vec xy]"} />
+
+<p>also solves</p>
+
+<Formula profile="math533" display tex={"\\vec\\beta = \\arg\\min_{\\vec u\\in\\mathbb{R}^p} \\E\\Big[\\big(m(\\vec x) - \\vec x^{\\top} \\vec u \\Big)^2\\Big]"} />
+
+<p>where <Formula profile="math533" tex={"m(\\vec x) = \\E[y|\\vec x]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is straightforward. We need to know in fact <Formula profile="math533" tex={"\\E[Y]=\\E[\\E[Y|X]]"} />, then</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E\\Big[\\Big(m(\\vec x) - \\vec x^{\\top}\\vec u \\Big)^2\\Big] &= \\E\\Big[ m(\\vec x)^2 -2m(\\vec x) \\vec x^\\top \\vec u + (\\vec x^\\top \\vec u)^2\\Big]\\tag{1.19}\\\\\n&=\\E\\Big[\\E^2[y|\\vec x] - 2\\E[y|\\vec x] \\vec x^{\\top} \\vec u + (\\vec x^\\top\\vec u)^2\\Big]\\tag{1.20}\\\\\n&=\\E[\\E^2[y|\\vec x]] -2\\E[\\E[y|\\vec x]\\vec x^\\top \\vec u]  + \\E[(\\vec x^\\top \\vec u)^2]\\tag{1.21}\\\\\n&=\\E[y^2]-\\E[\\mathbb{V}(y|\\vec x)] - 2\\E[y\\vec x^\\top \\vec u] + \\E[(\\vec x^\\top \\vec u)^2]\\tag{1.22}\\\\\n&=\\E\\Big[(y-\\vec x^\\top\\vec u)^2\\Big] - \\E[\\mathbb{V}(y|\\vec x)]\\tag{1.23}\\end{align}"} />
+
+<p>where the last term is independent of <Formula profile="math533" tex={"\\vec u"} />.</p>
+
+</details>
+
+<p>With our linear coefficient <Formula profile="math533" tex={"\\vec x^\\top \\vec\\beta"} />, we recall previously we defined</p>
+
+<Formula profile="math533" display tex={"y_i = m(\\vec x_i)+\\epsilon_i, \\hspace{1cm} i=1,2,\\cdots,n"} />
+
+<p>we now can write</p>
+
+<Formula profile="math533" display tex={"y_i = \\vec x_i^\\top \\vec\\beta +e_i, \\hspace{1cm} i=1,2,\\cdots,n"} />
+
+<p>where <Formula profile="math533" tex={"e_i = y_i - \\vec x_i^\\top \\vec\\beta"} />, and it is denoted as the “noise term". <em>(Note that our notation is kinda unclear, <Formula profile="math533" tex={"\\vec x_i"} /> is the <Formula profile="math533" tex={"i"} />th sample, not covariates, since <Formula profile="math533" tex={"i=[n]"} /> and <Formula profile="math533" tex={"j=[p]"} /> for covariates.)</em></p>
+
+<Statement kind="proposition" id="proposition-1.2">
+<span slot="title">Proposition 1.2</span>
+
+<p>For <Formula profile="math533" tex={"i=1,2,\\cdots,n"} />, <Formula profile="math533" tex={"\\E[\\vec x_i e_i] = \\vec 0 \\in \\mathbb{R}^p"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By direct computation, we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E[\\vec x_i e_i] &= \\E[\\vec x_i (y_i - \\vec x_i^\\top \\vec\\beta)]\\tag{1.24}\\\\\n&=\\E[\\vec x_i \\vec y_i - \\vec x_i \\vec x_i^\\top\\vec\\beta]\\tag{1.25}\\\\\n&=\\E[\\vec x_iy_i] -  \\E[\\vec x_i \\vec x_i^\\top]\\vec\\beta\\tag{1.26}\\\\\n&=\\E[\\vec x_i y_i ] -  \\E[\\vec x_i\\vec x_i^\\top]\\E(\\vec x_i\\vec x_i^\\top)^{-1} \\E[\\vec x_i y_i]\\tag{1.27}\\\\\n&=\\E[\\vec x_iy_i]-\\mathbf{1}_p \\E[\\vec x_i y_i]\\tag{1.28}\\\\\n&=\\vec 0_p.\\tag{1.29}\\end{align}"} />
+
+</details>
+
+<Statement kind="definition" id="definition-1.5">
+<span slot="title">Definition 1.5</span>
+
+<p>An intercept is any constant covariate <Formula profile="math533" tex={"\\vec x_j"} />, i.e, there exists <Formula profile="math533" tex={"C \\in \\mathbb{R}"} /> such that <Formula profile="math533" tex={"\\vec x_j = C"} /> almost surely.</p>
+
+</Statement>
+
+<p>From the previous proposition, we can see that</p>
+
+<Formula profile="math533" display tex={"\\E[\\vec x_i e_i] = \\begin{pmatrix} \\E[\\vec x_{i1} e_i ]\\\\ \\E[\\vec x_{i2} e_i] \\\\ \\vdots \\\\ \\E[\\vec x_{1p}e_i]\\end{pmatrix} = \\vec 0_p"} />
+
+<p>while if <Formula profile="math533" tex={"\\vec x_{ij} = C"} /> for some covariates, then we can see <Formula profile="math533" tex={"\\E[e_i]=0"} /> must be true. Usually, with out loss of generality the intercept is usually taken to be equal to <Formula profile="math533" tex={"1"} /> in the first position. Now consider another decomposition:</p>
+
+<Formula profile="math533" display tex={"y = \\vec x^\\top \\vec\\beta + \\underbrace{(m(\\vec x) - \\vec x^\\top \\vec\\beta)}_\\text{$\\eta(\\vec x)$} +\\underbrace{(y-m(\\vec x))}_\\text{$\\epsilon$}"} />
+
+<p>where <Formula profile="math533" tex={"m(\\vec x) :=\\E[y|\\vec x]"} />, which takes the form <Formula profile="math533" tex={"y = \\vec x^\\top \\vec\\beta + \\eta(\\vec x) +\\epsilon"} />, we then study some properties of the form (2.59) with intercept introduced:</p>
+
+<Statement kind="proposition" id="proposition-1.3">
+<span slot="title">Proposition 1.3</span>
+
+<p>(Weak Orthogonality) Let <Formula profile="math533" tex={"x_j \\in [p]"} /> be covariates, then <Formula profile="math533" tex={"\\E[\\eta(\\vec x) x_j]=0"} /> for all <Formula profile="math533" tex={"j=[p]"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Previously we have shown that <Formula profile="math533" tex={"\\E[\\vec x(y - \\vec x^\\top \\vec\\beta)]=\\vec 0_p"} />, so it must also hold for <Formula profile="math533" tex={"x_j"} />, so <Formula profile="math533" tex={"\\E[x_j(y-\\vec x^\\top \\vec\\beta)]=0"} />. Note that <Formula profile="math533" tex={"y-\\vec x^\\top\\vec\\beta = \\eta(x)+\\epsilon"} />, so we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E[x_j(y-\\vec x^\\top \\vec\\beta)] &= \\E[x_j\\eta(\\vec x)] + \\E[x_j \\epsilon]=0,\\tag{1.30}\\end{align}"} />
+
+<p>where</p>
+
+<Formula profile="math533" display tex={"\\E[x_j \\epsilon] = \\E[\\E[x_j\\epsilon|\\vec x]]=\\E[x_j \\E[\\epsilon|\\vec x]]=\\E[x_j \\cdot 0] = 0,"} />
+
+<p>which implies <Formula profile="math533" tex={"\\E[\\eta(\\vec x) x_j]=0"} /> for all <Formula profile="math533" tex={"j=[p]"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.4">
+<span slot="title">Proposition 1.4</span>
+
+<p>(Strong Orthogonality) For all <Formula profile="math533" tex={"f \\in L^2(\\P_{\\vec x})"} />, <Formula profile="math533" tex={"\\E[f(\\vec x) \\epsilon]=0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>From (2.59), we see that <Formula profile="math533" tex={"\\epsilon = y-\\vec x^\\top\\vec\\beta - m(\\vec x) + \\vec x^\\top\\vec\\beta = y-m(\\vec x)"} />, so we have</p>
+
+<Formula profile="math533" display tex={"\\E[f(\\vec x) \\epsilon] = \\E[f(\\vec x)(y-m(\\vec x))],"} />
+
+<p>also note that</p>
+
+<Formula profile="math533" display tex={"\\E[f(\\vec x)(y-m(\\vec x))]=\\E[\\E[f(x)(y-m(\\vec x))|\\vec x]] = \\E[f(x)(\\E[y|\\vec x]-m(\\vec x))] \\equiv 0"} />
+
+<p>where <Formula profile="math533" tex={"m(\\vec x):=\\E[y|\\vec x]"} />.</p>
+
+</details>
+
+<Statement kind="proposition" id="proposition-1.5">
+<span slot="title">Proposition 1.5</span>
+
+<p>Suppose intercept is included among the covariates, then in the decomposition</p>
+
+<Formula profile="math533" display tex={"y = \\vec x^\\top \\vec\\beta + \\underbrace{(m(\\vec x) - \\vec x^\\top \\vec\\beta)}_\\text{$\\eta(\\vec x)$} +\\underbrace{(y-m(\\vec x))}_\\text{$\\epsilon$},"} />
+
+<p>we have <Formula profile="math533" tex={"\\E[\\eta(\\vec x)] = 0"} /> and <Formula profile="math533" tex={"\\E[\\epsilon \\eta(\\vec x)]=0"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>As we have shown before, if intercept is included then <Formula profile="math533" tex={"\\E[e]=0"} /> when <Formula profile="math533" tex={"y=\\vec x^\\top \\vec\\beta+e"} />, in this case we have <Formula profile="math533" tex={"e=m(\\vec x)-\\vec x^\\top\\vec\\beta + y - m(\\vec x) = y-\\vec x^\\top\\vec\\beta"} /> so <Formula profile="math533" tex={"\\E[y - \\vec x^\\top\\vec\\beta]=0"} />, then by a conditional argument we have</p>
+
+<Formula profile="math533" display tex={"\\E[y-\\vec x^\\top\\vec\\beta] = \\E[\\E[y|\\vec x]-\\vec x^\\top\\vec\\beta]:=\\E[\\eta(\\vec x)]=0. \\hspace{0.5cm} (m(\\vec x):=\\E[y|\\vec x])"} />
+
+<p>As for the second statement, we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\E[\\epsilon\\eta(\\vec x)]=\\E[\\E[\\epsilon\\eta(\\vec x)|\\vec x]]=\\E[\\eta(\\vec x)\\cdot\\E[\\epsilon|\\vec x]]=\\E[0\\cdot 0] \\equiv 0.\\tag{1.31}\\end{align}"} />
+
+</details>
+
+<aside>
+
+<p><strong>Remarks</strong></p>
+
+<p>We may think of expectation as an inner product. Consider a probability space <Formula profile="math533" tex={"(\\Omega,\\mathcal{F},\\P)"} /> we define <Formula profile="math533" tex={"L^2:= L^2(\\Omega,\\mathcal{F},\\P)"} /> as the space of square-integrable random variables with</p>
+
+<Formula profile="math533" display tex={"\\E[X^2] = \\int_{\\Omega} X(\\omega)^2 \\P(d\\omega)<\\infty."} />
+
+<p>We claim that <Formula profile="math533" tex={"L^2"} /> defines a Hilbert space (a complete inner product space). Then the inner product is defined by <Formula profile="math533" tex={"\\langle X,Y\\rangle:= \\E[XY]"} /> and <Formula profile="math533" tex={"\\langle X,Y\\rangle = 0"} /> if and only if <Formula profile="math533" tex={"X,Y"} /> are independent (or called orthogonal). The norm equipped on <Formula profile="math533" tex={"L^2"} /> is simply defined by <Formula profile="math533" tex={"||X||_{L^2} := \\E[X^2]^{1/2}"} />.<br/></p>
+
+<p>In a Hilbert space <Formula profile="math533" tex={"F"} />, let <Formula profile="math533" tex={"E\\subset F"} /> closed, then the projection theorem says that <Formula profile="math533" tex={"\\forall x \\in F"} />, there is a unique element <Formula profile="math533" tex={"P_E(x) \\in E"} /> such that</p>
+
+<Formula profile="math533" display tex={"||x-P_E(x)|| = \\inf_{y \\in E} ||x-y||"} />
+
+<p>if <Formula profile="math533" tex={"h \\in E"} />, <Formula profile="math533" tex={"\\langle x-h,y\\rangle=0"} /> for every <Formula profile="math533" tex={"y \\in E"} />, then <Formula profile="math533" tex={"h=P_E(x)"} />, denote by the orthogonal projection of <Formula profile="math533" tex={"x"} /> onto <Formula profile="math533" tex={"E"} />. Based on that, we know every <Formula profile="math533" tex={"x \\in F"} /> has a unique decomposition <Formula profile="math533" tex={"x=P_E(x)+P_{E^\\perp}(x)"} /> where <Formula profile="math533" tex={"P_E(x) \\in E,P_{E^\\perp}(x) \\in E^\\perp"} />. The mapping <Formula profile="math533" tex={"\\mathcal{P}:x \\mapsto P_E(x)"} /> is called the orthogonal projection operator.<br/></p>
+
+</aside>
+
+<p>Then we can use projection argument to prove the above propositions easily. Note that to show <Formula profile="math533" tex={"\\E[\\vec x \\epsilon ] =0"} />, recall our definition that <Formula profile="math533" tex={"y = \\vec x^\\top \\vec\\beta + \\epsilon"} />, it can also be viewed as a projection:</p>
+
+<Formula profile="math533" display tex={"y = \\mathcal{P}_{\\mathcal{L}}(y) + \\mathcal{P}_{\\mathcal{L^\\perp}}(y)"} />
+
+<p>where <Formula profile="math533" tex={"\\mathcal{L}"} /> denotes the space of linear functions, and we can see that <Formula profile="math533" tex={"\\vec x^\\top\\vec\\beta \\in \\mathcal{L}, \\epsilon \\in \\mathcal{L}^\\perp"} /> and we have</p>
+
+<Formula profile="math533" display tex={"\\E[\\vec x\\epsilon]=\\langle \\vec x,\\epsilon \\rangle = \\vec 0_p."} />
+
+<p>And similarly for <Formula profile="math533" tex={"\\E[f(\\vec x)\\epsilon]"} /> we have</p>
+
+<Formula profile="math533" display tex={"y = \\mathcal{P}_{\\mathcal{G}}(y)+\\mathcal{P}_{\\mathcal{G}^\\perp}(y)"} />
+
+<p>where <Formula profile="math533" tex={"\\mathcal{G}"} /> denotes the space of functions <Formula profile="math533" tex={"f \\in L^2(\\P_{\\vec x})"} /> and hence <Formula profile="math533" tex={"\\E[f(\\vec x)\\epsilon]=0"} />.</p>
+</Chapter>

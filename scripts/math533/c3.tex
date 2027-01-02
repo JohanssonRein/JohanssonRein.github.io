@@ -1,0 +1,430 @@
+\newpage
+\section{Inference in the Gaussian Regression Model}
+
+\subsection{Basic Theory of Testing}
+
+In the previous chapter, we provide an estimate of $\vec\beta$ by $\hat{\vec\beta}$. We would like to know if $\hat{\vec\beta}$ is ``good enough''. We partition $\mathbb{R}^p = \mathcal{H}_0 \cup \mathcal{H}_1$ as two hypothesis and design a test statistics $t(\mathcal{D}_n)$ based on the data. The test statistic is designed in a way, such that if the null hypothesis $\mathcal{H}_0$ is true, we can determine the distribution. So whenever it is true we can then see how likely it was to observe $t(\mathcal{D}_n)$.\\
+
+For example, suppose that $t(\mathcal{D}_n) \sim N(0,1)$ when the null hypothesis ($\mathcal{H}_0$) is true, and we want to see how likely is it that $t=100$? Under this normal assumption it is extremely unlikely, so we may see $\mathcal{H}_0$ is extremely unlikely to be true.\\
+
+For a two-sided test with symmetric distribution, for a realization $t'$ of $t(\mathcal{D}_n)$, the $p$-value can be interpreted as
+\[
+p = \P_{\theta_0} \Big( |t(\mathcal{D}_n)| \geq |t'| \Big),
+\]
+
+that is, the probability under $\mathcal{H}_0$ that the test statistic is larger (as large) than what we observed. Also we define the significance level of a test as the probability of rejecting $\mathcal{H}_0$ when it is true.\\
+
+In a linear model, if we predict $\hat{m}(\vec x) = \vec x^\top \vec\beta_{n}$, it is unlikely that the true value $y$ is the same as predicted $\hat{m}(\vec x)$, and we wish to construct a random interval $\hat{C} := [a,b]$ for some $a<b$ such that
+\[
+\P\Big( y \in \hat{C} \Big) = 1-\alpha
+\]
+where $\alpha$ is the significance level, or the miscoverage level. Assume we have a centered symmetric distribution, then we define $z_{\alpha/2}$ ()the quantile of order $\alpha/2$) by
+\[
+\P\Big( -z_{\alpha/2} \leq t(\mathcal{D}_n )\leq z_{\alpha/2} \Big) = 1-\alpha
+\]
+that is, $z_{\alpha/2} = F^{-1}(\alpha/2)$ for the cumulative distribution function $F$. The value $z_{\alpha/2}$ is also called the critical value of the test, and we reject $\mathcal{H}_0$ if the observation $t(\mathcal{D}_n)$ does not belong in the interval $[-z_{\alpha/2},z_{\alpha/2}]$. \textit{Note that it is only for centered symmetric distribution, for example standard normal. For $\chi^2$ distribution we need to specify two different tails and the rejection region is different. See the appendix for the construction of confidence intervals as well as hypothesis tests.}
+
+\begin{theorem}[Distribution of OLS and Sample Residuals]
+	Consider a gaussian linear model, that is, $y_i = \vec x_i^\top \vec\beta+\epsilon_i$ where $\epsilon_i \sim \mathcal{N}(0,\sigma^2)$, then given $\vec X$, the vectors $\hat{\vec e}$ and $\hat{\vec\beta}$ are independent and jointly normal:
+	\[
+	\begin{pmatrix}
+		\hat{\vec\beta}_n - \vec\beta \\ \hat{\vec e}
+	\end{pmatrix} \Bigg| \vec X \sim
+	\mathcal{N}
+	\left(
+	\vec 0_{p+n} , \sigma^2
+	\begin{pmatrix}
+		\Big(\vec X^\top\vec X)^{-1} & \vec 0_{p,n} \\ \vec 0_{n,p} & \vec M 
+	\end{pmatrix}
+	\right)
+	\]
+\end{theorem}
+
+\begin{proof}
+Their independence is ensured by the model it self. Note that
+\[
+\hat{\vec\beta} = \Big(\vec X^\top \vec X\Big)^{-1} \vec X^\top \vec y = \vec\beta+\Big(\vec X^\top \vec X\Big)^{-1}\vec X^\top\vec \epsilon
+\]
+hence we have
+\[
+\hat{\vec\beta} - \vec\beta = \Big( \vec X^\top \vec X\Big)^{-1} \vec X^\top \vec\beta, \quad \hat{\vec e} = \vec y - \hat{\vec y} = \vec M \vec y =\cancel{\vec M \vec X \vec \beta} +  \vec M \vec\epsilon
+\]
+By the unbiasedness of $\hat{\vec\beta}$ and the zero mean property of $\hat{\vec e}$, we only need to find the covariance matrix of the random vector $((\hat{\vec\beta} - \vec\beta)^\top , (\hat{\vec e})^\top )^\top$, where we have
+\begin{align}
+	\Var\left(\begin{pmatrix} \hat{\vec\beta} - \vec\beta \\ \hat{\vec e} \end{pmatrix} \Bigg| \vec X  \right) &= \Var\left( \begin{pmatrix} \Big( \vec X^\top \vec X \Big)^{-1} \vec X^\top  \\ \vec M \end{pmatrix} \vec\epsilon \Bigg| \vec X\right)\\
+	&=\begin{pmatrix}
+		(\vec X^\top \vec X)^{-1} \vec X^\top \\ \vec M \
+	\end{pmatrix} \sigma^2 \mathbb{I}_n \begin{pmatrix} \vec X(\vec X^\top \vec X)^{-1} & \vec M \end{pmatrix}\\
+	&= \sigma^2 \mathbb{I}_n
+	\begin{pmatrix}
+		(\vec X^\top \vec X)^{-1} \vec X^\top \vec X (\vec X^\top \vec X)^{-1} & (\vec X^\top \vec X)^{-1} \vec X^\top \vec M \\ \vec M \vec X(\vec X^\top \vec X)^{-1} & \vec M 
+	\end{pmatrix}\\
+	&=\sigma^2 \cdot
+	\begin{pmatrix}
+		(\vec X^\top \vec X)^{-1} & \vec 0_{p,n} \\
+		\vec 0_{n,p} & \vec M
+	\end{pmatrix}.
+\end{align}
+\end{proof}
+
+
+\begin{theorem}[Distribution of the Scaled Variance Estimator]
+	Consider a Gaussian linear model, then the rescaled estimator $\hat{\sigma}_{cor}^2$ defined in \eqref{eq:cor}  satisfies
+	\[
+	(n-p) \cdot \frac{\hat{\sigma}_{cor}^2}{\sigma^2} \sim \chi^2(n-p)
+	\]
+	which is a $\chi^2$ distribution with $(n-p)$ degrees of freedom.
+\end{theorem}
+
+
+\textbf{Remark:} If $\vec z \sim \mathcal{N}(\vec 0_p,\mathbb{I}_p)$ and $\vec A \in \mathcal{M}_p$ is determinstic and idepotent, then $\vec z^\top \vec A \vec z \sim \chi^2(\text{rank}(\vec A))$.
+
+\begin{proof}
+	By direct compitation we have
+	\begin{align}
+		(n-p) \cdot \frac{\hat{\sigma}_{cor}^2}{\sigma^2} &= (n-p) \cdot \frac{1}{\sigma^2} \frac{1}{n-p} \sum_{i \in [n]} \hat{e}_i^2 = \frac{1}{\sigma^2} \hat{\vec e}^\top \hat{\vec e} = \left( \frac{\vec e}{\sigma}\right)^\top \vec M \frac{\vec e}{\sigma},
+	\end{align}
+	and we are done since $\text{rank}(\vec M) = n-p$ and $\vec e/\sigma \sim \mathcal{N}(\vec 0, \mathbb{I})$.
+\end{proof}
+
+\subsection{$t$-Statistic and $F$-Statistic for testing}
+
+In this section, we would like to test some of the covariates $\beta_j$. Suppose we now wish to test a single covariate with hypothesis $\mathcal{H}_0: \beta_j = b_j$ against $\mathcal{H}_1: \beta_j \neq b_j$ for some $b_j \in \mathbb{R}$. Under null hypothesis, assume we have a Gaussian linear model, we simply have
+\[
+\frac{\hat{\beta}_j - \beta_j}{\displaystyle{\sigma \sqrt{\Big(\vec X^\top \vec X \Big)^{-1}_{jj}}}} = \frac{\hat{\beta}_j - b_j}{\displaystyle{\sigma \sqrt{\Big(\vec X^\top \vec X \Big)^{-1}_{jj}}}} \sim \mathcal{N}(0,1)
+\]
+
+One drawback is that the true variance $\sigma$ is not known. So one would replace $\sigma$ by its estimate $\hat{\sigma}_{cor}$, and we call the resulting statistic the $t$-statistic (or $t$-ratio).
+
+\begin{theorem}
+	The statistic $t_j$ is defined by
+	\[
+	t_j :=  \frac{\hat{\beta}_j - b_j}{\displaystyle{\hat{\sigma}_{cor} \sqrt{\Big(\vec X^\top \vec X \Big)^{-1}_{jj}}}} 
+	\]
+	Under $\mathcal{H}_0$ and assume a Gaussian linear model, the $t$-statistic has a student distribution $t(n-p)$ with $n-p$ degrees of freedom.
+\end{theorem}
+
+\textbf{Remark:} The student $t$-distribution can be obtained by a standard normal distribution $Z$ and a $V \sim \chi(\nu)^2$ where
+\[
+T = \frac{Z}{\sqrt{V / \nu}}
+\]
+
+\textit{(See the appendix for more on distribution theory)}.
+
+\begin{proof}
+	By direct computation,
+	\begin{align}
+	    t_n &= \frac{\hat{\beta}_j - b_j}{\displaystyle{\hat{\sigma}_{cor} \sqrt{\Big(\vec X^\top \vec X \Big)^{-1}_{jj}}}}\\
+	    &=\frac{\hat{\beta}_j - b_j}{\displaystyle{ \sqrt{\frac{1}{n-p} \sum_{i \in [n]} \hat{e}^2_i \Big(\vec X^\top \vec X \Big)^{-1}_{jj}}}}\\
+	    &= \displaystyle{\frac{\hat{\beta}_j - b_j}{\displaystyle{\sigma \sqrt{\Big(\vec X^\top \vec X \Big)^{-1}_{jj}}}}}\left(\displaystyle{\sqrt{\frac{\vec e^\top \vec M \vec e}{\sigma^2(n-p)}}} \right)^{-1}\\
+	\end{align}
+	where the results follows.
+\end{proof}
+
+Hence to test the hypothesis $\mathcal{H}_0 : \beta_j = b_j$ against $\mathcal{H}_1: \beta_j \neq b_j$ we proceed as follows:
+
+\begin{itemize}
+	\item Compute the $t$-statistic for a parameter $\beta_j$ with hypothesized value $b_j$;
+	\item Choose the significance level $\alpha$;
+	\item Use the table of $t(n-p)$, find the critical value $z_{\alpha/2}$;
+	\item Compare the test statistic $t$ wto the critical value, if we have $|t| > z_{\alpha/2}$, we reject $\mathcal{H}_0$, and if $|t| < z_{\alpha/2}$, we accept $\mathcal{H}_0$. 
+	\item \textcolor{Cyan}{Note that we can also compute the $p$ value $p := 2 \P(t(n-p) > |t|)$ and reject $\mathcal{H}_0$ if $p\leq \alpha$, and accept $\mathcal{H}_0$ if $p>\alpha$}
+\end{itemize}
+
+
+\begin{tcolorbox}
+	\begin{center}
+		\textsc{Remark}
+	\end{center}
+	 
+	 Note that accepting $\mathcal{H}_0$ truely means \textbf{we do not have enough evidence to reject $\mathcal{H}_0$}
+	
+\end{tcolorbox}
+
+Next, we consider a testing where we wish to know if several coefficients are equal to a given value, say $0$. Without loss of generality we partition the covariates into $S_1,S_2$ of respective cardinality $p_1,p_2$, so that $\beta_j \neq 0$ for all $j \in S_1$ and $\beta_{j'}= 0$ for all $j' \in S_2$, then we may fit the model as
+\[
+M_{1,2}: y = \vec X_1\vec\beta_1 + \vec X_2\vec\beta_2 + \vec\epsilon
+\]
+
+then we wish to test if the model is in fact
+\[
+M_1: y = \vec X_1 \vec\beta_1+\vec\epsilon
+\]
+
+\textit{that is, all coefficients in $S_2$ are zero}, and we wish to test
+\[
+\mathcal{H}_0:= \{\text{The model $M_1$ is correct}\} \quad \mathcal{H}_1 := \{\text{The model $M_{12}$ is correct}\}
+\]
+
+By assuming a Gaussian linear model, we may use likelihood ratio test (see appendix if not familiar) and we would result in the $F$-statistic.
+
+\begin{theorem}
+	The $F$-statistic for a set of parameters $S_1$ is defined by
+	\[
+	F:= \frac{(\hat{\sigma}_1^2 - \hat{\sigma}^2_{1,2})/p_2}{\hat{\sigma}^2_{1,2} / (n-p)}
+	\]
+	(it is called the $F$-statistic with respect to $S_1$) Under the assumption of a Gaussian linear model, $F$ has a Fisher distribution $F(p_2, n-p)$ wit parameters $p_2,n-p$.
+\end{theorem}
+
+\textbf{Remark:} The $F$ distribution can be viewed as the ratio of two $\chi$-squared distribution, where
+\[
+F(m,n) \sim \frac{\chi_m^2/m}{\chi_n^2/n}
+\]
+
+(\textit{See appendix for more})
+
+
+\begin{proof}
+	We know that
+	\[
+	F:= \frac{n \sigma^{-2} (\hat{\sigma}_1^2 - \hat{\sigma}^2_{1,2})/p_2}{n \sigma^{-2} \hat{\sigma}^2_{1,2} / (n-p)}
+	\]
+	and we also know that the denominator is just $\chi^2(n-p)/(n-p)$ because we know
+	\[
+	\frac{n}{n-p}\cdot \frac{\hat{\sigma}^2_{1,2}}{\sigma^2} = \frac{\hat{\sigma}^2_{cor}}{\sigma^2} \sim \frac{\chi^2(n-p)}{n-p}.
+	\]
+	Now for the numerator, under null hypothesis $\mathcal{H}_0$:
+	\begin{align}
+	    (\hat{\sigma}_1^2 - \hat{\sigma}_{1,2}^2) \cdot n &= \sum_{i \in [n]} \Big( \hat{e}_{i1}^2 + \hat{e}_{1,2,i}^2 \Big)\\
+	    &= \vec\epsilon^\top (\vec M_1 - \vec M_{1,2} ) \vec \epsilon
+	\end{align}
+	Indeed we can show $\vec M_1-\vec M_{1,2}$ is idempotent and determinstic, then we have
+	\[
+	\text{rank}(\vec M_1 - \vec M_{1,2}) = (n-p_1) - (n-(p_1+p_2)) = p_2
+	\]
+	with the scaling on $\vec \epsilon$, we finish the proof.
+\end{proof}
+
+We may generalize to arbitrary linear hypothesis of the form
+\[
+\mathcal{H}_0 : \vec R \vec\beta = \vec r
+\]
+
+
+where $\vec R \in \mathcal{M}_{kp},\vec r \in \mathbb{R}^k$ with $k$ denoting the number of constraints. The constraints we consider must satisfy (1) No redundacy, i.e $\vec R$ is full row rank; (2) The constraints do not contradict eah other.
+
+
+\begin{proposition}
+	Under $\mathcal{H}_0$, the statistic
+	\[
+	F = \frac{\displaystyle{\Big( \vec R\hat{\vec\beta} - \vec r\Big)^\top \Big\{ \vec R\Big( \vec X^\top \vec X \Big)^{-1} \vec R^\top \Big\}^{-1} \Big(\vec R \hat{\vec\beta}-\vec r \Big) / k }}{\hat{\sigma}^2_{cor}}
+	\]
+	follows a Fisher distribution $F_{k,n-p}$.
+\end{proposition}
+
+\begin{proof}
+	Under $\mathcal{H}_0$, we simply have $\vec R{\vec\beta} = \vec r$, also we know that
+	\[
+	\hat{\vec\beta} | \vec X \sim \mathcal{N} \Big( \vec\beta, \sigma^2(\vec X^\top \vec X)^{-1} \Big)
+	\]
+	hence
+	\begin{align}
+	\vec R\hat{\vec\beta}-\vec r \Big| \vec X &\sim \mathcal{N} \Big( \vec R \vec\beta - \vec r , \sigma^2 \vec R (\vec X^\top \vec X)^{-1} \vec R \Big)\\
+	&\sim \mathcal{N}\Big( \vec 0, \sigma^2 \vec R(\vec X^\top \vec X)^{-1} \vec R \Big)
+	\end{align}
+	
+	hence we have
+	\[
+	\frac{\vec R\hat{\vec\beta}-\vec r}{\sigma}\Bigg| \vec X \sim \mathcal{N}\Big(0,\vec R(\vec X^\top \vec X)^{-1} \vec R \Big)
+	\]
+	
+	and since $\dim(\vec R \hat{\vec\beta}) = k$, so it follows that
+	\[
+	\left( \frac{\vec R\hat{\vec\beta}-\vec r}{\sigma}\right)^\top \Big\{ \vec R \Big( \vec X^\top \vec X\Big)^{-1} \vec R^\top \Big\}^{-1} \left( \frac{\vec R\hat{\vec\beta}-\vec r}{\sigma}\right)/ k \sim \chi^2(k)/k
+	\]
+	and we finally use the property that
+	\[
+	(n-p) \cdot \frac{\hat{\sigma}^2_{cor}}{\sigma^2} \sim \chi^2(n-p)
+	\]
+	to conclude
+	\begin{align}
+	F &= \frac{\displaystyle{\Big( \vec R\hat{\vec\beta} - \vec r\Big)^\top \Big\{ \vec R\Big( \vec X^\top \vec X \Big)^{-1} \vec R^\top \Big\}^{-1} \Big(\vec R \hat{\vec\beta}-\vec r \Big) / k }}{\hat{\sigma}^2_{cor}}\\
+	&= \frac{\displaystyle{\Big( \vec R\hat{\vec\beta} - \vec r\Big)^\top \Big\{ \vec R\Big( \vec X^\top \vec X \Big)^{-1} \vec R^\top \Big\}^{-1} \Big(\vec R \hat{\vec\beta}-\vec r \Big) / \sigma^2k }}{\hat{\sigma}^2_{cor}/\sigma^2}\\
+	&\sim \frac{\chi^2(k)/k}{\chi^2(n-p)/(n-p)}.
+	\end{align}
+\end{proof}
+
+\begin{tcolorbox}
+	\begin{center}
+	\textsc{Remark}
+	\end{center}
+	If $\vec z \sim \mathcal{N}_p(\vec 0,\mathbb{I})$ and $\vec A$ is determinstic and idempotent, then
+	\[
+	\vec z^\top \vec A \vec z \sim \chi^2(\text{rank}(\vec A))
+	\]
+	
+	If $\vec z \sim \mathcal{N}_p(\vec\mu,\vec\Sigma)$, then
+	\[
+	\vec\Sigma^{-1/2}(\vec z - \vec \mu) \sim \mathcal{N}_p(\vec 0, \mathbb{I}) \quad (\vec z - \vec \mu)^\top \vec\Sigma^{-1} (\vec z - \vec \mu) \sim \chi^2(p)
+	\]
+\end{tcolorbox}
+
+
+\begin{theorem}
+	Consider a Gaussian linear model, fix $j \in [p]$, denote $z_{\alpha/2}$ as the $\alpha/2$ quantile of the student distribution with $n-p$ degress of freedom, then the interval
+	\[
+	I_{\alpha} = \left[ \hat{\beta}_j - z_{\alpha/2} \hat{\sigma}_{cor} \sqrt{\Big(\vec X^\top \vec X\Big)^{-1}_{jj}} , \hat{\beta}_j + z_{\alpha/2} \hat{\sigma}_{cor} \sqrt{\Big(\vec X^\top \vec X\Big)^{-1}_{jj}} \right]
+	\]
+	has exact coverage probability of $1-\alpha$.
+\end{theorem}
+
+The testing procedure consisting at rejecting the null hypothesis $\mathcal{H}_0:\beta_j = b_j$ when $b_j$ is not in $I_{\alpha}$ is equivalent to the $t$-test. Now how can we construct confidence intervals for several coefficients?
+
+\begin{proposition}[Bonferonnni Bound]
+	Assume that $\P(\beta_j \in I_j) = 1-\alpha_j$ for each $j \in [p]$, then
+	\[
+	\P(\vec\beta \in I) \geq 1 - \sum_{j \in [p]} \alpha_j
+	\]
+\end{proposition}
+
+
+\begin{proof}
+	We have
+	\begin{align}
+		\P(\vec\beta \in I) &:= \bigcap_{j \in [p] } \P(\beta_j \in I_j)\\
+		&=1- \bigcup_{j \in [p]} \P(\beta_j \notin I_j)\\
+		&\geq 1- \sum_{j \in p} \P(\beta_j \notin I_j)\\
+		&=1-\sum_{j \in [p]} \alpha_j.
+	\end{align}
+\end{proof}
+
+\begin{theorem}[Boferonni Confidence Intervals]
+	Consider a Gaussian linear model, fix $j \in [p]$ and denote $z_{\alpha/2p}$ the $\alpha/2p$ quantile of the student distribution with $n-p$ degress of freedom. Let $I_{\alpha,j}$ be the $1-\alpha/p$ confidence interval for $\beta_j$, then 
+	\[
+	I_\alpha = I_{alpha.p,1} \times \cdots \times I_{\alpha/p,p}
+	\]
+	has coverage probability greater than $\alpha$, $\P(\vec\beta \in I_\alpha) \geq 1-\alpha$.
+\end{theorem}
+
+The Bonferonni confidence interval is not an exact coverage, when $p$ is small (e.g $p\leq 5$)as well as $\alpha$, the Bonferonni bound is relatively sharp, i other scenarios, the confidence interval may ve conservative, meaning $\P(\vec\beta\in I_\alpha) >>1-\alpha$ and lead to a very broad, uninformative intervals.
+
+\begin{proposition}
+	The statistic
+	\[
+	\frac{\Big(\hat{\vec\beta} - \vec\beta\Big)^\top \Big(\vec X^\top \vec X\Big) \Big( \hat{\vec\beta} - \vec\beta \Big) / p}{\hat{\sigma}^2_{cor}}
+	\]
+	follows a Fisher distribution $F_{p,n-p}$.
+\end{proposition}
+
+
+\begin{proof}
+The idea is the same as proposition 22.
+\end{proof}
+
+
+
+\begin{theorem}
+	The confidence interval of $\vec\beta$ is defined by
+	\[
+	I_\alpha := \left\{ \vec\beta \in \mathbb{R}^p ; \frac{\displaystyle{\Big(\hat{\vec\beta} - \vec\beta\Big)^\top \Big(\vec X^\top \vec X\Big) \Big( \hat{\vec\beta} - \vec\beta \Big)}}{\hat{\sigma}^2_{cor}} \leq p F_{p,n-p}(1-\alpha)\right\}
+	\]
+	which has covergae probability $1-\alpha$ for $\vec\beta$.
+\end{theorem}
+
+The confidence interval can be viewed as an ellipsoid centered at $\hat{\vec\beta}$ and with radius $\sqrt{pF_{p,n-p}(1-\alpha)}$.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\linewidth]{figures/ci.png}
+	\label{fig:placeholder}
+	\caption{Difference between indivivual and simultaneous confidence ontervals}
+\end{figure}
+
+
+\subsection{Confidence Interval for Predictions}
+
+From a sample $\mathcal{D}_n$, we already showed how to find the estimator $\hat{\vec\beta}$, and now asume we have a new observaition $(\vec x_{new}, y_{new}) \notin \mathcal{D}_n$, where
+\[
+y_{new} = \vec x_{new}^\top \vec\beta + \vec\epsilon \quad \vec\epsilon \sim \mathcal{N}(0,\sigma^2)
+\]
+
+we want to create confidence intervals for both $y_{new}$ and $m(\vec x_{new}):=\vec x_{new}^\top \vec\beta$.
+
+
+\begin{proposition}
+	Assume a Gaussian linear model, then
+	\[
+	\hat{m}(\vec x_{new}) := \vec x_{new}^\top \hat{\vec\beta} \Big| \vec X,\vec x_{new} \sim \mathcal{N}(m(\vec x_{new}), \sigma^2 \vec x_{new}^\top (\vec X^\top \vec X)^{-1} \vec x_{new})
+	\]
+	also given $\vec X,\vec x_{new}$ we have $\hat{m}(\vec x_{new}) \ind \hat{\sigma}_{cor} \ind y_{new}$.
+\end{proposition}
+
+
+
+\begin{proof}
+	We know that $\hat{\vec\beta} \ind \hat{\vec e} | \vec X$ so it also holds for any function of them. We know $\hat{\sigma}_{cor}$ is a function of $\hat{\vec e}$, $\hat{m}(\vec x_{new})$ is a function of $\vec\beta$, so the independence holds. We know a linear combination of normal distribution is still a normal distribution, so
+	\[
+	\vec x_{new}^\top \hat{\vec\beta} \sim \mathcal{N}
+	\]
+	where
+	\[
+	\E\Big[ \vec x_{new}^\top \hat{\vec\beta} \Big| \vec X, \vec x_{new} \Big] = \vec x_{new}^\top \vec\beta
+	\]
+	by using the fact that $\E\Big[ \hat{\vec\beta} \Big| \vec X\Big] = \vec\beta, \vec\beta \ind \vec x_{new}$, also
+	\[
+	\Var\Big( \vec x_{new}^\top \hat{\vec\beta} \Big| \vec X,\vec x_{new} \Big) = \vec x_{new}^\top \cdot \sigma^2\Big(\vec X^\top \vec X \Big)^{-1} \cdot \vec x_{new}
+	\]
+	hence we have
+	\[
+	\vec x_{new}^\top \hat{\vec\beta} \Big| \vec X,\vec x_{new} \sim \mathcal{N} \Big(\vec x_{new}^\top \vec\beta , \sigma^2\vec x_{new}^\top (\vec X^\top \vec X)^{-1} \vec x_{new} \Big)
+	\]
+\end{proof}
+
+
+\begin{theorem}
+	Assume a Gaussian linear model and denote by $z_{\alpha/2}$ the $\alpha/2$ quantile of the student distribution with $n-p$ degress of freedom, then $\hat{m}(\vec x_{new})$ is the best unbiased estimator of $m(\vec x)$, and the interval
+	\[
+	I_\alpha = \left[ \hat{m}(\vec x_{new}) - z_{\alpha/2} \hat{\sigma}_{cor} \sqrt{h_{xx}} \quad, \quad\hat{m}(\vec x_{new}) + z_{\alpha/2} \hat{\sigma}_{cor} \sqrt{h_{xx}}\right]
+	\]
+	has exact coverage probability of $1-\alpha$ for $\hat{m}(\vec x_{new})$.
+\end{theorem}
+
+
+To show $\hat{m}(\vec x_{new})$ is the best, we may just apply Gauss-Markov theorem, and the confidence interval follows naturally from inverting a $t$ statistic.\\
+
+\begin{theorem}[Confidence interval for $y_{new}$]
+	Assume a Gaussian linear model, and denote by $\alpha/2$ the $\alpha/2$ quantile of the student distribution with $n-p$ degress of freedom. The interval
+	\[
+	I_\alpha = \Big[ \hat{m}(\vec x_{new}) - z_{\alpha/2} \hat{\sigma}_{cor} \sqrt{1+h_{xx}} \quad, \quad \hat{m}\vec x_{new}) + z_{\alpha/2} \hat{\sigma}_{cor} \sqrt{1+h_{xx}} \Big]
+	\]
+	has exact coverage probability of $1-\alpha$ for $y_{new}$.
+\end{theorem}
+
+\begin{proof}
+	We know that $y_{new} = \vec x_{new}^\top \vec\beta+\epsilon_{new}$ where $\epsilon_{new} \sim \mathcal{N}(0,\sigma^2)$ so
+	\[
+	y_{new} - \vec x_{new}^\top \vec\beta  \Big|\vec x_{new} \sim \mathcal{N} \Big( 0,\sigma^2 \Big)
+	\]
+	from the previous theorem, we know that
+	\[
+	\vec x_{new}^\top \hat{\vec\beta} - \vec x_{new}^\top \vec\beta \Big| \vec X,\vec x_{new} \sim \mathcal{N} \Big( 0, \sigma^2 h_{xx} \Big)
+	\]
+	where $h_{xx} := \vec x_{new}^\top (\vec X^\top \vec X)^{-1} \vec x_{new}$, hence
+	\[
+	-(y_{new} - \vec x^\top_{new}) \hat{\vec\beta} \Big| \vec X,\vec x_{new} \sim \mathcal{N}\Big( 0, \sigma^2(1+h_{xx}) \Big)
+	\]
+	and by symmetry
+    \[
+    \frac{y_{new} - \hat{m}(\vec x_{new})}{\sigma \sqrt{1+h_{xx}}} \sim \mathcal{N}(0,1) \implies \frac{y_{new} - \hat{m}(\vec x_{new})}{\hat{\sigma}_{cor} \sqrt{1+h_{xx}}} \sim t(n-p)
+    \]
+    and hence the confidence interval can be obtained by inverting the $t$-statistic.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,280 @@
+---
+title: "3.2 t-Statistic and F-Statistic for testing"
+description: "MATH 533 · Inference in the Gaussian Regression Model"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c3" title="Inference in the Gaussian Regression Model" slug="math533" index="2" total="3" previous={{"title": "3.1 Basic Theory of Testing", "href": "/posts/math533-3-01/"}} next={{"title": "3.3 Confidence Interval for Predictions", "href": "/posts/math533-3-03/"}}>
+<p>In this section, we would like to test some of the covariates <Formula profile="math533" tex={"\\beta_j"} />. Suppose we now wish to test a single covariate with hypothesis <Formula profile="math533" tex={"\\mathcal{H}_0: \\beta_j = b_j"} /> against <Formula profile="math533" tex={"\\mathcal{H}_1: \\beta_j \\neq b_j"} /> for some <Formula profile="math533" tex={"b_j \\in \\mathbb{R}"} />. Under null hypothesis, assume we have a Gaussian linear model, we simply have</p>
+
+<Formula profile="math533" display tex={"\\frac{\\hat{\\beta}_j - \\beta_j}{\\displaystyle{\\sigma \\sqrt{\\Big(\\vec X^\\top \\vec X \\Big)^{-1}_{jj}}}} = \\frac{\\hat{\\beta}_j - b_j}{\\displaystyle{\\sigma \\sqrt{\\Big(\\vec X^\\top \\vec X \\Big)^{-1}_{jj}}}} \\sim \\mathcal{N}(0,1)"} />
+
+<p>One drawback is that the true variance <Formula profile="math533" tex={"\\sigma"} /> is not known. So one would replace <Formula profile="math533" tex={"\\sigma"} /> by its estimate <Formula profile="math533" tex={"\\hat{\\sigma}_{cor}"} />, and we call the resulting statistic the <Formula profile="math533" tex={"t"} />-statistic (or <Formula profile="math533" tex={"t"} />-ratio).</p>
+
+<Statement kind="theorem" id="theorem-3.3">
+<span slot="title">Theorem 3.3</span>
+
+<p>The statistic <Formula profile="math533" tex={"t_j"} /> is defined by</p>
+
+<Formula profile="math533" display tex={"t_j :=  \\frac{\\hat{\\beta}_j - b_j}{\\displaystyle{\\hat{\\sigma}_{cor} \\sqrt{\\Big(\\vec X^\\top \\vec X \\Big)^{-1}_{jj}}}}"} />
+
+<p>Under <Formula profile="math533" tex={"\\mathcal{H}_0"} /> and assume a Gaussian linear model, the <Formula profile="math533" tex={"t"} />-statistic has a student distribution <Formula profile="math533" tex={"t(n-p)"} /> with <Formula profile="math533" tex={"n-p"} /> degrees of freedom.</p>
+
+</Statement>
+
+<p><strong>Remark:</strong> The student <Formula profile="math533" tex={"t"} />-distribution can be obtained by a standard normal distribution <Formula profile="math533" tex={"Z"} /> and a <Formula profile="math533" tex={"V \\sim \\chi(\\nu)^2"} /> where</p>
+
+<Formula profile="math533" display tex={"T = \\frac{Z}{\\sqrt{V / \\nu}}"} />
+
+<p><em>(See the appendix for more on distribution theory)</em>.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By direct computation,</p>
+
+<Formula profile="math533" display tex={"\\begin{align}t_n &= \\frac{\\hat{\\beta}_j - b_j}{\\displaystyle{\\hat{\\sigma}_{cor} \\sqrt{\\Big(\\vec X^\\top \\vec X \\Big)^{-1}_{jj}}}}\\tag{3.6}\\\\\n\t    &=\\frac{\\hat{\\beta}_j - b_j}{\\displaystyle{ \\sqrt{\\frac{1}{n-p} \\sum_{i \\in [n]} \\hat{e}^2_i \\Big(\\vec X^\\top \\vec X \\Big)^{-1}_{jj}}}}\\tag{3.7}\\\\\n\t    &= \\displaystyle{\\frac{\\hat{\\beta}_j - b_j}{\\displaystyle{\\sigma \\sqrt{\\Big(\\vec X^\\top \\vec X \\Big)^{-1}_{jj}}}}}\\left(\\displaystyle{\\sqrt{\\frac{\\vec e^\\top \\vec M \\vec e}{\\sigma^2(n-p)}}} \\right)^{-1}\\tag{3.8}\\end{align}"} />
+
+<p>where the results follows.</p>
+
+</details>
+
+<p>Hence to test the hypothesis <Formula profile="math533" tex={"\\mathcal{H}_0 : \\beta_j = b_j"} /> against <Formula profile="math533" tex={"\\mathcal{H}_1: \\beta_j \\neq b_j"} /> we proceed as follows:</p>
+
+<ul>
+
+<li>
+
+<p>Compute the <Formula profile="math533" tex={"t"} />-statistic for a parameter <Formula profile="math533" tex={"\\beta_j"} /> with hypothesized value <Formula profile="math533" tex={"b_j"} />;</p>
+
+</li>
+
+<li>
+
+<p>Choose the significance level <Formula profile="math533" tex={"\\alpha"} />;</p>
+
+</li>
+
+<li>
+
+<p>Use the table of <Formula profile="math533" tex={"t(n-p)"} />, find the critical value <Formula profile="math533" tex={"z_{\\alpha/2}"} />;</p>
+
+</li>
+
+<li>
+
+<p>Compare the test statistic <Formula profile="math533" tex={"t"} /> wto the critical value, if we have <Formula profile="math533" tex={"|t| > z_{\\alpha/2}"} />, we reject <Formula profile="math533" tex={"\\mathcal{H}_0"} />, and if <Formula profile="math533" tex={"|t| < z_{\\alpha/2}"} />, we accept <Formula profile="math533" tex={"\\mathcal{H}_0"} />.</p>
+
+</li>
+
+<li>
+
+<p><em>Note that we can also compute the <Formula profile="math533" tex={"p"} /> value <Formula profile="math533" tex={"p := 2 \\P(t(n-p) > |t|)"} /> and reject <Formula profile="math533" tex={"\\mathcal{H}_0"} /> if <Formula profile="math533" tex={"p\\leq \\alpha"} />, and accept <Formula profile="math533" tex={"\\mathcal{H}_0"} /> if <Formula profile="math533" tex={"p>\\alpha"} /></em></p>
+
+</li>
+</ul>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>Note that accepting <Formula profile="math533" tex={"\\mathcal{H}_0"} /> truely means <strong>we do not have enough evidence to reject <Formula profile="math533" tex={"\\mathcal{H}_0"} /></strong></p>
+
+</aside>
+
+<p>Next, we consider a testing where we wish to know if several coefficients are equal to a given value, say <Formula profile="math533" tex={"0"} />. Without loss of generality we partition the covariates into <Formula profile="math533" tex={"S_1,S_2"} /> of respective cardinality <Formula profile="math533" tex={"p_1,p_2"} />, so that <Formula profile="math533" tex={"\\beta_j \\neq 0"} /> for all <Formula profile="math533" tex={"j \\in S_1"} /> and <Formula profile="math533" tex={"\\beta_{j'}= 0"} /> for all <Formula profile="math533" tex={"j' \\in S_2"} />, then we may fit the model as</p>
+
+<Formula profile="math533" display tex={"M_{1,2}: y = \\vec X_1\\vec\\beta_1 + \\vec X_2\\vec\\beta_2 + \\vec\\epsilon"} />
+
+<p>then we wish to test if the model is in fact</p>
+
+<Formula profile="math533" display tex={"M_1: y = \\vec X_1 \\vec\\beta_1+\\vec\\epsilon"} />
+
+<p><em>that is, all coefficients in <Formula profile="math533" tex={"S_2"} /> are zero</em>, and we wish to test</p>
+
+<Formula profile="math533" display tex={"\\mathcal{H}_0:= \\{\\text{The model $M_1$ is correct}\\} \\quad \\mathcal{H}_1 := \\{\\text{The model $M_{12}$ is correct}\\}"} />
+
+<p>By assuming a Gaussian linear model, we may use likelihood ratio test (see appendix if not familiar) and we would result in the <Formula profile="math533" tex={"F"} />-statistic.</p>
+
+<Statement kind="theorem" id="theorem-3.4">
+<span slot="title">Theorem 3.4</span>
+
+<p>The <Formula profile="math533" tex={"F"} />-statistic for a set of parameters <Formula profile="math533" tex={"S_1"} /> is defined by</p>
+
+<Formula profile="math533" display tex={"F:= \\frac{(\\hat{\\sigma}_1^2 - \\hat{\\sigma}^2_{1,2})/p_2}{\\hat{\\sigma}^2_{1,2} / (n-p)}"} />
+
+<p>(it is called the <Formula profile="math533" tex={"F"} />-statistic with respect to <Formula profile="math533" tex={"S_1"} />) Under the assumption of a Gaussian linear model, <Formula profile="math533" tex={"F"} /> has a Fisher distribution <Formula profile="math533" tex={"F(p_2, n-p)"} /> wit parameters <Formula profile="math533" tex={"p_2,n-p"} />.</p>
+
+</Statement>
+
+<p><strong>Remark:</strong> The <Formula profile="math533" tex={"F"} /> distribution can be viewed as the ratio of two <Formula profile="math533" tex={"\\chi"} />-squared distribution, where</p>
+
+<Formula profile="math533" display tex={"F(m,n) \\sim \\frac{\\chi_m^2/m}{\\chi_n^2/n}"} />
+
+<p>(<em>See appendix for more</em>)</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We know that</p>
+
+<Formula profile="math533" display tex={"F:= \\frac{n \\sigma^{-2} (\\hat{\\sigma}_1^2 - \\hat{\\sigma}^2_{1,2})/p_2}{n \\sigma^{-2} \\hat{\\sigma}^2_{1,2} / (n-p)}"} />
+
+<p>and we also know that the denominator is just <Formula profile="math533" tex={"\\chi^2(n-p)/(n-p)"} /> because we know</p>
+
+<Formula profile="math533" display tex={"\\frac{n}{n-p}\\cdot \\frac{\\hat{\\sigma}^2_{1,2}}{\\sigma^2} = \\frac{\\hat{\\sigma}^2_{cor}}{\\sigma^2} \\sim \\frac{\\chi^2(n-p)}{n-p}."} />
+
+<p>Now for the numerator, under null hypothesis <Formula profile="math533" tex={"\\mathcal{H}_0"} />:</p>
+
+<Formula profile="math533" display tex={"\\begin{align}(\\hat{\\sigma}_1^2 - \\hat{\\sigma}_{1,2}^2) \\cdot n &= \\sum_{i \\in [n]} \\Big( \\hat{e}_{i1}^2 + \\hat{e}_{1,2,i}^2 \\Big)\\tag{3.9}\\\\\n\t    &= \\vec\\epsilon^\\top (\\vec M_1 - \\vec M_{1,2} ) \\vec \\epsilon\\tag{3.10}\\end{align}"} />
+
+<p>Indeed we can show <Formula profile="math533" tex={"\\vec M_1-\\vec M_{1,2}"} /> is idempotent and determinstic, then we have</p>
+
+<Formula profile="math533" display tex={"\\text{rank}(\\vec M_1 - \\vec M_{1,2}) = (n-p_1) - (n-(p_1+p_2)) = p_2"} />
+
+<p>with the scaling on <Formula profile="math533" tex={"\\vec \\epsilon"} />, we finish the proof.</p>
+
+</details>
+
+<p>We may generalize to arbitrary linear hypothesis of the form</p>
+
+<Formula profile="math533" display tex={"\\mathcal{H}_0 : \\vec R \\vec\\beta = \\vec r"} />
+
+<p>where <Formula profile="math533" tex={"\\vec R \\in \\mathcal{M}_{kp},\\vec r \\in \\mathbb{R}^k"} /> with <Formula profile="math533" tex={"k"} /> denoting the number of constraints. The constraints we consider must satisfy (1) No redundacy, i.e <Formula profile="math533" tex={"\\vec R"} /> is full row rank; (2) The constraints do not contradict eah other.</p>
+
+<Statement kind="proposition" id="proposition-3.1">
+<span slot="title">Proposition 3.1</span>
+
+<p>Under <Formula profile="math533" tex={"\\mathcal{H}_0"} />, the statistic</p>
+
+<Formula profile="math533" display tex={"F = \\frac{\\displaystyle{\\Big( \\vec R\\hat{\\vec\\beta} - \\vec r\\Big)^\\top \\Big\\{ \\vec R\\Big( \\vec X^\\top \\vec X \\Big)^{-1} \\vec R^\\top \\Big\\}^{-1} \\Big(\\vec R \\hat{\\vec\\beta}-\\vec r \\Big) / k }}{\\hat{\\sigma}^2_{cor}}"} />
+
+<p>follows a Fisher distribution <Formula profile="math533" tex={"F_{k,n-p}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Under <Formula profile="math533" tex={"\\mathcal{H}_0"} />, we simply have <Formula profile="math533" tex={"\\vec R{\\vec\\beta} = \\vec r"} />, also we know that</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta} | \\vec X \\sim \\mathcal{N} \\Big( \\vec\\beta, \\sigma^2(\\vec X^\\top \\vec X)^{-1} \\Big)"} />
+
+<p>hence</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\vec R\\hat{\\vec\\beta}-\\vec r \\Big| \\vec X &\\sim \\mathcal{N} \\Big( \\vec R \\vec\\beta - \\vec r , \\sigma^2 \\vec R (\\vec X^\\top \\vec X)^{-1} \\vec R \\Big)\\tag{3.11}\\\\\n\t&\\sim \\mathcal{N}\\Big( \\vec 0, \\sigma^2 \\vec R(\\vec X^\\top \\vec X)^{-1} \\vec R \\Big)\\tag{3.12}\\end{align}"} />
+
+<p>hence we have</p>
+
+<Formula profile="math533" display tex={"\\frac{\\vec R\\hat{\\vec\\beta}-\\vec r}{\\sigma}\\Bigg| \\vec X \\sim \\mathcal{N}\\Big(0,\\vec R(\\vec X^\\top \\vec X)^{-1} \\vec R \\Big)"} />
+
+<p>and since <Formula profile="math533" tex={"\\dim(\\vec R \\hat{\\vec\\beta}) = k"} />, so it follows that</p>
+
+<Formula profile="math533" display tex={"\\left( \\frac{\\vec R\\hat{\\vec\\beta}-\\vec r}{\\sigma}\\right)^\\top \\Big\\{ \\vec R \\Big( \\vec X^\\top \\vec X\\Big)^{-1} \\vec R^\\top \\Big\\}^{-1} \\left( \\frac{\\vec R\\hat{\\vec\\beta}-\\vec r}{\\sigma}\\right)/ k \\sim \\chi^2(k)/k"} />
+
+<p>and we finally use the property that</p>
+
+<Formula profile="math533" display tex={"(n-p) \\cdot \\frac{\\hat{\\sigma}^2_{cor}}{\\sigma^2} \\sim \\chi^2(n-p)"} />
+
+<p>to conclude</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F &= \\frac{\\displaystyle{\\Big( \\vec R\\hat{\\vec\\beta} - \\vec r\\Big)^\\top \\Big\\{ \\vec R\\Big( \\vec X^\\top \\vec X \\Big)^{-1} \\vec R^\\top \\Big\\}^{-1} \\Big(\\vec R \\hat{\\vec\\beta}-\\vec r \\Big) / k }}{\\hat{\\sigma}^2_{cor}}\\tag{3.13}\\\\\n\t&= \\frac{\\displaystyle{\\Big( \\vec R\\hat{\\vec\\beta} - \\vec r\\Big)^\\top \\Big\\{ \\vec R\\Big( \\vec X^\\top \\vec X \\Big)^{-1} \\vec R^\\top \\Big\\}^{-1} \\Big(\\vec R \\hat{\\vec\\beta}-\\vec r \\Big) / \\sigma^2k }}{\\hat{\\sigma}^2_{cor}/\\sigma^2}\\tag{3.14}\\\\\n\t&\\sim \\frac{\\chi^2(k)/k}{\\chi^2(n-p)/(n-p)}.\\tag{3.15}\\end{align}"} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>If <Formula profile="math533" tex={"\\vec z \\sim \\mathcal{N}_p(\\vec 0,\\mathbb{I})"} /> and <Formula profile="math533" tex={"\\vec A"} /> is determinstic and idempotent, then</p>
+
+<Formula profile="math533" display tex={"\\vec z^\\top \\vec A \\vec z \\sim \\chi^2(\\text{rank}(\\vec A))"} />
+
+<p>If <Formula profile="math533" tex={"\\vec z \\sim \\mathcal{N}_p(\\vec\\mu,\\vec\\Sigma)"} />, then</p>
+
+<Formula profile="math533" display tex={"\\vec\\Sigma^{-1/2}(\\vec z - \\vec \\mu) \\sim \\mathcal{N}_p(\\vec 0, \\mathbb{I}) \\quad (\\vec z - \\vec \\mu)^\\top \\vec\\Sigma^{-1} (\\vec z - \\vec \\mu) \\sim \\chi^2(p)"} />
+
+</aside>
+
+<Statement kind="theorem" id="theorem-3.5">
+<span slot="title">Theorem 3.5</span>
+
+<p>Consider a Gaussian linear model, fix <Formula profile="math533" tex={"j \\in [p]"} />, denote <Formula profile="math533" tex={"z_{\\alpha/2}"} /> as the <Formula profile="math533" tex={"\\alpha/2"} /> quantile of the student distribution with <Formula profile="math533" tex={"n-p"} /> degress of freedom, then the interval</p>
+
+<Formula profile="math533" display tex={"I_{\\alpha} = \\left[ \\hat{\\beta}_j - z_{\\alpha/2} \\hat{\\sigma}_{cor} \\sqrt{\\Big(\\vec X^\\top \\vec X\\Big)^{-1}_{jj}} , \\hat{\\beta}_j + z_{\\alpha/2} \\hat{\\sigma}_{cor} \\sqrt{\\Big(\\vec X^\\top \\vec X\\Big)^{-1}_{jj}} \\right]"} />
+
+<p>has exact coverage probability of <Formula profile="math533" tex={"1-\\alpha"} />.</p>
+
+</Statement>
+
+<p>The testing procedure consisting at rejecting the null hypothesis <Formula profile="math533" tex={"\\mathcal{H}_0:\\beta_j = b_j"} /> when <Formula profile="math533" tex={"b_j"} /> is not in <Formula profile="math533" tex={"I_{\\alpha}"} /> is equivalent to the <Formula profile="math533" tex={"t"} />-test. Now how can we construct confidence intervals for several coefficients?</p>
+
+<Statement kind="proposition" id="proposition-3.2">
+<span slot="title">Proposition 3.2 | Bonferonnni Bound</span>
+
+<p>Assume that <Formula profile="math533" tex={"\\P(\\beta_j \\in I_j) = 1-\\alpha_j"} /> for each <Formula profile="math533" tex={"j \\in [p]"} />, then</p>
+
+<Formula profile="math533" display tex={"\\P(\\vec\\beta \\in I) \\geq 1 - \\sum_{j \\in [p]} \\alpha_j"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\P(\\vec\\beta \\in I) &:= \\bigcap_{j \\in [p] } \\P(\\beta_j \\in I_j)\\tag{3.16}\\\\\n\t\t&=1- \\bigcup_{j \\in [p]} \\P(\\beta_j \\notin I_j)\\tag{3.17}\\\\\n\t\t&\\geq 1- \\sum_{j \\in p} \\P(\\beta_j \\notin I_j)\\tag{3.18}\\\\\n\t\t&=1-\\sum_{j \\in [p]} \\alpha_j.\\tag{3.19}\\end{align}"} />
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.6">
+<span slot="title">Theorem 3.6 | Boferonni Confidence Intervals</span>
+
+<p>Consider a Gaussian linear model, fix <Formula profile="math533" tex={"j \\in [p]"} /> and denote <Formula profile="math533" tex={"z_{\\alpha/2p}"} /> the <Formula profile="math533" tex={"\\alpha/2p"} /> quantile of the student distribution with <Formula profile="math533" tex={"n-p"} /> degress of freedom. Let <Formula profile="math533" tex={"I_{\\alpha,j}"} /> be the <Formula profile="math533" tex={"1-\\alpha/p"} /> confidence interval for <Formula profile="math533" tex={"\\beta_j"} />, then</p>
+
+<Formula profile="math533" display tex={"I_\\alpha = I_{alpha.p,1} \\times \\cdots \\times I_{\\alpha/p,p}"} />
+
+<p>has coverage probability greater than <Formula profile="math533" tex={"\\alpha"} />, <Formula profile="math533" tex={"\\P(\\vec\\beta \\in I_\\alpha) \\geq 1-\\alpha"} />.</p>
+
+</Statement>
+
+<p>The Bonferonni confidence interval is not an exact coverage, when <Formula profile="math533" tex={"p"} /> is small (e.g <Formula profile="math533" tex={"p\\leq 5"} />)as well as <Formula profile="math533" tex={"\\alpha"} />, the Bonferonni bound is relatively sharp, i other scenarios, the confidence interval may ve conservative, meaning <Formula profile="math533" tex={"\\P(\\vec\\beta\\in I_\\alpha) >>1-\\alpha"} /> and lead to a very broad, uninformative intervals.</p>
+
+<Statement kind="proposition" id="proposition-3.3">
+<span slot="title">Proposition 3.3</span>
+
+<p>The statistic</p>
+
+<Formula profile="math533" display tex={"\\frac{\\Big(\\hat{\\vec\\beta} - \\vec\\beta\\Big)^\\top \\Big(\\vec X^\\top \\vec X\\Big) \\Big( \\hat{\\vec\\beta} - \\vec\\beta \\Big) / p}{\\hat{\\sigma}^2_{cor}}"} />
+
+<p>follows a Fisher distribution <Formula profile="math533" tex={"F_{p,n-p}"} />.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The idea is the same as proposition 22.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-3.7">
+<span slot="title">Theorem 3.7</span>
+
+<p>The confidence interval of <Formula profile="math533" tex={"\\vec\\beta"} /> is defined by</p>
+
+<Formula profile="math533" display tex={"I_\\alpha := \\left\\{ \\vec\\beta \\in \\mathbb{R}^p ; \\frac{\\displaystyle{\\Big(\\hat{\\vec\\beta} - \\vec\\beta\\Big)^\\top \\Big(\\vec X^\\top \\vec X\\Big) \\Big( \\hat{\\vec\\beta} - \\vec\\beta \\Big)}}{\\hat{\\sigma}^2_{cor}} \\leq p F_{p,n-p}(1-\\alpha)\\right\\}"} />
+
+<p>which has covergae probability <Formula profile="math533" tex={"1-\\alpha"} /> for <Formula profile="math533" tex={"\\vec\\beta"} />.</p>
+
+</Statement>
+
+<p>The confidence interval can be viewed as an ellipsoid centered at <Formula profile="math533" tex={"\\hat{\\vec\\beta}"} /> and with radius <Formula profile="math533" tex={"\\sqrt{pF_{p,n-p}(1-\\alpha)}"} />.</p>
+
+<figure id="figure-2"><img src="/math533/ci.png" alt="Figure 2"/><figcaption>Figure 2. Difference between indivivual and simultaneous confidence ontervals</figcaption></figure>
+</Chapter>

@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "c1",
+    "title": "Chapter 1 · Linear Regression and Regression Analysis",
+    "sections": [
+      {
+        "title": "1.1 An Introduction",
+        "href": "/posts/math533-1-01/"
+      },
+      {
+        "title": "1.2 Least Square Loss",
+        "href": "/posts/math533-1-02/"
+      },
+      {
+        "title": "1.3 Linear Projection Coefficient",
+        "href": "/posts/math533-1-03/"
+      },
+      {
+        "title": "1.4 Design Matrix and Linear Models",
+        "href": "/posts/math533-1-04/"
+      },
+      {
+        "title": "1.5 Closing Remark",
+        "href": "/posts/math533-1-05/"
+      }
+    ]
+  },
+  {
+    "slug": "c2",
+    "title": "Chapter 2 · The Ordinary Least Squares Estimator",
+    "sections": [
+      {
+        "title": "2.1 Derivations of the OLS Estimator",
+        "href": "/posts/math533-2-01/"
+      },
+      {
+        "title": "2.2 Hat Matrix and Annihilator Matrix",
+        "href": "/posts/math533-2-02/"
+      },
+      {
+        "title": "2.3 Properties of OLS and Gauss-Markov Theorem",
+        "href": "/posts/math533-2-03/"
+      }
+    ]
+  },
+  {
+    "slug": "c3",
+    "title": "Chapter 3 · Inference in the Gaussian Regression Model",
+    "sections": [
+      {
+        "title": "3.1 Basic Theory of Testing",
+        "href": "/posts/math533-3-01/"
+      },
+      {
+        "title": "3.2 t-Statistic and F-Statistic for testing",
+        "href": "/posts/math533-3-02/"
+      },
+      {
+        "title": "3.3 Confidence Interval for Predictions",
+        "href": "/posts/math533-3-03/"
+      }
+    ]
+  },
+  {
+    "slug": "c4",
+    "title": "Chapter 4 · Asymptotic Properties and Inference",
+    "sections": [
+      {
+        "title": "4.1 Asymptotic Properties and Inference",
+        "href": "/posts/math533-4-01/"
+      }
+    ]
+  },
+  {
+    "slug": "c5",
+    "title": "Chapter 5 · Analysis of Variance",
+    "sections": [
+      {
+        "title": "5.1 Analysis of Variance",
+        "href": "/posts/math533-5-01/"
+      }
+    ]
+  }
+]

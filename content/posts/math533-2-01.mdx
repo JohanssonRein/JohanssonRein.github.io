@@ -1,0 +1,216 @@
+---
+title: "2.1 Derivations of the OLS Estimator"
+description: "MATH 533 · The Ordinary Least Squares Estimator"
+publishDate: "2026-11-27T23:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/regression/#c2" title="The Ordinary Least Squares Estimator" slug="math533" index="1" total="3" previous={{"title": "1.5 Closing Remark", "href": "/posts/math533-1-05/"}} next={{"title": "2.2 Hat Matrix and Annihilator Matrix", "href": "/posts/math533-2-02/"}}>
+<p>Previously, we have shown that if we assume a linear model, then the regression function can be written as</p>
+
+<Formula profile="math533" display tex={"m(\\vec x) = \\vec x^\\top\\vec\\beta=\\sum_{j=1}^p x_j\\beta_j"} />
+
+<p>and the problem of estimating the regression function reduces to the problem of estimating <Formula profile="math533" tex={"\\vec\\beta"} />, given by <Formula profile="math533" tex={"\\vec\\beta = \\E[\\vec x \\vec x^\\top]^{-1} \\E[\\vec xy]"} />. However in reality we do not have access to the true expectation <Formula profile="math533" tex={"\\E[\\cdot]"} />, what we normally do is to replace <Formula profile="math533" tex={"\\E[\\cdot]"} /> by its empirical estimate</p>
+
+<Formula profile="math533" display tex={"\\hat{\\E} = \\frac{1}{n} \\sum_{i \\in [n]} (y_i-\\vec x_i^\\top \\vec\\beta)^2."} />
+
+<Statement kind="definition" id="definition-2.1">
+<span slot="title">Definition 2.1</span>
+
+<p>The ordinary least squares loss over <Formula profile="math533" tex={"\\mathcal{D}_n"} /> is the function <Formula profile="math533" tex={"\\mathcal{O}_{LS}(\\cdot,\\mathcal{D}_n):=\\mathcal{O}_{LS,n}"} /> from <Formula profile="math533" tex={"\\mathbb{R}^p"} /> to <Formula profile="math533" tex={"\\mathbb{R}"} /> defined by</p>
+
+<Formula profile="math533" display tex={"\\mathcal{O}_{LS,n} (\\vec\\beta) :=\\frac{1}{n} \\sum_{i \\in [n]} \\{ y_i - \\vec x_i^\\top \\vec\\beta\\}^2 :=\\frac{1}{n}||\\vec y - \\vec X  \\vec\\beta ||_2^2."} />
+
+<p>An ordinary least squares estimators of <Formula profile="math533" tex={"\\vec\\beta"} /> is any vector <Formula profile="math533" tex={"\\hat{\\vec\\beta}_{ols}(\\mathcal{D}_n):=\\hat{\\vec\\beta}_{ols,n}"} /> satisfying</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta}_{ols,n} \\in \\arg\\min_{\\vec\\beta \\in \\mathbb{R}^p} \\mathcal{O}_{LS,n}(\\vec\\beta)."} />
+
+</Statement>
+
+<p><em>Note that sometimes the residual sum of squares (RSS) is considered to be the loss of reference, where</em></p>
+
+<Formula profile="math533" display tex={"RSS(\\vec\\beta) = \\sum_{i\\in[n]} \\{y_i - \\vec x_i^\\top \\vec\\beta\\}^2 = ||\\vec y-\\vec X\\vec\\beta||_2^2 = n\\cdot\\mathcal{O}_{LS,n}."} />
+
+<p><em>but they are considered equivalent since are up to some constants.</em><br/></p>
+
+<Statement kind="theorem" id="theorem-2.1">
+<span slot="title">Theorem 2.1</span>
+
+<p>The ordinary least squares estimator <Formula profile="math533" tex={"\\hat{\\vec\\beta}_n"} /> of <Formula profile="math533" tex={"\\vec\\beta"} /> satisfies the normal equations</p>
+
+<Formula profile="math533" display tex={"\\Big(\\vec X^\\top \\vec X\\Big) \\hat{\\vec\\beta}_n := \\vec X^\\top \\vec y."} />
+
+<p>Additionally, if the design matrix is full rank, then the ordinary least squares estimator <Formula profile="math533" tex={"\\hat{\\vec\\beta}_{ols,n}:=\\hat{\\vec\\beta}_n"} /> of <Formula profile="math533" tex={"\\vec\\beta"} /> exists, and it is unique, given by</p>
+
+<Formula profile="math533" display tex={"\\hat{\\vec\\beta}_n:=\\Big(\\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top \\vec y = \\left( \\sum_{i \\in [n]} \\vec x_i \\vec x_i^\\top \\right)\\cdot \\sum_{i \\in [n]} \\vec x_i y_i."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>The proof is similar to <strong>theorem 11</strong>, where we will use the fact that the function <Formula profile="math533" tex={"\\mathcal{O}_{LS,n}(\\vec\\beta)"} /> is strictly convex, and it hence suffices to compute the gradient and equate to zero to solve for <Formula profile="math533" tex={"\\vec\\beta"} />. Let</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F(\\vec u) &= \\frac{1}{n} \\sum_{i \\in [n]} \\{ y_i - \\vec x_i^\\top \\vec u\\}^2\\tag{2.1}\\\\\n&=\\frac{1}{n}\\sum_{i=1}^n\\left( y_i^2 - 2y_i \\vec x_i^\\top \\vec u + \\vec u^\\top \\vec x_i \\vec x_i^\\top \\vec u \\right)\\tag{2.2}\\\\\n&=\\underbrace{\\frac{1}{n} \\sum_{i=1}^n y_i^2}_\\text{$F_1(\\vec u)$} \\underbrace{- \\frac{2}{n}\\sum_{i=1}^n y_i \\vec x_i^\\top\\vec u}_\\text{$F_2(\\vec u)$}+ \\underbrace{\\frac{1}{n} \\vec u^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec u }_\\text{$F_3(\\vec u)$}\\tag{2.3}\\end{align}"} />
+
+<p>where we compute the gradient separately. Note that <Formula profile="math533" tex={"F_1(\\vec u)"} /> is independent of <Formula profile="math533" tex={"\\vec u"} /> so we simply have <Formula profile="math533" tex={"\\nabla F_1(\\vec u) = 0"} />. Then since the function <Formula profile="math533" tex={"F"} /> is strictly convex, we just need to find <Formula profile="math533" tex={"\\vec u^*"} /> that cancels out the gradient and <Formula profile="math533" tex={"\\vec u^*"} /> is the unique global minimum. We have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F_2(\\vec u+\\vec h) &= -\\frac{2}{n} \\sum_{i=1}^n y_i \\vec x_i^\\top(\\vec u+\\vec h)\\tag{2.4}\\\\\n&=-\\frac{2}{n} \\sum_{i=1}^n y_i \\vec x_i^\\top\\vec u - \\vec h^\\top \\frac{2}{n} \\sum_{i=1}^n y_i \\vec x_i\\tag{2.5}\\\\\n&:=F_2(\\vec u) + \\vec h^\\top \\nabla F_2(\\vec u),\\tag{2.6}\\end{align}"} />
+
+<p>and we have</p>
+
+<Formula profile="math533" display tex={"\\nabla F_2(\\vec u) = -\\frac{2}{n} \\sum_{i=1}^n y_i \\vec x_i."} />
+
+<p>Similarly for <Formula profile="math533" tex={"F_3(\\vec u)"} />:</p>
+
+<Formula profile="math533" display tex={"\\begin{align}F_3(\\vec u+h) &= (\\vec u+\\vec h)^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top (\\vec u+\\vec h)\\tag{2.7}\\\\\n&=\\vec u^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec u + \\vec h^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top\n+\\vec u^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec h + \\vec h^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec u\\tag{2.8}\\\\\n&=F_3(\\vec u) + \\mathcal{O}(||\\vec h||_2) + \\frac{2}{n} \\vec h^\\top \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec u\\tag{2.9}\\end{align}"} />
+
+<p>and again we the have</p>
+
+<Formula profile="math533" display tex={"\\nabla F_3(\\vec u) = \\frac{2}{n} \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top\\vec u."} />
+
+<p>We finally set <Formula profile="math533" tex={"\\nabla F(\\vec u)=\\vec 0_p"} /> and we have</p>
+
+<Formula profile="math533" display tex={"-\\frac{2}{n} \\sum_{i=1}^n y_i \\vec x_i + \\frac{2}{n} \\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec u = \\vec 0_p"} />
+
+<p>we solve for <Formula profile="math533" tex={"\\vec u"} /> and we get</p>
+
+<Formula profile="math533" display tex={"\\sum_{i=1}^n \\vec x_i \\vec x_i^\\top \\vec u = \\sum_{i=1}^n y_i \\vec x_i"} />
+
+<p>which is equivalent as <Formula profile="math533" tex={"\\vec X^\\top \\vec y = \\vec X^\\top \\vec X \\vec u"} />. Further if <Formula profile="math533" tex={"\\vec X^\\top \\vec X"} /> is invertible, then we can solve <Formula profile="math533" tex={"\\vec u"} /> as</p>
+
+<Formula profile="math533" display tex={"\\vec u = \\Big( \\vec X^\\top \\vec X\\Big)^{-1} \\vec X^\\top\\vec y."} />
+
+</details>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>We have used several properties from linear algebra: Let <Formula profile="math533" tex={"\\vec a,\\vec b \\in \\mathbb{R}^p"} />, then (i) <Formula profile="math533" tex={"\\vec a^\\top\\vec b = \\vec b^\\top \\vec a"} />; (ii) <Formula profile="math533" tex={"\\vec a \\vec a^\\top \\in M_{p\\times p}(\\mathbb{R})"} /> is symmetric; (iii) <Formula profile="math533" tex={"(ABC)^\\top = C^\\top B^\\top A^\\top"} /> for matrices.</p>
+
+</aside>
+
+<p>We may implement <strong>theorem 12</strong> to a simple linear model:</p>
+
+<Statement kind="proposition" id="proposition-2.1">
+<span slot="title">Proposition 2.1</span>
+
+<p>Suppose we have observable data <Formula profile="math533" tex={"\\mathcal{D}:= \\{ (x_1,y_1) ,\\cdots,(x_n,y_n)\\}"} /> (<Formula profile="math533" tex={"(x_i,y_i) \\in \\mathbb{R}^2"} />) and suppose we have a regression model <Formula profile="math533" tex={"y = \\beta_0+\\beta_1 x +\\epsilon"} /> with <Formula profile="math533" tex={"\\beta_0,\\beta_1 \\in \\mathbb{R}"} /> as parameters, then</p>
+
+<Formula profile="math533" display tex={"\\hat{\\beta}_0 = \\bar{y}_n - \\bar{x}_n \\hat{\\beta}_1 \\hspace{1cm} \\hat{\\beta}_1 = \\frac{\\sum_{i \\in [n]} (x_i - \\bar{x}_n)(y_i - \\bar{y}_n)}{\\sum_{i \\in [n]} (x_i - \\bar{x}_n)^2}"} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Note that we have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\mathcal{O}_{LS}(\\beta_1,\\beta_2)&= \\sum_{i=1}^n \\{ y_i - \\vec x_i^\\top\\vec\\beta \\}^2\\tag{2.10}\\\\\n&=\\arg\\min_{\\beta_0,\\beta_1} \\frac{1}{n} \\sum_{i=1}^n\\{ y_i - (\\beta_0+\\beta_1x_i)\\}^2\\tag{2.11}\\\\\n&=\\arg\\min_{\\beta_0,\\beta_1} \\frac{1}{n}\\sum_{i=1}^n\\{y_i^2 +\\beta_0^2+2\\beta_0\\beta_1 x_i+\\beta_1^2x_i^2  -2y_i\\beta_0-2\\beta_1y_ix_i \\}\\tag{2.12}\\end{align}"} />
+
+<p>Further, <Formula profile="math533" tex={"y_i^2"} /> is independent of <Formula profile="math533" tex={"\\beta_0,\\beta_1"} />, and we use the fact that</p>
+
+<Formula profile="math533" display tex={"\\frac{1}{n}\\sum_{i=1}^n x_i := \\bar{x}_n \\hspace{1cm} \\frac{1}{n} \\sum_{i=1}^n y_i :=\\bar{y}_n"} />
+
+<p>to obtain</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\mathcal{O}_{LS}(\\beta_1,\\beta_2) := \\arg\\min_{\\beta_0,\\beta_1} \\left\\{ \\vec\\beta_0^2+\\frac{1}{n}\\sum_{i=1}^n x_i^2 \\beta_1^2 +2\\bar{x}_n\\beta_0\\beta_1-2\\bar{y}_n \\beta_0 - \\frac{2}{n}\\sum_{i=1}^n x_i y_i \\beta_1 \\right\\}.\\tag{2.13}\\end{align}"} />
+
+<p>Define a multivariate function <Formula profile="math533" tex={"f(\\beta_0,\\beta_1)"} /> by</p>
+
+<Formula profile="math533" display tex={"f(\\beta_0,\\beta_1)=\\beta_0^2+\\frac{1}{n}\\sum_{i=1}^n x_i^2 \\beta_1^2 +2\\bar{x}_n\\beta_0\\beta_1-2\\bar{y}_n \\beta_0 - \\frac{2}{n}\\sum_{i=1}^n x_i y_i \\beta_1"} />
+
+<p>and the gradient of <Formula profile="math533" tex={"f"} /> is given by</p>
+
+<Formula profile="math533" display tex={"\\nabla f =\\left( \\frac{\\partial f}{\\partial \\beta_0}, \\frac{\\partial f}{\\partial \\beta_1} \\right)= \\left( 2\\beta_0+2\\bar{x}_n \\beta_1-2\\bar{y}_n\\hspace{0.2cm}, \\hspace{0.2cm}\\frac{2}{n}\\sum_{i=1}^n x_i^2 \\beta_1 +2\\bar{x}_n\\beta_0-\\frac{2}{n}\\sum_{i=1}^n x_iy_i\\right)."} />
+
+<p>Set <Formula profile="math533" tex={"\\nabla f = 0"} />, we solve the system</p>
+
+<Formula profile="math533" display tex={"\\begin{cases}\n2\\beta_0+2\\bar{x}_n \\beta_1-2\\bar{y}_n &=0\\\\\n\\frac{2}{n}\\sum_{i=1}^n x_i^2 \\beta_1 +2\\bar{x}_n\\beta_0-\\frac{2}{n}\\sum_{i=1}^n x_iy_i&=0\n\\end{cases}"} />
+
+<p>where the first equation will directly yield</p>
+
+<span id="eq-2.14"><Formula profile="math533" display tex={"\\hat{\\beta}_0 = \\bar{y}_n - \\bar{x}_n\\hat{\\beta}_1.\n\\tag{2.14}"} /></span>
+
+<p>Now use (<a href="/posts/math533-2-01/#eq-2.14">2.14</a>) to solve for <Formula profile="math533" tex={"\\hat{\\beta}_1"} /> in the second equation, we have</p>
+
+<Formula profile="math533" display tex={"\\frac{1}{n}\\sum_{i=1}^n x_i^2 \\hat{\\beta}_1 + \\bar{x}_n (\\bar{y}_n - \\bar{x}_n\\hat{\\beta}_1) - \\frac{1}{n}\\sum_{i=1}^n x_i y_i = 0"} />
+
+<p>which gives us</p>
+
+<span id="eq-2.15"><Formula profile="math533" display tex={"\\hat{\\beta}_1 = \\frac{\\sum_{i=1}^n x_i y_i - n\\bar{x}_n \\bar{y}_n}{\\sum_{i=1}^n (x_i - \\bar{x}_n)^2}.\n\\tag{2.15}"} /></span>
+
+<p>Note that (<a href="/posts/math533-2-01/#eq-2.15">2.15</a>) is just a reformation of the result, since one have</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\sum_{i=1}^n(x_i-\\bar{x}_n)(y_i - \\bar{y}_n)&=\\sum_{i=1}^n x_iy_i - \\bar{y}_n \\sum_{i=1}^n x_i - \\bar{x}_n \\sum_{i=1}^n y_i + n \\bar{x}_n \\bar{y}_n\\tag{2.16}\\\\\n&=\\sum_{i=1}^n x_iy_i - n\\bar{y}_n\\bar{x}_n -n\\bar{y}_n\\bar{x}_n +n\\bar{x}_n\\bar{y}_n\\tag{2.17}\\\\\n&=\\sum_{i=1}^n x_i y_i - n\\bar{x}_n \\bar{y}_n\\tag{2.18}\\end{align}"} />
+
+<p>and</p>
+
+<Formula profile="math533" display tex={"\\begin{align}\\sum_{i=1}^n (x_i - \\bar{x}_n)^2 &= \\sum_{i=1}^n x_i^2 + n\\bar{x}_n^2 -2\\bar{x}_n \\sum_{i=1}^n x_i\\tag{2.19}\\\\\n&=\\sum_{i=1}^n x_i^2 +n\\bar{x}_n^2-2\\bar{x}_n^2\\tag{2.20}\\\\\n&=\\sum_{i=1}^n x_i^2 - n\\bar{x}_n^2.\\tag{2.21}\\end{align}"} />
+
+<p>Since such <Formula profile="math533" tex={"(\\hat{\\beta}_0,\\hat{\\beta}_1)"} /> is the unique point that cancels the gradient, followed by the fact that <Formula profile="math533" tex={"\\mathcal{O}_{LS}"} /> is strictly convex, so such <Formula profile="math533" tex={"(\\hat{\\beta}_0,\\hat{\\beta}_1)"} /> is the unique minimizer, where</p>
+
+<Formula profile="math533" display tex={"\\hat{\\beta}_0 = \\hat{\\beta}_0 = \\bar{y}_n - \\bar{x}_n\\hat{\\beta}_1 \\hspace{0.4cm} \\text{and} \\hspace{0.4cm} \\hat{\\beta}_1=\\frac{\\sum_{i=1}^n(x_i-\\bar{x}_n)(y_i -\\bar{y}_n)}{\\sum_{i=1}^n(x_i-\\bar{x}_n)^2}."} />
+
+</details>
+
+<p><em>Conceptually, the proof is not hard but it requires a lot of computations. One can also use the matrix representation form but that would be more complicated since it involves inverting a matrix.</em><br/></p>
+
+<Statement kind="proposition" id="proposition-2.2">
+<span slot="title">Proposition 2.2</span>
+
+<p>Let the design matrix <Formula profile="math533" tex={"\\vec X"} /> be full rank and assume <Formula profile="math533" tex={"\\vec X"} /> is orthogonal, then the coefficients of <Formula profile="math533" tex={"\\hat{\\vec\\beta}_n"} /> are equal to those obtained by fitting <Formula profile="math533" tex={"p"} /> independent simple linear regressions.</p>
+
+</Statement>
+
+<p>We need a remark from linear algebra for this proposition:</p>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>Suppose <Formula profile="math533" tex={"\\vec X"} /> is an orthonormal matrix, then <Formula profile="math533" tex={"\\vec X^\\top\\vec X = \\mathbb{I}_p"} />. If normal condition is dropped and we only have orthogonal matrix, then</p>
+
+<Formula profile="math533" display tex={"\\vec X^\\top \\vec X =\n\\begin{pmatrix}\n\\sum_{i=1}^p X_{i1}^2 & &{\\vec 0} \\\\ & \\ddots & \\\\ \\vec 0& & \\sum_{i=1}^p X_{ip}^2\n\\end{pmatrix}"} />
+
+</aside>
+
+<Statement kind="corollary" id="corollary-2.1">
+<span slot="title">Corollary 2.1</span>
+
+<p>(Indicator Regression) Let <Formula profile="math533" tex={"\\mathcal{D}:=\\{i\\in [n]:(\\vec x_i ,y_i) \\}\\subset \\mathbb{R}^p \\times \\mathbb{R}"} /> be the set of observations, let <Formula profile="math533" tex={"T \\in [n-1]"} /> be fixed, <Formula profile="math533" tex={"\\{ A_j \\}_{j \\in [T]}"} /> be a partition of <Formula profile="math533" tex={"\\mathbb{R}^p"} />, define the map <Formula profile="math533" tex={"\\mathcal{M}:\\mathbb{R}^p \\to \\mathbb{R}^T"} /> by</p>
+
+<Formula profile="math533" display tex={"\\vec x_i \\mapsto \\vec z_i := \\begin{bmatrix} \\mathbb{1}_{A_1}(\\vec x_i) & \\cdots & \\mathbb{1}_{A_T}(\\vec x_i) \\end{bmatrix}^\\top"} />
+
+<p>then the OLS estimator <Formula profile="math533" tex={"\\hat{\\vec\\beta}_{\\vec z} := (\\hat{\\beta}_{\\vec z 1},\\cdots,\\hat{\\beta}_{\\vec z T})^\\top \\in \\mathbb{R}^T"} /> of the regression function of <Formula profile="math533" tex={"y"} /> on <Formula profile="math533" tex={"\\vec z"} /> is</p>
+
+<Formula profile="math533" display tex={"\\hat{\\beta}_{\\vec z j} := \\frac{\\displaystyle{\\sum_{i=1}^n \\mathbb{1}_{A_j}(\\vec x_i) y_i}}{\\displaystyle{\\sum_{i=1}^n \\mathbb{1}_{A_j}(\\vec x_i)}}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We know the normal equation is defined by <Formula profile="math533" tex={"\\vec Z^\\top \\vec Z \\hat{\\vec\\beta}_T = \\vec Z^\\top \\vec y"} /> where the design matrix <Formula profile="math533" tex={"\\vec Z"} /> takes the form</p>
+
+<Formula profile="math533" display tex={"\\vec Z = \n\\begin{pmatrix} \n\\mathbb{1}_{A_1}(\\vec x_1) & \\cdots & \\mathbb{1}_{A_T}(\\vec x_1)\\\\\n\\vdots & \\ddots & \\vdots\\\\\n\\mathbb{1}_{A_1}(\\vec x_n) &\\cdots& \\mathbb{1}_{A_T}(\\vec x_n) \n\\end{pmatrix} \\in M_{n \\times T}(\\mathbb{R})"} />
+
+<p>Hence the normal equation can be written as</p>
+
+<Formula profile="math533" display tex={"\\begin{align}&\\begin{pmatrix}\n\\mathbb{1}_{A_1}(\\vec x_1) & \\cdots & \\mathbb{1}_{A_1}(\\vec x_n)\\\\\n\\vdots & \\ddots & \\vdots\\\\\n\\mathbb{1}_{A_T}(\\vec x_1) &\\cdots& \\mathbb{1}_{A_T}(\\vec x_n) \n\\end{pmatrix} \\cdot\n\\begin{pmatrix}\n\\mathbb{1}_{A_1}(\\vec x_1) & \\cdots & \\mathbb{1}_{A_T}(\\vec x_1)\\\\\n\\vdots & \\ddots & \\vdots\\\\\n\\mathbb{1}_{A_1}(\\vec x_n) &\\cdots& \\mathbb{1}_{A_T}(\\vec x_n) \n\\end{pmatrix}\\cdot \\begin{pmatrix} \\hat{\\beta}_{z1} \\\\ \\vdots \\\\ \\hat{\\beta}_{zT} \\end{pmatrix}\\tag{2.22}\\\\\n&=\\begin{pmatrix}\n\\mathbb{1}_{A_1}(\\vec x_1) & \\cdots & \\mathbb{1}_{A_1}(\\vec x_n)\\\\\n\\vdots & \\ddots & \\vdots\\\\\n\\mathbb{1}_{A_T}(\\vec x_1) &\\cdots& \\mathbb{1}_{A_T}(\\vec x_n) \n\\end{pmatrix} \\cdot \\begin{pmatrix} y_1 \\\\ \\vdots \\\\ y_n \\end{pmatrix}\\tag{2.23}\\end{align}"} />
+
+<p>which simplifies to</p>
+
+<Formula profile="math533" display tex={"\\text{diag}\\left(\\sum_{i=1}^n \\mathbb{1}_{A_1}(\\vec x_i) ,\\cdots, \\sum_{i=1}^n \\mathbb{1}_{A_T}(\\vec x_i)\\right)\n\\begin{pmatrix} \\hat{\\beta}_{z1} \\\\ \\vdots \\\\ \\hat{\\beta}_{zT} \\end{pmatrix} =\n\\begin{pmatrix}\n\\sum_{i=1}^n \\mathbb{1}_{A_1}(\\vec x_i) y_i \\\\ \\vdots\\\\ \\sum_{i=1}^n \\mathbb{1}_{A_T}(\\vec x_i)y_i\n\\end{pmatrix}"} />
+
+<p>Where (if) the diagonal matrix is invertible, then the coefficient <Formula profile="math533" tex={"\\hat{\\beta}_{zj}"} /> is given by</p>
+
+<Formula profile="math533" display tex={"\\hat{\\beta}_{\\vec z j} := \\frac{\\displaystyle{\\sum_{i=1}^n \\mathbb{1}_{A_j}(\\vec x_i) y_i}}{\\displaystyle{\\sum_{i=1}^n \\mathbb{1}_{A_j}(\\vec x_i)}}."} />
+
+</details>
+</Chapter>
