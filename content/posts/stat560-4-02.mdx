@@ -1,0 +1,136 @@
+---
+title: "4.2 EM algorithm"
+description: "STAT 560 · Statistical Models · 4.2 EM algorithm"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section5" title="Statistical Models" slug="section5" total="3" index="2" previous={{"title": "4.1 The normal means model", "href": "/posts/stat560-4-01/"}} next={{"title": "4.3 Survival Analysis", "href": "/posts/stat560-4-03/"}}>
+<p>Given observations <Formula tex={"\\vec X=(X_1,\\cdots,X_n)^\\top"} />, as well as <strong>latent variables</strong> <Formula tex={"\\vec Z = (Z_1,\\cdots,Z_m)"} />, which we do not observe. The likelihood of <Formula tex={"\\vec X"} /> can be written as follow:</p>
+
+<Formula display tex={"L(\\vec\\theta) = p(\\vec X|\\vec\\theta) = \\int p(\\vec X,\\vec Z|\\vec\\theta) d\\vec Z = \\int p(\\vec X | \\vec Z,\\vec\\theta)p(\\vec Z|\\vec\\theta)d\\vec Z."} />
+
+<p>The <strong>Expectation-Maximization (EM) Algorithm</strong> seeks to find the maximum likelihood estimate of the marginal likelihood by iteratively applying the E step and M step defined below. Starting from an initial point <Formula tex={"\\vec\\theta^{(0)}"} />, for all <Formula tex={"t\\geq 0"} />,</p>
+
+<ul>
+
+<li class="marked" data-mark="E-Step">
+
+<p>: Define <Formula tex={"Q(\\vec\\theta|\\vec\\theta^{(t)})"} /> as the expected value of the log-likelihood of <Formula tex={"\\vec\\theta"} /> with respect to the current conditional distribution of <Formula tex={"\\vec Z"} /> given <Formula tex={"\\vec X"} /> and the current estimate of <Formula tex={"\\vec\\theta^{(t)}"} /><sup><a id="fnref-1" href="#fn-1">1</a></sup>. That is,</p>
+
+<Formula display tex={"Q(\\vec\\theta|\\vec\\theta^{(t)}) := \\E_{\\vec Z \\sim p(\\cdot | \\vec X,\\vec\\theta^{(t)})} \\Big[ \\log p(\\vec X,\\vec Z|\\vec\\theta) \\Big] = \\int \\log p(\\vec X,\\vec Z|\\vec\\theta) p(\\vec Z|\\vec X,\\vec\\theta^{(t)}) d\\vec Z."} />
+
+</li>
+
+<li class="marked" data-mark="M-Step">
+
+<p>: The updated parameter <Formula tex={"\\vec\\theta^{(t+1)}"} /> is given by the value that maximizes <Formula tex={"Q(\\vec\\theta|\\vec\\theta^{(t)})"} />, that is,</p>
+
+<Formula display tex={"\\vec\\theta^{(t+1)} = \\arg\\max_{\\vec\\theta} Q(\\vec\\theta|\\vec\\theta^{(t)})."} />
+
+</li>
+</ul>
+
+<p>and repeat the process until a certain number of iteration is reached, or the algorithm reaches convergence.</p>
+
+<p>A nice property of EM algorithm is its monotonicity:</p>
+
+<Statement kind="proposition" id="proposition-4.3">
+<span slot="title">Proposition 4.3</span>
+
+<p>Let <Formula tex={"\\vec\\theta^{(t+1)},\\vec\\theta^{(t)}"} /> be parameters obtained from EM. Denote <Formula tex={"\\ell(\\vec\\theta) = p(\\vec X|\\vec\\theta)"} /> as the log-likelihood for observed data, then</p>
+
+<Formula display tex={"\\ell(\\vec\\theta^{(t+1)}) \\geq \\ell(\\vec\\theta^{(t)}),"} />
+
+<p>i.e, each iteration of EM algorithm increases the observed log-likelihood.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>We start by defining <strong>Kullback-Leibler (KL) divergence</strong><sup><a id="fnref-2" href="#fn-2">2</a></sup> for two densities <Formula tex={"p,q"} />:</p>
+
+<Formula display tex={"\\text{KL}(p||q) = \\int p(x) \\log\\frac{p(x)}{q(x)}dx."} />
+
+<p>A nice property about KL divergence is that it is always positive. To see this, applying Jensen's inequality yields</p>
+
+<Formula display tex={"\\begin{aligned}\\int p(x) \\log\\frac{p(x)}{q(x)} dx &= \\E_{X\\sim p(x)} \\left[ \\log \\frac{p(x)}{q(x)} \\right]\\\\\n&=\\E_{X\\sim p(x)}\\left[-\\log\\frac{q(x)}{p(x)}\\right]\\\\\n&\\geq -\\log \\E_{X\\sim p(x)}\\left[\\frac{q(x)}{p(x)}\\right]\\\\\n&=-\\log\\int p(x)\\frac{q(x)}{p(x)}dx\\\\\n&=-\\log \\int q(x) dx\\\\\n&=-\\log(1)=0,\\end{aligned}"} />
+
+<p>since <Formula tex={"p,q"} /> are densities functions hence integrate to <Formula tex={"1"} />.</p>
+
+<p>Let <Formula tex={"\\ell(\\vec\\theta) = \\log p(\\vec X|\\vec\\theta)"} /> be the likelihood of observed data, <Formula tex={"\\ell(\\vec\\theta^{(t)}) = \\log p(\\vec X|\\vec\\theta^{(t)})"} /> be the likelihood at the <Formula tex={"t"} />th iteration of the EM algorithm. Then by</p>
+
+<Formula display tex={"p(\\vec X,\\vec Z|\\vec\\theta) = p(\\vec X|\\vec\\theta)p(\\vec Z|\\vec X,\\vec\\theta)"} />
+
+<p>we have</p>
+
+<Formula display tex={"\\log\\frac{p(\\vec X,\\vec Z|\\vec\\theta)}{p(\\vec X,\\vec Z|\\vec\\theta^{(t)})} = \\ell(\\vec\\theta) - \\ell(\\vec\\theta^{(t)}) + \\log\\frac{p(\\vec Z|\\vec X,\\vec\\theta)}{p(\\vec Z|\\vec X,\\vec\\theta^{(t)})}."} />
+
+<p>Taking the expectation with respect to <Formula tex={"\\vec Z \\sim p(\\cdot | \\vec X,\\vec\\theta^{(t)})"} /> on both sides of the equation above, the left hand side becomes <Formula tex={"Q(\\vec\\theta|\\vec\\theta^{(t)}) - Q(\\vec\\theta^{(t)}|\\vec\\theta^{(t)})"} />, the expectation of the difference of log-likelihood remains unchanged since <Formula tex={"\\ell"} /> is independent of <Formula tex={"\\vec Z"} />. The opposite of the last term is the KL divergence, hence by rearranging we have</p>
+
+<Formula display tex={"\\begin{aligned}\\ell(\\vec\\theta)-\\ell(\\vec\\theta^{(t)}) &= Q(\\vec\\theta|\\vec\\theta^{(t)}) - Q(\\vec\\theta^{(t)}|\\vec\\theta^{(t)}) + \\text{KL}(p(\\vec Z|\\vec X,\\vec\\theta^{(t)}) || p(\\vec Z|\\vec X,\\vec\\theta))\\\\\n&\\geq Q(\\vec\\theta|\\vec\\theta^{(t)}) - Q(\\vec\\theta^{(t)}|\\vec\\theta^{(t)})\\end{aligned}"} />
+
+<p>by the non-negativity of KL divergence. Since <Formula tex={"\\vec\\theta^{(t+1)} = \\arg\\max_{\\vec\\theta} Q(\\vec\\theta|\\vec\\theta^{(t)})"} />, therefore we have <Formula tex={"Q(\\vec\\theta^{(t+1)}|\\vec\\theta) \\geq Q(\\vec\\theta^{(t)}|\\vec\\theta^{(t)})"} />, hence</p>
+
+<Formula display tex={"\\ell(\\vec\\theta^{(t+1)})-\\ell(\\vec\\theta^{(t)}) \\geq Q(\\vec\\theta^{(t+1)}|\\vec\\theta^{(t)}) - Q(\\vec\\theta^{(t)}|\\vec\\theta^{(t)}) \\geq 0."} />
+
+</details>
+
+<p>We now would like to investigate <strong>normal mixture models</strong>.</p>
+
+<Statement kind="definition" id="definition-4.2">
+<span slot="title">Definition 4.2</span>
+
+<p>A mixture model is a statistical model having the form</p>
+
+<Formula display tex={"f(x,\\vec\\theta) = \\sum_{i=1}^K\\pi_k f_k(x,\\theta_k)"} />
+
+<p>where <Formula tex={"K"} /> is the number of <strong>mixing components</strong>, <Formula tex={"\\pi_k"} /> are the <strong>weights</strong> such that</p>
+
+<Formula display tex={"\\pi_i\\geq0,\\qquad\\sum_{k=1}^K \\pi_i=1."} />
+
+</Statement>
+
+<p>It is not easy to derive the MLE for <Formula tex={"\\vec\\theta"} /> under a mixture model, hence we often refer to the EM algorithm to compute the estimated MLE.</p>
+
+<p>Given <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f"} />, a <strong>Gaussian mixture model</strong> (denote as <Formula tex={"G"} />) have the form</p>
+
+<Formula display tex={"f(x_i;\\vec\\theta) = \\sum_{k\n=1}^K \\pi_k \\phi(x_k;\\vec\\mu_k,\\vec\\Sigma_k)"} />
+
+<p>where <Formula tex={"\\phi"} /> is the pdf of a normal density function with mean <Formula tex={"\\vec\\mu_k"} /> and covariance matrix <Formula tex={"\\vec\\Sigma_k"} />.</p>
+
+<p>Under a normal mixture model, denote for each random variable <Formula tex={"X_i\\sim G"} />, define a new random variable by <Formula tex={"\\vec Z_i = (Z_{i1},\\cdots,Z_{iK})^\\top"} /> be a binary categorical vector indicating which component <Formula tex={"X_i"} /> is coming from. That is, <Formula tex={"X_i"} /> is coming from the <Formula tex={"j"} />th component if and only if <Formula tex={"Z_{ij}=1"} /> and <Formula tex={"Z_{ik}=0,\\forall k\\neq j"} />. This random variable is a latent random variable since we only observe <Formula tex={"X_i"} />, and we do not know where it is coming from. In this setting, the observed likelihood for <Formula tex={"X_i"} /> is</p>
+
+<Formula display tex={"f(x_i | \\vec z_i;\\vec\\theta) = \\sum_{k=1}^K z_{ik} \\phi(x_i;\\vec\\mu_k,\\vec\\Sigma_k) = \\prod_{k=1}^K \\phi(x_i;\\vec\\mu_k,\\vec\\Sigma_k)^{z_{ik}}"} />
+
+<p>where the complete data likelihood is</p>
+
+<Formula display tex={"f(\\vec x_n, \\vec z_n;\\vec\\theta) = \\prod_{i=1}^n\\prod_{k=1}^K \\phi(x_i;\\vec\\mu_k,\\vec\\Sigma_k)^{z_{ik}} \\cdot\\pi_k^{z_{ik}}."} />
+
+<p>For simplicity, assume the Gaussian is one-dimensional, hence the log likelihood is</p>
+
+<Formula display tex={"\\log f(\\vec x,\\vec z;\\vec\\theta) \\propto \\sum_{i=1}^n\\sum_{k=1}^K -z_{ik} \\log(2\\pi\\sigma_k) - \\frac{z_{ik}}{2\\sigma^2_k} (x_i-\\mu_k)^2 +z_{ik}\\log(\\pi_k)."} />
+
+<p>In a more simplified setting, assume <Formula tex={"\\sigma_k,\\pi_k"} /> is known for all <Formula tex={"k"} /> and we only wish to estimate <Formula tex={"\\mu_k"} />. Then in the EM algorithm, the objective function we wish to maximise is the same as</p>
+
+<Formula display tex={"\\E_{\\vec Z \\sim p(\\cdot|\\vec X,\\vec\\theta)}\\Big[ \\log f(\\vec X,\\vec Z|\\vec\\theta)\\Big] = -\\sum_{i=1}^n\\sum_{k=1}^K \\E_{\\vec Z\\sim p(\\cdot|\\vec X,\\vec\\theta)} [Z_{ik}]\\cdot\\frac{1}{2\\sigma_k^2}\\cdot(x_i-\\mu_k)^2"} />
+
+<p>where applying Bayes theorem yields</p>
+
+<Formula display tex={"\\begin{aligned}\\E_{\\vec Z \\sim p(\\cdot|\\vec X,\\vec\\theta)}[Z_{ik}] &= \\P_{\\vec Z}(Z_{ik}=1 | \\vec X_i = x_i,\\vec\\theta)\\\\\n&=\\frac{f(x_i|z_{ik},\\vec\\theta)\\cdot\\P(Z_{ik}=1)}{\\sum_{j=1}^K f(x_j|z_{ij},\\vec\\theta)\\P(Z_{ij}=1)}\\\\\n&=\\frac{f(x_i|z_{ik},\\vec\\theta)\\cdot\\pi_k}{\\sum_{j=1}^K f(x_j|z_{ij},\\vec\\theta)\\cdot\\pi_j}.\\end{aligned}"} />
+
+<p>Hence the EM update for parameter <Formula tex={"\\vec\\mu"} /> is</p>
+
+<Formula display tex={"\\mu_k^{(j+1)} = \\frac{\\sum_{i=1}^n x_i \\gamma_{ik}(\\vec\\theta^{(j)})}{\\sum_{i=1}^n \\gamma_{ik}(\\vec\\theta^{(j)})}"} />
+
+<p>where <Formula tex={"\\gamma_{ik}(\\vec\\theta) = \\E[Z_{ik}|\\vec X_i = \\vec x_i]"} />.</p>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> Note that sometimes we also define   <Formula display tex={"Q(\\vec\\theta|\\vec\\theta^{(t)}) = \\E_{\\vec Z\\sim p(\\cdot|\\vec X,\\vec\\theta^{(t)})} \\left[\\log\\frac{p(\\vec X,\\vec Z|\\vec\\theta)}{p(\\vec X,\\vec Z|\\vec\\theta^{(t)})}\\right]"} />   The maximization step is the same since the extra term on the denominator is independent of <Formula tex={"\\vec\\theta"} />.</aside>
+
+<aside id="fn-2"><a href="#fnref-2">2 ↩</a> In general, it belongs to <Formula tex={"\\phi"} />-divergence family. To know more about <Formula tex={"\\phi"} />-divergence, we need rigorous development of measure theory, especially Radon-Nikodym theorem.</aside>
+</Chapter>

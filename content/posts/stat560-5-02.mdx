@@ -1,0 +1,115 @@
+---
+title: "5.2 Asymptotic normality"
+description: "STAT 560 · M and Z Estimators · 5.2 Asymptotic normality"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section6" title="M and Z Estimators" slug="section6" total="3" index="2" previous={{"title": "5.1 Consistency of M, Z estimators", "href": "/posts/stat560-5-01/"}} next={{"title": "5.3 Estimation with Nuisance Parameters", "href": "/posts/stat560-5-03/"}}>
+<p>Recall that a Z-estimator is an estimator <Formula tex={"\\hat{\\theta}_n"} /> that solves the equation</p>
+
+<Formula display tex={"\\Psi_n(\\theta) = \\frac{1}{n}\\sum_{i=1}^n \\psi_\\theta(X_i) = \\hat{P}_n \\psi_\\theta=0,"} />
+
+<p>and we have shown that the maximum likelihood estimator, sample mean, sample median are all Z-estimators.</p>
+
+<p>In this section, we will establish the asymptotic normality of M and Z-estimators. We will first focus on Z-estimators. We assume <Formula tex={"P \\psi_{\\theta_0} = 0"} />, where <Formula tex={"\\theta_0"} /> is the true parameter, so <Formula tex={"\\theta_0"} /> is asymptotic the value of <Formula tex={"\\theta"} /> to which <Formula tex={"\\hat{\\theta}_n"} /> converges in probability, i.e</p>
+
+<Formula display tex={"\\hat{\\theta}_n \\overset{P}{\\to} \\theta_0."} />
+
+<p>We assume <Formula tex={"\\theta \\mapsto \\Psi(\\theta)"} /> is twice continuously differentiable and for simplicity the parameter is one-dimensional, then a Taylor expansion of <Formula tex={"\\Psi_n"} /> around <Formula tex={"\\theta_0"} /> yields</p>
+
+<Formula display tex={"0=\\Psi_n(\\hat{\\theta}_n)=\\Psi_n(\\theta_0) + (\\hat{\\theta}_n - \\theta_0)\\cdot\\dot{\\Psi}_n(\\theta_0) + \\frac{1}{2}(\\hat{\\theta}_n - \\theta_0)^2 \\cdot \\ddot{\\Psi}_n(\\xi)"} />
+
+<p>where <Formula tex={"\\xi"} /> is a point between <Formula tex={"\\theta_0"} /> and <Formula tex={"\\hat{\\theta}_n"} />. Hence by re-arranging we have</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n-\\theta_0) = \\frac{-\\sqrt{n}\\Psi_n(\\theta_0)}{\\dot{\\Psi}_n(\\theta_0) + \\frac{1}{2}(\\hat{\\theta}_n - \\theta_0)\\ddot{\\Psi}_n(\\xi)}."} />
+
+<Statement kind="theorem" id="theorem-5.3">
+<span slot="title">Theorem 5.3 | <strong>Asymptotic normality of Z-estimators</strong></span>
+
+<p>For each <Formula tex={"\\theta \\in E \\subset \\mathbb{R}^k"} /> open, let <Formula tex={"x\\mapsto\\psi_\\theta(x)"} /> be a measurable vector-valued function such that for every <Formula tex={"\\theta_1,\\theta_2"} /> in a neighbourhood of <Formula tex={"\\theta_0"} /> and each <Formula tex={"x"} />,</p>
+
+<Formula display tex={"\\Vert \\psi_{\\theta_1}(x)  - \\psi_{\\theta_2}(x) \\Vert \\leq \\bar{\\psi}(x) \\Vert \\theta_1-\\theta_2\\Vert"} />
+
+<p>for some measurable <Formula tex={"\\bar{\\psi}"} /> with <Formula tex={"P(\\bar{\\psi}^2)<\\infty"} />. Assume the map <Formula tex={"\\theta \\mapsto P\\psi_\\theta"} /> has a zero at <Formula tex={"\\theta_0"} />, <Formula tex={"P\\Vert \\psi_{\\theta_0} \\Vert^2<\\infty"} />, and is differentiable at <Formula tex={"\\theta_0"} /> with invertible Jacobian <Formula tex={"V_{\\theta_0}"} />. If <Formula tex={"\\hat{P}_n \\psi_{\\hat{\\theta}_n} = 0_P(n^{-1/2})"} /> and <Formula tex={"\\hat{\\theta}_n \\overset{P}{\\to} \\theta_0"} /> then</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) = -V_{\\theta_0}^{-1} \\cdot\\frac{1}{\\sqrt{n}} \\sum_{i=1}^n \\psi_{\\theta_0}(X_i) + o_P(1)"} />
+
+<p>which implies that</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n - \\theta_0) \\overset{d}{\\to} N\\Big( 0, V_{\\theta_0}^{-1} P(\\psi_{\\theta_0} \\psi_{\\theta_0}^\\top) (V_{\\theta_0}^{-1})^\\top \\Big)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>First by law of large numbers, we have <Formula tex={"\\hat{P}_n\\psi_{\\theta_0} \\overset{P}{\\to} P\\psi_{\\theta_0} = 0"} />. So central limit theorem yields</p>
+
+<Formula display tex={"\\sqrt{n}\\Big( \\hat{P}_n\\psi_{\\theta_0} - P\\psi_{\\theta_0} \\Big) \\overset{d}{\\to} N\\Big( 0, P(\\psi_{\\theta_0} \\psi_{\\theta_0}^\\top)\\Big)."} />
+
+<p>Using the consistency of <Formula tex={"\\hat{\\theta}_n"} />, it can be shown that<sup><a id="fnref-1" href="#fn-1">1</a></sup></p>
+
+<Formula display tex={"\\sqrt{n}\\Big( \\hat{P}_n\\psi_{\\hat{\\theta}_n} - P\\psi_{\\hat{\\theta}_n} \\Big) - \\sqrt{n} \\Big( \\hat{P}_n \\psi_{\\theta_0} - P\\psi_{\\theta_0} \\Big) \\overset{P}{\\to} 0."} />
+
+<p>By assumption, <Formula tex={"\\hat{P}_n \\psi_{\\hat{\\theta}_n}=o_P(n^{-1/2})"} />, meaning <Formula tex={"\\sqrt{n}\\hat{P}_n \\psi_{\\hat{\\theta}_n} = o_P(1)"} />. Since <Formula tex={"P\\psi_{\\theta_0} = 0"} />, we have <Formula tex={"\\sqrt{n} \\hat{P}_n \\psi_{\\hat{\\theta}_n} = 0+o_P(1)=\\sqrt{n} P\\psi_{\\theta_0} + o_P(1)"} />, therefore</p>
+
+<Formula display tex={"\\sqrt{n}\\Big( \\hat{P}_n \\psi_{\\hat{\\theta}_n} - P\\psi_{\\hat{\\theta}_n} \\Big) = \\sqrt{n}\\Big( P\\psi_{\\theta_0} - P\\psi_{\\hat{\\theta}_n} \\Big) + o_P(1)."} />
+
+<p>Since <Formula tex={"P\\psi_\\theta"} /> is differentiable at <Formula tex={"\\theta_0"} />, hence</p>
+
+<Formula display tex={"\\sqrt{n}\\Big( \\hat{P}_n\\psi_{\\hat{\\theta}_n}  - P\\psi_{\\hat{\\theta}_n} \\Big) = \\sqrt{n} V_{\\theta_0} (\\theta_0 - \\hat{\\theta}_n) + o_P(1+\\sqrt{n}\\Vert \\theta_0 - \\hat{\\theta}_n\\Vert)."} />
+
+<p><em>The proof is not finished</em></p>
+
+</details>
+
+<p>We focus on one application of <Formula tex={"Z"} /> estimator.</p>
+
+<Statement kind="example" id="example-5.2">
+<span slot="title">Example 5.2 | <strong>Non-parametric regression</strong></span>
+
+<p>Suppose <Formula tex={"( X_1,Y_1),\\cdots,( X_n,Y_n) \\sim P_{\\theta_0}"} /> where <Formula tex={"\\theta_0"} /> denotes the true paramater, and the regression model is</p>
+
+<Formula display tex={"Y = f_{\\theta}(X) + \\epsilon, \\quad \\E[\\epsilon| X]=0,\\quad\\E[\\epsilon^2|X] = \\sigma^2."} />
+
+<p>Further assume <Formula tex={"f_{\\theta}"} /> is twice differentiable. The least squares estimate of <Formula tex={"\\theta_0"} /> is given by</p>
+
+<Formula display tex={"\\hat{\\theta}_n = \\arg\\min_{\\theta\\in\\Theta} \\sum_{i=1}^n \\Big( Y_i - f_{\\theta}(X_i) \\Big)^2,"} />
+
+<p>and it is not hard to see that <Formula tex={"\\hat{\\theta}_n"} /> also solves</p>
+
+<Formula display tex={"\\Psi_n(\\theta) = \\frac{1}{n}\\sum_{i=1}^n \\psi_\\theta(X_i) = \\frac{1}{n}\\sum_{i=1}^n (Y_i - f_\\theta(X_i))\\cdot  f'_\\theta(X_i) = 0,"} />
+
+<p>where the derivative is taken with respect to <Formula tex={"\\theta"} />. For simplicity let us assume <Formula tex={"\\theta\\in\\mathbb{R}"} />, hence <Formula tex={"\\hat{\\theta}_n"} /> is a Z-estimator. To establish asymptotic normality, let us check if it satisfies all the regularity conditions introduced. First note that</p>
+
+<Formula display tex={"P\\psi_\\theta := \\E\\Big[\\big(f_{\\theta_0}(X_i) +\\epsilon - f_{\\theta}(X_i)\\big)\\cdot f'_\\theta(X_i) \\Big],"} />
+
+<p>which has a zero at <Formula tex={"\\theta_0"} />. Under regularity conditions, assume we can interchange derivatives and integrals, the derivative matrix <Formula tex={"V_\\theta"} /> for the asymptotic variance is</p>
+
+<Formula display tex={"V_\\theta := \\Psi'_{\\theta} = P(\\psi'_{\\theta}),"} />
+
+<p>where</p>
+
+<Formula display tex={"\\psi'(\\theta) = \\frac{\\pl}{\\pl\\theta}\\Big( f_{\\theta_0} - f_\\theta + \\epsilon\\Big)\\cdot f'_\\theta = -(f'_{\\theta})^2 + f_{\\theta_0}f”_{\\theta} - f_\\theta f”_{\\theta} + \\epsilon f”_\\theta."} />
+
+<p>Evaluate the above term at <Formula tex={"\\theta_0"} />, we have <Formula tex={"V_{\\theta_0}=P(\\psi'_\\theta) = -P\\big(f'_{\\theta})^2"} />. Hence using the asymptotic normality theorem, we have</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n-\\theta) =V_{\\theta_0}^{-1}\\cdot\\frac{1}{\\sqrt{n}}\\cdot\\sum_{i=1}^n \\psi_{\\theta_0}(X_i) + o_P(1) = \\frac{1}{-P((f'_{\\theta_0})^2)}\\cdot\\frac{1}{\\sqrt{n}}\\sum_{i=1}^n \\epsilon_i f'_{\\theta_0}(X_i) +o_P(1)."} />
+
+<p>Since <Formula tex={"\\E[\\epsilon|X]=0"} />, so the asymptotic mean is zero. In terms of asymptotic variance, we have</p>
+
+<Formula display tex={"\\begin{aligned}\\Var_{\\text{asym}}(\\sqrt{n}(\\hat{\\theta}_n-\\theta)\\Big)&= \\frac{1}{n\\cdot P^2((f”_{\\theta_0})^2)} \\cdot \\sum_{i=1}^n \\E\\Big[\\epsilon_i^2 (f'_{\\theta_0}(X_i))^2 \\Big]\\\\\n&=\\frac{1}{n\\cdot P^2((f'_{\\theta_0})^2)} \\cdot n\\cdot\\sigma^2\\cdot P((f'_{\\theta_0}(X_i))^2)\\\\\n&\\equiv \\frac{\\sigma^2}{P((f'_{\\theta_0}(X_i))^2)}.\\end{aligned}"} />
+
+<p>Hence</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat{\\theta}_n- \\theta_0) \\overset{d}{\\to} N\\left(0\\hspace{0.1cm},\\hspace{0.1cm} \\frac{\\sigma^2}{P((f'_{\\theta_0}(X_i))^2)}\\right)."} />
+
+</Statement>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> the proof is beyond the scope of this class hence we shall omit</aside>
+</Chapter>

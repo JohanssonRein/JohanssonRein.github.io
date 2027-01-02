@@ -1,0 +1,1064 @@
+\newpage
+\section{Parametric Inference: Point Estimation}
+\colorlet{boldcolor}{NavyBlue}
+\subsection{Basic Theory of Point Estimation}
+
+\begin{definition}[\textbf{Statistics and estimator}]
+
+Given a random sample (an i.i.d collection) $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$, we say a (measurable) function $T(\vec X) = T(X_1,\cdots,X_n)$ is an \textbf{estimator} of $\theta$, if it does not depend on the unknown parameter $\theta$. Such a $T(\vec X)$ is also known as a \textbf{statistic}.
+\end{definition}
+
+\begin{definition}[\textbf{Unbiasedness}]
+An estimator $T(\vec X)$ of $\theta$ is \textbf{unbiased}, if
+$
+\E_{X_1}[T(\vec X)] =\theta.
+$
+\end{definition}
+
+\begin{definition}[\textbf{Consistency}] 
+An estimator $T(\vec X)$ of $\theta$ is \textbf{consistent}, if $T(\vec X) \overset{P}{\to} \theta$.
+\end{definition}
+
+
+In the theory of point estimation, consider $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$ where $\theta$ is one-dimensional.  The following regularity conditions are introduced:
+\begin{itemize}
+\item [R1]The family $\Big\{f(x,\theta) : \theta \in \Theta \subset \mathbb{R} \Big\}$ has a common support that does not depend on $\theta$.
+\item [R2] $\displaystyle{\frac{d}{d\theta} \log f(x,\theta)}$ always exists.
+\item [R3] For any statistic $h(\vec X) \in L^1$, 
+\[
+\frac{d}{d\theta} \int_{\mathcal{S}} h(\vec x) f(\vec x,\theta) dx = \int_{\mathcal{S}} h(\vec x) \frac{d}{d\theta} f(\vec x,\theta) dx.
+\]
+\end{itemize}
+
+
+\begin{theorem}[\textbf{Crémer-Rao Lower Bound}]
+Under regularly conditions [R1]-[R3] introduced above, given a random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$ with joint pdf (or pmf) denotes as $p_\theta(\vec x)$. Suppose $T(\vec X)$ is an unbiased estimator for $\tau(\theta)$, where $\tau : \mathbb{R} \to \mathbb{R}$ is a measurable function, then
+\[
+\Var(T(\vec X)) \geq \frac{[\tau'(\theta)]^2}{\displaystyle{\E\left\{ \left( \frac{\pl}{\pl\theta} \log p_\theta(\vec x) \right)^2 \right\}}}.
+\]
+
+The quantity ${\mathcal{I}_n = \displaystyle{\E\left\{ \left( \frac{d}{d\theta} \log p_\theta(\vec x) \right)^2 \right\}}}$ is known as the \textbf{Fisher information}, and $\mathcal{I}_n = n \mathcal{I}_1$, where $\mathcal{I}_1$ is simply $\E[(\frac{\pl}{\pl\theta} f(x;\theta))^2]$.
+\end{theorem}
+
+\begin{proposition}[\textbf{Bartlett Identities}]
+
+Under regularity conditions [R1]-[R3], we have
+\begin{itemize}
+\item (First Bartlett identity)
+$
+\displaystyle{\E\left\{ \frac{d}{d\theta} \log p_\theta(\vec x) \right\} = 0, \forall \theta \in \Theta};
+$
+\item (Second Bartlett identity)
+$
+\displaystyle{\E\left\{ \left( \frac{d}{d\theta} \log p_\theta(\vec x) \right)^2\right\}=-\E\left\{ \frac{d^2}{d\theta^2} \log p_\theta(\vec x) \right\}}.
+$
+\end{itemize}
+\end{proposition}
+
+
+\begin{definition}[\textbf{Sufficiency}]
+Suppose the random sample $X_1,\cdots,X_n$ has a joint pdf (pmf) $p_\theta(\vec x)$, $\theta \in \Theta$. We say a statistic $T(\vec X)$ is a \textbf{sufficient statistics} of $\theta$, if the conditional distribution of $X_1,\cdots,X_n |T(\vec X) = t$ for any $\theta \in \Theta$, $t$ does not depend on $\theta$.
+\end{definition}
+
+\begin{example}
+Let $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Bern}(\theta)$, we claim that $T(\vec X) = \displaystyle{\sum_{i=1}^n X_i}$ is a sufficient statistic of $\theta$, this is because
+\begin{align*}
+f(x_1,\cdots,x_n,\theta | T(\vec X) = t) &= \frac{p_\theta(X_1=x_1,\cdots,X_n = x_n , \sum X_i = t)}{p_\theta (\sum X_i = t)}\\
+&= \frac{\prod_{i=1}^n \theta^{x_i} (1-\theta)^{n-x_i}}{\binom{n}{t} \theta^t (1-\theta)^{n-t}}\\
+&=\begin{cases} \frac{1}{\binom{n}{t}} & \text{if }\sum_{i=1}^n X_i = t \\ 0 & \text{otherwise} \end{cases},
+\end{align*}
+which does not depend on $\theta$.
+\end{example}
+
+Note that a sufficient statistic can also be a vector. For example, later we will see if $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} N(\mu,\sigma^2)$, then a sufficient statistic of $(\mu,\sigma^2)$ is 
+\[
+\left( \sum_{i=1}^n X_i , \sum_{i=1}^n (X_i - \overline{X}_n)^2 \right).
+\]
+
+\begin{proposition}
+Let $T(\vec X)$ be a sufficient statistic of $\theta$, $g$ be a one-to-one transformation, then $g(T(\vec X))$ is a sufficient statistic of $\theta$.
+\end{proposition}
+
+So in the previous Bernoulli example, $T(\vec X) =  \displaystyle{\frac{1}{n}\sum_{i=1}^n X_i}$ is also a sufficient statistic of $\theta$.
+
+\begin{theorem}[\textbf{Neyman-Fisher Factorization Theorem}]
+Consider a random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$ with a joint pdf (pmf) $p_\theta(\vec x) = $, a statistic $T(\vec X)$ is sufficient of $\theta$ if and only if
+\[
+p_\theta(x_1,\cdots,x_n) = g( T(\vec x), \theta) \cdot h(x_1,\cdots,x_n),
+\]
+for all $\theta \in \Theta$, and function $g$ depends on $T(\vec x), \theta$ while $h(\vec x)$ does not depend on $\theta$.
+\end{theorem}
+
+If we go back to the Bernoulli example: $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Bern}(\theta)$, then we see that
+
+\begin{align*}
+p_\theta(x_1,\cdots,x_n) &= \prod_{i=1}^n \theta^{x_i} (1-\theta)^{1-x_i}, x_i \in \{0,1\}\\
+&= \theta^{\sum X_i} \cdot (1-\theta)^{n - \sum x_i}.
+\end{align*}
+
+We let the first term  be $g(T(\vec x),\theta)$ and the second term  be $h(\vec x)$, and we apply Neyman-Fisher theorem, $\displaystyle{T(\vec X) = \sum_{i=1}^n X_i}$ is hence a sufficient statistic of $\theta$.\\
+
+
+Moreover, let us consider $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Unif}(0,\theta)$, $\theta>0$, then its pdf is given by
+\[
+f(x;\theta) = \begin{cases} \frac{1}{\theta} & x \in (0,\theta) \\ 0 & \text{otherwise} \end{cases}.
+\]
+
+Then we have
+\begin{align*}
+p_\theta(\vec x) &= \prod_{i=1}^n \frac{1}{\theta} \cdot \mathbb{1}_{ 0 < x_i < \theta}\\
+&=\left( \frac{1}{\theta} \right)^n \cdot \mathbb{1}_{ 0 < X_{(n)} < \theta } \cdot \mathbb{1}_{ 0 < X_{(1)}},
+\end{align*}
+where $X_{(n)} = \max\{ X_1,\cdots,X_n\}, X_{(1)} = \min\{ X_1,\cdots,X_n\}$, and let the first two terms be $g(T(\vec X),\theta)$ and the last term  be $h(\vec x)$, then by Neyman-Fisher theorem, $T(\vec X) = X_{(n)}$ is a sufficient statistic of $\theta$.
+
+\begin{definition}[\textbf{Exponential family}]
+A random variable $X$ is said to belong to \textbf{exponential family}, if the density of $X$ can be written as
+\[
+p(x;\theta)=h(x)\cdot \exp\Big( \eta(\theta) T(x) - A(\theta) \Big).
+\]
+
+If $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$ belong to exponential family, then the joint density is
+\[
+p(\vec x;\theta)=\prod_{i=1}^n h(x_i) \cdot \exp\Big( \eta(\theta) T(\vec X)- nA(\theta)\Big),
+\]
+where $T(\vec X)=\sum_n T(x)$ is the sufficient statistic of $\theta$.
+\end{definition}
+
+Note that if $\theta$ is a vector, then so is $T(X)$, and we write $\eta(\theta)^\top T(X)$ (the dot product). In many cases, we work with the canonical form of exponential family:
+\[
+p(x;\theta) = h(x)\exp\Big(\theta T(x) - A(\theta)\Big), \eqtag{eq:2.1.1}
+\]
+where we take $\eta(\theta)$ in the original form to be our parameter.
+
+\begin{proposition}
+Suppose $X \sim p(x;\theta)$ belongs to exponential family having the form \eqref{eq:2.1.1}, then
+\[
+\E[T(X)]=\frac{\pl}{\pl\theta} A(\theta), \quad \Var(T(X)) = \frac{\pl^2}{\pl\theta^2} A(\theta).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $p(x;\theta)$ is a density function, so it integrates to $1$, i.e,
+\[
+\int h(x)\cdot \exp\Big(\theta T(x) - A(\theta) \Big) dx=1.
+\]
+
+After rearranging, we have
+\[
+A(\theta) = \log \int h(x) \exp(\theta T(x))dx,
+\]
+where
+\[
+\frac{d A(\theta)}{d\theta} = \frac{\frac{\pl}{\pl\theta} \int h(x) \exp(\theta T(x))dx}{\int h(x) \exp(\theta T(x))dx}.\eqtag{eq:2.1.2}
+\]
+
+Here we will assume the function $h,T$ satisfies some regularity conditions so the Leibniz rule will apply, hence
+\begin{align*}
+\frac{\pl}{\pl\theta} \int h(x)\exp(\theta T(x))dx&=\int\frac{\pl}{\pl\theta}h(x)\exp(\theta T(x))dx\\
+&=\int h(x) T(x) \exp(\theta T(x))dx.
+\end{align*}
+
+Then we may multiply $\exp(-A(\theta))$ on both the numerator and denominator of \eqref{eq:2.1.2}, and we have
+\[
+\frac{dA(\theta)}{d\theta} = \frac{\int h(x) T(x) \exp(\theta T(x) - A(\theta))dx}{\int h(x) \exp(\theta T(x) - A(\theta))dx} \equiv \E[T(X)],
+\]
+and $A''(\theta)$ is hence easy to compute and verify.
+\end{proof}
+
+\begin{tcolorbox}
+\begin{center}
+\textsc{Remark}
+\end{center}
+
+Note that $\Var(X)\geq 0$, so the above proposition also tells us $A(\theta)$ is convex.
+\end{tcolorbox}
+
+
+Suppose $g$ is convex, then given $\eta_1,\eta_2$, the Bregman Divergence is defined as
+\[
+\rho(\eta_1,\eta_2) = g(\eta_2)-g(\eta_1) - \langle \nabla g(\eta_1) , \eta_2-\eta_1 \rangle.
+\]
+
+In fact, if $p,q$ belongs to the same exponential family, their Kullback–Leibler divergence satisfies
+\[
+\text{KL}(p || q)=\int p(x) \log \frac{p(x)}{q(x)} dx = A(\theta_2)-A(\theta_1) -\langle \nabla A(\theta_1), \theta_2-\theta_1 \rangle.
+\]
+
+\begin{definition}
+A sufficient statistics of $\theta$, $T(\vec X)$ is a \textbf{minimum sufficient statistics} if for any other sufficient statistics of $\theta$, $T^*(\vec X)$, we have $T(\vec X)=\phi(T^*(\vec X))$ for some measurable function $\phi$.
+\end{definition}
+
+
+
+
+
+
+\begin{theorem}[\textbf{Lehmann-Scheffé}] 
+For a parametric family $p_\theta(\cdot)$, suppose a statistic $T(\vec X)$ is such that $\forall x,y \in \mathcal{X}$, $T(\vec x) = T(\vec y)$ iff $\displaystyle{\frac{p_\theta(\vec x)}{p_\theta(\vec y)}}$ does not depend on $\theta$, then $T(\vec X)$ is a minimum sufficient statistic. In fact any one-to-one function of a minimum sufficient statistics is also minimum sufficient.
+\end{theorem}
+
+
+\begin{definition}[\textbf{Completeness}] 
+Let $X$ be a random variable with a pdf (pmf) belonging to a parametric family $\mathcal{F}:\{ f_\theta : \theta \in \Theta \}$. This family is said to be complete, if for any measurable function $g$ with $\E[g(x)]$ exists, we have
+\[
+\E[g(x)] = 0,\forall \theta\in\Theta \implies \P( g(x) = 0)=1 \text{ almost surely}.
+\]
+A statistic $T(\vec X)$ is complete, if its family of distributions is complete.
+\end{definition}
+
+
+The following definition defines the ''best'' unbiased estimator in terms of minimum variance:
+
+\begin{definition}
+An estimator $T(\vec X)$ of a real valued parameter $\theta \in \Theta \subset \mathbb{R}^d$ where $\tau(\theta) : \Theta \to \mathbb{R}$ is said to be a \textbf{UMVUE} (Uniformly Minimum Variance Unbiased Estimator) of $\tau(\theta)$ if:
+\begin{itemize}
+\item $\E_{\theta}[ T(\vec X)] = \tau(\theta), \forall \theta \in \Theta$;
+\item For any other unbiased estimator of $\tau(\theta)$, call it $T^*(\vec X)$, where $\E_{\theta}[ T^*(\vec X)] = \tau(\theta),\forall \theta \in \Theta$, and
+\[
+\Var_{\theta}\{T(\vec X)\} \leq \Var_{\theta}\{ T^*(\vec X)\}, \forall \theta \in \Theta.
+\]
+\end{itemize}
+\end{definition}
+
+
+
+\begin{theorem}
+[\textbf{Rao-Blackwell}]
+Let $U(\vec X)$ be an unbiased estimator for $\tau(\theta)$, let $T(\vec X)$ be a complete sufficient statistic for the parametric family, then
+\[
+\E[ U(\vec X) | T(\vec X) = t] , \forall t \in \mathcal{S}_T
+\]
+is the UMVUE for $\tau(\theta)$. If the sufficient statistic is not complete, then conditioning on it will only get a better estimator, and it is not necessarily the UMVUE. If $\hat{\theta}$ is simply an estimator (not necessarily unbiased), then $\text{MSE}(\E[\hat{\theta} | T(\vec X)]) \leq \text{MSE}(\hat{\theta})$.
+\end{theorem}
+
+
+\begin{theorem}[\textbf{Lehmann-Scheffé}]
+Let $T(\vec X)$ be a complete sufficient statistic, also let $U(\vec X) = h(T(\vec X))$ for a measurable function $h$, be an unbiased estimator of $\tau(\theta)$ such that $\E[ U^2(\vec X) ] <\infty$. Then $U(\vec X)$ is the unique UMVUE.
+\end{theorem}
+
+
+
+
+
+
+\subsection{Method of Moments}
+
+In methods of moments, we simply match the $k$th population moment with the $k$th sample moment. Let $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(\theta,x)$ where $\theta \in \Theta \subset \mathbb{R}^d$, so our parameter of interest is $\vec\theta = (\theta_1,\cdots,\theta_d)^\top$. With the assumption that $\E|X_i|^d$ exists, we denote the $j$th population moments as
+\[
+\mu_j(\vec\theta) = \E X_i^j
+\]
+
+and the $j$th sample moments as
+\[
+m_j(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i^j.
+\]
+
+\begin{definition}
+In methods of moment estimator, we will match each population moment and sample moment and solve the corresponding systems of equations. That is, we set
+\[
+m_j(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i^j \overset{\text{set}}{=} \mu_j(\vec\theta) = \E X_i^j
+\]
+
+where $j=1,\cdots,d$ and solve the corresponding system of equations.
+
+\end{definition}
+
+
+We need to note that in general $m_j(\vec X) \neq \mu_j(\vec\theta)$, it is only an estimate. Hence by solving the system of equations, we will have the estimate of $\theta_j$ as a function of $m_1,\cdots,m_d$:
+\[
+\hat{\theta}_j = g_j(m_1,\cdots,m_d)
+\]
+
+\begin{example}
+Find the methods of moments estimator of a normal random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} N(\mu,\sigma^2)$.
+\end{example}
+
+Here we have two parameters so we have $\vec\theta = (\mu,\sigma^2)^\top$ and we match each sample moment with population moment up to $d=2$:
+\[
+m_1(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i = \mu_1(\vec\theta) = \E X_i = \mu;
+\]
+\[
+m_2(\vec X) = \frac{1}{n} \sum_{i=1}^n X_i^2 = \mu_2(\vec\theta) = \E X_i^2 = \sigma^2 + \mu^2.
+\]
+
+So if we solve the above system of equations, we will get
+\[
+\begin{cases} 
+\hat{\mu} &= \displaystyle{\overline{X}_n}\\
+\\
+\hat{\sigma}^2 &=\displaystyle{ \frac{1}{n} \sum_{i=1}^n \left(X_i - \overline{X}_n\right)^2}
+\end{cases}
+\]
+
+as the methods of moments estimator. Notice here the estimate of $\sigma^2$ is biased, and the unbiased estimate of $\sigma^2$ is in fact $\displaystyle{\frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X}_n)^2 }$. But asymptotically, using weak law of large numbers and continuous mapping theorem, our methods of moments estimate will converge to $\sigma^2$ in probability.\\
+
+Methods of moments estimator may not always exist, since we need to assume the existence of $\E| X_i|^d$.
+
+
+\subsection{Maximum likelihood estimator (MLE)}
+
+
+\begin{definition}
+Consider the random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(\theta,x)$ with joint pdf (pmf) $p(\vec x;\theta)$, the likelihood function $L(\theta)$ is defined as $L(\theta) = p(\vec x;\theta)$, and the log-likelihood function is denote as $\l(\theta) = \log p(\vec x;\theta)$.
+\end{definition}
+
+
+The likelihood principle says that, in light of the data $\vec x$, the likelihood function contains all the information in the data about $\theta$, two likelihoods function contain the same information about $\theta$ if they are proportional to each other.
+
+\begin{definition}
+Given $\vec x = (x_1,\cdots,x_n)$, $\hat{\theta}_n$ which is a function of $\vec x$ is called the maximum likelihood estimate (MLE) of $\theta$ if it maximizes $L(\theta)$ or $\l(\theta)$, i.e
+\[
+\hat{\theta}_n = \hat{\theta}(x_1,\cdots,x_n) = \arg\max_{\theta \in \Theta} L(\theta) = \arg\max_{\theta \in\Theta} \l(\theta).
+\]
+
+The term $\hat{\theta}(X_1,\cdots,X_n)$ is called the \textbf{maximum likelihood estimator} of $\theta$.
+\end{definition}
+
+
+The interpretation of MLE is that we want to select a value of $\theta \in\Theta$ that maximizes the probability of observing what we observed as $\vec x$. Here are some remarks:\\
+
+(\romannumeral 1) The MLE of $\theta$ may not exist when $\Theta$ is open. It always exist over the closure of $\Theta$;\\
+
+(\romannumeral 2) If $\Theta$ is finite, then $\Theta = \bar{\Theta}$ and the MLE always exists and can be computed by comparing the values of the likelihood (log-likelihood) function;\\
+
+(\romannumeral 3) If $L(\theta)$ or $\l(\theta)$ is differentiable on $\Theta$, then possible candidates of MLE are values of $\theta \in \Theta$ such that the first derivative of the likelihood (log-likelihood) function is zero, we may do a second derivative test to further verify if the function is twice differentiable. If the function is not differentiable, then extrema may occur at non-differentiable or discontinuity points, hence it is important to analyze the entire likelihood function to find its maximum.\\
+
+\begin{example}
+Find the MLE of the random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Pois}(\lambda), \lambda>0$.
+\end{example}
+
+First the joint pdf is given by
+\[
+p_\lambda(\vec x) = \prod_{i=1}^n e^{-\lambda} \frac{\lambda^{x_i}}{x_i!}
+\]
+
+hence
+\[
+\l_n(\theta)=-\sum_{i=1}^n \log (x_i!) - n\theta + n \bar{x}_n \log\theta, \quad \frac{d}{d\theta} \l_n(\theta) = -n+n\bar{x}_n \frac{1}{\theta}
+\]
+
+set $\displaystyle{\frac{d}{d\theta} \l_n (\theta) = 0}$, we have $\hat{\theta}_n = \bar{x}_n$. By second derivative test, 
+\[
+\frac{d^2}{d\theta^2} \l_n(\theta)\Bigg|_{\theta=\bar{x}_n} = -\frac{n\bar{x}_n}{\theta^2}<0
+\]
+
+which means $\hat{\theta}_n = \bar{x}_n$ is the maximum likelihood estimate of the sample, then the maximum likelihood estimator is just $\hat{\theta}(X_1,\cdots,X_n) = \bar{X}_n$.\\
+
+The next example demonstrates the case when the likelihood function is not differentiable on $\mathbb{R}$:
+
+\begin{example}
+Find the MLE of $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Unif}(0,\theta),\theta>0$.
+\end{example}
+
+In this case, the joint likelihood is given by
+\[
+L(\theta) = \prod_{i=1}^n \frac{1}{\theta} \cdot\mathbb{1}\{(x_i \in [0,\theta]\} := \frac{1}{\theta} \cdot \mathbb{1}\{ x_{(n)} \leq \theta \}, \quad x_i \geq0,
+\]
+where $x_{(n)} := \max_n \{ x_1,\cdots,x_n\}$. As a function of $\theta >0$, we note that
+\[
+\frac{1}{\theta}\cdot\mathbb{1}_{x_{(n)} \leq \theta} = \begin{cases} 0 & \text{if } \theta < x_{(n)} \\ \frac{1}{\theta} & \text{if } \theta \geq x_{(n)} \end{cases}.
+\]
+
+So $L(\theta)$ is constant $0$ on $(0,x_{(n)})$ and is $\frac{1}{\theta}$ on $[\theta,\infty)$. Hence the maximum of $L(\theta)$ is obtained at $\hat{\theta} = X_{(n)}$, which is the MLE of $\theta$.\\
+
+We next study some properties of the MLE.
+
+\begin{theorem}[\textbf{Consistency}]
+If $\hat{\theta}_n$ is the MLE of $\theta$, then $\hat{\theta}_n \overset{P}{\to} \theta$.
+\end{theorem}
+
+
+
+
+\begin{theorem}[\textbf{Invariance}]
+
+If $\hat\theta_n$ is the MLE of $\theta$, then for any function $\tau(\theta)$, $\tau(\hat\theta_n)$ is the MLE for $\tau(\theta)$.
+\end{theorem}
+
+
+
+\begin{theorem}[\textbf{Asymptotic Normality}]
+
+Under regularity conditions, if $\hat\theta_n$ is the MLE of $\theta$, then
+\[
+\sqrt{n}(\hat\theta_n - \theta) \overset{d}{\to} N(0,\mathcal{I}^{-1}_1(\theta)),
+\]
+where $\mathcal{I}_1(\theta)$ is the Fisher information of $X_1$. If $g$ is a measurable function such that $g'(\theta) \neq 0$ and exists, then 
+\[
+\sqrt{n} ( g(\hat{\theta}_n - g(\theta)) \overset{d}{\to} N(0, [g'(\theta)]^2\cdot \mathcal{I}_1^{-1}(\theta)).
+\]
+\end{theorem}
+
+Note that by law of large numbers and continuous mapping theorem, we have that
+\[
+[g'(\hat{\theta}_n)]^2 \overset{P}{\to} g'(\theta)^2; \quad \mathcal{I}^{-1}_1(\hat{\theta}_n) \overset{P}{\to} \mathcal{I}_1^{-1}(\theta).
+\]
+
+Hence, by Slutsky's theorem, we also have
+\[
+\sqrt{n} ( g(\hat{\theta}_n - g(\theta)) \overset{d}{\to} N(0, [g'(\theta)]^2\cdot \mathcal{I}_1^{-1}(\theta)),
+\]
+which is helpful in constructing confidence intervals for $\theta$:
+
+\begin{example}
+Suppose we have a random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Pois}(\lambda)$ and $\lambda$ is the unknown parameter. Using the asymptotic normality of MLE, construct
+a $100(1-\alpha)\%$ approximate two-sided confidence interval for $\lambda$, $\lambda^2$, and $e^{-\lambda}$.
+\end{example}
+
+Here, we can easily see that the MLE of a Poisson random sample is just the sample mean, $\hat\theta_n = \overline{X}_n$. Now we find the Fisher information. The log-pdf of one sample is
+\[
+\log f(X=k,\lambda) = \log e^{-\lambda} \frac{\lambda^k}{k!} = -\lambda + k\log \lambda - \log k!.
+\]
+
+The second partial derivative is
+\[
+\frac{\pl^2 \log f(X=k,\lambda)}{\pl \lambda^2}=-k \frac{1}{\lambda^2},
+\]
+and hence we have
+\[
+\mathcal{I}_1(\lambda) = -\E\left[ -X \frac{1}{\lambda^2} \right] = \frac{1}{\lambda}.
+\]
+
+So the MLE theory says that
+\[
+\sqrt{n} \left( \overline{X}_n - \lambda\right) \overset{d}{\to} N\left( 0, \mathcal{I}_1^{-1}(\hat\theta_n)\right).
+\]
+
+Given that $\mathcal{I}_1^{-1}(\hat\theta) = \overline{X}_n$, hence the $100(1-\alpha)\%$ C.I is
+\[
+\left(\overline{X}_n - z_{\alpha/2}\cdot \sqrt{\frac{1}{n} \cdot \overline{X}_n} \hspace{0.2cm} , \hspace{0.2cm}\overline{X}_n +z_{\alpha/2} \cdot \sqrt{\frac{1}{n} \cdot \overline{X}_n}\right).
+\]
+
+For $\lambda^2$ and $e^{-\lambda}$, we will then apply delta-method to find the C.I, we define $g(\lambda) = \lambda^2$, and $h(\lambda) = e^{-\lambda}$, hence it is easy to see that $\hat\lambda^2_{MLE} = \overline{X}_n^2$ and $\hat{e^{-\lambda}}_{MLE} = e^{-\overline{X}_n}$. Then delta-method says that
+\[
+\sqrt{n}(\overline{X}_n^2 - \lambda^2) \overset{d}{\to} N\left(0,4\lambda^2\cdot\overline{X}_n \right)
+\]
+which is,
+\[
+\frac{\sqrt{n}(\overline{X}_n^2 - \lambda^2)}{2\lambda \sqrt{\overline{X}_n}} \overset{d}{\to} N(0,1).
+\]
+
+use our large sample theory, we have $\overline{X}_n \overset{P}{\to} \lambda$, so we replace the $\lambda$ in the denominator by $\overline{X}_n$, and we get the C.I as
+\[
+\left( \overline{X}_n^2 - z_{\alpha/2}\cdot 2\overline{X}_n \sqrt{\frac{\overline{X}_n}{n}} \quad,\quad \overline{X}_n^2 + z_{\alpha/2}\cdot 2\overline{X}_n \sqrt{\frac{\overline{X}_n}{n}} \right).
+\]
+
+Similarly, in $e^{-\lambda}$, we have
+\[
+\frac{\sqrt{n} (e^{-\overline{X}_n} - e^{-\lambda} )}{\lambda e^{-\lambda} \cdot\sqrt{e^{-\overline{X}_n}}} \overset{d}{\to} N(0,1),
+\]
+and the C.I is
+\[
+\left(e^{-\overline{X}_n} - z_{\alpha/2} \cdot 2e^{-\overline{X}_n} \cdot e^{-e^{\overline{X}_n}} \cdot \sqrt{\frac{e^{-\overline{X}_n}}{n}} \hspace{0.2cm} , \hspace{0.2cm}e^{-\overline{X}_n} + z_{\alpha/2} \cdot 2e^{-\overline{X}_n} \cdot e^{-e^{\overline{X}_n}} \cdot \sqrt{\frac{e^{-\overline{X}_n}}{n}} \right).
+\]
+
+\subsection{Bayes estimator}
+
+
+The idea of Bayesian estimation is to work with conditional probability, and we treat the parameter $\theta$ as another random variable having its owning distribution, called the \textbf{prior distribution} of $\theta$, so in this case $p_\theta(\vec x)$ is the conditional distribution given $\theta$, usually denote as $p(\vec x| \theta)$.
+
+\begin{definition}
+Let the random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$ with joint density $p_\theta(\vec x)$, assume the prior distribution of $\theta$ is given by $\pi(\theta)$, then the \textbf{posterior distribution} of $\theta$ given data $\vec x$ is defined by
+\[
+\pi(\theta|\vec x) = \frac{p_\theta(\vec x) \cdot \pi(\theta)}{\displaystyle{\int_{\Theta} p_\theta(\vec x) \cdot\pi(\theta)d\theta}}.
+\]
+\end{definition}
+
+
+The prior distribution $\pi(\theta)$ reflects our original belief about $\theta$, it is pre-determined. Then the posterior distribution $\pi(\theta|\vec x)$ can be viewed as an update of our belief about $\theta$ given the observed sample using conditional probability.
+
+
+\begin{theorem}
+\label{thm:3.3.1}
+Under square error loss, the Bayesian estimator of $\theta$ is simply the mean of the posterior distribution.
+\end{theorem}
+
+The proof of this theorem is given in the next section.
+
+\begin{example}
+Consider the random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim }\text{Unif}(0,\theta)$, and the prior distribution for $\theta$ is given by
+\[
+\pi(\theta) = \frac{\alpha \beta^\alpha}{\theta^{\alpha+1}}, \text{ where } \alpha,\beta>0,\theta>1
+\]
+Find the Bayes estimator of $\theta$ under the squared error loss.
+\end{example}
+
+Recall that the posterior distribution takes the form
+\[
+\pi(\theta|x) = \frac{p(x|\theta)\pi(\theta)}{\displaystyle{\int_\Theta p(x|\theta)\pi(\theta)d\theta}},
+\]
+where
+\begin{align*}
+p(x|\theta)\pi(\theta) &= \left(\frac{1}{\theta}\right)^n \cdot \mathbb{1}_{ X_{(1)} >0} \mathbb{1}_{ X_{(n)} <\theta} \cdot \frac{\alpha\beta^\alpha}{\theta^{\alpha+1}} \cdot \mathbb{1}_{ \theta>1}\\
+&=\theta^{-(n+\alpha+1)} \cdot \alpha \beta^\alpha \cdot \mathbb{1}_{ \theta > \max\{1, X_{(n)}\} } \cdot \mathbb{1}_{ X_{(1)}>0}.
+\end{align*}
+
+So it follows that 
+\begin{align*}
+\int_{\Theta} p(x|\theta) \pi(\theta)d\theta &= \int_{T(\vec X)}^\infty \theta^{-(n+\alpha+1)} \alpha \beta^\alpha \mathbb{1}_{ X_{(1)} >0}d\theta \hspace{0.2cm} \text{where $T(\vec X) = \max\{ 1, X_{(n)}\}$}\\
+&= \mathbb{1}_{ X_{(1)}>0} \alpha\beta^\alpha \left[ -\frac{1}{n+\alpha} \theta^{-(n+\alpha)} \right]\Bigg\vert_{\theta = T(\vec X)}^{\infty}\\
+&= \mathbb{1}_{ X_{(1)} >0} \alpha\beta^\alpha \left[ \frac{1}{n+\alpha} (T(\vec X))^{-(n+\alpha)} \right].
+\end{align*}
+
+Hence
+\[
+\pi(\theta|x) = (n+\alpha) \cdot\left( \frac{1}{\theta}\right)^{n+\alpha+1} \cdot [T(\vec X)]^{-(n+\alpha)}; \quad \theta>T(\vec X).
+\]
+
+Now, under the squared error loss, the Bayes estimator of $\theta$ is given by the expected value of the posterior distribution, hence
+
+\begin{align*}
+\hat\theta_{\text{Bayes}} = \E[\pi(\theta|x)] &= \int_{T(\vec X)}^\infty \theta \cdot (n+\alpha)\cdot \theta^{-(n+\alpha+1)} \cdot [T(\vec X)]^{-(n+\alpha)} d\theta\\
+&= (n+\alpha) \cdot [T(\vec X)]^{-(n+\alpha)} \int_{T(\vec X)}^\infty \theta^{-(n+\alpha)} d\theta\\
+&= \frac{n+\alpha}{-(n+\alpha)+1} [T(\vec X)]^{-(n+\alpha)} [ \theta^{-(n+\alpha)+1}]\Bigg\vert_{\theta = T(\vec X)}^\infty\\
+&= \frac{n+\alpha}{n+\alpha-1}T(\vec X).
+\end{align*}
+
+where $T(\vec X) = \max\{ 1, X_{(n)}\}$.\\
+
+\begin{example}
+Consider the random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Bern}(\theta)$, and the prior distribution of $\theta$ is $\pi(\theta) \sim \text{Beta}(\alpha,\beta), \alpha,\beta>0$. Under square error loss, find the Bayesian estimator of $\theta$. The Beta distribution has density
+\[
+\pi(\theta) \sim \text{Beta}(\alpha,\beta) = \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{\alpha-1} (1-\theta)^{\beta-1}.
+\]
+\end{example}
+
+Note that in the formula
+\[
+\pi(\theta|x) = \frac{p(x|\theta)\pi(\theta)}{\displaystyle{\int_\Theta p(x|\theta)\pi(\theta)d\theta}},
+\]
+
+the denominator is independent of $\theta$, hence we have
+\begin{align*}
+\pi(\theta|\vec x) &\propto p_\theta(\vec x) \cdot \pi(\theta)\\
+&= \theta^{\sum x_i} (1-\theta)^{n-\sum x_i} \cdot \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{\alpha-1} (1-\theta)^{\beta-1}\\
+&= \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{n \overline{x}_n + \alpha-1} \cdot (1-\theta)^{n-n\overline{x}_n + \beta-1}
+\end{align*}
+
+
+which we see it takes the form of another Beta distribution, and if we match the coefficients, we would have the posterior distribution given by
+\[
+\pi(\theta|\vec x) \sim \text{Beta}(n\overline{x}_n+\alpha, n - n\overline{x}_n + \beta).
+\]
+
+Then under square error loss, the Bayes estimator is just the mean of the posterior distribution, given by
+\[
+\hat{\delta}(\vec X)_{\text{Bayes}} = \E[\pi(\theta|\vec x)] = \frac{n\overline{X}_n+\alpha}{n+\alpha+\beta}.
+\]
+
+\begin{definition}
+Suppose $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x;\theta)$, with a prior imposed: $\pi(\theta)$. Then let $X_{n+1} \sim f(x;\theta)$ be a new sample, the \textbf{posterior predictive distribution} of $X_{n+1} | X_1,\cdots,X_n$ is
+\[
+f(x_{n+1}|x_1,\cdots,x_n) = \int p(x_{n+1} | \theta) f(\theta|x_1,\cdots,x_n) d\theta,
+\]
+where $p(x_{n+1}|\theta) = f(x_{n+1};\theta)$ is the likelihood, and $f(\theta|x_1,\cdots,x_n)$ is the posterior distribution of $\theta$.
+\end{definition}
+
+\begin{theorem}[\textbf{Bernstein-von Mises}]
+Assume $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} P_{\theta^*}$. Let $\hat{\theta}_n$ be the MLE of $\theta^*$ and $\hat{\sigma} = 1/\sqrt{n \mathcal{I}(\hat{\theta}_n)}$. Under some regularity conditions, the posterior distribution of $\theta^*$, $p(\theta^*|x_1,\cdots,x_n)$ converges to $N(\hat{\theta}_n, \hat{\sigma})$ in total variation (TV) metric, where
+\[
+\text{TV}(p,q) = \sup_{x\in\Omega} |p(x)-q(x)|.
+\]
+\end{theorem}
+
+\begin{definition}
+Given $X \sim f(x;\theta)$, the \textbf{Jeffreys prior} of $\theta$, is given by
+\[
+\pi(\theta) \propto \det(\mathcal{I}(\theta))^{1/2} = \left\{ \prod_{j=1}^k \E \left[ \left(\frac{\pl}{\pl\theta_j} \log f(x; \theta) \right)^2 \right] \right\}^{1/2} =^* \left( \prod_{j=1}^k \Bigg|\E \left[ \frac{\pl^2}{\pl\theta_j^2} \log f(x;\theta) \right] \Bigg|\right)^{1/2}.
+\]
+\end{definition}
+
+
+\subsection{Statistical decision theory}
+
+\begin{definition}
+Let $\Theta$ be the parameter space, a \textbf{loss function} is a measurable function such that $L(\theta,\hat{\theta}): \Theta \times \Theta \to \mathbb{R}$, where $\theta$ is the true parameter, and $\hat{\theta}$ is the estimate (or decision rule).
+\end{definition}
+
+Common choice of loss function is the square error loss ($L^2$ loss):
+$
+L(\theta,\hat{\theta}) = (\theta-\hat{\theta})^2,
+$ or $L^1$ loss: $L(\theta,\hat{\theta}) = |\theta-\hat{\theta}|$.
+
+\begin{definition}
+Given the loss function $L(\theta,\hat{\theta})$ ($\theta$ is the true parameter, $\hat{\theta}$ is the estimate), the \textbf{risk} of an estimator $\hat{\theta}$ is given by
+\[
+R(\theta, \hat{\theta})=\E_{X}\Big[ L(\theta,\hat{\theta})\Big] = \int L(\theta,\hat{\theta}) dF_\theta(x),
+\]
+i.e, expectation of the loss function $L$ with respect to $X\sim p_\theta$.\footnote{In many cases you may notice a subscript for expectation. Throughout my notes, I use $\E_X,\E_{X\sim p_\theta}$, or $\E_{X\sim p}$ to denote the expectation with respect to $X$ whose density is $p$ with parameter $\theta$. Hence $\E_\theta$ in my notes is the expectation with respect to the random variable $\theta$. Some people use $\E_\theta$ to denote the expectation of $X$ where $\theta$ is the parameter in its density. I dislike this notation.}
+\end{definition}
+
+\begin{proposition}
+Under $L^2$ loss, the risk of an estimator is given by
+\[
+R(\theta,\hat{\theta}) = \text{Bias}^2(\hat{\theta}) + \Var(\hat{\theta}) := \text{MSE}(\hat{\theta}).
+\]
+\end{proposition}
+
+\begin{proof}
+By direct computation,
+\begin{align*}
+R(\theta,\hat{\theta}) &= \E[(\theta - \hat{\theta})^2]\\
+&=\E[\theta^2] - 2\E[\theta\hat{\theta}] + \E[\hat{\theta}^2]\\
+&=\theta^2 - 2\theta \E[\hat{\theta}] + (\E[\hat{\theta}])^2 + \E[\hat{\theta}^2] - (\E[\hat{\theta}])^2\\
+&=(\theta - \E[\hat{\theta}])^2 + \Var(\hat{\theta})\\
+&\equiv \text{Bias}^2(\hat{\theta}) + \Var(\hat{\theta}).
+\end{align*}
+\end{proof}
+
+\begin{example}
+Suppose $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Bern}(p)$, and $\hat{p}_1 = \overline{X}_n$; $\hat{p_2} = \E[ p | X_1,\cdots,X_n]$ where $p \sim \text{Beta}(\sqrt{n}/2,\sqrt{n}/2)$. Using $L^2$ loss, find the risk of $\hat{p}_1,\hat{p}_2$.
+\end{example}
+
+Since $\hat{p}_1$ is unbiased estimate of $p$, hence
+\[
+R(p,\hat{p}_1) = \E_X[(\overline{X}_n - p)^2] = \Var(\overline{X}_n) = \frac{p(1-p)}{n}.
+\]
+
+For $\hat{p}_2$, we know the posterior of $p|X_1,\cdots,X_n$ is $\text{Beta}(\sqrt{n}/{2}+n\overline{X}_n , \sqrt{n}/{2}+n-n\overline{X}_n)$, hence
+\[
+\hat{p}_2 = \frac{\frac{1}{2}+\sqrt{n}\cdot\overline{X}_n}{1+\sqrt{n}}.
+\]
+
+
+\begin{definition}
+Given data $\vec X = (X_1,\cdots,X_n) \overset{\text{i.i.d}}{\sim} p(x;\theta)$, the loss function $L(\delta(\vec X), \theta)$ measures the loss when $\theta$ is estimated by $\delta(\vec X)$. Suppose $\theta \sim \pi$ is the prior imposed on $\theta$, the Bayes' risk of $\delta(\vec X)$ is defined by
+\[
+r(\pi, \delta(\vec X))\footnote{The first component is the prior we imposed on $\theta$, and the second is our estimator. To distinguish from other risks, we use $r$ for Bayes risk. Also, this is not a square.} = \E_{\pi} \Big[ \E_{x|\theta} [L(\delta(\vec X),\theta)]\Big] = \int R(\theta,\delta(\vec X)) \pi(\theta)d\theta.
+\]
+where the Bayes estimator is given by $\hat{\delta(\vec X)}_{\text{Bayes}} = \arg \min_{\delta(\vec X)} R(\delta)$.
+\end{definition}
+
+By definition, we may compute $R(\delta(\vec X))$ (where we assume certain regularity conditions hold):
+\begin{align*}
+r(\pi,\delta(\vec X)) &= \int_{\Theta} \int_X L(\delta(\vec X), \theta) p_\theta(\vec x)d\vec x\pi(\theta) d\theta\\
+&=\int_X \int_{\Theta} L(\delta(\vec X),\theta) \pi(\theta | \vec x) d\theta p_\theta(\vec x) dx\\
+&=\int_\Theta L(\delta(\vec X),\theta) \pi(\theta|\vec x)d\theta
+\end{align*}
+
+
+One common loss function is squared-error loss (mean-square error): $L(\delta(\vec X) - \theta) = (\delta(\vec X) - \theta)^2$, using this loss function, we have
+\[
+\hat{\delta(\vec X)}_{\text{Bayes}} = \arg\min_{\delta(\vec X)} \left\{ \int_\Theta (\delta(\vec X) - \theta)^2 \pi(\theta|\vec x) d\theta\right\}.
+\]
+
+In order to find the $\delta(\vec X)$ that minimizes the term above, we differentiate with respect to $\delta(\vec X)$ and we have
+\[
+\frac{df}{d\delta(\vec X)} =  \int_\Theta 2(\delta(\vec X) - \theta) \pi(\theta|\vec x)d\theta.
+\]
+
+
+Set the derivative equal to $0$ and we solve for $\delta(\vec X)$:
+\[
+\delta(\vec X)\int_\Theta \pi(\theta|\vec x)d\theta = \int_\Theta \theta \pi(\theta|\vec x)d\theta.
+\]
+
+Note that the integral on the left hand side is equal to $1$, and hence we have
+\[
+\delta(\vec X) = \int_\Theta \theta \pi(\theta|\vec x) d\theta = \E[\theta|\vec X = \vec x].
+\]
+
+The above demonstration is exactly the proof of Theorem~\ref{thm:3.3.1}: Under square error loss, the Bayes estimator of $\theta$ is simply the mean of the posterior distribution.\\
+
+By Bayes theorem, with prior $\pi(\theta)$, the posterior satisfies
+\[
+f(\theta|x) = \frac{f(x|\theta)\pi(\theta)}{\int f(x|\theta)\pi(\theta)d\theta}.
+\]
+Let $m(x) = \int f(x|\theta)\pi(\theta)d\theta$ be the marginal distribution of $X$, the posterior risk is defined as
+\[
+r(\hat{\theta}|x) = \int L(\theta,\hat{\theta})f(\theta|x)d\theta.
+\]
+
+\begin{theorem}
+\label{thm:2.5.1}
+The Bayes risk $r(\pi,\hat{\theta})$ satisfies
+\[
+r(\pi,\hat{\theta}) = \int r(\hat{\theta}|x) m(x) dx.
+\]
+\end{theorem}
+
+This theorem allows us to interchange the integration order.
+
+\begin{proof}
+By definition,
+\[
+r(\pi,\hat{\theta}) = \E_\theta[R(\theta,\hat{\theta})] = \int R(\theta,\hat{\theta})\pi(\theta)d\theta.
+\]
+
+Then some simple calculation yields (assuming some regularity conditions hold)
+\begin{align*}
+\int R(\theta,\hat{\theta})\pi(\theta)d\theta &= \int \left( \int L(\theta,\hat{\theta}) f(x|\theta) dx \right) \pi(\theta)d\theta\\
+&=\iint L(\theta,\hat{\theta}) f(x|\theta)\pi(\theta) dxd\theta\\
+&=\iint L(\theta,\hat{\theta}) f(\theta|x) m(x) dxd\theta\\
+&=\int\left( \int L(\theta,\hat{\theta}) f(\theta|x)d\theta \right) m(x)dx\\
+&=\int r(\pi,\hat{\theta}) m(x) dx.
+\end{align*}
+\end{proof}
+
+Here is a take away of the theorem above. In general, let $X|\theta \sim f$, the likelihood; $\theta \sim \pi$, a prior; and $\theta| X \sim p$, the posterior. Let $\hat{\theta}$ be the Bayes estimator (the posterior mean), then the Bayes risk is
+\[
+\E_\pi\Big[ \E_{X|\theta}[(\theta-\hat{\theta})^2 \Big] := \E_{\pi}\Big[\E_{X|\theta}[(\hat{\theta}-\theta)^2]\Big] = \E_{X}\Big[ \Var_{\theta|X}({\theta})\Big].
+\]
+
+Depending on different situations, one formulation is often easier to compute. 
+If we can compute the marginal distribution of $X$ easily, or the posterior variance has simple form without $X$, then we prefer the second approach.
+
+\begin{example}
+Let $X | \lambda \sim \text{Pois}(\lambda)$ where $\lambda \sim \text{Gamma}(\alpha,\beta)$. Find the Bayes estimator of $\lambda$, and find its Bayes risk.
+
+Using the conjugate prior, the posterior density is proportional to
+\[
+\pi(\lambda|X) \propto \frac{e^{-\lambda} \lambda^x}{x!}\cdot \frac{1}{\Gamma(\alpha)\beta^\alpha} \lambda^{\alpha-1}\cdot e^{-\frac{\lambda}{\beta}} \sim \text{Gamma}\left( X+\alpha, \frac{\beta}{1+\beta}\right)
+\]
+hence under squared error loss, the Bayes estimator is simply the posterior mean:
+\[
+\hat{\lambda} = \E_{\lambda|X}[\pi(\lambda|X)] = (X+\alpha)\cdot\frac{\beta}{1+\beta}.
+\]
+
+Now, note that the Bayes risk satisfies
+\begin{align*}
+r(\pi,\hat{\lambda}) = \int R(\lambda , \hat{\lambda}) \cdot \pi(\lambda)d\lambda
+=\E_{\pi}\Big[ \E_{X|\lambda}(\lambda-\hat{\lambda})^2 \Big]:=\E_X\Big[ \Var_{\lambda|X}({\lambda})\Big]
+\end{align*}
+where $\lambda|X \sim \text{Gamma}(X+\alpha,\frac{\beta}{1+\beta})$ is the posterior of $\lambda$. Hence
+\begin{align*}
+\E_X\Big[ \Var_{\lambda|X}({\lambda})\Big] &= \E_X\left[ (X+\alpha)\cdot \left(\frac{\beta}{1+\beta}\right)^2\right]\\
+&=\alpha\cdot\left(\frac{\beta}{1+\beta}\right)^2 + \E_X[X]\cdot\left(\frac{\beta}{1+\beta}\right)^2.
+\end{align*}
+
+Using law of total expectation,
+\begin{align*}
+\E_X[X]&=\E_{\lambda\sim p}[\E_{X|\lambda}[X]] = \E_{\lambda\sim p}[\lambda] = \alpha\beta,
+\end{align*}
+where $X|\lambda \sim \text{Pois}(\lambda)$ is the likelihood, and $\lambda\sim p$ is the prior density (which is $\text{Gamma}(\alpha,\beta)$, hence combing them we have
+\[
+r(\pi,\hat{\lambda}) = \alpha\cdot\left(\frac{\beta}{1+\beta}\right)^2 + \alpha\beta\cdot\left(\frac{\beta}{1+\beta}\right)^2=\frac{\alpha\beta^2}{1+\beta}.
+\]
+\end{example}
+
+\begin{example}
+Suppose $X \sim \text{Binomial}(n,p)$, a prior on $p$ is $p \sim \text{Beta}(\alpha,\beta)$.
+
+In this case, the posterior of $p$ is proportional to
+\[
+\pi(p|x) \propto \binom{n}{x} p^{x} (1-p)^{n-x}\cdot \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\cdot p^{\alpha-1}(1-p)^{\beta-1}\sim \text{Beta}\left( X+\alpha, n+\beta-X\right).
+\]
+
+Hence under squared error loss, the Bayes estimator of $p$ is given by
+\[
+\hat{p} = \frac{X+\alpha}{\alpha+\beta+n}.
+\]
+
+To find the Bayes risk of $\hat{p}$, recall that
+\[
+r(\pi, \hat{p}) = \E_X\left[\Var_{p|X}\left( p\right) \right] = \E_{p}\left\{\E_{X|p} \left[ \left(\frac{X+\alpha}{\alpha+\beta+n} - p \right)^2\right] \right\}.
+\]
+
+We now use the second formula to compute the Bayes risk. First note that by bias-variance trade off,
+\begin{align*}
+\E_{X|p}\Big[(\hat{p} - p)^2 \Big] &= (\E_{X|p}[\hat{p}] - p)^2 +\Var_{X|p}(\hat{p})\\
+&=\left( \E_{X|p}\left[ \frac{X+\alpha}{\alpha+\beta+n} \right] - p \right)^2 + \frac{1}{(\alpha+\beta+n)^2}\cdot\Var_{X|p}(X)\\
+&=\left( \frac{np+\alpha}{\alpha+\beta+n}-p\right)^2 + \frac{np(1-p)}{(\alpha+\beta+n)^2}.
+\end{align*}
+
+Hence by taking the expectation of the above term with respect to $p$ (the prior), we have
+\begin{align*}
+\E_p\left[ \E_{X|p}[(\hat{p}-p)^2]\right] &= \E_p\left[ \left(\frac{\alpha - (\alpha+\beta)p}{\alpha+\beta+n}\right)^2 + \frac{np(1-p)}{(\alpha+\beta+n)^2} \right]\\
+&=\E_p\left[ (\alpha+\beta)^2\cdot\frac{(\frac{\alpha}{\alpha+\beta} - p)^2}{(\alpha+\beta+n)^2}\right] + n\cdot \frac{1}{(\alpha+\beta+n)^2}\cdot\E_{p}[p(1-p)]\\
+&=\frac{(\alpha+\beta)^2}{(\alpha+\beta+n)^2} \cdot \Var_p(p) + \frac{n\cdot(\E_p[p] - \Var_p(p) - (\E_p[p])^2)}{(\alpha+\beta+n)^2}\\
+&=\frac{(\alpha+\beta)^2}{(\alpha+\beta+n)^2}\cdot\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)} + \frac{n\cdot\left( \frac{\alpha}{\alpha+\beta} - \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)} - \frac{\alpha^2}{(\alpha+\beta)^2} \right) }{(\alpha+\beta+n)^2}\\
+&=\frac{\alpha\beta}{(\alpha+\beta+n)^2(\alpha+\beta+1)} \\
+&+ \frac{n}{(\alpha+\beta+n)^2}\cdot\left( \frac{\alpha}{\alpha+\beta}-\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)} - \frac{\alpha^2}{(\alpha+\beta)^2} \right)\\
+&=\frac{n\alpha\beta}{(\alpha+\beta)(\alpha+\beta+1)(\alpha+\beta+n)^2}.
+\end{align*}
+\end{example}
+
+Let us take a look at another example:
+
+\begin{example}
+Suppose $X \sim N(\theta,\sigma^2)$ where $\sigma^2$ is known, a prior on $\theta$ is $\theta \sim N(a,b^2)$.\\
+
+We know the posterior should be another normal distribution (conjugate prior), where its density is proportional to
+\begin{align*}
+p(\theta|X) &\propto \exp\left( - \frac{(x-\theta)^2}{2\sigma^2} - \frac{(\theta-a)^2}{2b^2} \right)\\
+\propto&\exp\left( -\frac{b^2x^2 -2b^2x\theta + b^2\theta^2+\sigma^2\theta^2  -2\sigma^2a\theta}{2\sigma^2b^2}\right)\\
+&=\exp\left( \frac{b^2x^2 -2(b^2x+\sigma^2a)\theta+ (b^2+\sigma^2)\theta^2 }{2\sigma^2b^2}\right)\\
+&\propto\exp\left( \frac{\theta^2 - 2\cdot \frac{b^2x+\sigma^2a}{b^2+\sigma^2}\cdot\theta + Cx^2}{2\cdot\displaystyle{\frac{\sigma^2b^2}{\sigma^2+b^2}}}\right)
+\end{align*}
+for some constant $C$, where by observing the structure, we see that
+\[
+\theta|X \sim N\left( \frac{b^2X + \sigma^2a}{b^2+\sigma^2} \hspace{0.2cm},\hspace{0.2cm} \frac{b^2\sigma^2}{b^2+\sigma^2} \right)
+\]
+so the Bayes estimator of $\theta$ is simply the posterior mean
+\[
+\hat{\theta} = \frac{b^2X + \sigma^2a}{b^2+\sigma^2}.
+\]
+
+As for the Bayes risk, note that the posterior variance is easy, and has no $X$ in it, so we can use the variance formula for posterior Bayes risk:
+\[
+\E_X\left[ \Var_{p|X}(p) \right] = \E_X\left[ \frac{b^2\sigma^2}{b^2+\sigma^2}\right] = \frac{b^2\sigma^2}{b^2+\sigma^2}.
+\]
+\end{example}
+
+
+
+
+
+
+
+
+
+
+\begin{definition}
+Given $R(\theta,\hat{\theta})$, the \textbf{maximum risk} estimator of $\theta$ is given by
+\[
+\bar{R}(\hat{\theta}) = \sup_{\theta \in \Theta} R(\theta,\hat{\theta}).
+\]
+\end{definition}
+
+\begin{example}
+Suppose $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} \text{Bern}(p)$, and we consider the $L^2$ loss. Let $\hat{p}_1 = \bar{X}$, find the maximum risk.
+\end{example}
+
+It is easy to see that
+\[
+R(p,\hat{p}_1) = \text{Bias}(\bar{X})^2 + \Var(\bar{X}) = \frac{1}{n}\Var(X_1) = \frac{p(1-p)}{n}.
+\]
+
+Hence
+\[
+\bar{R}(\bar{X}) = \sup_{\theta \in \Theta} \frac{p(1-p)}{n} = \frac{1}{4n}.
+\]
+
+\begin{definition}
+Let $\hat{\theta}$ be an estimator (a decision rule) of $\theta$.
+\begin{itemize}
+\item A decision rule that minimizes the Bayes risk is called a \textbf{Bayes rule}. Formally, $\hat{\theta}$ is a Bayes rule of $\theta$ with respect to the prior $\pi(\theta)$ if
+\[
+r(\pi,\hat{\theta}) = \inf_{\tilde{\theta} \in \mathcal{H} }r(\pi,\tilde{\theta}),
+\]
+where $\mathcal{H}$ is the class of all estimators of $\theta$. 
+\item An estimator that minimizes the maximum risk is called a \textbf{minimax rule}, that is, $\hat{\theta}$ is minimax if
+\[
+\sup_\theta R(\theta,\hat{\theta}) = \inf_{\tilde{\theta}} \sup_\theta R(\theta,\tilde{\theta}).
+\]
+\end{itemize}
+\end{definition}
+
+
+\begin{theorem}
+\label{thm:2.5.2}
+Let $\hat{\theta}^\pi$ be the Bayes rule with prior $\pi$, that is,
+\[
+r(\pi,\hat{\theta}^\pi) = \inf_{\tilde{\theta}} r(\pi,\tilde{\theta}).
+\]
+
+Suppose $R(\theta,\hat{\theta}^\pi) \leq r(\pi, \hat{\theta}^\pi)$ for all $\theta \in \Theta$, then $\hat{\theta}^\pi$ is the minimax, and $\pi$ is called a \textbf{least favorable prior}.
+\end{theorem}
+
+\begin{proof}
+By contradiction, assume $\hat{\theta}^\pi$ is not minimax. Then $\exists \hat{\theta}_0$ such that
+\[
+\sup_\theta R(\theta,\hat{\theta}_0) \leq \sup_\theta R(\theta,\hat{\theta}^\pi).
+\]
+
+Since the average of a function is always less than its maximum, we have that $r(\pi,\hat{\theta}_0) \leq \sup_\theta R(\theta,\hat{\theta}_0)$, hence
+\[
+r(\pi,\hat{\theta}_0) \leq \sup_{\theta} R(\theta,\hat{\theta}_0) < \sup_\theta R(\theta,\hat{\theta}^\pi) \leq r(\pi,\hat{\theta}^\pi),
+\]
+which is a contradiction.
+\end{proof}
+
+\begin{theorem}
+Suppose $\hat{\theta}$ is the Bayes rule with respect to some prior $\pi$. If $R(\theta,\hat{\theta})$ is constant, then $\hat{\theta}$ is minimax.
+\end{theorem}
+
+\begin{proof}
+If $R(\theta,\hat{\theta})$ is constant, then the Bayes risk is given by
+\[
+r(\pi,\hat{\theta}) = \int R(\theta,\hat{\theta}) \pi(\theta)d\theta = c \int \pi(\theta) d\theta =c, \quad c\in\mathbb{R}.
+\]
+
+Hence $c = R(\theta,\hat{\theta}) \leq r(\pi,\hat{\theta})$ for all $\theta$, therefore Theorem~\ref{thm:2.5.2} applies.
+\end{proof}
+
+
+\subsection{Empirical Risk Minimization}
+
+Suppose we have data $(\vec X_1, Y_1),\cdots,(\vec X_n ,Y_n) \overset{\text{i.i.d}}{\sim} P$, where we wish to predict the value of $Y$ (which we assume is in $\mathbb{R}$) based on observed $\vec X$. We suppose the prediction takes the form $\hat{Y} = f(\vec X)$ for some measurable function $\vec X$. Then the \text{risk} of such a prediction is given by
+\[
+R(P,f) = \E_P[L(Y, f(\vec X)] = \int L(y, f(\vec x)) dP(x,y)
+\]
+where the expectation is taken over the joint distribution.
+
+\begin{theorem}
+Let $(X_i, Y_i) \in\mathbb{R}^2$, and $(X_1, Y_1),\cdots,(X_n ,Y_n) \overset{\text{i.i.d}}{\sim} P$, and let the loss to be squared error loss. Then
+\[
+\E[Y|X=x] := \arg\min_{f} \E_P[L(Y, f(X))]
+\]
+i.e the optimal prediction at a point $Y$ is its conditional expectation given $X$.
+\end{theorem}
+
+\begin{proof}
+We proceed by definition that
+\[
+R(P,f) = \E_P\Big[ f(X)^2 - 2f(X) Y + Y^2\Big] = \E_P\Big[ \E[ f(X)^2 - 2f(X) Y + Y^2 | X=x] \Big]
+\]
+hence
+\[
+R(P,f) = \E_P\Big[ f(X)^2 -2f(X)\E[Y|X=x] + \E[Y^2|X=x]\Big].
+\]
+
+In order to minimize $R(P,f)$, it suffices to minimize the integrand, where
+\[
+ f(X)^2 -2f(X)\E[Y|X=x] + \E[Y^2|X=x]
+\]
+is quadratic in $f(X)$ and also convex. Hence the unique minimizer is obtained at
+\[
+f^*(X)= \E[Y|X=x].
+\]
+\end{proof}
+
+\begin{theorem}[\textbf{Bayes classifier}]
+Suppose $(X_1,Y_1),\cdots,(X_n,Y_n) \overset{\text{i.i.d}}{\sim} P$, where $Y_i \in \{0,1\}, X_i \in \mathbb{R}$. Consider the $0-1$ loss
+\[
+L(Y, f(X)) = \mathbf{1}\{ Y \neq f(X)\},
+\]
+then 
+\[
+f(x) = \mathbf{1}\Big\{ \P(Y=1|X=x)\geq \frac{1}{2} \Big\}
+\]
+is the function which obtains the minimum risk.
+\end{theorem}
+
+\begin{proof}
+Note that if we again investigate the conditional expectation,
+\begin{align*}
+\E_P\Big[ \mathbf{1}\{ Y \neq f(X) \} | X\Big] &= \E_P\Big[ \mathbf{1}\{ Y=1, f(X)=0\}+ \mathbf{1}\{ Y=0, f(X)=1\} \big| X\Big]\\
+&=\E_P\Big[\mathbf{1}\{ Y=1\} \mathbf{1}\{ f(X)=0\} \big| X\Big] + \E_P\Big[ \mathbf{1}\{ Y=0\} \mathbf{1}\{ f(X)=1\} \big| X\Big]\\
+&=\P(Y=1|X)\cdot\mathbf{1}\{ f(X)=0\} + (1-\P(Y=1|X))\mathbf{1}\{ f(X)=1\}
+\end{align*}
+where in the last step above, we applied the fact that conditioning on $X$, $f(X)$ is known so can be taken out of the expectation; also the expectation of an indicator is simply the probability.
+
+Let $\eta(x) = \P(Y=1|X=x)$, then we have
+\[
+R(P,f|X) = \eta(X)\mathbf{1}\{ f(X)=0\} + (1-\eta(X))\cdot\mathbf{1}\{ f(X)=1\}.
+\]
+
+Since $f(X) \in \{0,1\}$, for any $x$, the above can be written as
+\[
+R(P,f|X) = \begin{cases} \eta(x) & \text{ if $f(x)=0$}\\
+1-\eta(x) & \text{ if $f(x)=1$}
+\end{cases}.
+\]
+
+To minimize $R$, we ensure $\eta(x)$ is smaller whenever $f(x)=0$, and $1-\eta(x)$ is smaller whenever $f(x)=1$. This leads to
+\[
+f(x)=\begin{cases}
+1 &\text{ if $\P(Y=1|X) \geq 1 - \P(Y=1|X)$}\\
+0 &\text{ if $\P(Y=1|X) < 1- \P(Y=1|X)$}
+\end{cases}.
+\]
+
+
+
+\end{proof}
+
+For $\mathcal{T}_n = \{(\vec X_1, Y_1),\cdots,(\vec X_n,Y_n)\} \overset{\text{i.i.d}}{\sim} P$, ($\mathcal{T}_n$ is known as the \textbf{training set}) the target density is unknown, and estimating the risk requires knowing the target density. Hence in practice we use the \textbf{empirical risk} which can be computed based on the data:
+\[
+\hat{R}_n(f) := \hat{R}(\hat{P}_n,f) = \frac{1}{n}\sum_{i=1}^n L(Y_i, f(\vec X_i))
+\]
+
+Hence we can use the \textbf{empirical risk minimization} 
+\[
+\hat{f}_n := \arg\min_{f \in \mathcal{F}} \hat{R}_n(f),
+\]
+for a class of objective functions $\mathcal{F}$. 
+
+Suppose we have fitted an estimate $\hat{f}_n$ based on $\mathcal{T}_n$, and now we have new data $(\vec X^*, Y^*) \sim P$, then the \textbf{generalization risk} is
+\[
+R(P,\hat{f} | \mathcal{T}_n) =\E_P\Big[ L(Y^*, \hat{f}_n(X^*)) \big| \mathcal{T}_n \Big]
+\]
+
+\textbf{Remark.} There’s a subtle but important difference in notation between $\hat{f}$ and $\hat{f}_n$. The first can be thought of as a \textit{process or algorithm} for estimating the function, but that does not depend on any particular data. The second is actually a function of the training data. The generalization risk depends on the training data $\mathcal{T}_n$, and
+\[
+R(P,\hat{f}) = \E[R(P,\hat{f} | \mathcal{T}_n)]
+\]
+with expectation taken over $\mathcal{T}_n$. 
+
+\begin{proposition}
+Let $(\vec X_i,Y_i)$ be a data from the training set, $(\vec X^*,Y^*)$ be a new observation, then conditioning on $\vec X^* = \vec X_i = \vec x_i$,
+\[
+\E[(\hat{f}_n(X_i) - Y_i)^2 | \vec X^* = \vec X_i = \vec x_i]-\E[(\hat{f}_n(\vec X^*) - Y^*)^2 | \vec X^* = \vec X_i =\vec x_i] = -2\Cov(\hat{f}_n(\vec X_i), Y_i | \vec X_i = \vec x_i).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{F} = \{ \vec X^* = \vec X_i = \vec x_i \}$ for notation simplicity, then the left hand side can be written as
+\begin{align*}
+\E[Y_i^2|\mathcal{F}] - \E[(Y^*)^2 | \mathcal{F}] - 2\E[Y_i \hat{f}_n(\vec X_i)|\mathcal{F}] + 2\E[Y^* \hat{f}_n(\vec X^*)|\mathcal{F}]+\E[\hat{f}_n(\vec X_i)^2|\mathcal{F}] - \E[\hat{f}_n(\vec X^*)^2| \mathcal{F}].
+\end{align*}
+
+Since $(\vec X^*, Y^*)$ and $(\vec X_i, Y_i)$ are independent, so for all measurable $h$, $\E[h(Y_i)|\mathcal{F}]=\E[h(Y^*)|\mathcal{F}]$ hence the first two terms in the equation above equal to zero, similarly $\E[g(\vec X_i)|\mathcal{F}] = \E[g(\vec X^*)|\mathcal{F}]$ for all measurable $g$ so the last two terms also equal to zero. Finally, $\vec Y^*$ is independent from $\hat{f}_n$ conditioning on $\vec X_i = \vec X^* = \vec x_i$. However $Y_i$ is not independent because $\hat{f}_n$ contains the knowledge from $Y_i$. We now have
+\begin{align*}
+\E[Y_i \hat{f}_n(\vec X_i)|\mathcal{F}] -\E[Y^* \hat{f}_n(\vec X^*)|\mathcal{F}]&=\E[Y_i \hat{f}_n(\vec X_i)|\mathcal{F}]-\E[Y^*|\mathcal{F}]\cdot\E[\hat{f}_n(\vec X^*)|\mathcal{F}]\\
+&=\E[Y_i \hat{f}_n(\vec X_i)|\mathcal{F}]-\E[Y_i|\mathcal{F}]\cdot\E[\hat{f}_n(\vec X_i)|\mathcal{F}]\\
+&\equiv \Cov(\hat{f}_n(\vec X_i), Y_i|\vec X_i = \vec x_i)
+\end{align*}
+where we finally used the fact that $\vec X^*=\vec X_i$, and $\E[Y^*|\mathcal{F}]=\E[Y_i|\mathcal{F}]$.
+\end{proof}
+
+Based on the result, we have
+\[
+\frac{1}{n}\sum_{i=1}^n \E[L(Y_i,\hat{f}(X_i))|X_i] - \frac{1}{n}\sum_{i=1}^n\E[L(Y^*,\hat{f}(\vec X^*))|\vec X_i,\vec X_i^* = \vec x_i] = -\frac{2}{n}\Cov(\hat{f}_n(\vec X_i), Y_i | \vec X_i),
+\]
+leading to
+\[
+\E[\hat{R}_n(\hat{f}_n)] - R(P,\hat{f}) = -\frac{2}{n}\sum_{i=1}^n\E\Big[ \Cov(\hat{f}_n(\vec X_i), Y_i | \vec X_i)\Big].
+\]
+
+The empirical risk is a downward-biased estimator of the risk, the amount of bias is increasing in the covariance between each $Y_i$ and $\hat{f}_n(X_i)$.
+
+A general approach to unbiased risk estimation that trades computation and data for assumptions is data-splitting, or \textbf{cross validation}. The basic idea is to split the data into a training set and a testing set, where we denote $\mathcal{T}_n$ as the training set, $\mathcal{U}_m = \{ (\vec X_1^*,Y_1^*),\cdots,(\vec X^*_m,Y_m^*)\}$ as the testing set. We will use the training set to estimate $\hat{f}_n$, and the test set to estimate the generalization error, where
+\[
+R(\hat{P}_m, \hat{f}|\mathcal{T}_n) = \frac{1}{m} \sum_{j=1}^m L(Y_j^*,\hat{f}_n(\vec X_j^*)).
+\]
+
+\begin{proposition}
+If the training data and testing data do not overlap, and the split is random, then
+\[
+R(\hat{P}_m, \hat{f}|\mathcal{T}_n) = \frac{1}{m} \sum_{j=1}^m L(Y_j^*,\hat{f}_n(\vec X_j^*))
+\]
+is an unbiased estimator of the risk.
+\end{proposition}
+
+
+\begin{proof}
+Assume $\{ (\vec X_j^*, Y_j^*)\}$ comes from the training set. Let $(\vec X_0, Y_0)$ be a data from the testing set, then by model assumption they all have the same distribution $P$.
+By taking the expectation, we have that
+\begin{align*}
+\E[R(\hat{P}_m,\hat{f}|\mathcal{T}_n)|\mathcal{T}_n] &= \frac{1}{m}\sum_{j=1}^m \E\Big[ L(Y^*_j,\hat{f}_n(\vec X^*_j))\big| \mathcal{T}_n \Big]\\
+&=\frac{1}{m}\sum_{j=1}^m \E\Big[ L(Y_0,\hat{f}_n(\vec X_0))\big| \mathcal{T}_n \Big]\\
+&:=\frac{1}{m}\sum_{j=1}^m R(P,\hat{f}_n |\mathcal{T}_n) = R(P,\hat{f}_n|\mathcal{T}_n)
+\end{align*}
+which is the same as the generalization risk. Then by law of total expectation,
+\begin{align*}
+\E[R(\hat{P}_m,\hat{f} | \mathcal{T}_n )]&= \E\Big[ \E[R(\hat{P}_m,\hat{f} | \mathcal{T}_n ) \big| \mathcal{T}_n]\Big] = \E_{\mathcal{T}_n}[R(P,\hat{f}_n|\mathcal{T}_n)] = R(P,\hat{f}).
+\end{align*}
+\end{proof}
+
+\textbf{Remark.} We have a trade-off in this scenario. We split the data into training and testing. The training data is used to estimate the empirical risk as a way to estimate $\hat{f}_n$, and the testing set is used to estimate the risk of $\hat{f}_n$. If the training set is too small, then we have a model with large prediction bias; But if the testing set is too small then we may over-fit the model and result in a high-variance estimate of the risk. So for a fixed data of size $N$, how should we organise the size of training data $n$, and the size of the testing data, $m$?
+
+One extreme case is to set $m=1$. That is, we use every but one data to estimate $\hat{f}_n$. Of course in this way the model may overfit. To compensate this, we will do this $n$ times: Each time we choose a different data as a test set, where we fit the model using the remaining data, and average them out. This is also known as the \textbf{leave-one-out cross validation} (LOOCV).
+
+Suppose $\hat{f}_{(i)}$ is the estimator obtained by fitting the model with $(\vec X_i,Y_i)$ excluded, and denote $\hat{Y}_{(i)} = \hat{f}_{(i)}(\vec X_i)$ as the prediction of our estimate on the testing set (which is $(\vec X_i,Y_i)$ we excluded), then the LOOCV error is defined as
+\[
+\hat{R}_{\text{LOOCV}}(\hat{f}) = \frac{1}{n}\sum_{i=1}^n L(Y_i,\hat{Y}_{(i)}).
+\]
+
+Another approach is \textbf{$k$-fold cross validation}, in which the observations are randomly subsetted into $k$ roughly equal size "folds", then each fold is held out as the test set, while the other $k-1$ folds are used as training set, and repeat this process $k$ times.
+
+
+
+
+

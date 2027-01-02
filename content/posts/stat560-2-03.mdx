@@ -1,0 +1,166 @@
+---
+title: "2.3 Maximum likelihood estimator (MLE)"
+description: "STAT 560 · Parametric Inference: Point Estimation · 2.3 Maximum likelihood estimator (MLE)"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section3" title="Parametric Inference: Point Estimation" slug="section3" total="6" index="3" previous={{"title": "2.2 Method of Moments", "href": "/posts/stat560-2-02/"}} next={{"title": "2.4 Bayes estimator", "href": "/posts/stat560-2-04/"}}>
+<Statement kind="definition" id="definition-2.10">
+<span slot="title">Definition 2.10</span>
+
+<p>Consider the random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(\\theta,x)"} /> with joint pdf (pmf) <Formula tex={"p(\\vec x;\\theta)"} />, the likelihood function <Formula tex={"L(\\theta)"} /> is defined as <Formula tex={"L(\\theta) = p(\\vec x;\\theta)"} />, and the log-likelihood function is denote as <Formula tex={"\\l(\\theta) = \\log p(\\vec x;\\theta)"} />.</p>
+
+</Statement>
+
+<p>The likelihood principle says that, in light of the data <Formula tex={"\\vec x"} />, the likelihood function contains all the information in the data about <Formula tex={"\\theta"} />, two likelihoods function contain the same information about <Formula tex={"\\theta"} /> if they are proportional to each other.</p>
+
+<Statement kind="definition" id="definition-2.11">
+<span slot="title">Definition 2.11</span>
+
+<p>Given <Formula tex={"\\vec x = (x_1,\\cdots,x_n)"} />, <Formula tex={"\\hat{\\theta}_n"} /> which is a function of <Formula tex={"\\vec x"} /> is called the maximum likelihood estimate (MLE) of <Formula tex={"\\theta"} /> if it maximizes <Formula tex={"L(\\theta)"} /> or <Formula tex={"\\l(\\theta)"} />, i.e</p>
+
+<Formula display tex={"\\hat{\\theta}_n = \\hat{\\theta}(x_1,\\cdots,x_n) = \\arg\\max_{\\theta \\in \\Theta} L(\\theta) = \\arg\\max_{\\theta \\in\\Theta} \\l(\\theta)."} />
+
+<p>The term <Formula tex={"\\hat{\\theta}(X_1,\\cdots,X_n)"} /> is called the <strong>maximum likelihood estimator</strong> of <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<p>The interpretation of MLE is that we want to select a value of <Formula tex={"\\theta \\in\\Theta"} /> that maximizes the probability of observing what we observed as <Formula tex={"\\vec x"} />. Here are some remarks:<br/></p>
+
+<p>(i) The MLE of <Formula tex={"\\theta"} /> may not exist when <Formula tex={"\\Theta"} /> is open. It always exist over the closure of <Formula tex={"\\Theta"} />;<br/></p>
+
+<p>(ii) If <Formula tex={"\\Theta"} /> is finite, then <Formula tex={"\\Theta = \\bar{\\Theta}"} /> and the MLE always exists and can be computed by comparing the values of the likelihood (log-likelihood) function;<br/></p>
+
+<p>(iii) If <Formula tex={"L(\\theta)"} /> or <Formula tex={"\\l(\\theta)"} /> is differentiable on <Formula tex={"\\Theta"} />, then possible candidates of MLE are values of <Formula tex={"\\theta \\in \\Theta"} /> such that the first derivative of the likelihood (log-likelihood) function is zero, we may do a second derivative test to further verify if the function is twice differentiable. If the function is not differentiable, then extrema may occur at non-differentiable or discontinuity points, hence it is important to analyze the entire likelihood function to find its maximum.<br/></p>
+
+<Statement kind="example" id="example-2.3">
+<span slot="title">Example 2.3</span>
+
+<p>Find the MLE of the random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Pois}(\\lambda), \\lambda>0"} />.</p>
+
+</Statement>
+
+<p>First the joint pdf is given by</p>
+
+<Formula display tex={"p_\\lambda(\\vec x) = \\prod_{i=1}^n e^{-\\lambda} \\frac{\\lambda^{x_i}}{x_i!}"} />
+
+<p>hence</p>
+
+<Formula display tex={"\\l_n(\\theta)=-\\sum_{i=1}^n \\log (x_i!) - n\\theta + n \\bar{x}_n \\log\\theta, \\quad \\frac{d}{d\\theta} \\l_n(\\theta) = -n+n\\bar{x}_n \\frac{1}{\\theta}"} />
+
+<p>set <Formula tex={"\\displaystyle{\\frac{d}{d\\theta} \\l_n (\\theta) = 0}"} />, we have <Formula tex={"\\hat{\\theta}_n = \\bar{x}_n"} />. By second derivative test,</p>
+
+<Formula display tex={"\\frac{d^2}{d\\theta^2} \\l_n(\\theta)\\Bigg|_{\\theta=\\bar{x}_n} = -\\frac{n\\bar{x}_n}{\\theta^2}<0"} />
+
+<p>which means <Formula tex={"\\hat{\\theta}_n = \\bar{x}_n"} /> is the maximum likelihood estimate of the sample, then the maximum likelihood estimator is just <Formula tex={"\\hat{\\theta}(X_1,\\cdots,X_n) = \\bar{X}_n"} />.<br/></p>
+
+<p>The next example demonstrates the case when the likelihood function is not differentiable on <Formula tex={"\\mathbb{R}"} />:</p>
+
+<Statement kind="example" id="example-2.4">
+<span slot="title">Example 2.4</span>
+
+<p>Find the MLE of <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Unif}(0,\\theta),\\theta>0"} />.</p>
+
+</Statement>
+
+<p>In this case, the joint likelihood is given by</p>
+
+<Formula display tex={"L(\\theta) = \\prod_{i=1}^n \\frac{1}{\\theta} \\cdot\\mathbb{1}\\{(x_i \\in [0,\\theta]\\} := \\frac{1}{\\theta} \\cdot \\mathbb{1}\\{ x_{(n)} \\leq \\theta \\}, \\quad x_i \\geq0,"} />
+
+<p>where <Formula tex={"x_{(n)} := \\max_n \\{ x_1,\\cdots,x_n\\}"} />. As a function of <Formula tex={"\\theta >0"} />, we note that</p>
+
+<Formula display tex={"\\frac{1}{\\theta}\\cdot\\mathbb{1}_{x_{(n)} \\leq \\theta} = \\begin{cases} 0 & \\text{if } \\theta < x_{(n)} \\\\ \\frac{1}{\\theta} & \\text{if } \\theta \\geq x_{(n)} \\end{cases}."} />
+
+<p>So <Formula tex={"L(\\theta)"} /> is constant <Formula tex={"0"} /> on <Formula tex={"(0,x_{(n)})"} /> and is <Formula tex={"\\frac{1}{\\theta}"} /> on <Formula tex={"[\\theta,\\infty)"} />. Hence the maximum of <Formula tex={"L(\\theta)"} /> is obtained at <Formula tex={"\\hat{\\theta} = X_{(n)}"} />, which is the MLE of <Formula tex={"\\theta"} />.<br/></p>
+
+<p>We next study some properties of the MLE.</p>
+
+<Statement kind="theorem" id="theorem-2.6">
+<span slot="title">Theorem 2.6 | <strong>Consistency</strong></span>
+
+<p>If <Formula tex={"\\hat{\\theta}_n"} /> is the MLE of <Formula tex={"\\theta"} />, then <Formula tex={"\\hat{\\theta}_n \\overset{P}{\\to} \\theta"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.7">
+<span slot="title">Theorem 2.7 | <strong>Invariance</strong></span>
+
+<p>If <Formula tex={"\\hat\\theta_n"} /> is the MLE of <Formula tex={"\\theta"} />, then for any function <Formula tex={"\\tau(\\theta)"} />, <Formula tex={"\\tau(\\hat\\theta_n)"} /> is the MLE for <Formula tex={"\\tau(\\theta)"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.8">
+<span slot="title">Theorem 2.8 | <strong>Asymptotic Normality</strong></span>
+
+<p>Under regularity conditions, if <Formula tex={"\\hat\\theta_n"} /> is the MLE of <Formula tex={"\\theta"} />, then</p>
+
+<Formula display tex={"\\sqrt{n}(\\hat\\theta_n - \\theta) \\overset{d}{\\to} N(0,\\mathcal{I}^{-1}_1(\\theta)),"} />
+
+<p>where <Formula tex={"\\mathcal{I}_1(\\theta)"} /> is the Fisher information of <Formula tex={"X_1"} />. If <Formula tex={"g"} /> is a measurable function such that <Formula tex={"g'(\\theta) \\neq 0"} /> and exists, then</p>
+
+<Formula display tex={"\\sqrt{n} ( g(\\hat{\\theta}_n - g(\\theta)) \\overset{d}{\\to} N(0, [g'(\\theta)]^2\\cdot \\mathcal{I}_1^{-1}(\\theta))."} />
+
+</Statement>
+
+<p>Note that by law of large numbers and continuous mapping theorem, we have that</p>
+
+<Formula display tex={"[g'(\\hat{\\theta}_n)]^2 \\overset{P}{\\to} g'(\\theta)^2; \\quad \\mathcal{I}^{-1}_1(\\hat{\\theta}_n) \\overset{P}{\\to} \\mathcal{I}_1^{-1}(\\theta)."} />
+
+<p>Hence, by Slutsky's theorem, we also have</p>
+
+<Formula display tex={"\\sqrt{n} ( g(\\hat{\\theta}_n - g(\\theta)) \\overset{d}{\\to} N(0, [g'(\\theta)]^2\\cdot \\mathcal{I}_1^{-1}(\\theta)),"} />
+
+<p>which is helpful in constructing confidence intervals for <Formula tex={"\\theta"} />:</p>
+
+<Statement kind="example" id="example-2.5">
+<span slot="title">Example 2.5</span>
+
+<p>Suppose we have a random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Pois}(\\lambda)"} /> and <Formula tex={"\\lambda"} /> is the unknown parameter. Using the asymptotic normality of MLE, construct a <Formula tex={"100(1-\\alpha)\\%"} /> approximate two-sided confidence interval for <Formula tex={"\\lambda"} />, <Formula tex={"\\lambda^2"} />, and <Formula tex={"e^{-\\lambda}"} />.</p>
+
+</Statement>
+
+<p>Here, we can easily see that the MLE of a Poisson random sample is just the sample mean, <Formula tex={"\\hat\\theta_n = \\overline{X}_n"} />. Now we find the Fisher information. The log-pdf of one sample is</p>
+
+<Formula display tex={"\\log f(X=k,\\lambda) = \\log e^{-\\lambda} \\frac{\\lambda^k}{k!} = -\\lambda + k\\log \\lambda - \\log k!."} />
+
+<p>The second partial derivative is</p>
+
+<Formula display tex={"\\frac{\\pl^2 \\log f(X=k,\\lambda)}{\\pl \\lambda^2}=-k \\frac{1}{\\lambda^2},"} />
+
+<p>and hence we have</p>
+
+<Formula display tex={"\\mathcal{I}_1(\\lambda) = -\\E\\left[ -X \\frac{1}{\\lambda^2} \\right] = \\frac{1}{\\lambda}."} />
+
+<p>So the MLE theory says that</p>
+
+<Formula display tex={"\\sqrt{n} \\left( \\overline{X}_n - \\lambda\\right) \\overset{d}{\\to} N\\left( 0, \\mathcal{I}_1^{-1}(\\hat\\theta_n)\\right)."} />
+
+<p>Given that <Formula tex={"\\mathcal{I}_1^{-1}(\\hat\\theta) = \\overline{X}_n"} />, hence the <Formula tex={"100(1-\\alpha)\\%"} /> C.I is</p>
+
+<Formula display tex={"\\left(\\overline{X}_n - z_{\\alpha/2}\\cdot \\sqrt{\\frac{1}{n} \\cdot \\overline{X}_n} \\hspace{0.2cm} , \\hspace{0.2cm}\\overline{X}_n +z_{\\alpha/2} \\cdot \\sqrt{\\frac{1}{n} \\cdot \\overline{X}_n}\\right)."} />
+
+<p>For <Formula tex={"\\lambda^2"} /> and <Formula tex={"e^{-\\lambda}"} />, we will then apply delta-method to find the C.I, we define <Formula tex={"g(\\lambda) = \\lambda^2"} />, and <Formula tex={"h(\\lambda) = e^{-\\lambda}"} />, hence it is easy to see that <Formula tex={"\\hat\\lambda^2_{MLE} = \\overline{X}_n^2"} /> and <Formula tex={"\\hat{e^{-\\lambda}}_{MLE} = e^{-\\overline{X}_n}"} />. Then delta-method says that</p>
+
+<Formula display tex={"\\sqrt{n}(\\overline{X}_n^2 - \\lambda^2) \\overset{d}{\\to} N\\left(0,4\\lambda^2\\cdot\\overline{X}_n \\right)"} />
+
+<p>which is,</p>
+
+<Formula display tex={"\\frac{\\sqrt{n}(\\overline{X}_n^2 - \\lambda^2)}{2\\lambda \\sqrt{\\overline{X}_n}} \\overset{d}{\\to} N(0,1)."} />
+
+<p>use our large sample theory, we have <Formula tex={"\\overline{X}_n \\overset{P}{\\to} \\lambda"} />, so we replace the <Formula tex={"\\lambda"} /> in the denominator by <Formula tex={"\\overline{X}_n"} />, and we get the C.I as</p>
+
+<Formula display tex={"\\left( \\overline{X}_n^2 - z_{\\alpha/2}\\cdot 2\\overline{X}_n \\sqrt{\\frac{\\overline{X}_n}{n}} \\quad,\\quad \\overline{X}_n^2 + z_{\\alpha/2}\\cdot 2\\overline{X}_n \\sqrt{\\frac{\\overline{X}_n}{n}} \\right)."} />
+
+<p>Similarly, in <Formula tex={"e^{-\\lambda}"} />, we have</p>
+
+<Formula display tex={"\\frac{\\sqrt{n} (e^{-\\overline{X}_n} - e^{-\\lambda} )}{\\lambda e^{-\\lambda} \\cdot\\sqrt{e^{-\\overline{X}_n}}} \\overset{d}{\\to} N(0,1),"} />
+
+<p>and the C.I is</p>
+
+<Formula display tex={"\\left(e^{-\\overline{X}_n} - z_{\\alpha/2} \\cdot 2e^{-\\overline{X}_n} \\cdot e^{-e^{\\overline{X}_n}} \\cdot \\sqrt{\\frac{e^{-\\overline{X}_n}}{n}} \\hspace{0.2cm} , \\hspace{0.2cm}e^{-\\overline{X}_n} + z_{\\alpha/2} \\cdot 2e^{-\\overline{X}_n} \\cdot e^{-e^{\\overline{X}_n}} \\cdot \\sqrt{\\frac{e^{-\\overline{X}_n}}{n}} \\right)."} />
+</Chapter>

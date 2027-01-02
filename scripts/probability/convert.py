@@ -1,10 +1,15 @@
 """Regenerate Chapters 1–6 with Python 3.10+ from any directory."""
 from pathlib import Path
 from collections import Counter
-import json, re, html
+import json, re, html, sys
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
+stat560='--stat560' in sys.argv
+series='stat560' if stat560 else 'probability'
+if stat560:
+    here=root/'scripts/stat560'
+
 def number(kind):
     counts[kind]+=1
     return f'{chapter}.{counts[kind]}'
@@ -69,6 +74,18 @@ def convert(i,body):
         if tag:
             value=f'<span id="eq-{n}">{value}</span>'
         return token(value) if not display else '\n\n'+token(value)+'\n\n'
+    if stat560:
+        body=body.replace('``', '“').replace("''", '”')
+        body=body.replace(r'\begin{center}','').replace(r'\end{center}','')
+        body=body.replace(r'\textsc{',r'\textbf{').replace(r'\subsubsection*',r'\minor')
+        # Place display-equation footnotes immediately after the equation.
+        def move_note(m):
+            text=m[0]
+            foot=re.search(r'\\footnote{((?:[^{}]|{[^{}]*})*)}',text)
+            if not foot:return text
+            return text.replace(foot[0],'')+'\n\n'+foot[0]
+        body=re.sub(r'\\\[.*?\\\]|\\begin{align\*}.*?\\end{align\*}',move_note,body,flags=re.S)
+        body=re.sub(r'\\(?:super)?cite{([^}]+)}',lambda m:token(citation(m[1])),body)
     body=re.sub(r'\\item\[([^\]]+)\]',lambda m:m[0].replace(r'\implies','⇒').replace(r'\Longleftrightarrow','⇔').replace('$',''),body)
     body=body.replace(r'\textsc{Hint}',r'\textbf{Hint}')
     body=re.sub(r'\\\((.*?)\\\)',r'$\1$',body)
@@ -85,6 +102,7 @@ def convert(i,body):
         s=re.sub(r'\\eqref\{([^}]+)\}',r'(§ref:\1§)',s)
         s=re.sub(r'\\ref\{([^}]+)\}',r'§ref:\1§',s)
         s=re.sub(r'§note(\d+)§',r'<sup><a id="fnref-\1" href="#fn-\1">\1</a></sup>',s)
+        if stat560:s=re.sub(r'{(§\d+§)}',r'\1',s)
         s=s.replace('{conditional probability}','conditional probability')
         if re.search(r'[\\{}$]',s): raise ValueError(s[:400])
         return re.sub(r'§(\d+)§',lambda m:tokens[int(m[1])],s)
@@ -111,7 +129,10 @@ def convert(i,body):
             file=image+'.jpg'
             if 'markov.png' in cmd:
                 file,alt='markov.png','Threshold t and the lower bound for X on the event X ≥ t'
-            if chapter>=4:
+            if stat560:
+                file=re.search(r'figure/([^}]+)',cmd)[1].replace(' ','%20')
+                alt={'convergence.png':'Relations between modes of convergence','KDE.png':'Kernel density estimates at different bandwidths','stateplot%20(1).png':'Transitions between health states'}[file]
+            elif chapter>=4:
                 file=re.search(r'figures/([^}]+)',cmd)[1]
                 alt={'conditioning.png':'Conditional expectation on a partition','stopping_time_ex.png':'Stopping time example','upcrossing.png':'Upcrossings of an interval','2StateMC.png':'Transition diagram of a two-state Markov chain','com_classes.png':'Communicating classes of a Markov chain'}[file]
             anchor=f'figure-{f}' if caption_match else 'figure-'+Path(file).stem
@@ -119,7 +140,7 @@ def convert(i,body):
             if label and label[1]!='fig:placeholder':
                 labels[label[1]]=(pages[i-1]['href'],anchor,str(f))
             caption=f'<figcaption>Figure {f}. {inline(caption_match[1])}</figcaption>' if caption_match else ''
-            blocks.append(f'<figure id="{anchor}"><img src="/probability/{file}" alt="{alt}"/>{caption}</figure>')
+            blocks.append(f'<figure id="{anchor}"><img src="/{series}/{file}" alt="{alt}"/>{caption}</figure>')
             continue
         op,arg,opt=re.fullmatch(r'\\(\w+)(?:\{(.*?)\})?(?:\[(.*)\])?',cmd,re.S).groups()
         if op=='label':
@@ -184,26 +205,42 @@ def link(m):
 
 chapters=[]
 labels,files,figures={},{},0
-for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces'),(3,'Law of Large Numbers','law-of-large-numbers'),
+catalogue=[(1,'Basics of Measure Theory','measure-theory'),(2,'Probability Spaces','probability-spaces'),(3,'Law of Large Numbers','law-of-large-numbers'),
                            (4,'Weak Convergence','weak-convergence'),
                            (5,'Conditioning and Martingales','martingales'),
-                           (6,'Markov Chains','markov-chains')]:
-    source = (here/f'section{chapter}.tex').read_text(encoding='utf8')
+                           (6,'Markov Chains','markov-chains')]
+if stat560:
+    catalogue=[]
+    for path in sorted(here.glob('section*.tex')):
+        source=path.read_text(encoding='utf8')
+        if not source.strip():continue
+        heading=re.search(r'\\section{([^}]+)}',source)[1]
+        catalogue.append((len(catalogue)+1,heading,path.stem))
+    refs={}
+    for key,entry in re.findall(r'@book{([^,]+),(.*?)\n}',(here/'references.bib').read_text(encoding='utf8'),re.S):
+        fields=dict(re.findall(r'(\w+)\s*=\s*{([^}]*)}',entry))
+        refs[key]='. '.join(fields[k] for k in ('author','title','institution','press','year') if fields.get(k))+'.'
+    def citation(key):
+        label=str(list(refs).index(key)+1) if key in refs else key
+        return f'<a href="/posts/stat560-references/#{key}">[{label}]</a>'
+for chapter,title,slug in catalogue:
+    path=here/(slug+'.tex') if stat560 else here/f'section{chapter}.tex'
+    source = path.read_text(encoding='utf8')
     parts = re.split(r'\\subsection\{([^}]+)\}', re.sub(r'(?<!\\)%.*','',source))
     # Keep the chapter introduction with the first subsection.
     parts[2]=parts[0].split(r'\colorlet{boldcolor}')[-1].split('\n',1)[-1]+parts[2]
     parts[2]=re.sub(r'\\section{\\textsc{[^}]+}}','',parts[2])
-    if chapter==3:
+    if not stat560 and chapter==3:
         source_label='prop:4.6'
         # The reference to almost sure convergence for monotone sequences is stale.
         labels.setdefault(source_label,labels['prop:2.21'])
     titles = [t.replace(r'$\sigma$', 'σ').replace('$L^p$', 'Lᵖ').replace('$L^2$', 'L²') for t in parts[1::2]]
-    pages = [dict(title=f'{chapter}.{i} {t}',href=f'/posts/probability-{chapter}-{i:02}/') for i,t in enumerate(titles,1)]
+    pages = [dict(title=f'{chapter}.{i} {t}',href=f'/posts/{series}-{chapter}-{i:02}/') for i,t in enumerate(titles,1)]
     split=re.split(r'\\begin\{center\}\s*\{\\Large\{\\textbf\{\\textsc\{Exercises for Chapter \d+\}\}\}\}\s*\\end\{center\}',parts[-1],maxsplit=1)
     if len(split)==2:
         parts[-1]=split[0]
         parts.extend(['Exercises',insert_solutions(split[1],chapter)])
-        pages.append(dict(title=f'Exercises for Chapter {chapter}',href=f'/posts/probability-{chapter}-exercises/'))
+        pages.append(dict(title=f'Exercises for Chapter {chapter}',href=f'/posts/{series}-{chapter}-exercises/'))
     counts, outputs = Counter(figure=figures), []
     pending=[]
     if not parts[-1].strip():
@@ -214,7 +251,7 @@ for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'P
         # Newer desktop notes include two results absent from the published chapters.
         # Lettered additions keep all existing theorem numbers stable.
         extra={(1,5):'absLeb',(2,3):'DDlemma'}.get((chapter,i))
-        if extra:
+        if extra and not stat560:
             supplement=(here/(extra+'.tex')).read_text(encoding='utf8')
             before=counts.copy()
             next_number=f'{chapter}.{counts["theorem"]+1}'
@@ -232,10 +269,11 @@ for chapter,title,slug in [(1,'Basics of Measure Theory','measure-theory'),(2,'P
         body=re.sub(r'§ref:([^§]+)§',link,body)
         assert '§' not in body,(page,body[body.index('§')-60:body.index('§')+60])
         nav=' '.join(name+'={'+json.dumps(pages[j],ensure_ascii=False)+'}' for name,j in [('previous',i-1),('next',i+1)] if 0<=j<len(pages))
+        home=f'home="/notes/statstheory/#{slug}" ' if stat560 else ''
         files[root/'content/posts'/(page['href'].split('/')[-2]+'.mdx')]=f"""---
 title: "{page['title']}"
-description: "Probability Theory I · {title} · {page['title']}"
-publishDate: "2026-12-27T12:00:00-08:00"
+description: "{'STAT 560' if stat560 else 'Probability Theory I'} · {title} · {page['title']}"
+publishDate: "{'2026-11-28T10:00:00-08:00' if stat560 else '2026-12-27T12:00:00-08:00'}"
 lectureNote: true
 ---
 
@@ -243,13 +281,30 @@ import Chapter from "../../src/components/probability/Chapter.astro";
 import Statement from "../../src/components/probability/Statement.astro";
 import Formula from "../../src/components/probability/Formula.astro";
 
-<Chapter title="{title}" slug="{slug}" total="{len(titles)}" index="{i+1 if i<len(titles) else 'Exercises'}" {nav}>
+<Chapter {home}title="{title}" slug="{slug}" total="{len(titles)}" index="{i+1 if i<len(titles) else 'Exercises'}" {nav}>
 {body}
 </Chapter>
 """
     chapters.append(dict(slug=slug, title=f"Chapter {chapter} · {title}", sections=pages+pending))
     figures=counts["figure"]
     print(chapter,counts)
-files[root/"src/components/probability/chapters.json"]=json.dumps(chapters,ensure_ascii=False,indent=2)+"\n"
+if stat560:
+    bibliography='/posts/stat560-references/'
+    chapters.append(dict(slug='bibliography',title='References',sections=[dict(title='Bibliography',href=bibliography)]))
+    entries='\n'.join(f'<p id="{key}">[{j}] {html.escape(text)}</p>' for j,(key,text) in enumerate(refs.items(),1))
+    missing=sorted(set(re.findall(r'/posts/stat560-references/#([\w-]+)', '\n'.join(files.values())))-refs.keys())
+    entries+='\n'+'\n'.join(f'<p id="{key}">[{key}] Citation details missing from the source bibliography.</p>' for key in missing)
+    files[root/'content/posts/stat560-references.mdx']=f"""---
+title: "STAT 560 Bibliography"
+description: "References for Statistical Inference"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+[Back to Statistical Inference](/notes/statstheory/)
+
+{entries}
+"""
+files[here/'chapters.json' if stat560 else root/"src/components/probability/chapters.json"]=json.dumps(chapters,ensure_ascii=False,indent=2)+"\n"
 for path,value in files.items():
     path.write_text(value,encoding='utf8',newline='\n')

@@ -1,0 +1,319 @@
+---
+title: "2.5 Statistical decision theory"
+description: "STAT 560 · Parametric Inference: Point Estimation · 2.5 Statistical decision theory"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section3" title="Parametric Inference: Point Estimation" slug="section3" total="6" index="5" previous={{"title": "2.4 Bayes estimator", "href": "/posts/stat560-2-04/"}} next={{"title": "2.6 Empirical Risk Minimization", "href": "/posts/stat560-2-06/"}}>
+<Statement kind="definition" id="definition-2.15">
+<span slot="title">Definition 2.15</span>
+
+<p>Let <Formula tex={"\\Theta"} /> be the parameter space, a <strong>loss function</strong> is a measurable function such that <Formula tex={"L(\\theta,\\hat{\\theta}): \\Theta \\times \\Theta \\to \\mathbb{R}"} />, where <Formula tex={"\\theta"} /> is the true parameter, and <Formula tex={"\\hat{\\theta}"} /> is the estimate (or decision rule).</p>
+
+</Statement>
+
+<p>Common choice of loss function is the square error loss (<Formula tex={"L^2"} /> loss): <Formula tex={"L(\\theta,\\hat{\\theta}) = (\\theta-\\hat{\\theta})^2,"} /> or <Formula tex={"L^1"} /> loss: <Formula tex={"L(\\theta,\\hat{\\theta}) = |\\theta-\\hat{\\theta}|"} />.</p>
+
+<Statement kind="definition" id="definition-2.16">
+<span slot="title">Definition 2.16</span>
+
+<p>Given the loss function <Formula tex={"L(\\theta,\\hat{\\theta})"} /> (<Formula tex={"\\theta"} /> is the true parameter, <Formula tex={"\\hat{\\theta}"} /> is the estimate), the <strong>risk</strong> of an estimator <Formula tex={"\\hat{\\theta}"} /> is given by</p>
+
+<Formula display tex={"R(\\theta, \\hat{\\theta})=\\E_{X}\\Big[ L(\\theta,\\hat{\\theta})\\Big] = \\int L(\\theta,\\hat{\\theta}) dF_\\theta(x),"} />
+
+<p>i.e, expectation of the loss function <Formula tex={"L"} /> with respect to <Formula tex={"X\\sim p_\\theta"} />.<sup><a id="fnref-1" href="#fn-1">1</a></sup></p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.4">
+<span slot="title">Proposition 2.4</span>
+
+<p>Under <Formula tex={"L^2"} /> loss, the risk of an estimator is given by</p>
+
+<Formula display tex={"R(\\theta,\\hat{\\theta}) = \\text{Bias}^2(\\hat{\\theta}) + \\Var(\\hat{\\theta}) := \\text{MSE}(\\hat{\\theta})."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By direct computation,</p>
+
+<Formula display tex={"\\begin{aligned}R(\\theta,\\hat{\\theta}) &= \\E[(\\theta - \\hat{\\theta})^2]\\\\\n&=\\E[\\theta^2] - 2\\E[\\theta\\hat{\\theta}] + \\E[\\hat{\\theta}^2]\\\\\n&=\\theta^2 - 2\\theta \\E[\\hat{\\theta}] + (\\E[\\hat{\\theta}])^2 + \\E[\\hat{\\theta}^2] - (\\E[\\hat{\\theta}])^2\\\\\n&=(\\theta - \\E[\\hat{\\theta}])^2 + \\Var(\\hat{\\theta})\\\\\n&\\equiv \\text{Bias}^2(\\hat{\\theta}) + \\Var(\\hat{\\theta}).\\end{aligned}"} />
+
+</details>
+
+<Statement kind="example" id="example-2.8">
+<span slot="title">Example 2.8</span>
+
+<p>Suppose <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Bern}(p)"} />, and <Formula tex={"\\hat{p}_1 = \\overline{X}_n"} />; <Formula tex={"\\hat{p_2} = \\E[ p | X_1,\\cdots,X_n]"} /> where <Formula tex={"p \\sim \\text{Beta}(\\sqrt{n}/2,\\sqrt{n}/2)"} />. Using <Formula tex={"L^2"} /> loss, find the risk of <Formula tex={"\\hat{p}_1,\\hat{p}_2"} />.</p>
+
+</Statement>
+
+<p>Since <Formula tex={"\\hat{p}_1"} /> is unbiased estimate of <Formula tex={"p"} />, hence</p>
+
+<Formula display tex={"R(p,\\hat{p}_1) = \\E_X[(\\overline{X}_n - p)^2] = \\Var(\\overline{X}_n) = \\frac{p(1-p)}{n}."} />
+
+<p>For <Formula tex={"\\hat{p}_2"} />, we know the posterior of <Formula tex={"p|X_1,\\cdots,X_n"} /> is <Formula tex={"\\text{Beta}(\\sqrt{n}/{2}+n\\overline{X}_n , \\sqrt{n}/{2}+n-n\\overline{X}_n)"} />, hence</p>
+
+<Formula display tex={"\\hat{p}_2 = \\frac{\\frac{1}{2}+\\sqrt{n}\\cdot\\overline{X}_n}{1+\\sqrt{n}}."} />
+
+<Statement kind="definition" id="definition-2.17">
+<span slot="title">Definition 2.17</span>
+
+<p>Given data <Formula tex={"\\vec X = (X_1,\\cdots,X_n) \\overset{\\text{i.i.d}}{\\sim} p(x;\\theta)"} />, the loss function <Formula tex={"L(\\delta(\\vec X), \\theta)"} /> measures the loss when <Formula tex={"\\theta"} /> is estimated by <Formula tex={"\\delta(\\vec X)"} />. Suppose <Formula tex={"\\theta \\sim \\pi"} /> is the prior imposed on <Formula tex={"\\theta"} />, the Bayes' risk of <Formula tex={"\\delta(\\vec X)"} /> is defined by</p>
+
+<Formula display tex={"r(\\pi, \\delta(\\vec X)) = \\E_{\\pi} \\Big[ \\E_{x|\\theta} [L(\\delta(\\vec X),\\theta)]\\Big] = \\int R(\\theta,\\delta(\\vec X)) \\pi(\\theta)d\\theta."} />
+
+<p><sup><a id="fnref-2" href="#fn-2">2</a></sup> where the Bayes estimator is given by <Formula tex={"\\hat{\\delta(\\vec X)}_{\\text{Bayes}} = \\arg \\min_{\\delta(\\vec X)} R(\\delta)"} />.</p>
+
+</Statement>
+
+<p>By definition, we may compute <Formula tex={"R(\\delta(\\vec X))"} /> (where we assume certain regularity conditions hold):</p>
+
+<Formula display tex={"\\begin{aligned}r(\\pi,\\delta(\\vec X)) &= \\int_{\\Theta} \\int_X L(\\delta(\\vec X), \\theta) p_\\theta(\\vec x)d\\vec x\\pi(\\theta) d\\theta\\\\\n&=\\int_X \\int_{\\Theta} L(\\delta(\\vec X),\\theta) \\pi(\\theta | \\vec x) d\\theta p_\\theta(\\vec x) dx\\\\\n&=\\int_\\Theta L(\\delta(\\vec X),\\theta) \\pi(\\theta|\\vec x)d\\theta\\end{aligned}"} />
+
+<p>One common loss function is squared-error loss (mean-square error): <Formula tex={"L(\\delta(\\vec X) - \\theta) = (\\delta(\\vec X) - \\theta)^2"} />, using this loss function, we have</p>
+
+<Formula display tex={"\\hat{\\delta(\\vec X)}_{\\text{Bayes}} = \\arg\\min_{\\delta(\\vec X)} \\left\\{ \\int_\\Theta (\\delta(\\vec X) - \\theta)^2 \\pi(\\theta|\\vec x) d\\theta\\right\\}."} />
+
+<p>In order to find the <Formula tex={"\\delta(\\vec X)"} /> that minimizes the term above, we differentiate with respect to <Formula tex={"\\delta(\\vec X)"} /> and we have</p>
+
+<Formula display tex={"\\frac{df}{d\\delta(\\vec X)} =  \\int_\\Theta 2(\\delta(\\vec X) - \\theta) \\pi(\\theta|\\vec x)d\\theta."} />
+
+<p>Set the derivative equal to <Formula tex={"0"} /> and we solve for <Formula tex={"\\delta(\\vec X)"} />:</p>
+
+<Formula display tex={"\\delta(\\vec X)\\int_\\Theta \\pi(\\theta|\\vec x)d\\theta = \\int_\\Theta \\theta \\pi(\\theta|\\vec x)d\\theta."} />
+
+<p>Note that the integral on the left hand side is equal to <Formula tex={"1"} />, and hence we have</p>
+
+<Formula display tex={"\\delta(\\vec X) = \\int_\\Theta \\theta \\pi(\\theta|\\vec x) d\\theta = \\E[\\theta|\\vec X = \\vec x]."} />
+
+<p>The above demonstration is exactly the proof of Theorem <a href="/posts/stat560-2-04/#theorem-2.9">2.9</a>: Under square error loss, the Bayes estimator of <Formula tex={"\\theta"} /> is simply the mean of the posterior distribution.<br/></p>
+
+<p>By Bayes theorem, with prior <Formula tex={"\\pi(\\theta)"} />, the posterior satisfies</p>
+
+<Formula display tex={"f(\\theta|x) = \\frac{f(x|\\theta)\\pi(\\theta)}{\\int f(x|\\theta)\\pi(\\theta)d\\theta}."} />
+
+<p>Let <Formula tex={"m(x) = \\int f(x|\\theta)\\pi(\\theta)d\\theta"} /> be the marginal distribution of <Formula tex={"X"} />, the posterior risk is defined as</p>
+
+<Formula display tex={"r(\\hat{\\theta}|x) = \\int L(\\theta,\\hat{\\theta})f(\\theta|x)d\\theta."} />
+
+<Statement kind="theorem" id="theorem-2.11">
+<span slot="title">Theorem 2.11</span>
+
+<p>The Bayes risk <Formula tex={"r(\\pi,\\hat{\\theta})"} /> satisfies</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\theta}) = \\int r(\\hat{\\theta}|x) m(x) dx."} />
+
+</Statement>
+
+<p>This theorem allows us to interchange the integration order.</p>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By definition,</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\theta}) = \\E_\\theta[R(\\theta,\\hat{\\theta})] = \\int R(\\theta,\\hat{\\theta})\\pi(\\theta)d\\theta."} />
+
+<p>Then some simple calculation yields (assuming some regularity conditions hold)</p>
+
+<Formula display tex={"\\begin{aligned}\\int R(\\theta,\\hat{\\theta})\\pi(\\theta)d\\theta &= \\int \\left( \\int L(\\theta,\\hat{\\theta}) f(x|\\theta) dx \\right) \\pi(\\theta)d\\theta\\\\\n&=\\iint L(\\theta,\\hat{\\theta}) f(x|\\theta)\\pi(\\theta) dxd\\theta\\\\\n&=\\iint L(\\theta,\\hat{\\theta}) f(\\theta|x) m(x) dxd\\theta\\\\\n&=\\int\\left( \\int L(\\theta,\\hat{\\theta}) f(\\theta|x)d\\theta \\right) m(x)dx\\\\\n&=\\int r(\\pi,\\hat{\\theta}) m(x) dx.\\end{aligned}"} />
+
+</details>
+
+<p>Here is a take away of the theorem above. In general, let <Formula tex={"X|\\theta \\sim f"} />, the likelihood; <Formula tex={"\\theta \\sim \\pi"} />, a prior; and <Formula tex={"\\theta| X \\sim p"} />, the posterior. Let <Formula tex={"\\hat{\\theta}"} /> be the Bayes estimator (the posterior mean), then the Bayes risk is</p>
+
+<Formula display tex={"\\E_\\pi\\Big[ \\E_{X|\\theta}[(\\theta-\\hat{\\theta})^2 \\Big] := \\E_{\\pi}\\Big[\\E_{X|\\theta}[(\\hat{\\theta}-\\theta)^2]\\Big] = \\E_{X}\\Big[ \\Var_{\\theta|X}({\\theta})\\Big]."} />
+
+<p>Depending on different situations, one formulation is often easier to compute. If we can compute the marginal distribution of <Formula tex={"X"} /> easily, or the posterior variance has simple form without <Formula tex={"X"} />, then we prefer the second approach.</p>
+
+<Statement kind="example" id="example-2.9">
+<span slot="title">Example 2.9</span>
+
+<p>Let <Formula tex={"X | \\lambda \\sim \\text{Pois}(\\lambda)"} /> where <Formula tex={"\\lambda \\sim \\text{Gamma}(\\alpha,\\beta)"} />. Find the Bayes estimator of <Formula tex={"\\lambda"} />, and find its Bayes risk.</p>
+
+<p>Using the conjugate prior, the posterior density is proportional to</p>
+
+<Formula display tex={"\\pi(\\lambda|X) \\propto \\frac{e^{-\\lambda} \\lambda^x}{x!}\\cdot \\frac{1}{\\Gamma(\\alpha)\\beta^\\alpha} \\lambda^{\\alpha-1}\\cdot e^{-\\frac{\\lambda}{\\beta}} \\sim \\text{Gamma}\\left( X+\\alpha, \\frac{\\beta}{1+\\beta}\\right)"} />
+
+<p>hence under squared error loss, the Bayes estimator is simply the posterior mean:</p>
+
+<Formula display tex={"\\hat{\\lambda} = \\E_{\\lambda|X}[\\pi(\\lambda|X)] = (X+\\alpha)\\cdot\\frac{\\beta}{1+\\beta}."} />
+
+<p>Now, note that the Bayes risk satisfies</p>
+
+<Formula display tex={"\\begin{aligned}r(\\pi,\\hat{\\lambda}) = \\int R(\\lambda , \\hat{\\lambda}) \\cdot \\pi(\\lambda)d\\lambda\n=\\E_{\\pi}\\Big[ \\E_{X|\\lambda}(\\lambda-\\hat{\\lambda})^2 \\Big]:=\\E_X\\Big[ \\Var_{\\lambda|X}({\\lambda})\\Big]\\end{aligned}"} />
+
+<p>where <Formula tex={"\\lambda|X \\sim \\text{Gamma}(X+\\alpha,\\frac{\\beta}{1+\\beta})"} /> is the posterior of <Formula tex={"\\lambda"} />. Hence</p>
+
+<Formula display tex={"\\begin{aligned}\\E_X\\Big[ \\Var_{\\lambda|X}({\\lambda})\\Big] &= \\E_X\\left[ (X+\\alpha)\\cdot \\left(\\frac{\\beta}{1+\\beta}\\right)^2\\right]\\\\\n&=\\alpha\\cdot\\left(\\frac{\\beta}{1+\\beta}\\right)^2 + \\E_X[X]\\cdot\\left(\\frac{\\beta}{1+\\beta}\\right)^2.\\end{aligned}"} />
+
+<p>Using law of total expectation,</p>
+
+<Formula display tex={"\\begin{aligned}\\E_X[X]&=\\E_{\\lambda\\sim p}[\\E_{X|\\lambda}[X]] = \\E_{\\lambda\\sim p}[\\lambda] = \\alpha\\beta,\\end{aligned}"} />
+
+<p>where <Formula tex={"X|\\lambda \\sim \\text{Pois}(\\lambda)"} /> is the likelihood, and <Formula tex={"\\lambda\\sim p"} /> is the prior density (which is <Formula tex={"\\text{Gamma}(\\alpha,\\beta)"} />, hence combing them we have</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\lambda}) = \\alpha\\cdot\\left(\\frac{\\beta}{1+\\beta}\\right)^2 + \\alpha\\beta\\cdot\\left(\\frac{\\beta}{1+\\beta}\\right)^2=\\frac{\\alpha\\beta^2}{1+\\beta}."} />
+
+</Statement>
+
+<Statement kind="example" id="example-2.10">
+<span slot="title">Example 2.10</span>
+
+<p>Suppose <Formula tex={"X \\sim \\text{Binomial}(n,p)"} />, a prior on <Formula tex={"p"} /> is <Formula tex={"p \\sim \\text{Beta}(\\alpha,\\beta)"} />.</p>
+
+<p>In this case, the posterior of <Formula tex={"p"} /> is proportional to</p>
+
+<Formula display tex={"\\pi(p|x) \\propto \\binom{n}{x} p^{x} (1-p)^{n-x}\\cdot \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)}\\cdot p^{\\alpha-1}(1-p)^{\\beta-1}\\sim \\text{Beta}\\left( X+\\alpha, n+\\beta-X\\right)."} />
+
+<p>Hence under squared error loss, the Bayes estimator of <Formula tex={"p"} /> is given by</p>
+
+<Formula display tex={"\\hat{p} = \\frac{X+\\alpha}{\\alpha+\\beta+n}."} />
+
+<p>To find the Bayes risk of <Formula tex={"\\hat{p}"} />, recall that</p>
+
+<Formula display tex={"r(\\pi, \\hat{p}) = \\E_X\\left[\\Var_{p|X}\\left( p\\right) \\right] = \\E_{p}\\left\\{\\E_{X|p} \\left[ \\left(\\frac{X+\\alpha}{\\alpha+\\beta+n} - p \\right)^2\\right] \\right\\}."} />
+
+<p>We now use the second formula to compute the Bayes risk. First note that by bias-variance trade off,</p>
+
+<Formula display tex={"\\begin{aligned}\\E_{X|p}\\Big[(\\hat{p} - p)^2 \\Big] &= (\\E_{X|p}[\\hat{p}] - p)^2 +\\Var_{X|p}(\\hat{p})\\\\\n&=\\left( \\E_{X|p}\\left[ \\frac{X+\\alpha}{\\alpha+\\beta+n} \\right] - p \\right)^2 + \\frac{1}{(\\alpha+\\beta+n)^2}\\cdot\\Var_{X|p}(X)\\\\\n&=\\left( \\frac{np+\\alpha}{\\alpha+\\beta+n}-p\\right)^2 + \\frac{np(1-p)}{(\\alpha+\\beta+n)^2}.\\end{aligned}"} />
+
+<p>Hence by taking the expectation of the above term with respect to <Formula tex={"p"} /> (the prior), we have</p>
+
+<Formula display tex={"\\begin{aligned}\\E_p\\left[ \\E_{X|p}[(\\hat{p}-p)^2]\\right] &= \\E_p\\left[ \\left(\\frac{\\alpha - (\\alpha+\\beta)p}{\\alpha+\\beta+n}\\right)^2 + \\frac{np(1-p)}{(\\alpha+\\beta+n)^2} \\right]\\\\\n&=\\E_p\\left[ (\\alpha+\\beta)^2\\cdot\\frac{(\\frac{\\alpha}{\\alpha+\\beta} - p)^2}{(\\alpha+\\beta+n)^2}\\right] + n\\cdot \\frac{1}{(\\alpha+\\beta+n)^2}\\cdot\\E_{p}[p(1-p)]\\\\\n&=\\frac{(\\alpha+\\beta)^2}{(\\alpha+\\beta+n)^2} \\cdot \\Var_p(p) + \\frac{n\\cdot(\\E_p[p] - \\Var_p(p) - (\\E_p[p])^2)}{(\\alpha+\\beta+n)^2}\\\\\n&=\\frac{(\\alpha+\\beta)^2}{(\\alpha+\\beta+n)^2}\\cdot\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)} + \\frac{n\\cdot\\left( \\frac{\\alpha}{\\alpha+\\beta} - \\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)} - \\frac{\\alpha^2}{(\\alpha+\\beta)^2} \\right) }{(\\alpha+\\beta+n)^2}\\\\\n&=\\frac{\\alpha\\beta}{(\\alpha+\\beta+n)^2(\\alpha+\\beta+1)} \\\\\n&+ \\frac{n}{(\\alpha+\\beta+n)^2}\\cdot\\left( \\frac{\\alpha}{\\alpha+\\beta}-\\frac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)} - \\frac{\\alpha^2}{(\\alpha+\\beta)^2} \\right)\\\\\n&=\\frac{n\\alpha\\beta}{(\\alpha+\\beta)(\\alpha+\\beta+1)(\\alpha+\\beta+n)^2}.\\end{aligned}"} />
+
+</Statement>
+
+<p>Let us take a look at another example:</p>
+
+<Statement kind="example" id="example-2.11">
+<span slot="title">Example 2.11</span>
+
+<p>Suppose <Formula tex={"X \\sim N(\\theta,\\sigma^2)"} /> where <Formula tex={"\\sigma^2"} /> is known, a prior on <Formula tex={"\\theta"} /> is <Formula tex={"\\theta \\sim N(a,b^2)"} />.<br/></p>
+
+<p>We know the posterior should be another normal distribution (conjugate prior), where its density is proportional to</p>
+
+<Formula display tex={"\\begin{aligned}p(\\theta|X) &\\propto \\exp\\left( - \\frac{(x-\\theta)^2}{2\\sigma^2} - \\frac{(\\theta-a)^2}{2b^2} \\right)\\\\\n\\propto&\\exp\\left( -\\frac{b^2x^2 -2b^2x\\theta + b^2\\theta^2+\\sigma^2\\theta^2  -2\\sigma^2a\\theta}{2\\sigma^2b^2}\\right)\\\\\n&=\\exp\\left( \\frac{b^2x^2 -2(b^2x+\\sigma^2a)\\theta+ (b^2+\\sigma^2)\\theta^2 }{2\\sigma^2b^2}\\right)\\\\\n&\\propto\\exp\\left( \\frac{\\theta^2 - 2\\cdot \\frac{b^2x+\\sigma^2a}{b^2+\\sigma^2}\\cdot\\theta + Cx^2}{2\\cdot\\displaystyle{\\frac{\\sigma^2b^2}{\\sigma^2+b^2}}}\\right)\\end{aligned}"} />
+
+<p>for some constant <Formula tex={"C"} />, where by observing the structure, we see that</p>
+
+<Formula display tex={"\\theta|X \\sim N\\left( \\frac{b^2X + \\sigma^2a}{b^2+\\sigma^2} \\hspace{0.2cm},\\hspace{0.2cm} \\frac{b^2\\sigma^2}{b^2+\\sigma^2} \\right)"} />
+
+<p>so the Bayes estimator of <Formula tex={"\\theta"} /> is simply the posterior mean</p>
+
+<Formula display tex={"\\hat{\\theta} = \\frac{b^2X + \\sigma^2a}{b^2+\\sigma^2}."} />
+
+<p>As for the Bayes risk, note that the posterior variance is easy, and has no <Formula tex={"X"} /> in it, so we can use the variance formula for posterior Bayes risk:</p>
+
+<Formula display tex={"\\E_X\\left[ \\Var_{p|X}(p) \\right] = \\E_X\\left[ \\frac{b^2\\sigma^2}{b^2+\\sigma^2}\\right] = \\frac{b^2\\sigma^2}{b^2+\\sigma^2}."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.18">
+<span slot="title">Definition 2.18</span>
+
+<p>Given <Formula tex={"R(\\theta,\\hat{\\theta})"} />, the <strong>maximum risk</strong> estimator of <Formula tex={"\\theta"} /> is given by</p>
+
+<Formula display tex={"\\bar{R}(\\hat{\\theta}) = \\sup_{\\theta \\in \\Theta} R(\\theta,\\hat{\\theta})."} />
+
+</Statement>
+
+<Statement kind="example" id="example-2.12">
+<span slot="title">Example 2.12</span>
+
+<p>Suppose <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Bern}(p)"} />, and we consider the <Formula tex={"L^2"} /> loss. Let <Formula tex={"\\hat{p}_1 = \\bar{X}"} />, find the maximum risk.</p>
+
+</Statement>
+
+<p>It is easy to see that</p>
+
+<Formula display tex={"R(p,\\hat{p}_1) = \\text{Bias}(\\bar{X})^2 + \\Var(\\bar{X}) = \\frac{1}{n}\\Var(X_1) = \\frac{p(1-p)}{n}."} />
+
+<p>Hence</p>
+
+<Formula display tex={"\\bar{R}(\\bar{X}) = \\sup_{\\theta \\in \\Theta} \\frac{p(1-p)}{n} = \\frac{1}{4n}."} />
+
+<Statement kind="definition" id="definition-2.19">
+<span slot="title">Definition 2.19</span>
+
+<p>Let <Formula tex={"\\hat{\\theta}"} /> be an estimator (a decision rule) of <Formula tex={"\\theta"} />.</p>
+
+<ul>
+
+<li>
+
+<p>A decision rule that minimizes the Bayes risk is called a <strong>Bayes rule</strong>. Formally, <Formula tex={"\\hat{\\theta}"} /> is a Bayes rule of <Formula tex={"\\theta"} /> with respect to the prior <Formula tex={"\\pi(\\theta)"} /> if</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\theta}) = \\inf_{\\tilde{\\theta} \\in \\mathcal{H} }r(\\pi,\\tilde{\\theta}),"} />
+
+<p>where <Formula tex={"\\mathcal{H}"} /> is the class of all estimators of <Formula tex={"\\theta"} />.</p>
+
+</li>
+
+<li>
+
+<p>An estimator that minimizes the maximum risk is called a <strong>minimax rule</strong>, that is, <Formula tex={"\\hat{\\theta}"} /> is minimax if</p>
+
+<Formula display tex={"\\sup_\\theta R(\\theta,\\hat{\\theta}) = \\inf_{\\tilde{\\theta}} \\sup_\\theta R(\\theta,\\tilde{\\theta})."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.12">
+<span slot="title">Theorem 2.12</span>
+
+<p>Let <Formula tex={"\\hat{\\theta}^\\pi"} /> be the Bayes rule with prior <Formula tex={"\\pi"} />, that is,</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\theta}^\\pi) = \\inf_{\\tilde{\\theta}} r(\\pi,\\tilde{\\theta})."} />
+
+<p>Suppose <Formula tex={"R(\\theta,\\hat{\\theta}^\\pi) \\leq r(\\pi, \\hat{\\theta}^\\pi)"} /> for all <Formula tex={"\\theta \\in \\Theta"} />, then <Formula tex={"\\hat{\\theta}^\\pi"} /> is the minimax, and <Formula tex={"\\pi"} /> is called a <strong>least favorable prior</strong>.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>By contradiction, assume <Formula tex={"\\hat{\\theta}^\\pi"} /> is not minimax. Then <Formula tex={"\\exists \\hat{\\theta}_0"} /> such that</p>
+
+<Formula display tex={"\\sup_\\theta R(\\theta,\\hat{\\theta}_0) \\leq \\sup_\\theta R(\\theta,\\hat{\\theta}^\\pi)."} />
+
+<p>Since the average of a function is always less than its maximum, we have that <Formula tex={"r(\\pi,\\hat{\\theta}_0) \\leq \\sup_\\theta R(\\theta,\\hat{\\theta}_0)"} />, hence</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\theta}_0) \\leq \\sup_{\\theta} R(\\theta,\\hat{\\theta}_0) < \\sup_\\theta R(\\theta,\\hat{\\theta}^\\pi) \\leq r(\\pi,\\hat{\\theta}^\\pi),"} />
+
+<p>which is a contradiction.</p>
+
+</details>
+
+<Statement kind="theorem" id="theorem-2.13">
+<span slot="title">Theorem 2.13</span>
+
+<p>Suppose <Formula tex={"\\hat{\\theta}"} /> is the Bayes rule with respect to some prior <Formula tex={"\\pi"} />. If <Formula tex={"R(\\theta,\\hat{\\theta})"} /> is constant, then <Formula tex={"\\hat{\\theta}"} /> is minimax.</p>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>If <Formula tex={"R(\\theta,\\hat{\\theta})"} /> is constant, then the Bayes risk is given by</p>
+
+<Formula display tex={"r(\\pi,\\hat{\\theta}) = \\int R(\\theta,\\hat{\\theta}) \\pi(\\theta)d\\theta = c \\int \\pi(\\theta) d\\theta =c, \\quad c\\in\\mathbb{R}."} />
+
+<p>Hence <Formula tex={"c = R(\\theta,\\hat{\\theta}) \\leq r(\\pi,\\hat{\\theta})"} /> for all <Formula tex={"\\theta"} />, therefore Theorem <a href="/posts/stat560-2-05/#theorem-2.12">2.12</a> applies.</p>
+
+</details>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> In many cases you may notice a subscript for expectation. Throughout my notes, I use <Formula tex={"\\E_X,\\E_{X\\sim p_\\theta}"} />, or <Formula tex={"\\E_{X\\sim p}"} /> to denote the expectation with respect to <Formula tex={"X"} /> whose density is <Formula tex={"p"} /> with parameter <Formula tex={"\\theta"} />. Hence <Formula tex={"\\E_\\theta"} /> in my notes is the expectation with respect to the random variable <Formula tex={"\\theta"} />. Some people use <Formula tex={"\\E_\\theta"} /> to denote the expectation of <Formula tex={"X"} /> where <Formula tex={"\\theta"} /> is the parameter in its density. I dislike this notation.</aside>
+
+<aside id="fn-2"><a href="#fnref-2">2 ↩</a> The first component is the prior we imposed on <Formula tex={"\\theta"} />, and the second is our estimator. To distinguish from other risks, we use <Formula tex={"r"} /> for Bayes risk. Also, this is not a square.</aside>
+</Chapter>

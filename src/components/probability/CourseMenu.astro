@@ -2,14 +2,22 @@
 import probability from "./chapters.json";
 import pde from "../../../scripts/pde/chapters.json";
 import functional from "../../../scripts/math565/chapters.json";
-const { isPde = false, isFunctional = false } = Astro.props;
-const chapters = isFunctional ? functional : isPde ? pde : probability;
-const home = isFunctional ? "/notes/functional/" : isPde ? "/notes/pde/" : "/notes/probability2/";
+import inference from "../../../scripts/stat560/chapters.json";
+const courses = {
+  probability2: { chapters: probability, label: "STAT 547" },
+  pde: { chapters: pde, label: "MATH 475" },
+  functional: { chapters: functional, label: "MATH 565" },
+  statstheory: { chapters: inference, label: "STAT 560" },
+};
+interface Props { course: keyof typeof courses }
+const { course } = Astro.props;
+const { chapters, label } = courses[course];
+const home = '/notes/' + course + '/';
 const overview = Astro.url.pathname === home;
 ---
 <details open>
   <summary class="title hover:marker:text-accent cursor-pointer text-lg">Table of Contents</summary>
-  <nav aria-label={isFunctional ? "MATH 565" : isPde ? "MATH 475" : "STAT 547"}>
+  <nav aria-label={label}>
     <ol>
       {chapters.map(({ slug, title, sections }) => (
         <li id={overview ? slug : undefined}>

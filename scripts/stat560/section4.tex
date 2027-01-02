@@ -1,0 +1,709 @@
+\newpage
+
+\section{Non-parametric Inference}
+\colorlet{boldcolor}{YellowGreen}
+
+\subsection{Empirical cumulative distribution functions (ECDF)}
+
+
+Below, denote $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} F$, where $F$ is the CDF of $X$, where
+\[
+F(x)=\P(X\leq x)=\int_{-\infty}^x dF(t),
+\]
+i.e, integrating with respect to measure $F$ (could be continuous or discrete) on $(\mathbb{R},\mathfrak{B}(\mathbb{R}))$.
+
+\begin{definition}
+The \textbf{empirical cumulative distribution function (ECDF)} of $X$ is given by
+\[
+\hat{F}(x) = \frac{1}{n}\sum_{i=1}^n \mathbb{1}_{X_i \leq x}.
+\]
+\end{definition}
+
+Some properties of the ECDF follow natually from the definition.
+
+\begin{proposition}
+Let $\hat{F}(x)$ be the ECDF of $X$, then
+\begin{itemize}
+\item \textbf{Unbiasedness}: $\E[\hat{F}(x)]=F(x)$;
+\item $\displaystyle{\Var(\hat{F}(x)) = \frac{1}{n}F(x)(1-F(x))}$;
+\item Let $x,y\in\mathbb{R}$, then $\displaystyle{\Cov(\hat{F}(x),\hat{F}(y)) = \frac{1}{n} (  F(\min \{x,y\}) - F(x)F(y))}.$
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+The first two is trivial since we notice that $\mathbb{1}_{X_i \leq x} \sim \text{Bern}(p)$ where $p=\P(X_i\leq x)=F(x)$, and the result follows from the fact that $\hat{F}(x)$ is the sample mean of i.i.d $\text{Bern}(p)$.\\
+
+For the covariance part, first note that
+\[
+\Cov(\hat{F}(x),\hat{F}(y))=\frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n\Cov(\mathbb{1}_{X_i\leq x},\mathbb{1}_{X_j\leq y}).
+\]
+
+\begin{itemize}
+\item If $i=j$, then
+\begin{align*}
+\Cov( \mathbb{1}_{X_i \leq x},\mathbb{1}_{X_j \leq y}) &= \E[\mathbb{1}_{X_i\leq x} \mathbb{1}_{X_j \leq y}] - \E[\mathbb{1}_{X_i \leq x}]\E[\mathbb{1}_{X_j \leq y}]\\
+&=\E[\mathbb{1}_{X_i\leq x}\mathbb{1}_{X_i \leq y}] - F(x)F(y)\\
+&=\E[\mathbb{1}_{X_i \leq \min\{x,y\}}] - F(x)F(y)\\
+&=F(\{x,y\})-F(x)F(y).
+\end{align*}
+\item If $i \neq j$, by i.i.d assumption, we simply have
+$
+\Cov(\mathbb{1}_{X_i\leq x},\mathbb{1}_{X_j \leq y})=0.
+$
+\end{itemize}
+
+Thus combining the results above yields
+\begin{align*}
+\Cov(\hat{F}(x),\hat{F}(y)) = \frac{1}{n} (  F(\min\{x,y\}) - F(x)F(y)).
+\end{align*}
+
+\end{proof}
+
+Also since $\Var(\hat{F}(x)) \to 0$ as $n\to\infty$, combine with unbiasedness, we know that 
+\[
+\hat{F}(x) \overset{P}{\to} F(x), \quad \text{by Chebyshev inequality}.
+\]
+
+Also by using central limit theorem, we know that
+\[
+\sqrt{n}(\hat{F}(x)-F(x)) \overset{d}{\to} N(0,F(x)(1-F(x)).
+\]
+
+Using chebyshev inequality, we are able to obtain convergence in probability of the ECDF. In fact stronger convergence could be obtained.
+\begin{theorem}[\textbf{Glivenko-Cantelli theorem}]
+Let $\hat{F}(x)$ be the ECDF of $X$, then
+\[
+\sup_{x\in\mathbb{R}} |\hat{F}(x)-F(x)| \overset{\text{a.s}}{\to} 0.
+\]
+
+\end{theorem}
+
+We refer to the proof given by Klenke~\cite{Klenke} (Theorem 5.23)
+\begin{proof}
+Fix \(x \in \mathbb{R}\) and for all $n\in\mathbb{N}$, define
+\[
+Y_n(x) = \mathbb{1}_{(-\infty,x]}(X_n),
+\qquad
+Z_n(x) = \mathbb{1}_{(-\infty,x)}(X_n).
+\]
+
+Additionally, define 
+$
+F(x-) = \lim_{y \uparrow x} F(y),
+$
+and similarly for \(F_n\). Then by i.i.d assumption, each of $\{ Y_n\}, \{Z_n\}$ is independent. Note that
+$\mathbb{E}[Y_n(x)]=\mathbb{P}(X_n \le x)=
+F(x)$, $
+\mathbb{E}[Z_n(x)]=\mathbb{P}(X_n< x)=F(x-).$ By the strong law of large numbers, we thus have
+\[
+F_n(x)
+=
+\frac{1}{n}\sum_{i=1}^n Y_i(x)
+\xrightarrow[n\to\infty]{\mathrm{a.s.}}
+F(x), \quad F_n(x-)
+=
+\frac{1}{n}\sum_{i=1}^n Z_i(x)
+\xrightarrow[n\to\infty]{\mathrm{a.s.}}
+F(x-).
+\]
+
+Formally, define $F(-\infty)=0, F(\infty)=1$, fix some $(N\in\mathbb{N}$ and define
+\[
+x_j
+:=
+\inf\left\{
+x\in\overline{\mathbb{R}}
+:
+F(x)\ge \frac{j}{N}
+\right\},
+\quad
+j=0,\ldots,N,
+\]
+and
+\[
+R_n
+:=
+\max_{j=1,\ldots,N-1}
+\left(
+\left|F_n(x_j)-F(x_j)\right|
++
+\left|F_n(x_j-)-F(x_j-)\right|
+\right).
+\]
+
+As the consequence of S.L.L.N,
+$R_n \xrightarrow[n\to\infty]
+{\mathrm{a.s.}} 0$. For $x\in(x_{j-1}, x_j)$, 
+we have, by the definition of $x_j$,
+\[
+F_n(x)
+\le
+F_n(x_j-)
+\le
+F(x_j-)+R_n
+\le
+F(x)+R_n+\frac{1}{N},
+\]
+and
+\[
+F_n(x)
+\ge
+F_n(x_{j-1})
+\ge
+F(x_{j-1})-R_n
+\ge
+F(x)-R_n-\frac{1}{N}.
+\]
+
+Hence
+\[
+\limsup_{n\to\infty}
+\sup_{x\in\mathbb{R}}
+\left|F_n(x)-F(x)\right|
+\le
+\frac{1}{N}
++
+\limsup_{n\to\infty} R_n
+=
+\frac{1}{N}
+\]
+almost surely. Since $N\in\mathbb{N}$ was arbitrary, letting $N\to\infty$ gives the desired result.
+\end{proof}
+
+\begin{theorem}[\textbf{Dvoretzky-Kiefer-Wolfowitz}]
+Let $\hat{F}$ be the ECDF of $X$, then $\forall \epsilon>0$,
+\[
+\P\Big( \sup_{x\in\mathbb{R}} |\hat{F}(x)-F(x)|\geq\epsilon\Big) \leq 2e^{-2n\epsilon^2}.
+\]
+\end{theorem}
+
+Note that when the $\sup$ condition is dropped, the above result is simply an application of Hoeffding's inequality.\\
+
+We often encounter estimands that is a function of the CDF, $T(F)$. To estimate $T(F)$, a naïve way is to replace $F$ by its empirical estimate $\hat{F}$, which is called the plug in estimator of $\theta=T(F)$, and denote as $\hat{\theta}=T(\hat{F})$.
+
+\begin{definition}
+A \textbf{linear functional} of $F$ is a functional $T$ such that
+\[
+T(F) =\int r(x) dF(x),
+\]
+for some function $r$.
+\end{definition}
+
+If $T$ is linear, then the plug in estimator of $T(F)$ is simply
+\[
+T(\hat{F})=\int r(x)d\hat{F}(x) = \frac{1}{n}\sum_{i=1}^n r(X_i),
+\]
+and in the sense of ECDF, the function $r$ is simply the indicator.\\
+
+\begin{definition}
+The \textbf{Gâteaux derivative} of a functional $T$ at $F$ in the direction of $G$ is given by
+\[
+L_F(G)=\lim_{\epsilon\to0} \frac{T((1-\epsilon)F+\epsilon G) - T(F)}{\epsilon}.
+\]
+\end{definition}
+
+Suppose $G(t)=\mathbb{1}_{x\leq t}$, then for notation simplicity we denote $G=\delta_x$ ($G$ has unit mass at $x$). Then $L_F(x):=L_F(\delta_x)$ is called the \textbf{influence function}. It represents the change in $T(F)$ when an infinitesimal amount $\epsilon$ of mass is subtracted from $F$, and replaced with a point mass at $x$. We have
+\[
+L_F(x)=\lim_{\epsilon\to 0} \frac{T((1-\epsilon)F+\epsilon\delta_x)-T(F)}{\epsilon},
+\]
+where we may replace $F$ by $\hat{F}$ to get the estimate $\hat{L}_F(x)$. Usually, we drop the subscript and denote $L(x)$ as the influence function when the context of $F$ is clear.
+
+\begin{proposition}
+\label{prop:2.2.1}
+Let $T$ be a linear functional (i.e, $T(aF+bG)=aT(F)+bT(G))$. Then for any $G$,
+\begin{itemize}
+\item $L_F(G)=T(G)-T(F)$;
+\item $L_F(x) = r(x)-T(F)$;
+\item $\displaystyle{T(G)=T(F)+\int L_F(x)dG(x)}$;
+\item $\displaystyle{\int L_F(x)dF(x)=0}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+.
+
+\begin{itemize}
+\item By definition,
+\begin{align*}
+L_F(G) &= \lim_{\epsilon\to0}\frac{T((1-\epsilon)F +\epsilon G) - T(F)}{\epsilon}\\
+&=\lim_{\epsilon\to0}\frac{T(F)-\epsilon T(F) +\epsilon T(G) -T(F)}{\epsilon}\\
+&\equiv T(G)-T(F).
+\end{align*}
+\item By definition, 
+\[
+L_F(x)=\int r(t)d\delta_x(t)dt - T(F) \equiv r(x)-T(F).
+\]
+\item Use the fact that $L_F(x)=r(x)-T(F)$ and the integral definition yields the result immediately.
+\item Same as the previous one.
+\end{itemize}
+\end{proof}
+
+If we let $G := \hat{F}$, the ECDF, then according to Proposition~\ref{prop:2.2.1}, 
+\[
+T(\hat{F})-T(F)=L_F(\hat{F})= \frac{1}{n}\sum_{i=1}^n L_F(X_i)=\int L_F(x)dF(x) \equiv 0.
+\]
+
+If 
+\[
+\tau^2:=\int L_F^2(x)dF(x) = \int(r(x)-T(F))^2dF(x) <\infty,
+\]
+then by central limit theorem, we have 
+\[
+\sqrt{n}(T(\hat{F}) - T(F)) \overset{d}{\to} N(0,\tau^2),
+\]
+where $\tau^2$ can be estimated by
+\[
+\hat{\tau^2} = \frac{1}{n}\sum_{i=1}^n \hat{L_F^2}(X_i) = \frac{1}{n}\sum_{i=1}^n(r(X_i) - T(\hat{F}))^2\overset{P}{\to} \tau^2,
+\]
+and using Slutsky's theorem,
+\[
+\sqrt{n}\cdot \frac{T(\hat{F})-T(F)}{\hat{\tau}} \overset{d}{\to} N(0,1).
+\]
+
+\begin{theorem}
+If $T$ is Hadamard differentiable\footnote{
+Let $T:D\subseteq E\to B$, be a map between Banach spaces. The functional $T$ is Hadamard
+differentiable at $F\in D$ if there exists a continuous
+linear map $DT_F:E\to B$ such that
+$\frac{T(F+t_nh_n)-T(F)}{t_n}\to DT_F(h)$
+whenever $t_n\to 0$, $t_n\neq 0$, $h_n\to h$,
+and $F+t_nh_n\in D$.} with respect to metric $d(F,G) = \sup_x |F(x)-G(x)|$, then
+\[
+\sqrt{n}(T(\hat{F}_n) - T(F)) \overset{d}{\to} N(0,\tau^2),
+\]
+where $\tau^2 = \int L_F(x)^2 dF(x)$. The approximation
+\[
+\frac{T(\hat{F}_n) - T(F)}{\hat{\text{se}}} \overset{d}{\to} N(0,1), \quad \hat{\text{se}} = \frac{\hat{\tau}}{n} = \frac{\left(\frac{1}{n}\sum_{i=1}^n \hat{L}^2(X_i)\right)^{1/2}}{\sqrt{n}}
+\]
+is called the \textbf{non-parametric delta method}.
+\end{theorem}
+
+
+\begin{example}[\textbf{Population mean}]
+Suppose $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} F$ where $\theta = T(F) =\int x dF(x)$ is the parameter of interest (the population mean). Then obviously $T(F)$ is a linear functional by definition, also we know an unbiased estimator of $\theta$ is the ECDF $\hat{F}_n$. Hence the plug in estimator of $\theta$ is
+\[
+\hat{\theta} = T(\hat{F}_n) = \int x d\hat{F}_n := \overline{X}_n.
+\]
+
+Further, the influence function is given by
+\[
+L(x) = \lim_{\epsilon\to 0} \frac{T((1-\epsilon)F+\epsilon\delta_x)-T(F)}{\epsilon}=\lim_{\epsilon\to0}\frac{(1-\epsilon)\theta+\epsilon x}{\epsilon}=x-\theta,
+\]
+hence $\hat{L}(x)=x-\overline{X}_n$, and
+\[
+\hat{\tau}^2 = \int \hat{L}(x) d\hat{F}_n = \frac{1}{n}\sum_{i=1}^n(X_i - \overline{X}_n)^2,
+\]
+which means the estimated standard deviation is given by
+$
+\hat{\text{se}} = \frac{\hat{\tau}}{n},
+$
+whereas we may then construct confidence intervals for $\theta=T(F)$ given significance level $1-\alpha$:
+\[
+\left(T(\hat{F}) - z_{\alpha/2} \cdot \hat{\text{se}} \hspace{0.2cm}, \hspace{0.2cm} T(\hat{F})+z_{\alpha/2} \cdot \hat{\text{se}} \right).
+\]
+
+\end{example}
+
+When the statistical functional is multivariate $T(F) = a(T_1(F), T_2(F),\cdots,T_m(F))$, the influence function is obtained via chain rule
+\[
+L(x) = \sum_{i=1}^m \frac{\pl a}{\pl t_i} L_i(x),
+\]
+where
+\[
+L_i(x) = \lim_{\epsilon\to0}\frac{T_i((1-\epsilon)F+\epsilon\delta_x)-T_i(F)}{\epsilon}.
+\]
+
+\begin{example}[\textbf{Non-linear functional}]
+If we consider the parameter of interest is the quantile function $\theta = T(F) = F^{-1}(p)$, then $T(F)$ is not a linear functional, hence we cannot use Proposition~\ref{prop:2.2.1} to get the influence function. Instead, let
+\[
+F_\epsilon(y) = (1-\epsilon)F(y) +\epsilon \delta_x(y),
+\]
+where $\delta_x(y) = \mathbb{1}_{y \geq x}$. Since $F_\epsilon(T(F_\epsilon)) \equiv p$, hence $\frac{\pl}{\pl\epsilon} F_\epsilon(T(F_\epsilon)) = 0$. By chain rule,
+\begin{align*}
+\frac{\pl}{\pl\epsilon} F_\epsilon(T(F_\epsilon)) &=\frac{\pl}{\pl\epsilon} (1-\epsilon)F(T(F_\epsilon)) + \epsilon\delta_x(T(F_\epsilon))\\
+&=-F(T(F_\epsilon)) + (1-\epsilon)\cdot f(T(F_\epsilon))\cdot\frac{\pl}{\pl\epsilon}F(T(F_\epsilon)) + \delta_x(T(F_\epsilon)) + \epsilon\frac{\pl}{\pl\epsilon}\delta_x(T(F_\epsilon)).
+\end{align*}
+
+Note that $F_\epsilon(y)\Bigg|_{\epsilon=0} \equiv F(y)$, so
+\[
+\frac{\pl}{\pl\epsilon}F_\epsilon(T(F_\epsilon))\Bigg|_{\epsilon=0} = -p+ f(T(F))\cdot\frac{\pl}{\pl\epsilon}T(F)\Bigg|_{\epsilon=0} + \delta_x(T(F_\epsilon))+\epsilon\cdot\frac{\pl}{\pl\epsilon}\delta_x(T(F_\epsilon))\Bigg|_{\epsilon=0} = 0.
+\]
+
+Also note that $T(F)=\theta=F^{-1}(p), \frac{\pl}{\pl\epsilon} T(F)\Big|_{\epsilon=0} = L_F(x)$, we hence have
+\[
+0 = -p+f(\theta)\cdot L_F(x)+\delta_x(\theta),
+\]
+therefore
+\[
+L_F(x) = \begin{cases} \frac{p-1}{f(\theta)} & \text{ if $x\leq\theta$}\\ \frac{p}{f(\theta)} & \text{ if $x > \theta$}
+\end{cases}.
+\]
+\end{example}
+
+
+
+
+\subsection{Bootstrap}
+
+Suppose we have a statistic $T_n = g(X_1,\cdots,X_n)$ where $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} F$ and $F$ is unknown. If $T_n = \bar{X}_n$, then the variance of $T_n$ under $F$ can be easily expressed. However, when $T_n$ is complex, we might not be able to express the variance in closed form. If we assume $g$ is some integrable measurable function ($\E|g(X)|<\infty$), then the law of large numbers tells us
+\[
+\frac{1}{n} \sum_{i=1}^n g(X_i) \overset{P}{\to} \int g(x)dF(x) := \E[g(X)],
+\]
+which is the idea behind Monte-Carlo integration. 
+The bootstrap uses a similar idea, where the variance is obtained by repeated sampling and averaging.\\
+
+Given a random sample $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} F$ with a statistic $T_n$ our goal is to estimate $\Var_F(T_n)$. To do so one might want to repeatedly draw i.i.d samples from $F$ and estimate the variance by averaging. However $F$ is unknown. The idea is to replace $F$ by ECDF $\hat{F}_n$, and if $\hat{F}_n$ is ''close to'' $F$ then so should $\Var_{\hat{F}_n}(T_n)$ to $\Var_F(T_n)$. Note that under the discrete distribution $\hat{F}_n$, each observation has mass $\frac{1}{n}$. So drawing i.i.d samples from $\hat{F}_n$ is the same as drawing samples uniformly from $X_1,\cdots,X_n$ with replacement, and this is the idea of the \textbf{non-parametric bootstrap}. We denote the $r$th i.i.d bootstrap sample from $\hat{F}_n$ as $X_{r,1}^*,X_{r,2}^*,\cdots,X_{r,n}^*$. Then we may use $T^*_{n,r} = g(X_1^*,\cdots,X_n^*)$ to denote the bootstrap statistic. If the total size of Bootstrap sample is $B$, then the variance of $T_n$ can be estimated by
+\[
+(\Var_F(T_n))_{\text{boot}} = \frac{1}{B} \sum_{b=1}^B ( T^*_{n,b} - \overline{T}^*_n)^2, \quad \text{ where } \overline{T}^*_n = \frac{1}{B} T^*_{n,r}. \eqtag{eq:2.3.1}
+\]
+
+\begin{proposition}
+Let $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} F$, $X_1^*,\cdots,X_n^*$ be a bootstrap sample from $\hat{F}_n$. Then 
+\begin{itemize}
+\item $\E[\bar{X}_n^* | X_1,\cdots,X_n] = \overline{X}_n$;
+\item $\displaystyle{\Var(\bar{X}_n^* | X_1,\cdots,X_n) = \frac{1}{n^2} \left( \sum_{j=1}^n X_j^2 - n\overline{X}_n^2 \right) \equiv \frac{n-1}{n^2} S_n^2}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+It is easy to see that
+\begin{align*}
+\E[\bar{X}_n^* | X_1,\cdots,X_n ] &= \frac{1}{n} \sum_{i=1}^n \E[ X_i^* | X_1,\cdots,X_n ]\\
+&=\frac{1}{n}\sum_{i=1}^n \sum_{j=1}^n X_j \cdot \P(X_i^* = x_j | X_1,\cdots,X_n)\\
+&=\frac{1}{n} \sum_{i=1}^n \sum_{j=1}^n X_j \cdot \frac{1}{n}\\
+&\equiv \overline{X}_n.
+\end{align*}
+
+For variance, we have
+\begin{align*}
+\Var(\bar{X}_n^* | X_1,\cdots,X_n ) &= \E[\bar{X}_n^2 | X_1,\cdots,X_n ] - \Big( \E[\bar{X}_n | X_1,\cdots,X_n ]\Big)^2\\
+&=\frac{1}{n^2} \sum_{i=1}^n \sum_{j=1}^n \E[X_i^* X_j^* | X_1,\cdots,X_n ] - (\overline{X}_n)^2.
+\end{align*}
+
+If $i=j$ (a total of $n$ cases), then
+\[
+\E[X_i^*X_j^* |X_1,\cdots,X_n] = \sum_{i=1}^n X_i^2\cdot\P(X_i^* = X_j | X_1,\cdots,X_n) = \frac{1}{n} \sum_{i=1}^n X_i^2.
+\]
+
+On the other hand, let $i\neq j$ (a total of $n(n-1)$ cases), then by independence, we have
+\[
+\E[X_i^*X_j^*] = \E[X_i^*|X_1,\cdots,X_n] \cdot \E[X_j^*|X_1,\cdots,X_n] = \overline{X}_n^2.
+\]
+
+Thus combining them yields
+\[
+\Var(\bar{X}_n^*|X_1,\cdots,X_n) = \frac{1}{n^2} \left( \sum_{i=1}^n X_i^2 + n(n-1)\overline{X}_n^2 \right) - \overline{X}_n^2.
+\]
+
+\end{proof}
+
+In fact, by using the law of iterated expectation and variance, we have
+\[
+\E[\bar{X}_n^*] = \E[\E[\bar{X}_n^*|X_1,\cdots,X_n]] = \E[X_1],
+\]
+and
+\[
+\Var(\bar{X}_n^*) = \E[\Var(\bar{X}_n^*|X_1,\cdots,X_n)] + \Var(\E[\bar{X}_n^*| X_1,\cdots,X_n]) = \frac{\Var(X_1)}{n}+\frac{(n-1)\Var(X_1)}{n^2}.
+\]
+
+Based on simulation \ref{eq:2.3.1}, We may then construct confidence intervals for the bootstrap variance estimate. The formal definition of a confidence interval is as follow.
+
+\begin{definition}
+Let $L(\vec X), U(\vec X)$ be two statistics such that $L(\vec x) \leq U(\vec x), \forall x\in\mathcal{X}$. A random interval $(L(\vec X),U(\vec X))$ is called a \textbf{confidence interval} with significance level $1-\alpha, \alpha \in (0,1)$ if $P(L(\vec X) \leq \theta \leq U(\vec X)) = 1-\alpha$.
+\end{definition}
+
+One way to construct confidence interval is by using pivotal quantity.
+
+\begin{definition}[\textbf{Pivotal interval}]
+
+A random function $Q(\vec x,\theta)$ is called a \textbf{pivot quantity} (PQ) iff its distribution does not depend on the parameter $\theta$. 
+\end{definition}
+
+Note that the function $Q$ might include $\theta$, but its overall distribution $Q(\vec x,\theta)$ is free of any parameters. For example if $X \sim N(0,\theta^2)$, then $\displaystyle{Q(x,\theta) = \frac{1}{\theta} X \sim N(0,1)}$, which is free of any parameter and it is a known distribution, hence $Q(x,\theta)$ is a pivot quantity.
+Once we have a PQ, and the confidence level $1-\alpha$ is given, we may find constants $c_1,c_2$ such that
+\[
+\P(c_1 \leq Q(\vec x,\theta) \leq c_2) = 1-\alpha,
+\]
+then we can solve the equation above in terms of $\theta$ to get the confidence interval
+\[
+\P(L(\vec X) \leq \theta \leq U(\vec X)) = 1-\alpha.
+\]
+
+Suppose $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} F$, and our parameter of interest is a functional of $F$, say $\theta = T(F)$. Let $\hat{\theta}_n = T(\hat{F}_n)$ where $\hat{F}_n$ is the ECDF. The pivot $Q_n$ is defined as
+\[
+Q_n := \hat{\theta}_n - \theta.
+\]
+
+Let $H(x) = \P(Q_n \leq x)$, the CDF of the pivot, then the $1-\alpha$ confidence interval can be obtained by
+\[
+\theta \in \Big( \hat{\theta}_n - H^{-1}(1-\alpha/2) \hspace{0.2cm}, \hspace{0.2cm} \hat{\theta}_n - H^{-1}(\alpha/2) \Big).
+\]
+
+In practice, we don't usually know $H$, instead we will estimate $H$ via bootstrapping. Denote $X_{r,1}^*,\cdots,X_{r,n}^* \overset{\text{i.i.d}}{\sim} \hat{F}_n$ as the $r$th bootstrap sample, then let $Q^*_{n,r} = \hat{\theta}^*_{n,r} - \hat{\theta}_n$. The estimate of $H$ is given by
+\[
+\hat{H}(x) = \frac{1}{B} \sum_{b=1}^B \mathbb{1}_{Q^*_{n,b} \leq x},
+\]
+where $B$ is the total number of bootstrap samples. Denote $q_p^*$ as the $p$th quantile of $(Q_{n,1}^*,\cdots,Q_{n,B}^*)$, $\theta^*_p$ as the $p$th quantile of $(\hat{\theta}_{n,1}^*,\cdots,\hat{\theta}_{n,B}^*)$, then $q_p^* = \theta^*_p - \hat{\theta}_n$, and the estimated confidence interval is hence
+\[
+\theta \in \Big( \hat{\theta}_n - q_{1-\alpha/2}^* \hspace{0.2cm},\hspace{0.2cm} \hat{\theta}_n - q^*_{\alpha/2} \Big) = \Big( 2\hat{\theta}_n - \theta^*_{1-\alpha/2}\hspace{0.2cm} ,\hspace{0.2cm} 2\hat{\theta}_n - \theta^*_{\alpha/2} \Big).
+\]
+
+
+
+\subsection{Kernel Density Estimation}
+
+\begin{definition}
+A \textbf{kernel}\footnote{This is different from a transition kernel used in measure theory} is a smooth function $K$ such that the followings hold:
+\begin{itemize}
+\item $K(x) \geq 0$;
+\item $\int K(x) dx = 1$;
+\item $\int xK(x) dx = 0$;
+\item $\sigma^2_K := \int x^2 K(x) dx < \infty$.
+\end{itemize}
+\end{definition}
+
+Common choices of kernels are the Gaussian kernel, $K(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}$, which is simply the pdf of $N(0,1)$.\\
+
+The task is to estimate an unknown function $f$ with $\hat{f}$, and to investigate our estimate, the \textbf{integrated squared error (ISE)} loss is introduced, which is defined by
+\[
+L(f,\hat{f}) = \int (f(x)-\hat{f}(x))^2 dx,
+\]
+and the risk of the estimate $\hat{f}$ is given by
+\[
+R(f,\hat{f}) = \E[L(f,\hat{f})].
+\]
+
+Assuming interchanging integrals are possible, a bias-variance decomposition yields
+\[
+R(f,\hat{f}) = \int b^2(u) du + \int v(u) du
+\]
+where $b(u) = \E[\hat{f}(u)] - f(u)$ is the bias, $v(u)$ is the variance of $\hat{f}(u)$.
+
+\begin{definition}
+Given $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim}f$, the \textbf{kernel density estimator (KDE)} with kernel $K$ and \textbf{bandwidth} $h$ is given by
+\[
+\hat{f}_n(x) = \frac{1}{n}\sum_{i=1}^n \frac{1}{h} K\left( \frac{x-X_i}{h} \right).
+\]
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figure/KDE.png}
+    \caption{The kernel density estimate with different bandwidths. The smaller the bandwidth, the more bumps it will have, and a larger bandwidth leads to a smoother estimate. The figure is taken from class notes written by Ben~\cite{560notes}.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+
+
+
+\begin{theorem}
+Under regularity conditions (assume $f$ is smooth enough to have up to third continuous derivative), the risk of KDE using the Gaussian kernel is given by
+\[
+R(f,\hat{f}_n) = \frac{1}{4}\sigma_K^4 h^4\int (f''(x))^2 dx + \frac{1}{nh}\int K^2(x) dx + \mathcal{O}(n^{-1}) + \mathcal{O}(h^6).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $K_h(x, X) = \frac{K((x-X)/h)}{h}$, then
+\[
+\hat{f}_n(x) = \frac{1}{n}\sum_{i=1}^n \frac{1}{h} K\left(\frac{x-X_i}{h}\right) = \frac{1}{n} \sum_{i=1}^n K_h(x,X_i)
+\]
+with
+\[
+\E[\hat{f}_n(x)] = \E[K_h(x,X)], \qquad \Var(\hat{f}_n(x)) = \frac{1}{n}\Var(K_h(x,X)).
+\]
+
+Now a change of variable $u =\frac{x-t}{h}$ yields
+\begin{align*}
+\E[K_h(x,X)] &= \int \frac{1}{h}K\left( \frac{x-t}{h} \right) f(t) dt
+=\int K(u) f(x-hu) du.
+\end{align*}
+
+A Taylor expansion then yields
+\begin{align*}
+\int K(u) f(x-hu) du &= \int K(u) \cdot\left( f(x) - hu f'(x) + \frac{1}{2}h^2u^2f''(x) + \mathcal{O}(h^3)\right)du\\
+&=f(x) + \frac{1}{2}h^2\sigma_K^2 f''(x) + \mathcal{O}(h^4)
+\end{align*}
+which is because $K(u)$ integrates to $1$ and all odd moments of a standard Gaussian are zero. Then the bias is given by
+\[
+b_n(x) = \E[\hat{f}_n(x)] - f(x) = \frac{1}{2}h^2\sigma_K^2f''(x) + \mathcal{O}(h^4).
+\]
+
+The variance is a bit mode complicated to compute. First note that
+\begin{align*}
+\E[K_h(x,X)^2] &= \int \frac{1}{h^2} K\left( \frac{x-t}{h} \right)^2 f(t) dt\\
+&= \int K(u)^2 f(x-hu)du\\
+&=\int K(u)^2 \left( f(x) - huf'(x) + \frac{1}{2}h^2u^2f''(x) +\mathcal{O}(h^3) \right)du\\
+&=\frac{1}{h}f(x)\int K^2(u)du + \frac{1}{2}hf''(x)\int u^2K^2(u) du + \mathcal{O}(h^4).
+\end{align*}
+
+Hence by using $\Var(\hat{f}_n(x)) = \E[\hat{f}^2_n(x)] - (\E[\hat{f}_n(x)])^2$, we have that
+\begin{align*}
+v_n(x) &= \frac{1}{n}\left(\frac{f(x)}{h}\int K^2(u)du + \frac{hf''(x)}{2}\int u^2K^2(u) du + \mathcal{O}(h^3)\right) - \frac{1}{n}\left( \frac{1}{2}h^2\sigma_K^2f''(x) + \mathcal{O}(h^4)\right)^2\\
+&=\frac{1}{nh} f(x) \int K^2(u)du + \mathcal{O}(n^{-1}).
+\end{align*}
+
+Hence the risk is now
+\[
+R(f,\hat{f}_n) = \int\left( \frac{1}{2}h^2\sigma_K^2f''(x) + \mathcal{O}(h^4)\right)^2 dx + \frac{1}{nh} f(x) \int K^2(u)du + \mathcal{O}(n^{-1}).
+\]
+
+First the squared bias is
+\[
+\frac{1}{4}h^4\sigma_K^4(f''(x))^2 + \mathcal{O}(h^6),
+\]
+hence
+\begin{align*}
+\int \frac{1}{4}h^4 \sigma_K^4 (f''(x))^2 + \mathcal{O}(h^6) du
+&=\frac{1}{4}\sigma_K^4 h^4 \int(f''(x))^2dx.
+\end{align*}
+
+
+\end{proof}
+
+
+Given the risk
+\[
+R(f,\hat{f}_n) = \frac{1}{4}\sigma_K^4 h^4\int (f''(x))^2 dx + \frac{1}{nh}\int K^2(x) dx + \mathcal{O}(n^{-1}) + \mathcal{O}(h^6),
+\]
+we can differentiate with respect to $h$ to find the asymptotically optimal bandwidth. This leads to
+\[
+h^* = \left( \frac{\int K^2(x)dx}{n\sigma_K^4\int (f''(x))^2dx} \right)^{1/5}
+\]
+with an asymptotic risk
+\[
+R^*(f,\hat{f}_n) = \mathcal{O}(n^{-4/5}).
+\]
+
+Hence, the rate of convergence of the asymptotically optimal KDE is $n^{-4/5}$. In practice, $h$ is selected by cross-validation.
+
+\subsection{Non-parametric regression}
+
+
+We now focus on one application of kernel density estimation, which is \textbf{non-parametric regression}.
+
+Recall that having data $(X_1,Y_1),\cdots,(Y_n,Y_n)\overset{\text{i.i.d}}{\sim} P$, the aim of the regression is to estimate the regression function given by
+\[
+r(x) = \E[Y|X=x].
+\]
+
+For non-parametric regression estimators, they take the form of a weighted average of the $Y_i$s, where the weights are formed by nearby observations to the corresponding $X_i$'s.
+
+\begin{definition}
+The \textbf{Nadaraya-Watson kernel estimator} (NWKE) of the regression function is
+\[
+\hat{r}(x)=\sum_{i=1}^n\omega_i(x) Y_i,\qquad \omega_i(x) = \frac{K_h(x,x_i)}{\sum_{j=1}^n K_h(x,x_j)}.
+\]
+\end{definition}
+
+One can view $\omega_i(x)$ as the KDE of the conditional pdf of $f(y|x)$ at $y=y_i$, and the NWKE as a plug-in estimator of
+\[
+\E[Y|X=x] = \int yf(y|x)dy.
+\]
+
+\begin{proposition}
+Assume the kernel on $(x,y)$ satisfies $K(x,y) = K(x)K(y)$, then
+\[
+\int y \hat{f}(y|x)dy = \frac{\int y\hat{f}(x,y)dy}{\hat{f}(x)}
+\]
+where $\hat{f}(x,y),\hat{f}(x)$ are KDEs.
+\end{proposition}
+
+\begin{proof}
+Using the property introduced,
+\[
+\hat{f}(x,y) =\frac{1}{n}\sum_{i=1}^n K_h(x,X_i)K_h(y,Y_i)
+\]
+so
+\begin{align*}
+\int y\hat{f}(x,y)dy &= \frac{1}{n}\sum_{i=1}^n K_h(x,X_i)\int y K_h(y,Y_i)dy\\
+&=\frac{1}{n}\sum_{i=1}^n K_h(x,X_i) \int y \cdot\frac{1}{h} K\left( \frac{y-Y_i}{h} \right) dy\\
+&=\frac{1}{n}\sum_{i=1}^n K_h(x,X_i)\int (hu + Y_i) K(u) du\\
+&=\frac{1}{n}\sum_{i=1}^n K_h(x,X_i) Y_i.
+\end{align*}
+
+Hence
+\[
+\hat{r}(x) = \sum_{i=1}^n \frac{K_h(x,X_i)Y_i}{\sum_{j=1}^n K_h(x,X_j)} = \frac{\int y\hat{f}(x,y)dy}{\hat{f}(x)}.
+\]
+\end{proof}
+
+The NWKE is an example of a \textbf{linear smoother}.
+\begin{definition}
+A linear smoother is any estimator $\hat{r}_n$ of $r$ such that for each $x$, there exists a vector $\ell(x) = (\ell_1(x),\cdots,\ell_n(x))^\top$ such that
+\[
+\hat{r}_n(x) = \sum_{i=1}^n \ell_i(x) Y_i.
+\]
+\end{definition}
+
+We may denote the vector of fitted values as
+\[
+\vec r_n = \begin{pmatrix} \hat{r}_n(x_1) \\ \vdots \\ \hat{r}_n(x_n) \end{pmatrix} = 
+\begin{pmatrix} 
+\ell_1(x_1) & \ell_2(x_1) & \cdots & \ell_n(x_1)\\
+\ell_1(x_2) & \ell_2(x_2) & \cdots & \ell_n(x_2)\\
+\vdots & \vdots & \ddots & \vdots\\
+\ell_1(x_n) & \ell_2(x_n) & \cdots & \ell_n(x_n)
+\end{pmatrix}\cdot
+\begin{pmatrix}
+Y_1 \\ Y_2 \\ \vdots \\ Y_n
+\end{pmatrix}=
+\vec L \vec Y
+\]
+where $\vec L$ is a matrix such that the $i$th row as the weights assigned to $Y_j$ to calculate $\hat{r}_n(x_i)$, and $\vec L$ is called the \textbf{smoothing matrix}. The \textbf{effective degrees of freedom} of $\vec L$ is defined by
+\[
+\nu_{\vec L} = \text{tr}(\vec L).
+\]
+
+In the case of NWKE, we have
+\[
+\ell_i(x) = \omega_i(x) = \frac{K_h(x,x_i)}{\sum_{j=1}^n K_h(x,x_j)}.
+\]
+
+The bandwidth parameter can be selected by cross-validation. In regression, the \textbf{leave-one-out CV} score is defined by
+\[
+\hat{R}(h) := \frac{1}{n} \sum_{i=1}^n \Big(Y_i - \hat{r}_{(-i)}(x_i)\Big)^2
+\]
+where $\hat{r}_{(-i)}$ denotes the estimated regression function when excluding the observation $(X_i,Y_i)$. For linear smoothers with total weight $1$, we have
+\[
+\hat{r}_{(-i)}(x) = \sum_{j=1}^n Y_j \ell_{j,(-i)}(x), \qquad \ell_{j,(-i)}(x) = \begin{cases} 0 & \text{ if $j=i$} \\ \frac{\ell_j(x)}{\sum_{k\neq i} \ell_k(x)} & \text{ if $j \neq i$}
+\end{cases}.
+\]
+
+Hence in this setting we have
+\begin{align*}
+\hat{R}(h) &=\frac{1}{n}\sum_{i=1}^n \left( Y_i - \sum_{j=1}^n Y_j\ell_{j,(-i)}(x_i) \right)^2\\
+&=\frac{1}{n}\sum_{i=1}^n \left[ Y_i - \sum_{j\neq i} \left( Y_j\cdot\frac{\ell_j(x_i)}{\sum_{k\neq i} \ell_k(x_i)} \right)\right]^2\\
+&=\frac{1}{n}\sum_{i=1}^n\left[ \frac{Y_i\cdot\sum_{k\neq i} \ell_k(x_i) - \sum_{j\neq i} Y_j \cdot \ell_j(x_i)}{\sum_{k\neq i} \ell_k(x_i) } \right]^2\\
+&=\frac{1}{n}\sum_{i=1}^n \left[ \frac{Y_i - Y_i\ell_i(x_i) - \sum_{j\neq i} Y_j\cdot\ell_j(x_i)}{1-\ell_i(x_i)}\right]^2\\
+&\equiv \frac{1}{n}\sum_{i=1}^n\left( \frac{Y_i - \hat{r}_n(x_i)}{1-\ell_i(x_i)}\right)^2.
+\end{align*}
+
+In parametric regression, we often have \textbf{regularization} which involves a penalty term, like ridge regression, or LASSO. Same techniques can be applied in non-parametric regression, where we introduce a \textbf{roughness penalty} $J(r)$ and minimize the penalized squared error loss
+\[
+M(\lambda) = \sum_{i=1}^n (Y_i - \hat{r}_n(x_i))^2 + \lambda J(r).
+\]
+
+A common penalty on $r(x)$ (which is the regression function $\E[Y|X=x]$ is
+\[
+J(r) = \int (r''(x))^2 dx.
+\]
+
+A common approach to non-parametric regularized regression is to specify a set of \textbf{basis functions}.
+
+\begin{definition}
+A set of basis functions $B_1(x),\cdots,B_p(x)$ is such that the regression function can be written as
+\[
+r(x) = \sum_{j=1}^p \beta_j B_j(x),
+\]
+where $\beta_j$ are coefficients.
+\end{definition}
+
+A popular set of functions for non-parametric regression is called \textbf{cubic splines}.
+
+\begin{definition}
+A cubic spline is a function $r$ that is cubic polynomial over an interval $(a,b)$ and $r$ has continuous first and second derivative at two end points. A spline basis is defined on a set of knots, which are points in $[a,b]$ with $a\leq\xi_1<\xi_2\cdots<\xi_k=b$, such that a cubic spline is fit on each $(\xi_k,\xi_{k+1})$.
+\end{definition}

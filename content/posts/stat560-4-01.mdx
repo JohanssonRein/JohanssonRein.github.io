@@ -1,0 +1,226 @@
+---
+title: "4.1 The normal means model"
+description: "STAT 560 · Statistical Models · 4.1 The normal means model"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section5" title="Statistical Models" slug="section5" total="3" index="1" next={{"title": "4.2 EM algorithm", "href": "/posts/stat560-4-02/"}}>
+<p>Suppose <Formula tex={"X_1,\\cdots,X_n"} /> are independent and <Formula tex={"X_i \\sim N(\\theta_i,1)"} />, we wish to estimate each <Formula tex={"\\theta_i"} />. One natural choice is the MLE, where <Formula tex={"\\hat{\\theta}_i=X_i"} />. The risk of the estimate under squared error loss is</p>
+
+<Formula display tex={"\\E_{\\vec X}\\left[\\sum_{i=1}^n(X_i - \\theta)^2\\right] = n\\Var_X(X_1) =n."} />
+
+<p>Consider for each <Formula tex={"\\theta_i"} />, we impose an independent prior <Formula tex={"\\theta_i \\sim N(0,\\sigma^2)"} />. By Bayes theorem, the posterior of <Formula tex={"\\theta_i"} /> is</p>
+
+<Formula display tex={"\\theta_i|X_i \\sim N\\left( \\frac{\\sigma^2}{1+\\sigma^2}\\cdot X_i, \\frac{\\sigma^2}{1+\\sigma^2} \\right)."} />
+
+<p>Under square error loss, the Bayes estimator is the posterior mean, so we obtain</p>
+
+<Formula display tex={"\\hat{\\theta^b}_{i} = \\frac{\\sigma^2}{1+\\sigma^2}\\cdot X_i."} />
+
+<p>Its risk under square error loss is hence</p>
+
+<Formula display tex={"\\begin{aligned}\\E_X\\Big[(\\hat{\\theta^b}_i - \\theta_i)^2\\Big] &=\\E_{\\theta_i}\\left[ \\E_{X} \\left\\{ \\hat{\\theta^b}_i^2 - 2\\hat{\\theta^b}_i \\theta_i + \\theta_i^2\\Big| \\theta_i \\right\\} \\right]\\\\\n&=\\E_{\\theta_i}\\left[ \\left(\\frac{\\sigma^2}{1+\\sigma^2}\\right)^2 \\E_X[X_i^2|\\theta_i] - \\frac{2\\sigma^2}{1+\\sigma^2} \\cdot\\theta_i \\E_X[X_i|\\theta_i] + \\theta_i^2 \\right]\\\\\n&=\\E_{\\theta_i}\\left[ \\left(\\frac{\\sigma^2}{1+\\sigma^2}\\right)^2\\cdot(\\theta_i^2+1) - \\frac{2\\sigma^2}{1+\\sigma^2}\\cdot\\theta_i^2 + \\theta_i^2 \\right]\\\\\n&=\\left(\\frac{\\sigma^2}{1+\\sigma^2}\\right)^2 \\cdot (\\sigma^2+1) - \\frac{2\\sigma^2}{1+\\sigma^2} \\cdot \\sigma^2 + \\sigma^2\\\\\n&=\\frac{\\sigma^2}{1+\\sigma^2}.\\end{aligned}"} />
+
+<p>So the total risk is</p>
+
+<Formula display tex={"\\E_{\\vec X}\\left[ \\sum_{i=1}^n (\\hat{\\theta^b}_i - \\theta_i )^2 \\right] = n\\cdot \\frac{\\sigma^2}{1+\\sigma^2}<n."} />
+
+<p>This motivates us to use the Bayes estimator with the chosen prior. For notation simplicity denote</p>
+
+<Formula display tex={"\\tau:=\\frac{\\sigma^2}{1+\\sigma^2}."} />
+
+<p>Since <Formula tex={"\\sigma^2"} /> is unknown, hence we want to estimate it. With the prior we choose on <Formula tex={"\\theta_i"} />: <Formula tex={"\\theta_i \\sim N(0,\\sigma^2)"} />, the marginal density for <Formula tex={"X_i"} /> satisfies</p>
+
+<Formula display tex={"\\begin{aligned}f(x) &= \\int_{\\mathbb{R}} f(x|\\theta)\\cdot \\pi(\\theta)d\\theta\\\\\n&= \\int_{\\mathbb{R}} \\frac{1}{2\\pi \\sigma} \\exp\\left(-\\frac{(x-\\theta_i)^2}{2} + \\frac{\\theta_i^2}{2\\sigma^2}\\right) d\\theta_i\\end{aligned}"} />
+
+<p>We have <Formula tex={"X_i \\overset{\\text{i.i.d}}{\\sim}N(0,1+\\sigma^2)"} />.</p>
+
+<Statement kind="proposition" id="proposition-4.1">
+<span slot="title">Proposition 4.1</span>
+
+<p>When <Formula tex={"n>2"} />, an unbiased estimator of <Formula tex={"\\tau = \\frac{\\sigma^2}{1+\\sigma^2}"} /> is</p>
+
+<Formula display tex={"\\hat{\\tau} =1-\\frac{n-2}{S_n},\\qquad S_n = \\sum_{i=1}^n X_i^2."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"X_i\\overset{\\text{i.i.d}}{\\sim} N(0,1+\\sigma^2)"} />, we have that <Formula tex={"X_i \\sim\\sqrt{1+\\sigma^2} N(0,1)"} />, hence</p>
+
+<Formula display tex={"S_n = \\sum_{i=1}^n X_i^2 \\sim (1+\\sigma^2) \\cdot \\chi^2_{(n)}"} />
+
+<p>so we have</p>
+
+<Formula display tex={"\\begin{aligned}\\E[\\hat{\\tau}] &= 1 - (n-2)\\cdot\\E\\left[\\frac{1}{S_n}\\right]\\\\\n&= 1-\\frac{n-2}{1+\\sigma^2} \\cdot \\E\\left[\\frac{1}{Y} \\right]\\end{aligned}"} />
+
+<p>where <Formula tex={"Y \\sim \\chi^2_{(n)}"} />. The expectation of <Formula tex={"Y^{-1}"} /> is therefore</p>
+
+<Formula display tex={"\\E\\left[\\frac{1}{Y}\\right] = \\int_0^\\infty \\frac{1}{y} \\cdot \\frac{1}{2^{n/2}\\Gamma(n/2)}y^{\\frac{n}{2}-1}e^{-y/2} dy = n-2"} />
+
+<p>when <Formula tex={"n>2"} />. Hence</p>
+
+<Formula display tex={"\\E[\\hat{\\tau}] = 1-\\frac{1}{1+\\sigma^2} \\equiv \\frac{\\sigma^2}{1+\\sigma^2}"} />
+
+<p>which is unbiased.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-4.1">
+<span slot="title">Definition 4.1</span>
+
+<p>The <strong>James-Stein estimator</strong> of <Formula tex={"\\vec\\theta = (\\theta_1,\\cdots,\\theta_n)"} /> is given by</p>
+
+<Formula display tex={"\\hat{\\vec\\theta}^{JS} = \\hat{\\tau}\\cdot \\vec X, \\qquad \\vec X = (X_1,\\cdots,X_n)"} />
+
+<p>where <Formula tex={"\\hat{\\tau} = 1-\\frac{n-2}{S_n}"} /> and the estimator is applied component wise, i.e, <Formula tex={"\\hat{\\theta}_i^{JS} =\\hat{\\tau} \\cdot X_i"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-4.2">
+<span slot="title">Proposition 4.2</span>
+
+<p>The risk of James-Stein estimator under square error loss is given by</p>
+
+<Formula display tex={"R(\\vec\\theta,\\hat{\\vec\\theta}^{JS} ) = \\E_{\\vec X}\\left[\\sum_{i=1}^n (\\hat{\\theta}_i^{JS} - \\theta_i )^2 \\right] = n\\tau+2(1-\\tau)."} />
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-4.1">
+<span slot="title">Theorem 4.1 | <strong>James-Stein</strong></span>
+
+<p>Suppose <Formula tex={"X_i \\sim N(\\theta_i,1)"} /> and <Formula tex={"X_i"} />'s are independent, then the risk of James-Stein estimator under square error loss is</p>
+
+<Formula display tex={"\\E_{\\vec X}\\left[\\sum_{i=1}^n (\\hat{\\theta}_i^{JS} - \\theta_i )^2 \\right] \\leq 2 + \\frac{(n-2)\\sum_{i=1}^n\\theta_i^2}{n-2+\\sum_{i=1}^n\\theta_i^2},"} />
+
+<p>which has less risk compared to MLE when <Formula tex={"n>2"} />.</p>
+
+</Statement>
+
+<p>Analysing the risk of James-Stein estimator requires a technical lemma:</p>
+
+<Statement kind="lemma" id="lemma-4.1">
+<span slot="title">Lemma 4.1 | Stein's lemma</span>
+
+<p>Let <Formula tex={"X"} /> be a <Formula tex={"k"} />-dimensional multivariate normal random variable: <Formula tex={"X \\sim N(\\vec\\mu,\\vec\\Sigma)"} />. Suppose <Formula tex={"g:\\mathbb{R}^k \\to \\mathbb{R}"} /> is differentiable and <Formula tex={"\\E_X[\\Vert \\nabla g(X) \\Vert_2 || ]<\\infty"} />, then</p>
+
+<Formula display tex={"\\E_X[g(X)(X-\\vec\\mu)] = \\vec\\Sigma \\E_X[\\nabla g(X)]."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span> · Proof of the lemma assuming <Formula tex={"k=1"} /></summary>
+
+<p>Without loss of generality, assume <Formula tex={"X \\sim N(0,1)"} />. Let</p>
+
+<Formula display tex={"\\phi(x) = \\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2},"} />
+
+<p>by direct computation we have</p>
+
+<Formula display tex={"\\begin{aligned}\\E[g'(X)] &= \\int_{\\mathbb{R}} g'(x) \\phi(x) dx\\\\\n&= g(x)\\phi(x)\\Bigg|_{-\\infty}^\\infty - \\int_{\\mathbb{R}} g(x)\\phi'(x) dx\\\\\n&=\\int_{\\mathbb{R}} xg(x)\\phi(x)dx\\\\\n&\\equiv \\E[Xg(X)].\\end{aligned}"} />
+
+</details>
+
+<p>Now assume <Formula tex={"X_i \\sim N(\\theta_i,1)"} />, <Formula tex={"\\vec\\theta= (\\theta_1,\\cdots,\\theta_n)"} /> and <Formula tex={"\\hat{\\vec\\theta}"} /> is an estimator of <Formula tex={"\\vec\\theta"} />. Under square error loss, the risk is, in general</p>
+
+<Formula display tex={"\\begin{aligned}\\E_X[\\Vert\\vec\\theta - \\hat{\\vec\\theta}\\Vert^2] &= \\E_X[\\Vert \\vec\\theta - \\vec X + \\vec X -\\hat{\\vec\\theta} \\Vert^2]\\\\\n&=n+\\E_X[\\Vert \\hat{\\vec\\theta} - \\vec X\\Vert^2]+2\\E_X[(\\vec\\theta - \\vec X)^\\top(\\vec X-\\hat{\\vec\\theta})]\\\\\n&=-n + \\E_X[\\Vert \\hat{\\vec\\theta} - \\vec X \\Vert^2]+2\\sum_{i=1}^n \\Cov(X_i,\\hat{\\theta}_i).\\end{aligned}"} />
+
+<p>Using Stein's lemma,</p>
+
+<Formula display tex={"\\Cov(X_i,\\hat{\\theta}_i) = \\E\\Big[(X_i-\\E[X_i])(\\hat{\\theta}_i - \\E[\\hat{\\theta}_i])\\Big] = 1\\cdot \\E\\left[ \\nabla (\\hat{\\theta_i} - \\E[\\hat{\\theta}_i] ) \\right],"} />
+
+<p>where we let <Formula tex={"g(X_i) = \\hat{\\theta}_i - \\E[\\hat{\\theta}_i]"} />. Hence we have</p>
+
+<span id="eq-4.1"><Formula display tex={"\\E_X[\\Vert \\vec\\theta - \\hat{\\vec\\theta} \\Vert^2] = -n + \\E_X[\\Vert \\hat{\\vec\\theta} - \\vec X \\Vert^2]+2\\sum_{i=1}^n \\E_X\\left[\\frac{\\pl\\hat{\\theta}_i}{\\pl x_i} (\\vec X)\\right].\\tag{4.1}"} /></span>
+
+<p>Estimating the risk above is straightforward. An unbiased estimator is given as follow.</p>
+
+<Statement kind="theorem" id="theorem-4.2">
+<span slot="title">Theorem 4.2</span>
+
+<p>Under the normal means model <Formula tex={"X_i \\sim N(\\theta_i,1)"} />, an unbiased estimator for the risk (under square error loss) is the <strong>Stein's Unbiased Risk Estimator (SURE)</strong> given by</p>
+
+<Formula display tex={"\\hat{R}(\\hat{\\vec\\theta}_n) = \\hat{R}(\\vec\\theta,\\hat{\\vec\\theta}) = -n + \\sum_{i=1}^n (\\hat{\\theta}_i - X_i)^2 + 2\\sum_{i=1}^n \\frac{\\pl\\hat{\\theta}_i}{\\pl x_i} \\vec X."} />
+
+</Statement>
+
+<p>For now, we only consider <em>linear estimators</em> having the form <Formula tex={"\\hat{\\theta}_i = bX_i"} /> for some constant <Formula tex={"b"} />. Then using Equation (<a href="/posts/stat560-4-01/#eq-4.1">4.1</a>), the risk of <Formula tex={"\\hat{\\vec\\theta} = b\\cdot\\vec X_i"} /> is given by</p>
+
+<Formula display tex={"R(\\vec\\theta,b\\vec X) = -n + (b-1)^2\\sum_{i=1}^n \\E[X_i^2] + 2nb = (b-1)^2 (\\Vert\\vec\\theta\\Vert^2 +n)+(2b-1)n."} />
+
+<p>The minimizer of the above equation is hence</p>
+
+<Formula display tex={"b_* = \\frac{\\Vert\\vec\\theta\\Vert^2}{n+\\Vert \\vec\\theta \\Vert^2}"} />
+
+<p>with corresponding risk</p>
+
+<span id="eq-4.2"><Formula display tex={"R(\\vec\\theta,b_*\\vec X) = \\frac{n\\Vert \\vec\\theta\\Vert^2}{n+\\Vert\\vec\\theta\\Vert^2}.\\tag{4.2}"} /></span>
+
+<p>The risk (<a href="/posts/stat560-4-01/#eq-4.2">4.2</a>) is called the <strong>oracle risk</strong> since we do not know <Formula tex={"\\Vert\\vec\\theta\\Vert"} /> in practice. One approach is to estimate <Formula tex={"b_*"} /> by empirical risk minimization. As for SURE estimate for the risk, we have that</p>
+
+<Formula display tex={"\\hat{R}(\\vec\\theta, b\\vec X) = -n + (b-1)^2\\sum_{i=1}^n X_i^2+2nb"} />
+
+<p>where the above function is quadratic in <Formula tex={"b"} />, and is strongly convex. Hence the unique minimizer is obtained at</p>
+
+<Formula display tex={"b^* = \\frac{\\sum_{i=1}^n X_i^2 - n}{\\sum_{i=1}^n X_i^2} = 1-\\frac{n}{\\sum_{i=1}^n X_i^2}."} />
+
+<p>At this point, <Formula tex={"b^*"} /> has dependence in <Formula tex={"X_i"} />s, so its risk need to be computed carefully, as</p>
+
+<Formula display tex={"\\frac{\\pl\\hat{\\theta}_i}{\\pl x_i}(\\vec x) = \\frac{\\pl}{\\pl x_i} \\left( 1-\\frac{n}{\\sum_{j=1}^n x_j^2} \\right) x_i = 1 - \\frac{n}{\\sum_{i=1}^n x_j^2} + \\left(\\frac{1}{\\sum_{j=1}^n x_j^2}\\right)^{-2}\\cdot 2nx_i^2."} />
+
+<p>Hence the estimated risk of <Formula tex={"b^*\\cdot\\vec X"} /> using SURE formula is</p>
+
+<Formula display tex={"\\begin{aligned}\\hat{R}(\\vec\\theta,b^*\\vec X) &= -n + \\frac{n^2}{(\\sum_{i=1}^n X_i^2)^2} \\sum_{i=1}^n X_i^2 +2n-2\\cdot\\frac{n(n-2)}{\\sum_{i=1}^n X_i^2}\\\\\n&=n-\\frac{n(n-4)}{\\sum_{i=1}^n X_i^2}.\\end{aligned}"} />
+
+<p>The expectation of <Formula tex={"\\hat{R}(\\vec\\theta,b^*\\vec X)"} /> is given by</p>
+
+<Formula display tex={"\\E[\\hat{R}(\\vec\\theta,b^*\\vec X)] = n-n(n-4)\\cdot\\E\\left[\\frac{1}{\\sum_{i=1}^n X_i^2}\\right]"} />
+
+<p>where <Formula tex={"X_i \\sim N(\\theta_i,1)"} /> and <Formula tex={"\\E[1/\\sum_i X_i^2]"} /> is positive. The risk is less than <Formula tex={"n"} /> (which is risk of the MLE) as long as <Formula tex={"n>4"} />.</p>
+
+<p>Go back to Proposition <a href="/posts/stat560-4-01/#proposition-4.2">4.2</a>, we may compute the risk of SURE for James-Stein in a similar fashion:</p>
+
+<Formula display tex={"\\begin{aligned}\\hat{R}(\\vec\\theta,\\hat{\\vec\\theta}^{JS}) &= -n + (\\hat{\\tau}-1)^2\\cdot\\sum_{i=1}^n X_i^2 + 2\\sum_{i=1}^n \\frac{\\pl\\hat{\\theta}_i^{JS}}{\\pl x_i} \\vec X\\\\\n&=-n + \\left( \\frac{n-2}{\\sum_{i=1}^n X_i^2}\\right)^2 \\cdot\\sum_{i=1}^n X_i^2 + 2\\cdot\\sum_{i=1}^n \\frac{\\pl}{\\pl x_i} \\left( 1-\\frac{n-2}{\\sum_{j=1}^n x_j^2} \\right)\\cdot x_i\\\\\n&=-n + \\left( \\frac{n-2}{\\sum_{i=1}^n X_i^2} \\right)^2\\cdot\\sum_{i=1}^n X_i^2 + 2\\cdot\\sum_{i=1}^n\\left( 1 - \\frac{n-2}{\\sum_{j=1}^n x_j^2} + \\frac{n-2}{(\\sum_{j=1}^n x_j^2)^{2}}\\cdot 2x_i^2\\right)\\\\\n&=n - \\frac{(n-2)^2}{\\sum_{i=1}^n X_i^2}.\\end{aligned}"} />
+
+<p>By taking the expectation, we have</p>
+
+<Formula display tex={"\\E[\\hat{R}(\\vec\\theta,\\hat{\\vec\\theta}^{JS})] = n - (n-2)^2\\cdot\\E\\left[\\frac{1}{\\sum_{i=1}^n X_i^2}\\right],"} />
+
+<p>where <Formula tex={"\\E[1/\\sum_i X_i^2]"} /> is positive. Hence as long as <Formula tex={"n>2"} />, the risk of the James-Stein estimator is lower than the MLE, which is the result we anticipated.</p>
+
+<p>Finally, go back to Theorem <a href="/posts/stat560-4-01/#theorem-4.1">4.1</a>, we are ready to prove the upper bound on the <em>actual</em> risk of the James-Stein estimator.<sup><a id="fnref-1" href="#fn-1">1</a></sup></p>
+
+<p>Using the formula we derived earlier,</p>
+
+<Formula display tex={"R(\\vec\\theta,\\hat{\\vec\\theta}^{JS}) = -n + \\E_X[\\Vert \\hat{\\vec\\theta}^{JS} - \\vec X\\Vert^2] + 2\\sum_{i=1}^n \\E_X\\left[\\frac{\\pl\\hat{\\theta}_i^{JS}}{\\pl x_i}\\vec X \\right]."} />
+
+<p>After some calculations, it is easy to see that</p>
+
+<Formula display tex={"\\begin{aligned}R(\\vec\\theta,\\hat{\\vec\\theta}^{JS}) &= n - (n-2)^2\\cdot \\E\\left[\\frac{1}{\\sum_{i=1}^n X_i^2} \\right]\\end{aligned}"} />
+
+<p>In fact, for <Formula tex={"X_i \\sim N(\\theta_i, 1)"} />, <Formula tex={"Y = \\sum_{i} X_i^2 = \\Vert\\vec X\\Vert^2"} /> has a non-central <Formula tex={"\\chi^2"} /> distribution. Let <Formula tex={"\\lambda = \\Vert\\vec\\theta\\Vert^2 = \\sum_{i=1}^n \\theta_i^2"} />, it can be shown that</p>
+
+<Formula display tex={"Y | K=k \\sim \\chi^2_{n+2k},\\qquad K \\sim \\text{Pois}(\\lambda/2)"} />
+
+<p>hence</p>
+
+<Formula display tex={"\\E[Y^{-1}|K=k] = \\frac{1}{n+2k-2}."} />
+
+<p>By Jensen's inequality, since <Formula tex={"f(t)=t^{-1}"} /> is convex on <Formula tex={"t>0"} />,</p>
+
+<Formula display tex={"\\begin{aligned}\\E\\Vert \\vec X\\Vert^{-2} = \\E\\left[\\frac{1}{n-2+2K}\\right] \\geq \\frac{1}{n-2+2\\E[K]}=\\frac{1}{n-2+\\Vert\\vec\\theta^2\\Vert}.\\end{aligned}"} />
+
+<p>In our original formula, the risk now becomes</p>
+
+<Formula display tex={"\\begin{aligned}R(\\vec\\theta,\\hat{\\vec\\theta}^{JS}) &= n - (n-2)^2\\cdot \\E\\left[\\frac{1}{\\sum_{i=1}^n X_i^2} \\right]\\\\\n&\\leq n-\\frac{(n-2)^2}{n-2+\\Vert\\vec\\theta\\Vert^2}\\\\\n&=2+\\frac{(n-2)\\Vert\\vec\\theta\\Vert^2}{n-2+\\Vert\\vec\\theta\\Vert^2}\\end{aligned}"} />
+
+<p>as desired.</p>
+
+<aside id="fn-1"><a href="#fnref-1">1 ↩</a> <Formula tex={"\\hat{R}"} /> and <Formula tex={"R"} /> are two different things. Since according to our analysis <Formula tex={"R"} /> involves the unknown parameter so we replace <Formula tex={"R"} /> by its unbiased estimate, which is <Formula tex={"\\hat{R}"} />, known as the SURE.</aside>
+</Chapter>

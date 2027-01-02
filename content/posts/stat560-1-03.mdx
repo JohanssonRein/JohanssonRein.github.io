@@ -1,0 +1,211 @@
+---
+title: "1.3 Moments"
+description: "STAT 560 · Review of Probability · 1.3 Moments"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section1" title="Review of Probability" slug="section1" total="5" index="3" previous={{"title": "1.2 Random Variable and Distributions", "href": "/posts/stat560-1-02/"}} next={{"title": "1.4 Multiple Random Variables", "href": "/posts/stat560-1-04/"}}>
+<Statement kind="definition" id="definition-1.6">
+<span slot="title">Definition 1.6</span>
+
+<p>Let <Formula tex={"X"} /> be a random variable, we define the <strong>expectation</strong> of <Formula tex={"X"} />, denote as <Formula tex={"\\E[X]"} />, or <Formula tex={"\\mu_X"} />, as follow:</p>
+
+<ul>
+
+<li>
+
+<p>If <Formula tex={"X"} /> is a discrete random variable taking on countably many values from <Formula tex={"I"} />, then</p>
+
+<Formula display tex={"\\E[X] = \\sum_{i \\in I} i \\cdot \\P(X=i)."} />
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"X"} /> is a continuous random variable, denote its support by <Formula tex={"S"} />, the pdf by <Formula tex={"f_X(x)"} />, then</p>
+
+<Formula display tex={"\\E[X] = \\int_S xf_X(x) dx."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<p>Expectation satisfies <em>linearity</em>. That is, if <Formula tex={"X_1,\\cdots,X_n"} /> are random variables and <Formula tex={"a_1,\\cdots,a_n \\in \\mathbb{R}"} />, then</p>
+
+<Formula display tex={"\\E\\left[\\sum_{i=1}^n a_i X_i \\right] = \\sum_{i=1}^n a_i \\E[X_i]."} />
+
+<p>For a measurable function <Formula tex={"g(\\cdot)"} />, if <Formula tex={"\\E[g(X)]"} /> exists, then:</p>
+
+<ul>
+
+<li>
+
+<p>If <Formula tex={"X"} /> is a discrete random variable taking on countably many values from <Formula tex={"I"} />, then</p>
+
+<Formula display tex={"\\E[g(X)]= \\sum_{i \\in I} g(i) \\cdot \\P(X=i);"} />
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"X"} /> is a continuous random variable with support <Formula tex={"S"} /> and pdf <Formula tex={"f_X(x)"} />, then</p>
+
+<Formula display tex={"\\E[f(X)] = \\int_S g(x)\\cdot f_X(x) dx."} />
+
+</li>
+</ul>
+
+<Statement kind="definition" id="definition-1.7">
+<span slot="title">Definition 1.7</span>
+
+<p>Let <Formula tex={"X"} /> be a random variable, the <strong><Formula tex={"k"} />th central moment</strong> of <Formula tex={"X"} />, is given by <Formula tex={"\\E[(X-\\E[X])^k]"} />. When <Formula tex={"k=2"} />, <Formula tex={"\\E[(X-\\E[X])^2]=\\E[X^2]-(\\E[X])^2"} /> is also denoted as the <strong>variance</strong> of <Formula tex={"X"} />, denote as <Formula tex={"\\Var(X)"} />.</p>
+
+</Statement>
+
+<p>Given <Formula tex={"a,b \\in \\mathbb{R}"} />, we have that <Formula tex={"\\Var(aX+b) = a^2\\Var(X)"} />. We next discuss some inequalities related to moments.</p>
+
+<Statement kind="theorem" id="theorem-1.6">
+<span slot="title">Theorem 1.6 | <strong>Markov's inequality</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a non-negative random variable and <Formula tex={"\\E|X| <\\infty"} />, then <Formula tex={"\\forall t >0"} />,</p>
+
+<Formula display tex={"\\P(X \\geq t) \\leq \\frac{\\E[X]}{t}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<Formula display tex={"\\E[X] := \\int_{-\\infty}^t xf_X(x) dx + \\int_t^\\infty xf_X(x) dx\n\\geq\\int_t^\\infty tf_X(x) dx\n=t\\P(X\\geq t)."} />
+
+</details>
+
+<p>In general, if a measurable function <Formula tex={"g(\\cdot)"} /> is monotonically increasing and <Formula tex={"g(t) \\neq 0"} />, then</p>
+
+<Formula display tex={"\\P(X \\geq t) = \\P(g(X) \\geq g(t)) \\leq \\frac{\\E[g(X)]}{g(t)}."} />
+
+<Statement kind="theorem" id="theorem-1.7">
+<span slot="title">Theorem 1.7 | <strong>Chebyshev's inequality</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a random variable, such that <Formula tex={"\\mu=\\E[X], \\E[X^2]<\\infty"} />, then <Formula tex={"\\forall \\epsilon>0"} />,</p>
+
+<Formula display tex={"\\P(|X-\\mu| \\geq \\epsilon) \\leq \\frac{\\Var(X)}{\\epsilon^2}."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"g(x)=x^2"} /> is monotonically increasing on <Formula tex={"\\mathbb{R}^+"} />, then</p>
+
+<Formula display tex={"\\P(|X-\\mu| \\geq \\epsilon) = \\P((X-\\mu)^2 \\geq \\epsilon^2)."} />
+
+<p>Then one can apply Markov's inequality and use the fact that <Formula tex={"\\Var(X)=\\E[(X-\\mu)^2]"} />.</p>
+
+</details>
+
+<Statement kind="definition" id="definition-1.8">
+<span slot="title">Definition 1.8 | <strong>MGF</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a random variable, the <strong>moment generating function (mgf)</strong> of <Formula tex={"X"} />, denote as <Formula tex={"M_X(t), t\\in\\mathbb{R}"} /> (if exists), is defined by <Formula tex={"M_X(t) = \\E[e^{tX}]"} />.</p>
+
+</Statement>
+
+<p>The reason why it is called moment generating function is because the moments of <Formula tex={"X"} /> (<Formula tex={"\\E[X^k]"} />), can be obtained by differentiating <Formula tex={"M_X(t)"} /> with respect to <Formula tex={"t"} />. Note that</p>
+
+<Formula display tex={"\\frac{d}{dt}M_X(t)\\Bigg|_{t=0} := \\E[ X e^{tX}]\\Bigg|_{t=0} =\\E[X],"} />
+
+<Formula display tex={"\\frac{d^2}{dt^2}M_X(t)\\Bigg|_{t=0} := \\E[X^2e^{tX}]\\Bigg|_{t=0} =\\E[X^2]."} />
+
+<Statement kind="theorem" id="theorem-1.8">
+<span slot="title">Theorem 1.8 | <strong>Chernoff's bound</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a random variable, then for any <Formula tex={"a\\in\\mathbb{R}"} />,</p>
+
+<Formula display tex={"\\P(X \\geq a) \\leq \\inf_{t>0} e^{-at} M_X(t)."} />
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"g(x)=e^{xt}"} /> is increasing for <Formula tex={"t>0"} />, hence</p>
+
+<Formula display tex={"\\P(X\\geq a)=\\P(e^{tX} \\geq e^{ta}) \\leq \\frac{\\E[e^{tX}]}{e^{ta}} = e^{-ta} \\cdot M_X(t), \\forall t>0."} />
+
+</details>
+
+</Statement>
+
+<p>We may also derive the Chernoff's bound for the other tail: Suppose <Formula tex={"t<0"} />, then <Formula tex={"g(x)=e^{tx}"} /> is decreasing, hence</p>
+
+<Formula display tex={"\\P(X\\leq a) = \\P(e^{tX} \\geq e^{ta}) \\leq \\frac{\\E[e^{tX}]}{e^{ta}} = e^{-at} \\cdot M_X(t), t<0,"} />
+
+<p>by taking the infinmum, we have</p>
+
+<Formula display tex={"\\P(X\\leq a) \\leq \\inf_{t<0} e^{-at} M_X(t)."} />
+
+<Statement kind="theorem" id="theorem-1.9">
+<span slot="title">Theorem 1.9 | <strong>Hoeffding's inequality</strong></span>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n"} /> be independent, and <Formula tex={"\\E[X_i]=0, a_i \\leq X_i \\leq b_i"} /> almost surely, then <Formula tex={"\\forall \\epsilon>0"} />, and <Formula tex={"\\forall t"} />,</p>
+
+<Formula display tex={"\\P\\left(\\sum_{i=1}^n X_i > t\\right) \\leq\\exp\\left( -\\epsilon t + \\frac{\\epsilon^2}{8} \\sum_{i=1}^n (b_i-a_i)^2 \\right)."} />
+
+</Statement>
+
+<p>Note that MGF uniquely determines a random variable, however not all random variables have MGF. For example, the Cauchy random variable <Formula tex={"X \\sim \\text{Cauchy}(0,1)"} />, with pdf</p>
+
+<Formula display tex={"f_X(x)=\\frac{1}{\\pi(1+x^2)}, \\quad x \\in \\mathbb{R}."} />
+
+<p>Then the MGF does not exist:</p>
+
+<Formula display tex={"M_X(t)=\\E[e^{tX}] = \\int_{\\mathbb{R}} \\frac{e^{tx}}{\\pi(1+x^2)}dx=\\infty."} />
+
+<p>To avoid this issue, we sometime use the <strong>characteristic function</strong> of a random variable <Formula tex={"X"} /> defined by</p>
+
+<Formula display tex={"\\varphi_X(t) = \\E[e^{iXt}], \\quad t\\in\\mathbb{R}."} />
+
+<p>Characteristic function for a random variable <Formula tex={"X"} /> always exists, and it uniquely determines <Formula tex={"X"} />. Again take <Formula tex={"X \\sim \\text{Cauchy}(0,1)"} />, then for <Formula tex={"t>0"} />,</p>
+
+<Formula display tex={"\\varphi_X(t) =\\frac{1}{\\pi} \\int_\\mathbb{R}\\frac{e^{itx}}{1+x^2}dx =\\frac{1}{\\pi}\\lim_{R\\to\\infty} \\int_{\\gamma} \\frac{e^{itz}}{1+z^2}dz - \\int_0^{\\pi} \\frac{i\\theta Re^{i\\theta}e^{itRe^{i\\theta}}}{1+R^2e^{2i\\theta}}d\\theta=e^{-t},"} />
+
+<p>where the first integral can be easily computed by residue theorem (<Formula tex={"\\gamma"} /> is the upper circle with radius <Formula tex={"R"} />).</p>
+
+<Statement kind="theorem" id="theorem-1.10">
+<span slot="title">Theorem 1.10 | <strong>Jensen's inequality</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a random variable, and <Formula tex={"\\E|X|<\\infty"} />.</p>
+
+<ul>
+
+<li>
+
+<p>If <Formula tex={"g"} /> is a convex function (i.e <Formula tex={"g”(x)>0"} />), then <Formula tex={"g(\\E [X]) \\leq \\E[g(X)];"} /></p>
+
+</li>
+
+<li>
+
+<p>If <Formula tex={"g"} /> is a concave function (i.e <Formula tex={"g”(x)<0"} />), then <Formula tex={"g(\\E[X]) \\geq \\E[g(X)]."} /></p>
+
+</li>
+</ul>
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Let <Formula tex={"y=ax+b"} /> be the tangent line to <Formula tex={"g(x)"} /> at <Formula tex={"x_0=\\E[X]"} />. If <Formula tex={"g"} /> is convex, then the graph of <Formula tex={"g(x)"} /> is below <Formula tex={"y"} />, i.e., <Formula tex={"g(x) \\leq y"} />, hence</p>
+
+<Formula display tex={"\\E[g(X)] \\leq \\E[aX+b]=y(\\E[X])=g(\\E[X])."} />
+
+<p>The argument for <Formula tex={"g"} /> is concave is similar.</p>
+
+</details>
+</Chapter>

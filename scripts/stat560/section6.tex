@@ -1,0 +1,267 @@
+\newpage
+\section{M and Z Estimators}
+\colorlet{boldcolor}{Periwinkle}
+
+Suppose $X_1,\cdots,X_N \overset{\text{i.i.d}}{\sim} f_\theta$ where $\theta$ is the parameter (or functionals of parameter) of interest. Let $\hat{\theta}_n = \hat{\theta}(X_1,\cdots,X_n)$ be an estimator of $\theta$ (that is, a measurable function that only depends on $X_1,\cdots,X_n$).
+
+\begin{definition}
+Let $m_{\theta}$ be a known function mapping from $\mathcal{X}\times\Theta$  to $\bar{\mathbb{R}}$, define
+\[
+M_n(\theta) = \frac{1}{n}\sum_{i=1}^n m_{\theta}(X_i).
+\]
+
+An estimator $\hat{\theta}_n$ obtained by maximizing $M_n(\theta)$ over $\Theta$ is called an \textbf{M-estimator}.
+\end{definition}
+
+Often times, maximizing the value of a function can also be done by setting its derivative to zero.
+
+\begin{definition}
+Let $\psi_{\theta}$ be a known function mapping from $\mathcal{X}\times\Theta$  to $\bar{\mathbb{R}}$, define
+\[
+\Psi_n(\theta) = \frac{1}{n}\sum_{i=1}^n \psi_{\theta}(X_i),
+\]
+an estimator $\hat{\theta}_n$ that is obtained by solving $\Psi_n(\theta) = 0$\footnote{It can also be vector valued, where we equate each component to $0$.} is called a \textbf{Z-estimator}.
+\end{definition}
+
+Let $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f_\theta$, then the log-likelihood of the data is given by
+\[
+\ell(\theta) = \sum_{i=1}^n \log f(x_i,\theta).
+\]
+
+The \textbf{maximum likelihood estimator} of $\theta$ is therefore obtained by maximizing the log-likelihood function $\ell(\theta)$, and hence the maximum likelihood estimator is an M-estimator, with
+\[
+m_\theta(X_i) = \log f(X_i,\theta).
+\]
+
+The maximum likelihood estimator is also a Z-estimator, since maximizing the log-likelihood can be viewed as solving (if we assume $f(x,\theta)$ is differentiable on $\Theta$)
+\[
+\frac{\pl\ell(\theta)}{\pl\theta} = \sum_{i=1}^n \frac{\pl}{\pl\theta} \log f(x_i,\theta) = 0,
+\]
+with $\psi_\theta(X_i) = \frac{\pl}{\pl\theta} \log f(X_i,\theta)$.
+
+\begin{example}
+Assume $X_1,\cdots,X_n$ are real-valued random variables, then the sample mean and sample median (assuming no ties) can be written as Z-estimators.\\
+
+Note that the solution to
+\[
+\Psi_n(\theta) = \frac{1}{n}\sum_{i=1}^n (X_i - \theta) = 0
+\]
+is precisely $\theta = \bar{X}_n$. Hence the sample mean is a Z-estimator with $\psi_\theta(x) = x-\theta$. The sample median is also obtained by the solution to
+\[
+\psi_\theta(x) = \text{sign}(x-\theta),
+\]
+and
+\[
+\Psi_n(\theta) = \frac{1}{n}\sum_{i=1}^n \psi_\theta(X_i) = 0.
+\]
+\end{example}
+
+
+
+\subsection{Consistency of M, Z estimators}
+
+Let $P$ be the probability measure, and $\hat{P}_n$ be the empirical measure, where
+\[
+Pf = \int f(x)dP(x),\quad\hat{P}_n(A) = \frac{1}{n}\sum_{i=1}^n \delta_{X_i}(A),
+\]
+we can compactly write $M_n(\theta), \Psi_n(\theta)$ as
+\[
+M_n(\theta) = \hat{P}_n m_\theta, \quad \Psi_n(\theta) = \hat{P}_n \psi_\theta.
+\]
+
+These $M_n, \Psi_n$ are called \textbf{random functions}, where the randomness comes from the sample $X_1,\cdots,X_n$.
+By laws of large numbers, we have
+\[
+M_n(\theta) \overset{P}{\to} M(\theta) := P m_\theta, \quad \Psi_n(\theta) \overset{P}{\to} \Psi(\theta) := P\psi_\theta.
+\]
+
+We next establish the consistency theorems for M and Z-estimators. Assume $\Theta$ is a \textbf{metric space} with metric $d(\cdot,\cdot)$, hence the consistency of estimators $\hat{\theta}_n$ can be viewed as
+\[
+d(\hat{\theta}_n,\theta_0) \overset{P}{\to} 0
+\]
+where $\theta_0$ is the true parameter value. 
+
+\begin{theorem}[\textbf{Consistency of M-estimators}]
+Let $M_n$ be random functions and $M$ a fixed function of $\theta$ such that
+\begin{itemize}
+\item[1] $\sup_{\theta \in \Theta} |M_n(\theta) - M(\theta)| \overset{P}{\to} 0$;
+\item[2] $\forall \epsilon>0$, $\sup_{\theta: d(\theta,\theta_0)\geq\epsilon} M(\theta) < M(\theta_0)$.
+\end{itemize}
+
+If $\hat{\theta}_n$ is a sequence of estimators such that $M_n(\hat{\theta}_n) \geq M_n(\theta_0) - o_P(1)$, then $\hat{\theta}_n \overset{P}{\to}\theta_0$.
+\end{theorem}
+
+\begin{proof}
+By assumption 1, we have $M_n(\theta_0) \overset{P}{\to} M(\theta_0)$, hence $M_n(\hat{\theta}_n) \geq M(\theta_0)-o_P(1)$, therefore
+\begin{align*}
+M(\theta_0) - M(\hat{\theta}_n) & \leq M_n(\hat{\theta}_n) - M(\hat{\theta}_n) + o_P(1)\\
+&\leq \sup_{\theta\in\Theta} |M_n(\theta) - M(\theta)| +o_P(1)\\
+&\overset{P}{\to} 0.
+\end{align*}
+
+By assumption 2, $\forall \epsilon>0$, there exists $\delta>0$ such that $M(\theta)<M(\theta_0)-\delta$ for every $d(\theta,\theta_0)\geq\epsilon$. Hence $d(\theta,\theta_0)\geq\epsilon$ implies $M(\theta)<M(\theta_0)-\delta$ and hence
+\[
+\P(d(\hat{\theta}_n,\theta_0)\geq\epsilon) \leq \P(M(\hat{\theta}_n) < M(\theta_0)-\delta) \to 0.
+\]
+\end{proof}
+
+\begin{theorem}[\textbf{Consistency of Z-estimators}]
+
+Let $\Theta \subset \mathbb{R}$, let $\Psi_n$ be random functions and $\Psi$ a fixed function of $\theta$ such that $\Psi_n(\theta) \overset{P}{\to} \Psi(\theta)$ for every $\theta \in \Theta$. Assume the map $\theta \mapsto \Psi_n(\theta)$ satisfies
+\begin{itemize}
+\item[1] Continuous and has exactly one zero $\hat{\theta}_n$, \textbf{or}
+\item[2] Nondecreasing with $\Psi_n(\hat{\theta}_n) \overset{P}{\to} 0$.
+\end{itemize}
+
+Let $\theta_0$ be a point such that $\Psi(\theta_0-\epsilon) < \Psi(\theta_0+\epsilon)$ for every $\epsilon>0$, then $\hat{\theta}_n \overset{P}{\to} \theta_0$.
+\end{theorem}
+
+
+\subsection{Asymptotic normality}
+
+Recall that a Z-estimator is an estimator $\hat{\theta}_n$ that solves the equation
+\[
+\Psi_n(\theta) = \frac{1}{n}\sum_{i=1}^n \psi_\theta(X_i) = \hat{P}_n \psi_\theta=0,
+\]
+and we have shown that the maximum likelihood estimator, sample mean, sample median are all Z-estimators.
+
+In this section, we will establish the asymptotic normality of M and Z-estimators. We will first focus on Z-estimators. We assume $P \psi_{\theta_0} = 0$, where $\theta_0$ is the true parameter, so $\theta_0$ is asymptotic the value of $\theta$ to which $\hat{\theta}_n$ converges in probability, i.e
+\[
+\hat{\theta}_n \overset{P}{\to} \theta_0.
+\]
+
+We assume $\theta \mapsto \Psi(\theta)$ is twice continuously differentiable and for simplicity the parameter is one-dimensional, then a Taylor expansion of $\Psi_n$ around $\theta_0$ yields
+\[
+0=\Psi_n(\hat{\theta}_n)=\Psi_n(\theta_0) + (\hat{\theta}_n - \theta_0)\cdot\dot{\Psi}_n(\theta_0) + \frac{1}{2}(\hat{\theta}_n - \theta_0)^2 \cdot \ddot{\Psi}_n(\xi)
+\]
+where $\xi$ is a point between $\theta_0$ and $\hat{\theta}_n$. Hence by re-arranging we have
+\[
+\sqrt{n}(\hat{\theta}_n-\theta_0) = \frac{-\sqrt{n}\Psi_n(\theta_0)}{\dot{\Psi}_n(\theta_0) + \frac{1}{2}(\hat{\theta}_n - \theta_0)\ddot{\Psi}_n(\xi)}.
+\]
+
+\begin{theorem}[\textbf{Asymptotic normality of Z-estimators}]
+For each $\theta \in E \subset \mathbb{R}^k$ open, let $x\mapsto\psi_\theta(x)$ be a measurable vector-valued function such that for every $\theta_1,\theta_2$ in a neighbourhood of $\theta_0$ and each $x$,
+\[
+\Vert \psi_{\theta_1}(x)  - \psi_{\theta_2}(x) \Vert \leq \bar{\psi}(x) \Vert \theta_1-\theta_2\Vert
+\]
+for some measurable $\bar{\psi}$ with $P(\bar{\psi}^2)<\infty$. Assume the map $\theta \mapsto P\psi_\theta$ has a zero at $\theta_0$, $P\Vert \psi_{\theta_0} \Vert^2<\infty$, and is differentiable at $\theta_0$ with invertible Jacobian $V_{\theta_0}$. If $\hat{P}_n \psi_{\hat{\theta}_n} = 0_P(n^{-1/2})$ and $\hat{\theta}_n \overset{P}{\to} \theta_0$ then
+\[
+\sqrt{n}(\hat{\theta}_n - \theta_0) = -V_{\theta_0}^{-1} \cdot\frac{1}{\sqrt{n}} \sum_{i=1}^n \psi_{\theta_0}(X_i) + o_P(1)
+\]
+which implies that
+\[
+\sqrt{n}(\hat{\theta}_n - \theta_0) \overset{d}{\to} N\Big( 0, V_{\theta_0}^{-1} P(\psi_{\theta_0} \psi_{\theta_0}^\top) (V_{\theta_0}^{-1})^\top \Big).
+\]
+\end{theorem}
+
+\begin{proof}
+First by law of large numbers, we have $\hat{P}_n\psi_{\theta_0} \overset{P}{\to} P\psi_{\theta_0} = 0$. So central limit theorem yields
+\[
+\sqrt{n}\Big( \hat{P}_n\psi_{\theta_0} - P\psi_{\theta_0} \Big) \overset{d}{\to} N\Big( 0, P(\psi_{\theta_0} \psi_{\theta_0}^\top)\Big).
+\]
+
+Using the consistency of $\hat{\theta}_n$, it can be shown that\footnote{the proof is beyond the scope of this class hence we shall omit}
+\[
+\sqrt{n}\Big( \hat{P}_n\psi_{\hat{\theta}_n} - P\psi_{\hat{\theta}_n} \Big) - \sqrt{n} \Big( \hat{P}_n \psi_{\theta_0} - P\psi_{\theta_0} \Big) \overset{P}{\to} 0.
+\]
+
+By assumption, $\hat{P}_n \psi_{\hat{\theta}_n}=o_P(n^{-1/2})$, meaning $\sqrt{n}\hat{P}_n \psi_{\hat{\theta}_n} = o_P(1)$. Since $P\psi_{\theta_0} = 0$, we have $\sqrt{n} \hat{P}_n \psi_{\hat{\theta}_n} = 0+o_P(1)=\sqrt{n} P\psi_{\theta_0} + o_P(1)$, therefore
+\[
+\sqrt{n}\Big( \hat{P}_n \psi_{\hat{\theta}_n} - P\psi_{\hat{\theta}_n} \Big) = \sqrt{n}\Big( P\psi_{\theta_0} - P\psi_{\hat{\theta}_n} \Big) + o_P(1).
+\]
+
+Since $P\psi_\theta$ is differentiable at $\theta_0$, hence
+\[
+\sqrt{n}\Big( \hat{P}_n\psi_{\hat{\theta}_n}  - P\psi_{\hat{\theta}_n} \Big) = \sqrt{n} V_{\theta_0} (\theta_0 - \hat{\theta}_n) + o_P(1+\sqrt{n}\Vert \theta_0 - \hat{\theta}_n\Vert).
+\]
+
+\textit{The proof is not finished}
+
+\end{proof}
+
+We focus on one application of $Z$ estimator.
+
+\begin{example}[\textbf{Non-parametric regression}]
+Suppose $( X_1,Y_1),\cdots,( X_n,Y_n) \sim P_{\theta_0}$ where $\theta_0$ denotes the true paramater, and the regression model is
+\[
+Y = f_{\theta}(X) + \epsilon, \quad \E[\epsilon| X]=0,\quad\E[\epsilon^2|X] = \sigma^2.
+\]
+
+Further assume $f_{\theta}$ is twice differentiable. The least squares estimate of $\theta_0$ is given by
+\[
+\hat{\theta}_n = \arg\min_{\theta\in\Theta} \sum_{i=1}^n \Big( Y_i - f_{\theta}(X_i) \Big)^2,
+\]
+and it is not hard to see that $\hat{\theta}_n$ also solves
+\[
+\Psi_n(\theta) = \frac{1}{n}\sum_{i=1}^n \psi_\theta(X_i) = \frac{1}{n}\sum_{i=1}^n (Y_i - f_\theta(X_i))\cdot  f'_\theta(X_i) = 0,
+\]
+where the derivative is taken with respect to $\theta$. For simplicity let us assume $\theta\in\mathbb{R}$, hence $\hat{\theta}_n$ is a Z-estimator. To establish asymptotic normality, let us check if it satisfies all the regularity conditions introduced. First note that
+\[
+P\psi_\theta := \E\Big[\big(f_{\theta_0}(X_i) +\epsilon - f_{\theta}(X_i)\big)\cdot f'_\theta(X_i) \Big],
+\]
+which has a zero at $\theta_0$. Under regularity conditions, assume we can interchange derivatives and integrals, the derivative matrix $V_\theta$ for the asymptotic variance is
+\[
+V_\theta := \Psi'_{\theta} = P(\psi'_{\theta}), 
+\]
+where
+\[
+\psi'(\theta) = \frac{\pl}{\pl\theta}\Big( f_{\theta_0} - f_\theta + \epsilon\Big)\cdot f'_\theta = -(f'_{\theta})^2 + f_{\theta_0}f''_{\theta} - f_\theta f''_{\theta} + \epsilon f''_\theta.
+\]
+
+Evaluate the above term at $\theta_0$, we have $V_{\theta_0}=P(\psi'_\theta) = -P\big(f'_{\theta})^2$. Hence using the asymptotic normality theorem, we have
+\[
+\sqrt{n}(\hat{\theta}_n-\theta) =V_{\theta_0}^{-1}\cdot\frac{1}{\sqrt{n}}\cdot\sum_{i=1}^n \psi_{\theta_0}(X_i) + o_P(1) = \frac{1}{-P((f'_{\theta_0})^2)}\cdot\frac{1}{\sqrt{n}}\sum_{i=1}^n \epsilon_i f'_{\theta_0}(X_i) +o_P(1).
+\]
+
+Since $\E[\epsilon|X]=0$, so the asymptotic mean is zero. In terms of asymptotic variance, we have
+\begin{align*}
+\Var_{\text{asym}}(\sqrt{n}(\hat{\theta}_n-\theta)\Big)&= \frac{1}{n\cdot P^2((f''_{\theta_0})^2)} \cdot \sum_{i=1}^n \E\Big[\epsilon_i^2 (f'_{\theta_0}(X_i))^2 \Big]\\
+&=\frac{1}{n\cdot P^2((f'_{\theta_0})^2)} \cdot n\cdot\sigma^2\cdot P((f'_{\theta_0}(X_i))^2)\\
+&\equiv \frac{\sigma^2}{P((f'_{\theta_0}(X_i))^2)}.
+\end{align*}
+
+Hence
+\[
+\sqrt{n}(\hat{\theta}_n- \theta_0) \overset{d}{\to} N\left(0\hspace{0.1cm},\hspace{0.1cm} \frac{\sigma^2}{P((f'_{\theta_0}(X_i))^2)}\right).
+\]
+\end{example}
+
+
+
+\subsection{Estimation with Nuisance Parameters}
+
+In many cases of practical importance, interest is in one parameter, say $\theta$. In order to get accurate estimates for $\theta$ we sometimes need to estimate other parameter(s), say $\eta$. For example, in causal inference $\theta$ may be a causal effect of interest, and $\eta$ is covariates. We call $\eta$ as the \textbf{nuisance parameter(s)}.
+
+\begin{theorem}
+Let $\vec\theta \in \mathbb{R}^k$, $\eta$ be an element of a metric space. For each $(\vec\theta,\eta)$, let $x \mapsto \psi_{\vec\theta,\eta}(x)$ be a function taking values in $\mathbb{R}^k$ such that the class of functions
+\[
+\{ \psi_{\vec\theta,\eta} : \Vert \vec\theta-\vec\theta_0 \Vert <\delta , d(\eta,\eta_0) < \delta\}
+\]
+is \textbf{Donsker} and $P\Vert \psi_{\vec\theta,\eta} - \psi_{\vec\theta_0,\eta_0} \Vert^2 \to 0$ as $(\vec\theta,\eta) \to (\vec\theta_0,\eta_0)$ for some $\delta>0$. Assume that $P\psi_{\vec\theta_0,\eta_0} = 0$, and that the maps $\vec\theta \mapsto P\psi_{\vec\theta,\eta}$ are differentiable at $\vec\theta_0$, uniformly in $\eta$ in a neighbourhood of $\eta_0$ with nonsingular Jacobians $V_{\vec\theta_0,\eta}$ such that $V_{\vec\theta_0,\eta} \to V_{\vec\theta_0,\eta_0}$ if $\sqrt{n} \hat{P}_n\psi_{\hat{\vec\theta}_n,\hat{\eta}_n} = o_P(1)$ and $(\hat{\vec\theta}_n , \hat{\eta}_n) \overset{P}{\to} (\vec\theta_0,\eta_0)$, then
+\[
+\sqrt{n} (\hat{\vec\theta}_n - \vec\theta_0) = -V^{-1}_{\vec\theta_0,\vec\eta_0} \cdot \sqrt{n} P\psi_{\vec\theta_0,\hat{\eta}_n} - V^{-1}_{\vec\theta_0,\eta_0} \frac{1}{\sqrt{n}}\sum_{i=1}^n \psi_{\vec\theta_0,\eta_0} (X_i) + o_P(1+\sqrt{n}\Vert P\psi_{\vec\theta_0,\hat{\eta}_n}\Vert).
+\]
+\end{theorem}
+
+Recall that, in the last section we learned that the asymptotic variance of Z estimators satisfy
+\[
+\sqrt{n}(\hat{\theta}_n - \theta_0) = -V_{\theta_0}^{-1} \cdot\frac{1}{\sqrt{n}} \sum_{i=1}^n \psi_{\theta_0}(X_i) + o_P(1)
+\]
+where $V_{\theta_0}$ is the Jacobian evaluated at $\theta_0$. If $\theta = (\theta_1,\cdots,\theta_p)^\top$ is a vector, then we have
+\[
+V_{\theta_0} := \frac{\pl}{\pl\theta} \E[\psi_{\theta}(x)]\Big|_{\theta=\theta_0} = \begin{pmatrix}
+\frac{\pl\psi_1}{\pl\theta_1} & \cdots & \frac{\pl\psi_1}{\pl\theta_p}\\
+\vdots & \ddots & \vdots\\
+\frac{\pl\psi_p}{\pl\theta_1} & \cdots & \frac{\pl\psi_p}{\pl\theta_p}
+\end{pmatrix}
+\]
+where the interchange of derivatives and expectation is taken under regularity conditions. The above theorem is a special case of the asymptotic variance we already known. We may assume the nuisance parameter $\eta$ is contained in the parameter vector, but in the end we only care about the behaviour of the true parameter $\theta$, so we somehow "marginalize" the joint density of $(\theta,\eta)$ into a variance term related to $\eta$, and a variance term related to $\theta$.
+
+Compared to the asymptotic normality of Z estimators without nuisance parameters, we typically pay the cost of extra variance from estimating $\eta$. Assume $\sqrt{n}\Vert P\psi_{\theta_0,\hat{\eta}_n}\Vert = O_P(1)$, $\sqrt{n} (\hat{\eta}_n - \eta_0) \overset{d}{\to} N(0,\vec\Sigma_{\eta_0})$, and $\eta \mapsto P\psi_{\theta_0,\eta}$ is differentiable at $\eta_0$ with derivative matrix $W_{\theta_0,\eta_0}$, and moreover $\Cov((\hat{\eta}_n - \eta_0),\psi_{\theta_0,\eta_0}(X_i)) \to 0$, then the limiting distribution of $\sqrt{n}(\hat{\theta}_n - \theta_0)$ is
+\[
+\sqrt{n}(\hat{\theta}_n - \theta_0) = -V^{-1}_{\theta_0,\eta_0} W_{\theta_0,\eta_0} \sqrt{n}(\hat{\eta}_n - \eta_0) - V^{-1}_{\theta_0,\eta_0} \sqrt{n}\sum_{i=1}^n \psi_{\theta_0,\psi_0}(X_i) + o_P(1+\sqrt{n}\Vert P\psi_{\theta_0,\hat{\eta}_n}\Vert)
+\]
+with asymptotic distribution
+\[
+\sqrt{n}(\hat{\theta}_n - \theta_0) \overset{d}{\to} N\Big( 0,\hspace{0.1cm},\hspace{0.1cm} V^{-1}_{\theta_0,\eta_0} W_{\theta_0,\eta_0} \Sigma_{\eta_0} W^\top_{\theta_0,\eta_0}(V^{-1}_{\theta_0,\eta_0})^\top + V^{-1}_{\theta_0,\eta_0} P(\psi_{\theta_0,\eta_0} \psi^\top_{\theta_0,\eta_0} )(V^{-1}_{\theta_0,\eta_0})^\top \Big).
+\]

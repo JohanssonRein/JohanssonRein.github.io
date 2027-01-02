@@ -1,0 +1,291 @@
+---
+title: "2.1 Basic Theory of Point Estimation"
+description: "STAT 560 · Parametric Inference: Point Estimation · 2.1 Basic Theory of Point Estimation"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section3" title="Parametric Inference: Point Estimation" slug="section3" total="6" index="1" next={{"title": "2.2 Method of Moments", "href": "/posts/stat560-2-02/"}}>
+<Statement kind="definition" id="definition-2.1">
+<span slot="title">Definition 2.1 | <strong>Statistics and estimator</strong></span>
+
+<p>Given a random sample (an i.i.d collection) <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} />, we say a (measurable) function <Formula tex={"T(\\vec X) = T(X_1,\\cdots,X_n)"} /> is an <strong>estimator</strong> of <Formula tex={"\\theta"} />, if it does not depend on the unknown parameter <Formula tex={"\\theta"} />. Such a <Formula tex={"T(\\vec X)"} /> is also known as a <strong>statistic</strong>.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.2">
+<span slot="title">Definition 2.2 | <strong>Unbiasedness</strong></span>
+
+<p>An estimator <Formula tex={"T(\\vec X)"} /> of <Formula tex={"\\theta"} /> is <strong>unbiased</strong>, if <Formula tex={"\\E_{X_1}[T(\\vec X)] =\\theta."} /></p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.3">
+<span slot="title">Definition 2.3 | <strong>Consistency</strong></span>
+
+<p>An estimator <Formula tex={"T(\\vec X)"} /> of <Formula tex={"\\theta"} /> is <strong>consistent</strong>, if <Formula tex={"T(\\vec X) \\overset{P}{\\to} \\theta"} />.</p>
+
+</Statement>
+
+<p>In the theory of point estimation, consider <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} /> where <Formula tex={"\\theta"} /> is one-dimensional. The following regularity conditions are introduced:</p>
+
+<ul>
+
+<li>
+
+<p>[R1]The family <Formula tex={"\\Big\\{f(x,\\theta) : \\theta \\in \\Theta \\subset \\mathbb{R} \\Big\\}"} /> has a common support that does not depend on <Formula tex={"\\theta"} />.</p>
+
+</li>
+
+<li>
+
+<p>[R2] <Formula tex={"\\displaystyle{\\frac{d}{d\\theta} \\log f(x,\\theta)}"} /> always exists.</p>
+
+</li>
+
+<li>
+
+<p>[R3] For any statistic <Formula tex={"h(\\vec X) \\in L^1"} />,</p>
+
+<Formula display tex={"\\frac{d}{d\\theta} \\int_{\\mathcal{S}} h(\\vec x) f(\\vec x,\\theta) dx = \\int_{\\mathcal{S}} h(\\vec x) \\frac{d}{d\\theta} f(\\vec x,\\theta) dx."} />
+
+</li>
+</ul>
+
+<Statement kind="theorem" id="theorem-2.1">
+<span slot="title">Theorem 2.1 | <strong>Crémer-Rao Lower Bound</strong></span>
+
+<p>Under regularly conditions [R1]-[R3] introduced above, given a random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} /> with joint pdf (or pmf) denotes as <Formula tex={"p_\\theta(\\vec x)"} />. Suppose <Formula tex={"T(\\vec X)"} /> is an unbiased estimator for <Formula tex={"\\tau(\\theta)"} />, where <Formula tex={"\\tau : \\mathbb{R} \\to \\mathbb{R}"} /> is a measurable function, then</p>
+
+<Formula display tex={"\\Var(T(\\vec X)) \\geq \\frac{[\\tau'(\\theta)]^2}{\\displaystyle{\\E\\left\\{ \\left( \\frac{\\pl}{\\pl\\theta} \\log p_\\theta(\\vec x) \\right)^2 \\right\\}}}."} />
+
+<p>The quantity <Formula tex={"{\\mathcal{I}_n = \\displaystyle{\\E\\left\\{ \\left( \\frac{d}{d\\theta} \\log p_\\theta(\\vec x) \\right)^2 \\right\\}}}"} /> is known as the <strong>Fisher information</strong>, and <Formula tex={"\\mathcal{I}_n = n \\mathcal{I}_1"} />, where <Formula tex={"\\mathcal{I}_1"} /> is simply <Formula tex={"\\E[(\\frac{\\pl}{\\pl\\theta} f(x;\\theta))^2]"} />.</p>
+
+</Statement>
+
+<Statement kind="proposition" id="proposition-2.1">
+<span slot="title">Proposition 2.1 | <strong>Bartlett Identities</strong></span>
+
+<p>Under regularity conditions [R1]-[R3], we have</p>
+
+<ul>
+
+<li>
+
+<p>(First Bartlett identity) <Formula tex={"\\displaystyle{\\E\\left\\{ \\frac{d}{d\\theta} \\log p_\\theta(\\vec x) \\right\\} = 0, \\forall \\theta \\in \\Theta};"} /></p>
+
+</li>
+
+<li>
+
+<p>(Second Bartlett identity) <Formula tex={"\\displaystyle{\\E\\left\\{ \\left( \\frac{d}{d\\theta} \\log p_\\theta(\\vec x) \\right)^2\\right\\}=-\\E\\left\\{ \\frac{d^2}{d\\theta^2} \\log p_\\theta(\\vec x) \\right\\}}."} /></p>
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.4">
+<span slot="title">Definition 2.4 | <strong>Sufficiency</strong></span>
+
+<p>Suppose the random sample <Formula tex={"X_1,\\cdots,X_n"} /> has a joint pdf (pmf) <Formula tex={"p_\\theta(\\vec x)"} />, <Formula tex={"\\theta \\in \\Theta"} />. We say a statistic <Formula tex={"T(\\vec X)"} /> is a <strong>sufficient statistics</strong> of <Formula tex={"\\theta"} />, if the conditional distribution of <Formula tex={"X_1,\\cdots,X_n |T(\\vec X) = t"} /> for any <Formula tex={"\\theta \\in \\Theta"} />, <Formula tex={"t"} /> does not depend on <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<Statement kind="example" id="example-2.1">
+<span slot="title">Example 2.1</span>
+
+<p>Let <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Bern}(\\theta)"} />, we claim that <Formula tex={"T(\\vec X) = \\displaystyle{\\sum_{i=1}^n X_i}"} /> is a sufficient statistic of <Formula tex={"\\theta"} />, this is because</p>
+
+<Formula display tex={"\\begin{aligned}f(x_1,\\cdots,x_n,\\theta | T(\\vec X) = t) &= \\frac{p_\\theta(X_1=x_1,\\cdots,X_n = x_n , \\sum X_i = t)}{p_\\theta (\\sum X_i = t)}\\\\\n&= \\frac{\\prod_{i=1}^n \\theta^{x_i} (1-\\theta)^{n-x_i}}{\\binom{n}{t} \\theta^t (1-\\theta)^{n-t}}\\\\\n&=\\begin{cases} \\frac{1}{\\binom{n}{t}} & \\text{if }\\sum_{i=1}^n X_i = t \\\\ 0 & \\text{otherwise} \\end{cases},\\end{aligned}"} />
+
+<p>which does not depend on <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<p>Note that a sufficient statistic can also be a vector. For example, later we will see if <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} N(\\mu,\\sigma^2)"} />, then a sufficient statistic of <Formula tex={"(\\mu,\\sigma^2)"} /> is</p>
+
+<Formula display tex={"\\left( \\sum_{i=1}^n X_i , \\sum_{i=1}^n (X_i - \\overline{X}_n)^2 \\right)."} />
+
+<Statement kind="proposition" id="proposition-2.2">
+<span slot="title">Proposition 2.2</span>
+
+<p>Let <Formula tex={"T(\\vec X)"} /> be a sufficient statistic of <Formula tex={"\\theta"} />, <Formula tex={"g"} /> be a one-to-one transformation, then <Formula tex={"g(T(\\vec X))"} /> is a sufficient statistic of <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<p>So in the previous Bernoulli example, <Formula tex={"T(\\vec X) =  \\displaystyle{\\frac{1}{n}\\sum_{i=1}^n X_i}"} /> is also a sufficient statistic of <Formula tex={"\\theta"} />.</p>
+
+<Statement kind="theorem" id="theorem-2.2">
+<span slot="title">Theorem 2.2 | <strong>Neyman-Fisher Factorization Theorem</strong></span>
+
+<p>Consider a random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} /> with a joint pdf (pmf) <Formula tex={"p_\\theta(\\vec x) ="} />, a statistic <Formula tex={"T(\\vec X)"} /> is sufficient of <Formula tex={"\\theta"} /> if and only if</p>
+
+<Formula display tex={"p_\\theta(x_1,\\cdots,x_n) = g( T(\\vec x), \\theta) \\cdot h(x_1,\\cdots,x_n),"} />
+
+<p>for all <Formula tex={"\\theta \\in \\Theta"} />, and function <Formula tex={"g"} /> depends on <Formula tex={"T(\\vec x), \\theta"} /> while <Formula tex={"h(\\vec x)"} /> does not depend on <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<p>If we go back to the Bernoulli example: <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Bern}(\\theta)"} />, then we see that</p>
+
+<Formula display tex={"\\begin{aligned}p_\\theta(x_1,\\cdots,x_n) &= \\prod_{i=1}^n \\theta^{x_i} (1-\\theta)^{1-x_i}, x_i \\in \\{0,1\\}\\\\\n&= \\theta^{\\sum X_i} \\cdot (1-\\theta)^{n - \\sum x_i}.\\end{aligned}"} />
+
+<p>We let the first term be <Formula tex={"g(T(\\vec x),\\theta)"} /> and the second term be <Formula tex={"h(\\vec x)"} />, and we apply Neyman-Fisher theorem, <Formula tex={"\\displaystyle{T(\\vec X) = \\sum_{i=1}^n X_i}"} /> is hence a sufficient statistic of <Formula tex={"\\theta"} />.<br/></p>
+
+<p>Moreover, let us consider <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Unif}(0,\\theta)"} />, <Formula tex={"\\theta>0"} />, then its pdf is given by</p>
+
+<Formula display tex={"f(x;\\theta) = \\begin{cases} \\frac{1}{\\theta} & x \\in (0,\\theta) \\\\ 0 & \\text{otherwise} \\end{cases}."} />
+
+<p>Then we have</p>
+
+<Formula display tex={"\\begin{aligned}p_\\theta(\\vec x) &= \\prod_{i=1}^n \\frac{1}{\\theta} \\cdot \\mathbb{1}_{ 0 < x_i < \\theta}\\\\\n&=\\left( \\frac{1}{\\theta} \\right)^n \\cdot \\mathbb{1}_{ 0 < X_{(n)} < \\theta } \\cdot \\mathbb{1}_{ 0 < X_{(1)}},\\end{aligned}"} />
+
+<p>where <Formula tex={"X_{(n)} = \\max\\{ X_1,\\cdots,X_n\\}, X_{(1)} = \\min\\{ X_1,\\cdots,X_n\\}"} />, and let the first two terms be <Formula tex={"g(T(\\vec X),\\theta)"} /> and the last term be <Formula tex={"h(\\vec x)"} />, then by Neyman-Fisher theorem, <Formula tex={"T(\\vec X) = X_{(n)}"} /> is a sufficient statistic of <Formula tex={"\\theta"} />.</p>
+
+<Statement kind="definition" id="definition-2.5">
+<span slot="title">Definition 2.5 | <strong>Exponential family</strong></span>
+
+<p>A random variable <Formula tex={"X"} /> is said to belong to <strong>exponential family</strong>, if the density of <Formula tex={"X"} /> can be written as</p>
+
+<Formula display tex={"p(x;\\theta)=h(x)\\cdot \\exp\\Big( \\eta(\\theta) T(x) - A(\\theta) \\Big)."} />
+
+<p>If <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} /> belong to exponential family, then the joint density is</p>
+
+<Formula display tex={"p(\\vec x;\\theta)=\\prod_{i=1}^n h(x_i) \\cdot \\exp\\Big( \\eta(\\theta) T(\\vec X)- nA(\\theta)\\Big),"} />
+
+<p>where <Formula tex={"T(\\vec X)=\\sum_n T(x)"} /> is the sufficient statistic of <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<p>Note that if <Formula tex={"\\theta"} /> is a vector, then so is <Formula tex={"T(X)"} />, and we write <Formula tex={"\\eta(\\theta)^\\top T(X)"} /> (the dot product). In many cases, we work with the canonical form of exponential family:</p>
+
+<span id="eq-2.1"><Formula display tex={"p(x;\\theta) = h(x)\\exp\\Big(\\theta T(x) - A(\\theta)\\Big), \\tag{2.1}"} /></span>
+
+<p>where we take <Formula tex={"\\eta(\\theta)"} /> in the original form to be our parameter.</p>
+
+<Statement kind="proposition" id="proposition-2.3">
+<span slot="title">Proposition 2.3</span>
+
+<p>Suppose <Formula tex={"X \\sim p(x;\\theta)"} /> belongs to exponential family having the form (<a href="/posts/stat560-2-01/#eq-2.1">2.1</a>), then</p>
+
+<Formula display tex={"\\E[T(X)]=\\frac{\\pl}{\\pl\\theta} A(\\theta), \\quad \\Var(T(X)) = \\frac{\\pl^2}{\\pl\\theta^2} A(\\theta)."} />
+
+</Statement>
+
+<details class="proof">
+<summary class="proof-title"><span class="show-proof">See the proof</span><span class="hide-proof">Hide the proof</span></summary>
+
+<p>Since <Formula tex={"p(x;\\theta)"} /> is a density function, so it integrates to <Formula tex={"1"} />, i.e,</p>
+
+<Formula display tex={"\\int h(x)\\cdot \\exp\\Big(\\theta T(x) - A(\\theta) \\Big) dx=1."} />
+
+<p>After rearranging, we have</p>
+
+<Formula display tex={"A(\\theta) = \\log \\int h(x) \\exp(\\theta T(x))dx,"} />
+
+<p>where</p>
+
+<span id="eq-2.2"><Formula display tex={"\\frac{d A(\\theta)}{d\\theta} = \\frac{\\frac{\\pl}{\\pl\\theta} \\int h(x) \\exp(\\theta T(x))dx}{\\int h(x) \\exp(\\theta T(x))dx}.\\tag{2.2}"} /></span>
+
+<p>Here we will assume the function <Formula tex={"h,T"} /> satisfies some regularity conditions so the Leibniz rule will apply, hence</p>
+
+<Formula display tex={"\\begin{aligned}\\frac{\\pl}{\\pl\\theta} \\int h(x)\\exp(\\theta T(x))dx&=\\int\\frac{\\pl}{\\pl\\theta}h(x)\\exp(\\theta T(x))dx\\\\\n&=\\int h(x) T(x) \\exp(\\theta T(x))dx.\\end{aligned}"} />
+
+<p>Then we may multiply <Formula tex={"\\exp(-A(\\theta))"} /> on both the numerator and denominator of (<a href="/posts/stat560-2-01/#eq-2.2">2.2</a>), and we have</p>
+
+<Formula display tex={"\\frac{dA(\\theta)}{d\\theta} = \\frac{\\int h(x) T(x) \\exp(\\theta T(x) - A(\\theta))dx}{\\int h(x) \\exp(\\theta T(x) - A(\\theta))dx} \\equiv \\E[T(X)],"} />
+
+<p>and <Formula tex={"A”(\\theta)"} /> is hence easy to compute and verify.</p>
+
+</details>
+
+<aside>
+
+<p><strong>Remark</strong></p>
+
+<p>Note that <Formula tex={"\\Var(X)\\geq 0"} />, so the above proposition also tells us <Formula tex={"A(\\theta)"} /> is convex.</p>
+
+</aside>
+
+<p>Suppose <Formula tex={"g"} /> is convex, then given <Formula tex={"\\eta_1,\\eta_2"} />, the Bregman Divergence is defined as</p>
+
+<Formula display tex={"\\rho(\\eta_1,\\eta_2) = g(\\eta_2)-g(\\eta_1) - \\langle \\nabla g(\\eta_1) , \\eta_2-\\eta_1 \\rangle."} />
+
+<p>In fact, if <Formula tex={"p,q"} /> belongs to the same exponential family, their Kullback–Leibler divergence satisfies</p>
+
+<Formula display tex={"\\text{KL}(p || q)=\\int p(x) \\log \\frac{p(x)}{q(x)} dx = A(\\theta_2)-A(\\theta_1) -\\langle \\nabla A(\\theta_1), \\theta_2-\\theta_1 \\rangle."} />
+
+<Statement kind="definition" id="definition-2.6">
+<span slot="title">Definition 2.6</span>
+
+<p>A sufficient statistics of <Formula tex={"\\theta"} />, <Formula tex={"T(\\vec X)"} /> is a <strong>minimum sufficient statistics</strong> if for any other sufficient statistics of <Formula tex={"\\theta"} />, <Formula tex={"T^*(\\vec X)"} />, we have <Formula tex={"T(\\vec X)=\\phi(T^*(\\vec X))"} /> for some measurable function <Formula tex={"\\phi"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.3">
+<span slot="title">Theorem 2.3 | <strong>Lehmann-Scheffé</strong></span>
+
+<p>For a parametric family <Formula tex={"p_\\theta(\\cdot)"} />, suppose a statistic <Formula tex={"T(\\vec X)"} /> is such that <Formula tex={"\\forall x,y \\in \\mathcal{X}"} />, <Formula tex={"T(\\vec x) = T(\\vec y)"} /> iff <Formula tex={"\\displaystyle{\\frac{p_\\theta(\\vec x)}{p_\\theta(\\vec y)}}"} /> does not depend on <Formula tex={"\\theta"} />, then <Formula tex={"T(\\vec X)"} /> is a minimum sufficient statistic. In fact any one-to-one function of a minimum sufficient statistics is also minimum sufficient.</p>
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.7">
+<span slot="title">Definition 2.7 | <strong>Completeness</strong></span>
+
+<p>Let <Formula tex={"X"} /> be a random variable with a pdf (pmf) belonging to a parametric family <Formula tex={"\\mathcal{F}:\\{ f_\\theta : \\theta \\in \\Theta \\}"} />. This family is said to be complete, if for any measurable function <Formula tex={"g"} /> with <Formula tex={"\\E[g(x)]"} /> exists, we have</p>
+
+<Formula display tex={"\\E[g(x)] = 0,\\forall \\theta\\in\\Theta \\implies \\P( g(x) = 0)=1 \\text{ almost surely}."} />
+
+<p>A statistic <Formula tex={"T(\\vec X)"} /> is complete, if its family of distributions is complete.</p>
+
+</Statement>
+
+<p>The following definition defines the ”best” unbiased estimator in terms of minimum variance:</p>
+
+<Statement kind="definition" id="definition-2.8">
+<span slot="title">Definition 2.8</span>
+
+<p>An estimator <Formula tex={"T(\\vec X)"} /> of a real valued parameter <Formula tex={"\\theta \\in \\Theta \\subset \\mathbb{R}^d"} /> where <Formula tex={"\\tau(\\theta) : \\Theta \\to \\mathbb{R}"} /> is said to be a <strong>UMVUE</strong> (Uniformly Minimum Variance Unbiased Estimator) of <Formula tex={"\\tau(\\theta)"} /> if:</p>
+
+<ul>
+
+<li>
+
+<p><Formula tex={"\\E_{\\theta}[ T(\\vec X)] = \\tau(\\theta), \\forall \\theta \\in \\Theta"} />;</p>
+
+</li>
+
+<li>
+
+<p>For any other unbiased estimator of <Formula tex={"\\tau(\\theta)"} />, call it <Formula tex={"T^*(\\vec X)"} />, where <Formula tex={"\\E_{\\theta}[ T^*(\\vec X)] = \\tau(\\theta),\\forall \\theta \\in \\Theta"} />, and</p>
+
+<Formula display tex={"\\Var_{\\theta}\\{T(\\vec X)\\} \\leq \\Var_{\\theta}\\{ T^*(\\vec X)\\}, \\forall \\theta \\in \\Theta."} />
+
+</li>
+</ul>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.4">
+<span slot="title">Theorem 2.4</span>
+
+<p>[<strong>Rao-Blackwell</strong>] Let <Formula tex={"U(\\vec X)"} /> be an unbiased estimator for <Formula tex={"\\tau(\\theta)"} />, let <Formula tex={"T(\\vec X)"} /> be a complete sufficient statistic for the parametric family, then</p>
+
+<Formula display tex={"\\E[ U(\\vec X) | T(\\vec X) = t] , \\forall t \\in \\mathcal{S}_T"} />
+
+<p>is the UMVUE for <Formula tex={"\\tau(\\theta)"} />. If the sufficient statistic is not complete, then conditioning on it will only get a better estimator, and it is not necessarily the UMVUE. If <Formula tex={"\\hat{\\theta}"} /> is simply an estimator (not necessarily unbiased), then <Formula tex={"\\text{MSE}(\\E[\\hat{\\theta} | T(\\vec X)]) \\leq \\text{MSE}(\\hat{\\theta})"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.5">
+<span slot="title">Theorem 2.5 | <strong>Lehmann-Scheffé</strong></span>
+
+<p>Let <Formula tex={"T(\\vec X)"} /> be a complete sufficient statistic, also let <Formula tex={"U(\\vec X) = h(T(\\vec X))"} /> for a measurable function <Formula tex={"h"} />, be an unbiased estimator of <Formula tex={"\\tau(\\theta)"} /> such that <Formula tex={"\\E[ U^2(\\vec X) ] <\\infty"} />. Then <Formula tex={"U(\\vec X)"} /> is the unique UMVUE.</p>
+
+</Statement>
+</Chapter>

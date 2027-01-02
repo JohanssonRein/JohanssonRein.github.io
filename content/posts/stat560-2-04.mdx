@@ -1,0 +1,121 @@
+---
+title: "2.4 Bayes estimator"
+description: "STAT 560 · Parametric Inference: Point Estimation · 2.4 Bayes estimator"
+publishDate: "2026-11-28T10:00:00-08:00"
+lectureNote: true
+---
+
+import Chapter from "../../src/components/probability/Chapter.astro";
+import Statement from "../../src/components/probability/Statement.astro";
+import Formula from "../../src/components/probability/Formula.astro";
+
+<Chapter home="/notes/statstheory/#section3" title="Parametric Inference: Point Estimation" slug="section3" total="6" index="4" previous={{"title": "2.3 Maximum likelihood estimator (MLE)", "href": "/posts/stat560-2-03/"}} next={{"title": "2.5 Statistical decision theory", "href": "/posts/stat560-2-05/"}}>
+<p>The idea of Bayesian estimation is to work with conditional probability, and we treat the parameter <Formula tex={"\\theta"} /> as another random variable having its owning distribution, called the <strong>prior distribution</strong> of <Formula tex={"\\theta"} />, so in this case <Formula tex={"p_\\theta(\\vec x)"} /> is the conditional distribution given <Formula tex={"\\theta"} />, usually denote as <Formula tex={"p(\\vec x| \\theta)"} />.</p>
+
+<Statement kind="definition" id="definition-2.12">
+<span slot="title">Definition 2.12</span>
+
+<p>Let the random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} /> with joint density <Formula tex={"p_\\theta(\\vec x)"} />, assume the prior distribution of <Formula tex={"\\theta"} /> is given by <Formula tex={"\\pi(\\theta)"} />, then the <strong>posterior distribution</strong> of <Formula tex={"\\theta"} /> given data <Formula tex={"\\vec x"} /> is defined by</p>
+
+<Formula display tex={"\\pi(\\theta|\\vec x) = \\frac{p_\\theta(\\vec x) \\cdot \\pi(\\theta)}{\\displaystyle{\\int_{\\Theta} p_\\theta(\\vec x) \\cdot\\pi(\\theta)d\\theta}}."} />
+
+</Statement>
+
+<p>The prior distribution <Formula tex={"\\pi(\\theta)"} /> reflects our original belief about <Formula tex={"\\theta"} />, it is pre-determined. Then the posterior distribution <Formula tex={"\\pi(\\theta|\\vec x)"} /> can be viewed as an update of our belief about <Formula tex={"\\theta"} /> given the observed sample using conditional probability.</p>
+
+<Statement kind="theorem" id="theorem-2.9">
+<span slot="title">Theorem 2.9</span>
+
+<p>Under square error loss, the Bayesian estimator of <Formula tex={"\\theta"} /> is simply the mean of the posterior distribution.</p>
+
+</Statement>
+
+<p>The proof of this theorem is given in the next section.</p>
+
+<Statement kind="example" id="example-2.6">
+<span slot="title">Example 2.6</span>
+
+<p>Consider the random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim }\\text{Unif}(0,\\theta)"} />, and the prior distribution for <Formula tex={"\\theta"} /> is given by</p>
+
+<Formula display tex={"\\pi(\\theta) = \\frac{\\alpha \\beta^\\alpha}{\\theta^{\\alpha+1}}, \\text{ where } \\alpha,\\beta>0,\\theta>1"} />
+
+<p>Find the Bayes estimator of <Formula tex={"\\theta"} /> under the squared error loss.</p>
+
+</Statement>
+
+<p>Recall that the posterior distribution takes the form</p>
+
+<Formula display tex={"\\pi(\\theta|x) = \\frac{p(x|\\theta)\\pi(\\theta)}{\\displaystyle{\\int_\\Theta p(x|\\theta)\\pi(\\theta)d\\theta}},"} />
+
+<p>where</p>
+
+<Formula display tex={"\\begin{aligned}p(x|\\theta)\\pi(\\theta) &= \\left(\\frac{1}{\\theta}\\right)^n \\cdot \\mathbb{1}_{ X_{(1)} >0} \\mathbb{1}_{ X_{(n)} <\\theta} \\cdot \\frac{\\alpha\\beta^\\alpha}{\\theta^{\\alpha+1}} \\cdot \\mathbb{1}_{ \\theta>1}\\\\\n&=\\theta^{-(n+\\alpha+1)} \\cdot \\alpha \\beta^\\alpha \\cdot \\mathbb{1}_{ \\theta > \\max\\{1, X_{(n)}\\} } \\cdot \\mathbb{1}_{ X_{(1)}>0}.\\end{aligned}"} />
+
+<p>So it follows that</p>
+
+<Formula display tex={"\\begin{aligned}\\int_{\\Theta} p(x|\\theta) \\pi(\\theta)d\\theta &= \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha+1)} \\alpha \\beta^\\alpha \\mathbb{1}_{ X_{(1)} >0}d\\theta \\hspace{0.2cm} \\text{where $T(\\vec X) = \\max\\{ 1, X_{(n)}\\}$}\\\\\n&= \\mathbb{1}_{ X_{(1)}>0} \\alpha\\beta^\\alpha \\left[ -\\frac{1}{n+\\alpha} \\theta^{-(n+\\alpha)} \\right]\\Bigg\\vert_{\\theta = T(\\vec X)}^{\\infty}\\\\\n&= \\mathbb{1}_{ X_{(1)} >0} \\alpha\\beta^\\alpha \\left[ \\frac{1}{n+\\alpha} (T(\\vec X))^{-(n+\\alpha)} \\right].\\end{aligned}"} />
+
+<p>Hence</p>
+
+<Formula display tex={"\\pi(\\theta|x) = (n+\\alpha) \\cdot\\left( \\frac{1}{\\theta}\\right)^{n+\\alpha+1} \\cdot [T(\\vec X)]^{-(n+\\alpha)}; \\quad \\theta>T(\\vec X)."} />
+
+<p>Now, under the squared error loss, the Bayes estimator of <Formula tex={"\\theta"} /> is given by the expected value of the posterior distribution, hence</p>
+
+<Formula display tex={"\\begin{aligned}\\hat\\theta_{\\text{Bayes}} = \\E[\\pi(\\theta|x)] &= \\int_{T(\\vec X)}^\\infty \\theta \\cdot (n+\\alpha)\\cdot \\theta^{-(n+\\alpha+1)} \\cdot [T(\\vec X)]^{-(n+\\alpha)} d\\theta\\\\\n&= (n+\\alpha) \\cdot [T(\\vec X)]^{-(n+\\alpha)} \\int_{T(\\vec X)}^\\infty \\theta^{-(n+\\alpha)} d\\theta\\\\\n&= \\frac{n+\\alpha}{-(n+\\alpha)+1} [T(\\vec X)]^{-(n+\\alpha)} [ \\theta^{-(n+\\alpha)+1}]\\Bigg\\vert_{\\theta = T(\\vec X)}^\\infty\\\\\n&= \\frac{n+\\alpha}{n+\\alpha-1}T(\\vec X).\\end{aligned}"} />
+
+<p>where <Formula tex={"T(\\vec X) = \\max\\{ 1, X_{(n)}\\}"} />.<br/></p>
+
+<Statement kind="example" id="example-2.7">
+<span slot="title">Example 2.7</span>
+
+<p>Consider the random sample <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} \\text{Bern}(\\theta)"} />, and the prior distribution of <Formula tex={"\\theta"} /> is <Formula tex={"\\pi(\\theta) \\sim \\text{Beta}(\\alpha,\\beta), \\alpha,\\beta>0"} />. Under square error loss, find the Bayesian estimator of <Formula tex={"\\theta"} />. The Beta distribution has density</p>
+
+<Formula display tex={"\\pi(\\theta) \\sim \\text{Beta}(\\alpha,\\beta) = \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)} \\theta^{\\alpha-1} (1-\\theta)^{\\beta-1}."} />
+
+</Statement>
+
+<p>Note that in the formula</p>
+
+<Formula display tex={"\\pi(\\theta|x) = \\frac{p(x|\\theta)\\pi(\\theta)}{\\displaystyle{\\int_\\Theta p(x|\\theta)\\pi(\\theta)d\\theta}},"} />
+
+<p>the denominator is independent of <Formula tex={"\\theta"} />, hence we have</p>
+
+<Formula display tex={"\\begin{aligned}\\pi(\\theta|\\vec x) &\\propto p_\\theta(\\vec x) \\cdot \\pi(\\theta)\\\\\n&= \\theta^{\\sum x_i} (1-\\theta)^{n-\\sum x_i} \\cdot \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)} \\theta^{\\alpha-1} (1-\\theta)^{\\beta-1}\\\\\n&= \\frac{\\Gamma(\\alpha+\\beta)}{\\Gamma(\\alpha)\\Gamma(\\beta)} \\theta^{n \\overline{x}_n + \\alpha-1} \\cdot (1-\\theta)^{n-n\\overline{x}_n + \\beta-1}\\end{aligned}"} />
+
+<p>which we see it takes the form of another Beta distribution, and if we match the coefficients, we would have the posterior distribution given by</p>
+
+<Formula display tex={"\\pi(\\theta|\\vec x) \\sim \\text{Beta}(n\\overline{x}_n+\\alpha, n - n\\overline{x}_n + \\beta)."} />
+
+<p>Then under square error loss, the Bayes estimator is just the mean of the posterior distribution, given by</p>
+
+<Formula display tex={"\\hat{\\delta}(\\vec X)_{\\text{Bayes}} = \\E[\\pi(\\theta|\\vec x)] = \\frac{n\\overline{X}_n+\\alpha}{n+\\alpha+\\beta}."} />
+
+<Statement kind="definition" id="definition-2.13">
+<span slot="title">Definition 2.13</span>
+
+<p>Suppose <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} f(x;\\theta)"} />, with a prior imposed: <Formula tex={"\\pi(\\theta)"} />. Then let <Formula tex={"X_{n+1} \\sim f(x;\\theta)"} /> be a new sample, the <strong>posterior predictive distribution</strong> of <Formula tex={"X_{n+1} | X_1,\\cdots,X_n"} /> is</p>
+
+<Formula display tex={"f(x_{n+1}|x_1,\\cdots,x_n) = \\int p(x_{n+1} | \\theta) f(\\theta|x_1,\\cdots,x_n) d\\theta,"} />
+
+<p>where <Formula tex={"p(x_{n+1}|\\theta) = f(x_{n+1};\\theta)"} /> is the likelihood, and <Formula tex={"f(\\theta|x_1,\\cdots,x_n)"} /> is the posterior distribution of <Formula tex={"\\theta"} />.</p>
+
+</Statement>
+
+<Statement kind="theorem" id="theorem-2.10">
+<span slot="title">Theorem 2.10 | <strong>Bernstein-von Mises</strong></span>
+
+<p>Assume <Formula tex={"X_1,\\cdots,X_n \\overset{\\text{i.i.d}}{\\sim} P_{\\theta^*}"} />. Let <Formula tex={"\\hat{\\theta}_n"} /> be the MLE of <Formula tex={"\\theta^*"} /> and <Formula tex={"\\hat{\\sigma} = 1/\\sqrt{n \\mathcal{I}(\\hat{\\theta}_n)}"} />. Under some regularity conditions, the posterior distribution of <Formula tex={"\\theta^*"} />, <Formula tex={"p(\\theta^*|x_1,\\cdots,x_n)"} /> converges to <Formula tex={"N(\\hat{\\theta}_n, \\hat{\\sigma})"} /> in total variation (TV) metric, where</p>
+
+<Formula display tex={"\\text{TV}(p,q) = \\sup_{x\\in\\Omega} |p(x)-q(x)|."} />
+
+</Statement>
+
+<Statement kind="definition" id="definition-2.14">
+<span slot="title">Definition 2.14</span>
+
+<p>Given <Formula tex={"X \\sim f(x;\\theta)"} />, the <strong>Jeffreys prior</strong> of <Formula tex={"\\theta"} />, is given by</p>
+
+<Formula display tex={"\\pi(\\theta) \\propto \\det(\\mathcal{I}(\\theta))^{1/2} = \\left\\{ \\prod_{j=1}^k \\E \\left[ \\left(\\frac{\\pl}{\\pl\\theta_j} \\log f(x; \\theta) \\right)^2 \\right] \\right\\}^{1/2} =^* \\left( \\prod_{j=1}^k \\Bigg|\\E \\left[ \\frac{\\pl^2}{\\pl\\theta_j^2} \\log f(x;\\theta) \\right] \\Bigg|\\right)^{1/2}."} />
+
+</Statement>
+</Chapter>

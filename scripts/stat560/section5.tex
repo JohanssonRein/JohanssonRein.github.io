@@ -1,0 +1,680 @@
+\newpage
+\section{Statistical Models}
+
+\colorlet{boldcolor}{WildStrawberry}
+
+
+\subsection{The normal means model}
+
+Suppose $X_1,\cdots,X_n$ are independent and $X_i \sim N(\theta_i,1)$, we wish to estimate each $\theta_i$. One natural choice is the MLE, where $\hat{\theta}_i=X_i$. The risk of the estimate under squared error loss is
+\[
+\E_{\vec X}\left[\sum_{i=1}^n(X_i - \theta)^2\right] = n\Var_X(X_1) =n.
+\]
+
+
+Consider for each $\theta_i$, we impose an independent prior $\theta_i \sim N(0,\sigma^2)$. By Bayes theorem, the posterior of $\theta_i$ is
+\[
+\theta_i|X_i \sim N\left( \frac{\sigma^2}{1+\sigma^2}\cdot X_i, \frac{\sigma^2}{1+\sigma^2} \right).
+\]
+
+Under square error loss, the Bayes estimator is the posterior mean, so we obtain
+\[
+\hat{\theta^b}_{i} = \frac{\sigma^2}{1+\sigma^2}\cdot X_i.
+\]
+
+Its risk under square error loss is hence
+\begin{align*}
+\E_X\Big[(\hat{\theta^b}_i - \theta_i)^2\Big] &=\E_{\theta_i}\left[ \E_{X} \left\{ \hat{\theta^b}_i^2 - 2\hat{\theta^b}_i \theta_i + \theta_i^2\Big| \theta_i \right\} \right]\\
+&=\E_{\theta_i}\left[ \left(\frac{\sigma^2}{1+\sigma^2}\right)^2 \E_X[X_i^2|\theta_i] - \frac{2\sigma^2}{1+\sigma^2} \cdot\theta_i \E_X[X_i|\theta_i] + \theta_i^2 \right]\\
+&=\E_{\theta_i}\left[ \left(\frac{\sigma^2}{1+\sigma^2}\right)^2\cdot(\theta_i^2+1) - \frac{2\sigma^2}{1+\sigma^2}\cdot\theta_i^2 + \theta_i^2 \right]\\
+&=\left(\frac{\sigma^2}{1+\sigma^2}\right)^2 \cdot (\sigma^2+1) - \frac{2\sigma^2}{1+\sigma^2} \cdot \sigma^2 + \sigma^2\\
+&=\frac{\sigma^2}{1+\sigma^2}.
+\end{align*}
+
+So the total risk is
+\[
+\E_{\vec X}\left[ \sum_{i=1}^n (\hat{\theta^b}_i - \theta_i )^2 \right] = n\cdot \frac{\sigma^2}{1+\sigma^2}<n.
+\]
+
+This motivates us to use the Bayes estimator with the chosen prior. For notation simplicity denote
+\[
+\tau:=\frac{\sigma^2}{1+\sigma^2}.
+\]
+
+Since $\sigma^2$ is unknown, hence we want to estimate it. With the prior we choose on $\theta_i$: $\theta_i \sim N(0,\sigma^2)$, the marginal density for $X_i$ satisfies
+\begin{align*}
+f(x) &= \int_{\mathbb{R}} f(x|\theta)\cdot \pi(\theta)d\theta\\
+&= \int_{\mathbb{R}} \frac{1}{2\pi \sigma} \exp\left(-\frac{(x-\theta_i)^2}{2} + \frac{\theta_i^2}{2\sigma^2}\right) d\theta_i
+\end{align*}
+
+We have $X_i \overset{\text{i.i.d}}{\sim}N(0,1+\sigma^2)$. 
+
+\begin{proposition}
+When $n>2$, an unbiased estimator of $\tau = \frac{\sigma^2}{1+\sigma^2}$ is 
+\[
+\hat{\tau} =1-\frac{n-2}{S_n},\qquad S_n = \sum_{i=1}^n X_i^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $X_i\overset{\text{i.i.d}}{\sim} N(0,1+\sigma^2)$, we have that $X_i \sim\sqrt{1+\sigma^2} N(0,1)$, hence
+\[
+S_n = \sum_{i=1}^n X_i^2 \sim (1+\sigma^2) \cdot \chi^2_{(n)}
+\]
+so we have
+\begin{align*}
+\E[\hat{\tau}] &= 1 - (n-2)\cdot\E\left[\frac{1}{S_n}\right]\\
+&= 1-\frac{n-2}{1+\sigma^2} \cdot \E\left[\frac{1}{Y} \right]
+\end{align*}
+where $Y \sim \chi^2_{(n)}$. The expectation of $Y^{-1}$ is therefore
+\[
+\E\left[\frac{1}{Y}\right] = \int_0^\infty \frac{1}{y} \cdot \frac{1}{2^{n/2}\Gamma(n/2)}y^{\frac{n}{2}-1}e^{-y/2} dy = n-2
+\]
+when $n>2$. Hence
+\[
+\E[\hat{\tau}] = 1-\frac{1}{1+\sigma^2} \equiv \frac{\sigma^2}{1+\sigma^2}
+\]
+which is unbiased.
+\end{proof}
+
+\begin{definition}
+The \textbf{James-Stein estimator} of $\vec\theta = (\theta_1,\cdots,\theta_n)$ is given by
+\[
+\hat{\vec\theta}^{JS} = \hat{\tau}\cdot \vec X, \qquad \vec X = (X_1,\cdots,X_n)
+\]
+where $\hat{\tau} = 1-\frac{n-2}{S_n}$ and the estimator is applied component wise, i.e, $\hat{\theta}_i^{JS} =\hat{\tau} \cdot X_i$.
+\end{definition}
+
+\begin{proposition}
+\label{prop:JS}
+The risk of James-Stein estimator under square error loss is given by
+\[
+R(\vec\theta,\hat{\vec\theta}^{JS} ) = \E_{\vec X}\left[\sum_{i=1}^n (\hat{\theta}_i^{JS} - \theta_i )^2 \right] = n\tau+2(1-\tau).
+\]
+\end{proposition}
+
+\begin{theorem}[\textbf{James-Stein}]
+\label{thm:JS}
+Suppose $X_i \sim N(\theta_i,1)$ and $X_i$'s are independent, then the risk of James-Stein estimator under square error loss is
+\[
+\E_{\vec X}\left[\sum_{i=1}^n (\hat{\theta}_i^{JS} - \theta_i )^2 \right] \leq 2 + \frac{(n-2)\sum_{i=1}^n\theta_i^2}{n-2+\sum_{i=1}^n\theta_i^2},
+\]
+which has less risk compared to MLE when $n>2$.
+\end{theorem}
+
+Analysing the risk of James-Stein estimator requires a technical lemma:
+
+\begin{lemma}[\text{Stein's lemma}]
+Let $X$ be a $k$-dimensional multivariate normal random variable: $X \sim N(\vec\mu,\vec\Sigma)$. Suppose $g:\mathbb{R}^k \to \mathbb{R}$ is differentiable and $\E_X[\Vert \nabla g(X) \Vert_2 || ]<\infty$, then
+\[
+\E_X[g(X)(X-\vec\mu)] = \vec\Sigma \E_X[\nabla g(X)].
+\]
+\end{lemma}
+
+\begin{proof}[Proof of the lemma assuming $k=1$]
+Without loss of generality, assume $X \sim N(0,1)$. Let
+\[
+\phi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2},
+\]
+by direct computation we have
+\begin{align*}
+\E[g'(X)] &= \int_{\mathbb{R}} g'(x) \phi(x) dx\\
+&= g(x)\phi(x)\Bigg|_{-\infty}^\infty - \int_{\mathbb{R}} g(x)\phi'(x) dx\\
+&=\int_{\mathbb{R}} xg(x)\phi(x)dx\\
+&\equiv \E[Xg(X)].
+\end{align*}
+\end{proof}
+
+
+
+
+
+Now assume $X_i \sim N(\theta_i,1)$, $\vec\theta= (\theta_1,\cdots,\theta_n)$ and $\hat{\vec\theta}$ is an estimator of $\vec\theta$. Under square error loss, the risk is, in general
+\begin{align*}
+\E_X[\Vert\vec\theta - \hat{\vec\theta}\Vert^2] &= \E_X[\Vert \vec\theta - \vec X + \vec X -\hat{\vec\theta} \Vert^2]\\
+&=n+\E_X[\Vert \hat{\vec\theta} - \vec X\Vert^2]+2\E_X[(\vec\theta - \vec X)^\top(\vec X-\hat{\vec\theta})]\\
+&=-n + \E_X[\Vert \hat{\vec\theta} - \vec X \Vert^2]+2\sum_{i=1}^n \Cov(X_i,\hat{\theta}_i).
+\end{align*}
+
+Using Stein's lemma, 
+\[
+\Cov(X_i,\hat{\theta}_i) = \E\Big[(X_i-\E[X_i])(\hat{\theta}_i - \E[\hat{\theta}_i])\Big] = 1\cdot \E\left[ \nabla (\hat{\theta_i} - \E[\hat{\theta}_i] ) \right],
+\]
+where we let $g(X_i) = \hat{\theta}_i - \E[\hat{\theta}_i]$. Hence
+we have
+\[\E_X[\Vert \vec\theta - \hat{\vec\theta} \Vert^2] = -n + \E_X[\Vert \hat{\vec\theta} - \vec X \Vert^2]+2\sum_{i=1}^n \E_X\left[\frac{\pl\hat{\theta}_i}{\pl x_i} (\vec X)\right].\eqtag{eq:risk}
+\]
+
+Estimating the risk above is straightforward. An unbiased estimator is given as follow.
+
+\begin{theorem}
+Under the normal means model $X_i \sim N(\theta_i,1)$, an unbiased estimator for the risk (under square error loss) is the \textbf{Stein's Unbiased Risk Estimator (SURE)} given by
+\[
+\hat{R}(\hat{\vec\theta}_n) = \hat{R}(\vec\theta,\hat{\vec\theta}) = -n + \sum_{i=1}^n (\hat{\theta}_i - X_i)^2 + 2\sum_{i=1}^n \frac{\pl\hat{\theta}_i}{\pl x_i} \vec X.
+\]
+\end{theorem}
+
+
+For now, we only consider \textit{linear estimators} having the form $\hat{\theta}_i = bX_i$ for some constant $b$. Then using Equation~\eqref{eq:risk}, the risk of $\hat{\vec\theta} = b\cdot\vec X_i$ is given by
+\[
+R(\vec\theta,b\vec X) = -n + (b-1)^2\sum_{i=1}^n \E[X_i^2] + 2nb = (b-1)^2 (\Vert\vec\theta\Vert^2 +n)+(2b-1)n.
+\]
+
+The minimizer of the above equation is hence
+\[
+b_* = \frac{\Vert\vec\theta\Vert^2}{n+\Vert \vec\theta \Vert^2}
+\]
+with corresponding risk
+\[
+R(\vec\theta,b_*\vec X) = \frac{n\Vert \vec\theta\Vert^2}{n+\Vert\vec\theta\Vert^2}.\eqtag{eq:oraclerisk}
+\]
+
+The risk~\eqref{eq:oraclerisk} is called the \textbf{oracle risk} since we do not know $\Vert\vec\theta\Vert$ in practice. One approach is to estimate $b_*$ by empirical risk minimization. As for SURE estimate for the risk, we have that
+\[
+\hat{R}(\vec\theta, b\vec X) = -n + (b-1)^2\sum_{i=1}^n X_i^2+2nb
+\]
+where the above function is quadratic in $b$, and is strongly convex. Hence the unique minimizer is obtained at
+\[
+b^* = \frac{\sum_{i=1}^n X_i^2 - n}{\sum_{i=1}^n X_i^2} = 1-\frac{n}{\sum_{i=1}^n X_i^2}.
+\]
+
+At this point, $b^*$ has dependence in $X_i$s, so its risk need to be computed carefully, as
+\[
+\frac{\pl\hat{\theta}_i}{\pl x_i}(\vec x) = \frac{\pl}{\pl x_i} \left( 1-\frac{n}{\sum_{j=1}^n x_j^2} \right) x_i = 1 - \frac{n}{\sum_{i=1}^n x_j^2} + \left(\frac{1}{\sum_{j=1}^n x_j^2}\right)^{-2}\cdot 2nx_i^2.
+\]
+
+Hence the estimated risk of $b^*\cdot\vec X$ using SURE formula is
+\begin{align*}
+\hat{R}(\vec\theta,b^*\vec X) &= -n + \frac{n^2}{(\sum_{i=1}^n X_i^2)^2} \sum_{i=1}^n X_i^2 +2n-2\cdot\frac{n(n-2)}{\sum_{i=1}^n X_i^2}\\
+&=n-\frac{n(n-4)}{\sum_{i=1}^n X_i^2}.
+\end{align*}
+
+The expectation of $\hat{R}(\vec\theta,b^*\vec X)$ is given by
+\[
+\E[\hat{R}(\vec\theta,b^*\vec X)] = n-n(n-4)\cdot\E\left[\frac{1}{\sum_{i=1}^n X_i^2}\right]
+\]
+where $X_i \sim N(\theta_i,1)$ and $\E[1/\sum_i X_i^2]$ is positive. The risk is less than $n$ (which is risk of the MLE) as long as $n>4$.
+
+Go back to Proposition~\ref{prop:JS}, we may compute the risk of SURE for James-Stein in a similar fashion:
+\begin{align*}
+\hat{R}(\vec\theta,\hat{\vec\theta}^{JS}) &= -n + (\hat{\tau}-1)^2\cdot\sum_{i=1}^n X_i^2 + 2\sum_{i=1}^n \frac{\pl\hat{\theta}_i^{JS}}{\pl x_i} \vec X\\
+&=-n + \left( \frac{n-2}{\sum_{i=1}^n X_i^2}\right)^2 \cdot\sum_{i=1}^n X_i^2 + 2\cdot\sum_{i=1}^n \frac{\pl}{\pl x_i} \left( 1-\frac{n-2}{\sum_{j=1}^n x_j^2} \right)\cdot x_i\\
+&=-n + \left( \frac{n-2}{\sum_{i=1}^n X_i^2} \right)^2\cdot\sum_{i=1}^n X_i^2 + 2\cdot\sum_{i=1}^n\left( 1 - \frac{n-2}{\sum_{j=1}^n x_j^2} + \frac{n-2}{(\sum_{j=1}^n x_j^2)^{2}}\cdot 2x_i^2\right)\\
+&=n - \frac{(n-2)^2}{\sum_{i=1}^n X_i^2}.
+\end{align*}
+
+By taking the expectation, we have
+\[
+\E[\hat{R}(\vec\theta,\hat{\vec\theta}^{JS})] = n - (n-2)^2\cdot\E\left[\frac{1}{\sum_{i=1}^n X_i^2}\right],
+\]
+where $\E[1/\sum_i X_i^2]$ is positive.
+Hence as long as $n>2$, the risk of the James-Stein estimator is lower than the MLE, which is the result we anticipated.
+
+Finally, go back to Theorem~\ref{thm:JS}, we are ready to prove the upper bound on the \textit{actual} risk of the James-Stein estimator.\footnote{$\hat{R}$ and $R$ are two different things. Since according to our analysis $R$ involves the unknown parameter so we replace $R$ by its unbiased estimate, which is $\hat{R}$, known as the SURE.}
+
+Using the formula we derived earlier,
+\[
+R(\vec\theta,\hat{\vec\theta}^{JS}) = -n + \E_X[\Vert \hat{\vec\theta}^{JS} - \vec X\Vert^2] + 2\sum_{i=1}^n \E_X\left[\frac{\pl\hat{\theta}_i^{JS}}{\pl x_i}\vec X \right].
+\]
+
+After some calculations, it is easy to see that
+\begin{align*}
+R(\vec\theta,\hat{\vec\theta}^{JS}) &= n - (n-2)^2\cdot \E\left[\frac{1}{\sum_{i=1}^n X_i^2} \right]
+\end{align*}
+
+In fact, for $X_i \sim N(\theta_i, 1)$, $Y = \sum_{i} X_i^2 = \Vert\vec X\Vert^2$ has a non-central $\chi^2$ distribution. Let $\lambda = \Vert\vec\theta\Vert^2 = \sum_{i=1}^n \theta_i^2$, it can be shown that
+\[
+Y | K=k \sim \chi^2_{n+2k},\qquad K \sim \text{Pois}(\lambda/2)
+\]
+hence
+\[
+\E[Y^{-1}|K=k] = \frac{1}{n+2k-2}.
+\]
+
+By Jensen's inequality, since $f(t)=t^{-1}$ is convex on $t>0$,
+\begin{align*}
+\E\Vert \vec X\Vert^{-2} = \E\left[\frac{1}{n-2+2K}\right] \geq \frac{1}{n-2+2\E[K]}=\frac{1}{n-2+\Vert\vec\theta^2\Vert}.
+\end{align*}
+
+In our original formula, the risk now becomes
+\begin{align*}
+R(\vec\theta,\hat{\vec\theta}^{JS}) &= n - (n-2)^2\cdot \E\left[\frac{1}{\sum_{i=1}^n X_i^2} \right]\\
+&\leq n-\frac{(n-2)^2}{n-2+\Vert\vec\theta\Vert^2}\\
+&=2+\frac{(n-2)\Vert\vec\theta\Vert^2}{n-2+\Vert\vec\theta\Vert^2}
+\end{align*}
+as desired.
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\subsection{EM algorithm}
+
+
+Given observations $\vec X=(X_1,\cdots,X_n)^\top$, as well as \textbf{latent variables} $\vec Z = (Z_1,\cdots,Z_m)$, which we do not observe. The likelihood of $\vec X$ can be written as follow:
+\[
+L(\vec\theta) = p(\vec X|\vec\theta) = \int p(\vec X,\vec Z|\vec\theta) d\vec Z = \int p(\vec X | \vec Z,\vec\theta)p(\vec Z|\vec\theta)d\vec Z.
+\]
+
+The \textbf{Expectation-Maximization (EM) Algorithm} seeks to find the maximum likelihood estimate of the marginal likelihood by iteratively applying the E step and M step defined below. Starting from an initial point $\vec\theta^{(0)}$, for all $t\geq 0$,
+\begin{itemize}
+\item[E-Step]: Define $Q(\vec\theta|\vec\theta^{(t)})$ as the expected value of the log-likelihood of $\vec\theta$ with respect to the current conditional distribution of $\vec Z$ given $\vec X$ and the current estimate of $\vec\theta^{(t)}$\footnote{Note that sometimes we also define
+\[
+Q(\vec\theta|\vec\theta^{(t)}) = \E_{\vec Z\sim p(\cdot|\vec X,\vec\theta^{(t)})} \left[\log\frac{p(\vec X,\vec Z|\vec\theta)}{p(\vec X,\vec Z|\vec\theta^{(t)})}\right]
+\]
+The maximization step is the same since the extra term on the denominator is independent of $\vec\theta$.
+}. That is,
+\[
+Q(\vec\theta|\vec\theta^{(t)}) := \E_{\vec Z \sim p(\cdot | \vec X,\vec\theta^{(t)})} \Big[ \log p(\vec X,\vec Z|\vec\theta) \Big] = \int \log p(\vec X,\vec Z|\vec\theta) p(\vec Z|\vec X,\vec\theta^{(t)}) d\vec Z.
+\]
+\item[M-Step]: The updated parameter $\vec\theta^{(t+1)}$ is given by the value that maximizes $Q(\vec\theta|\vec\theta^{(t)})$, that is,
+\[
+\vec\theta^{(t+1)} = \arg\max_{\vec\theta} Q(\vec\theta|\vec\theta^{(t)}).
+\]
+\end{itemize}
+and repeat the process until a certain number of iteration is reached, or the algorithm reaches convergence.
+
+A nice property of EM algorithm is its monotonicity:
+
+\begin{proposition}
+Let $\vec\theta^{(t+1)},\vec\theta^{(t)}$ be parameters obtained from EM. Denote $\ell(\vec\theta) = p(\vec X|\vec\theta)$ as the log-likelihood for observed data, then
+\[
+\ell(\vec\theta^{(t+1)}) \geq \ell(\vec\theta^{(t)}),
+\]
+i.e, each iteration of EM algorithm increases the observed log-likelihood.
+\end{proposition}
+
+\begin{proof}
+We start by defining \textbf{Kullback-Leibler (KL) divergence}\footnote{In general, it belongs to $\phi$-divergence family. To know more about $\phi$-divergence, we need rigorous development of measure theory, especially Radon-Nikodym theorem.} for two densities $p,q$:
+\[
+\text{KL}(p||q) = \int p(x) \log\frac{p(x)}{q(x)}dx.
+\]
+
+A nice property about KL divergence is that it is always positive. To see this, applying Jensen's inequality yields
+\begin{align*}
+\int p(x) \log\frac{p(x)}{q(x)} dx &= \E_{X\sim p(x)} \left[ \log \frac{p(x)}{q(x)} \right]\\
+&=\E_{X\sim p(x)}\left[-\log\frac{q(x)}{p(x)}\right]\\
+&\geq -\log \E_{X\sim p(x)}\left[\frac{q(x)}{p(x)}\right]\\
+&=-\log\int p(x)\frac{q(x)}{p(x)}dx\\
+&=-\log \int q(x) dx\\
+&=-\log(1)=0,
+\end{align*}
+since $p,q$ are densities functions hence integrate to $1$.
+
+Let $\ell(\vec\theta) = \log p(\vec X|\vec\theta)$ be the likelihood of observed data, $\ell(\vec\theta^{(t)}) = \log p(\vec X|\vec\theta^{(t)})$ be the likelihood at the $t$th iteration of the EM algorithm. Then by
+\[
+p(\vec X,\vec Z|\vec\theta) = p(\vec X|\vec\theta)p(\vec Z|\vec X,\vec\theta)
+\]
+we have
+\[
+\log\frac{p(\vec X,\vec Z|\vec\theta)}{p(\vec X,\vec Z|\vec\theta^{(t)})} = \ell(\vec\theta) - \ell(\vec\theta^{(t)}) + \log\frac{p(\vec Z|\vec X,\vec\theta)}{p(\vec Z|\vec X,\vec\theta^{(t)})}.
+\]
+
+Taking the expectation with respect to $\vec Z \sim p(\cdot | \vec X,\vec\theta^{(t)})$ on both sides of the equation above, the left hand side becomes $Q(\vec\theta|\vec\theta^{(t)}) - Q(\vec\theta^{(t)}|\vec\theta^{(t)})$, the expectation of the difference of log-likelihood remains unchanged since $\ell$ is independent of $\vec Z$. The opposite of the last term is the KL divergence, hence by rearranging we have
+\begin{align*}
+\ell(\vec\theta)-\ell(\vec\theta^{(t)}) &= Q(\vec\theta|\vec\theta^{(t)}) - Q(\vec\theta^{(t)}|\vec\theta^{(t)}) + \text{KL}(p(\vec Z|\vec X,\vec\theta^{(t)}) || p(\vec Z|\vec X,\vec\theta))\\
+&\geq Q(\vec\theta|\vec\theta^{(t)}) - Q(\vec\theta^{(t)}|\vec\theta^{(t)})
+\end{align*}
+by the non-negativity of KL divergence.
+Since $\vec\theta^{(t+1)} = \arg\max_{\vec\theta} Q(\vec\theta|\vec\theta^{(t)})$, therefore we have $Q(\vec\theta^{(t+1)}|\vec\theta) \geq Q(\vec\theta^{(t)}|\vec\theta^{(t)})$, hence
+\[
+\ell(\vec\theta^{(t+1)})-\ell(\vec\theta^{(t)}) \geq Q(\vec\theta^{(t+1)}|\vec\theta^{(t)}) - Q(\vec\theta^{(t)}|\vec\theta^{(t)}) \geq 0.
+\]
+\end{proof}
+
+We now would like to investigate \textbf{normal mixture models}.
+
+\begin{definition}
+A mixture model is a statistical model having the form
+\[
+f(x,\vec\theta) = \sum_{i=1}^K\pi_k f_k(x,\theta_k)
+\]
+where $K$ is the number of \textbf{mixing components}, $\pi_k$ are the \textbf{weights} such that
+\[
+\pi_i\geq0,\qquad\sum_{k=1}^K \pi_i=1.
+\]
+\end{definition}
+
+
+It is not easy to derive the MLE for $\vec\theta$ under a mixture model, hence we often refer to the EM algorithm to compute the estimated MLE.
+
+Given $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f$, a \textbf{Gaussian mixture model} (denote as $G$) have the form
+\[
+f(x_i;\vec\theta) = \sum_{k
+=1}^K \pi_k \phi(x_k;\vec\mu_k,\vec\Sigma_k)
+\]
+where $\phi$ is the pdf of a normal density function with mean $\vec\mu_k$ and covariance matrix $\vec\Sigma_k$.
+
+Under a normal mixture model, denote for each random variable $X_i\sim G$, define a new random variable by $\vec Z_i = (Z_{i1},\cdots,Z_{iK})^\top$ be a binary categorical vector indicating which component $X_i$ is coming from. That is, $X_i$ is coming from the $j$th component if and only if $Z_{ij}=1$ and $Z_{ik}=0,\forall k\neq j$. This random variable is a latent random variable since we only observe $X_i$, and we do not know where it is coming from. In this setting, the observed likelihood for $X_i$ is
+\[
+f(x_i | \vec z_i;\vec\theta) = \sum_{k=1}^K z_{ik} \phi(x_i;\vec\mu_k,\vec\Sigma_k) = \prod_{k=1}^K \phi(x_i;\vec\mu_k,\vec\Sigma_k)^{z_{ik}}
+\]
+where the complete data likelihood is
+\[
+f(\vec x_n, \vec z_n;\vec\theta) = \prod_{i=1}^n\prod_{k=1}^K \phi(x_i;\vec\mu_k,\vec\Sigma_k)^{z_{ik}} \cdot\pi_k^{z_{ik}}.
+\]
+
+For simplicity, assume the Gaussian is one-dimensional, hence 
+the log likelihood is
+\[
+\log f(\vec x,\vec z;\vec\theta) \propto \sum_{i=1}^n\sum_{k=1}^K -z_{ik} \log(2\pi\sigma_k) - \frac{z_{ik}}{2\sigma^2_k} (x_i-\mu_k)^2 +z_{ik}\log(\pi_k).
+\]
+
+In a more simplified setting, assume $\sigma_k,\pi_k$ is known for all $k$ and we only wish to estimate $\mu_k$. Then in the EM algorithm, the objective function we wish to maximise is the same as
+\[
+\E_{\vec Z \sim p(\cdot|\vec X,\vec\theta)}\Big[ \log f(\vec X,\vec Z|\vec\theta)\Big] = -\sum_{i=1}^n\sum_{k=1}^K \E_{\vec Z\sim p(\cdot|\vec X,\vec\theta)} [Z_{ik}]\cdot\frac{1}{2\sigma_k^2}\cdot(x_i-\mu_k)^2
+\]
+where applying Bayes theorem yields
+\begin{align*}
+\E_{\vec Z \sim p(\cdot|\vec X,\vec\theta)}[Z_{ik}] &= \P_{\vec Z}(Z_{ik}=1 | \vec X_i = x_i,\vec\theta)\\
+&=\frac{f(x_i|z_{ik},\vec\theta)\cdot\P(Z_{ik}=1)}{\sum_{j=1}^K f(x_j|z_{ij},\vec\theta)\P(Z_{ij}=1)}\\
+&=\frac{f(x_i|z_{ik},\vec\theta)\cdot\pi_k}{\sum_{j=1}^K f(x_j|z_{ij},\vec\theta)\cdot\pi_j}.
+\end{align*}
+
+Hence the EM update for parameter $\vec\mu$ is
+\[
+\mu_k^{(j+1)} = \frac{\sum_{i=1}^n x_i \gamma_{ik}(\vec\theta^{(j)})}{\sum_{i=1}^n \gamma_{ik}(\vec\theta^{(j)})}
+\]
+where $\gamma_{ik}(\vec\theta) = \E[Z_{ik}|\vec X_i = \vec x_i]$.
+
+
+
+
+
+\newpage
+\subsection{Survival Analysis}
+
+A large portion of this note is taken from Zhang~\cite{zhangsurvival}.\\
+
+
+Time-to-event data often presents characteristic features known as censoring and truncation. Censoring occurs when the observation is incompletely determined for some subjects, and truncation occurs when only a group of chosen individuals are observed and the rest are systematically excluded from the study.
+
+There are three main types of censoring: Right censoring, left censoring, and interval censoring. Right censoring happens when we only know that the event happens after a certain time threshold; Left censoring happens when we only know that the event time happens before a certain time threshold; Interval censoring occurs when we only know that the event time happens during a certain time period. Below, we will use three examples taken from Klein and Moeschberger to illustrate different types of censoring.
+
+\begin{example}
+During 1982-1992, 863 patients underwent kidney transplantation at the Ohio state university transplant center, where researchers investigated the survival time of those patients after transplantation. Their maximum follow-up time was 9.47 years (Right censoring).
+\end{example}
+\label{ex:1}
+
+\begin{example}
+In 1978, Turnbull and Weiss studied the first usage of marijuana among California high school boys, and some answered with ``I used it before, but I cannot remember when'' (Left censoring). 
+\end{example}
+\label{ex:2}
+
+\begin{example}
+The National Longitudinal Survey of Youth investigated a random sample of females aged 14 to 21 yearly from 1979 to 1988. Females in the survey were asked about any pregnancies that have occurred since they were last interviewed (Interval censoring). 
+\end{example}
+\label{ex:3}
+
+Truncation, on the other hand, can be viewed as a design issue where a group of individuals from the target population is systematically excluded from the sampling pool. This feature becomes obvious in survival analysis because due to cost we do not have access to all the individuals. For those individuals who died before entering the study, we do not have any access to their exact death time, we say those individuals were left truncated.\\
+
+
+
+Suppose we have drawn a random sample (that is, the life time of those individuals are mutually independent and identically distributed) of $n$ individuals. We will use $X_i$ as the random variable denoting the life time of the $i$th individual. We use $f(x)$ as the probability density function (pdf) of $X_i$, $F(x)$ as the cumulative distribution function (cdf) of $X_i$. We first define the \textbf{survival function} $S(x)$:
+
+\begin{definition}
+\label{def:1}
+Let $X$ be a non-negative random variable which denotes the life time, let $F(x)$ be the cumulative distribution function (cdf) of $X$, then the survival function is defined as
+\[
+S(x) = \mathbb{P}(X> x) = 1-F(x)=1-\int_0^xf(t)dt.
+\]
+\end{definition}
+
+
+The survival function gives the probability that a subject will survive beyond the indicated time $t=x$. By the uniqueness of a distribution function, the survival function also uniquely defines a distribution. Another characteristic is called the hazard function $h(x)$, which is the instantaneous rate of death at time right after $t=x$ given that the individual is still alive at $t=x$.
+
+\begin{definition}
+\label{def:2}
+Let $X$ be a non-negative random variable that denotes the life time, then the hazard function $h(x)$ is defined as
+\[
+h(x) = \lim_{dx \to 0} \frac{\P(x \leq X \leq x+dx  \big\vert X \geq x)}{dx}.
+\]
+\end{definition}
+
+From Definition \ref{def:2}, we can further derive the hazard function as the ratio of the probability density function (pdf) and the survival function:
+\begin{align*}
+h(x) 
+&= \lim_{dx \to 0} \frac{\P( (x \leq X \leq x+dx) \bigcap (X \geq x))}{\P(X \geq x) dx}\\
+&= \lim_{dx \to 0} \frac{\P(x \leq X \leq x+dx)}{[1-F(x)]dx}\\
+&=\lim_{dx \to 0} \frac{F(x+dx) - F(x)}{[1-F(x)]dx}\\
+&= \frac{F'(x)}{1-F(x)} = \frac{f(x)}{S(x)}.
+\end{align*}
+
+In addition, if we apply the Chain rule, we have
+\[
+h(x) = -\frac{d}{dx}\log(S(x)),
+\]
+by integrating both sides, we have
+\[
+H(x) = \int h(x) dx = -\log S(x),
+\eqtag{eq:cumulativehazard}
+\]
+where the integral term is denoted as the \textbf{cumulative hazard function}.\\
+
+After we have selected our random sample, the goal is to find the correct probability distribution for the survival function $S(x)$ or the hazard function $h(x)$, so we are able to make further inferences on it. In statistics,
+we have three different types of inferences on the random sample: Parametric, non-parametric, and semi-parametric. Their characteristics are as follow.
+
+\begin{itemize}
+\item Parametric Inference: The distribution of the sample is unknown up to finitely many parameters. For example, we know $X$ forms a exponential distribution, but with parameter $\theta$ unknown. The methodologies are the easiest but less common in practice.
+\item Non-parametric Inference: We do not have any information on the distribution of the sample, and is very common in practice.
+\item Semi-Parametric Inference: This combines the parametric and non-parametric inference, where the distribution of the sample consists a parametric part and a non-parametric part.
+\end{itemize}
+
+In this section we will focus on parametric inference. We will discuss non-parametric and semi-parametric inferences in section 3 and 4.
+
+Without any censoring or truncation, our task would be a straightforward parametric estimation problem where maximum likelihood estimation (MLE) method is widely used. With censoring and truncation introduced, we shall take them into consideration, and the goal of this section is to construct the corresponding inferences. We first introduce the likelihood function:
+
+\begin{definition}
+\label{def:3}
+Suppose we have a random sample of $X_1,\cdots,X_n \overset{\text{i.i.d}}{\sim} f(x,\theta)$ where $f$ is the probability density function (pdf) of the sample, $\theta$ is the unknown parameter of interest. The \textbf{likelihood function} $\mathcal{L}(\theta)$ is given by
+\[
+\mathcal{L}(\theta) = \prod_{i=1}^n f(x_i,\theta).
+\]
+\end{definition}
+Once we have obtained the likelihood function, the \textbf{maximum likelihood estimate} $\hat{\theta}$ of $\theta$ is obtained by maximizing $\mathcal{L}(\theta)$ as a function of $\theta$. 
+We first consider the presence of (right) censoring:  Suppose for each individual in the sample, $X_i$ is the true life time, $C_i$ is the censoring time independent of $X_i$. We observe $(T_i,\delta_i)$, where $T_i = \min\{ X_i, C_i \}$, and
+\[
+\delta_i = \begin{cases} 1 & \text{if $X_i \leq C_i$} \\ 0 & \text{if $X_i > C_i$} \end{cases}.
+\eqtag{eq:1}\footnote{Note that in some literature we define $\delta_i=1$ if the observation is censored (this is also the case in Ben's note), rather than observed. They have no difference, but the complete likelihood formula derived may be different.}
+\]
+If $\delta_i=1$, it means the life time is less than the censoring time, and hence we are able to observe the exact life time, and we may directly use $f(x_i,\theta)$ as the likelihood for $X_i$. On the other hand, if $\delta_i=0$, it means the individual is (right) censored. In this case we know $X_i \geq C_i$ hence the likelihood is proportional to $\P(X_i\geq C_i)$, given by $S(C_i,\theta)$. The total likelihood using equation \eqref{eq:1} is given by 
+\[
+\mathcal{L}(\theta) \propto \prod_{i=1}^n [f(x_i,\theta)]^{\delta_i}\cdot[ S(C_i,\theta)]^{1-\delta_i}.
+\]
+As for truncation, what we observe becomes the conditional probability and conditional distribution. We usually work with left truncation, meaning that we are only able to observe the samples which satisfy $X_i > H$ for the pre-determined truncation time $H$. In this case, the distribution of $X_i$ is the conditional distribution of $X_i$ given $X_i> T$, i.e.,
+\[
+f(X_i =x_i |X_i > H) = \frac{f(x_i,\theta)}{S(H,\theta)},
+\]
+thus the likelihood is given by
+\[
+\mathcal{L}(\theta) = \prod_{i=1}^n \frac{f(x_i,\theta)}{S(H,\theta)}.
+\]
+
+\subsubsection*{Kaplan-Meier estimator}
+
+In reality we often have non-parametric inferences where we do not know the distribution of the sample in advance: All we have is just a collection of observable data. We will try to make inference and estimate key survival features based on non-parametric inferences.
+
+\begin{definition}
+\label{def:ECDF}
+Given a random sample $X_1,\cdots,X_n$, we define the \textbf{empirical cumulative distribution function (ECDF)} $F_n$ by
+\[
+F_n(x) = \frac{1}{n} \sum_{i=1}^n \mathbf{1}\{X_i \leq x\},
+\eqtag{eq:ECDF}
+\]
+where 
+\[
+\mathbf{1}\{X_i \leq x\} = \begin{cases} 1 & \text{if $X_i \leq x$} \\ 0 & \text{otherwise} \end{cases}.
+\]
+\end{definition}
+
+$F_n(x)$ estimates the true distribution $F(x)$ by the ratio of the individuals in our observable sample that satisfies $X_i \leq x$. Based on this, the survival function $S(x)$ can then be estimated by
+\[
+\hat{S}(x) = \frac{1}{n}\sum_{i=1}^n \mathbf{1}\{ X_i \geq x\}.
+\eqtag{eq:ECSF}
+\]
+Using \textbf{Glivenko-Cantelli theorem}, the ecdf and empirical survival function converges to their population counterparts. However, this is based on the assumption that no censoring or truncation is present. In our setting, equation \eqref{eq:ECDF}, \eqref{eq:ECSF} are not good estimates. In the rest of this section, we discuss two other popular non-parametric methods: Life table and Kaplan-Meier estimator. However, we shall omit life tables in this note. We instead introduce an estimator Kaplan and Meier proposed, known as the \textbf{Kaplan-Meier (KM) Estimator}.
+
+\begin{theorem}[Kaplan-Meier, 1958]
+Suppose we have observed the ordered event time $t_1,\cdots,t_m$, where $d_j$ deaths are observed at $t_j$, $n_j$ individuals are at risk (event still not occurred) at $t_j^-$, then the Kaplan-Meier (KM) estimator of the survival function $S(t)$ is given by
+\[
+\hat{S}(t) = \prod_{t_j \leq t} \left( 1 - \frac{d_j}{n_j} \right).
+\eqtag{eq:KM-E}
+\]
+\end{theorem}
+We propose a plug in approach to derive the KM estimator given in equation \eqref{eq:KM-E}, where we split the time into sub-intervals: $[0,t_1),[t_1,t_2),\cdots,[t_m,+\infty)$. If $t \in [0,t_1)$, it means that no deaths had been observed in that interval, and in this case the survival probability is simply $1$. Next if $t \in [t_1,t_2)$, by definition, we have
+\begin{align*}
+S(t) &= \P(X\geq t_1)\\ &= \P(\text{Survived after $t_1$ })\\
+&=\frac{\text{Number of Individuals survived after $t_1$}}{\text{Number of individuals at risk at $t_1^-$}}\\
+&= \frac{n_1-d_1}{n_1}.
+\end{align*}
+Now we consider $t \in [t_2,t_3)$, then we have the conditional probability given by
+\begin{align*}
+S(t) &= \P(X\geq t_2)\\ &= \P(\text{Survived after $t_2$})\\
+&= \P(\text{Survived after $t_2$ | Survived after $t_1$}) \cdot \P(\text{Survived after $t_1$})\\
+&=\frac{\text{Number of Individuals survived after $t_2$}}{\text{Number of individuals at risk at $t=t_2^-$}} \times \frac{n_1-d_1}{n_1}\\
+&= \frac{n_2-d_2}{n_2} \times \frac{n_1-d_1}{n_1}.
+\end{align*}
+Thus, we may use this plug in approach recursively, and we will get the KM estimator:
+\[
+\hat{S}(t) = \prod_{t_j \leq t} \left( \frac{n_j - d_j}{n_j} \right)=\prod_{t_j\leq t} \left(1-\frac{d_j}{n_j} \right),
+\]
+which is  the same as equation \eqref{eq:KM-E}. Since our survival function is based on the terms of products, this is also known as the product limit (PL) estimator. Kaplan-Meier estimator is \textit{almost unbiased}\footnote{The unbiasedness holds when assuming $n_j$ is always non-zero. But despite that, the true bias is exponentially small}.  The variance of the Kaplan-Meier estimator can be computed by \textbf{Greenwood's formula}:
+
+\begin{theorem}[Greenwood's formula]
+Let $\hat{S}(t)$ be the KM estimator, then
+\[
+\widehat{\mathbf{Var}}(\hat{S}(t)) = \hat{S}^2(t)\cdot\sum_{t_j \leq t} \frac{d_j}{n_j(n_j-d_j)},
+\]
+where $d_j$ is the number of death observed at $t_j$, $n_j$ is the number of individuals at risk at $t_j^-$, as in the KM estimator.
+\end{theorem}
+
+Assuming $n_j\neq 0$, we are able to derive the $100(1-\alpha)\%$ confidence interval by \textbf{Central limit theorem}:
+\[
+\hat{S}(t) \pm z_{\alpha/2} \sqrt{\mathbf{Var}[\widehat{S}(t)]}.\eqtag{eq:CI}
+\]
+
+\subsubsection*{Variants of Kaplan-Meier estimator}
+
+There are also several variants of the KM estimator, including \textbf{ Nelson-Aalen (NA) estimator} and \textbf{Aalen-Johansen (AJ) estimator}. NA estimator estimates the cumulative hazard function $H(x)$ defined through equation \eqref{eq:cumulativehazard}, where we have
+\[
+H(t) = - \log(S(t)),
+\]
+by replacing $S(x)$ with KM estimator, we have
+\begin{align*}
+\hat{H}(t) &=-\sum_{t_j \leq t} \log\left(1-\frac{d_j}{n_j} \right)
+=\sum_{t_j \leq t} \frac{d_j}{n_j} +\mathcal{O}\left(\frac{d_j^2}{n_j^2}\right).
+\end{align*}
+When the number of events at each time is small relative to the risk set ($d_j << n_j$), we may simply drop the higher order term, and hence the cumulative hazard function can be estimated by
+\[
+\hat{H}(t) = \sum_{t_j \leq t} \frac{d_j}{n_j}. \eqtag{eq:NAE}
+\]
+where equation \eqref{eq:NAE} is known as the NA estimator.
+
+AJ estimator can be viewed as a generalized version of KM estimator where the model has several intermediate states rather than simply alive and death. A common model shown in figure \ref{fig:1} is a healthy-diseased-death model:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{figure/stateplot (1).png}
+    \caption{A multi-state model}
+    \label{fig:1}
+\end{figure}
+
+We denote $0$ as the ``healthy state''; $1$ as the ``diseased state'', and $2$ as the ``death state''. In figure \ref{fig:1}, there are a total of three possible transitions, and
+we denote $\alpha_{ij}(t)$ as the instantaneous risk of experiencing a transition from state $i$ to $j$ at time $t$. This can be viewed as a generalized hazard function between two states. We also define $\P_{ij}(s,t)$ as the probability that an individual in state $i$ at time $s$ will be in state $j$ at time $t$, which can also be viewed as a generalized version of survival function between two states. For example, the probability of staying healthy from time $s$ to $t$ can be theoretically computed by
+\[
+\P_{01}(s,t) = \exp\left\{ - \int_s^t (\alpha_{01}(x) + \alpha_{02} ) dx \right\}.
+\]
+In practice, we replace $\alpha_{01},\alpha_{02}$ with their corresponding NA estimator:
+\[
+\hat{\P}_{01}(s,t) = \prod_{s<t_j<t}\left( 1- \frac{d_{0j}}{n_{0j}} \right),
+\]
+where $d_{0j}$ represents the total number of transitions from state $0$ at time $t_j$, and $n_{0j}$ is the total number of individuals at risk at time $t_j^-$. 
+
+We may use similar methods to provide estimates for $\P_{11}(s,t),\P_{12}(s,t)$, etc., but it is wise to move one step further and consider a more general case where $\mathcal{I} := \{0, 1,\cdots,k\}$ denotes $k+1$ different states. Define {$\alpha_{gh}(t)$} as the instantaneous risk of transition from state $g$ to state $h$ ($g \neq h$) at time $t$. Define {$\mathbb{P}_{gh}(s,t)$} to be the probability that an individual at state $g$ at time $s$ will be at state $h$ at time $t$, and we define the \textbf{transition matrix} as
+\[
+\mathbf{P}(s,t) = 
+\begin{bmatrix}
+\mathbb{P}_{00} & \mathbb{P}_{10} & \cdots & \mathbb{P}_{k0}\\
+\mathbb{P}_{01} & \mathbb{P}_{11} & \cdots & \mathbb{P}_{k1}\\
+\vdots & \vdots & \ddots &\vdots \\
+\mathbb{P}_{0k} & \mathbb{P}_{1k} &\cdots & \mathbb{P}_{kk}
+\end{bmatrix}.
+\]
+
+We denote $d_{ghj}$ as the number of individuals with transition from state $g$ to state $h$ at observed time $t_j$, and $d_{gj} = \sum_{h \neq g} d_{ghj}$ as the total number of transitions out of state $g$ at observed time $t$, $n_{gj}$ as the number of individuals at state $g$ at time $t_j^-$. Finally, we define the $(k+1)\times(k+1)$ matrix $\hat{\vec \alpha}_j$ with entries $(g,h)$ by
+\[
+\hat{\vec \alpha}_j(g,h) = \begin{cases}
+\displaystyle{\frac{d_{ghj}}{n_{gj}}} &\text{if  $g \neq h$}\\ \\ \displaystyle{-\frac{d_{gj}}{n_{gj}}} & \text{if $g = h$}
+\end{cases},
+\]
+then the AJ estimator\supercite{borgan} takes the form 
+\[
+\hat{\vec P}(s,t) = \prod_{s<t_j<t}\left(\vec I + \hat{\vec \alpha}_j \right),
+\]
+where $\vec I$ is the $(k+1)\times(k+1)$ identity matrix.\\
+
+\subsubsection*{Proportional hazard model}
+
+Cox's proportional Hazard Model \supercite{cox} is a semi-parametric model which utilizes \textbf{covariates}, for example the individual's gender, age, habits, etc. We usually denote $\vec z \in \mathbb{R}^p$ as a $p$-dimensional covariate vector, and the survival probability becomes the conditional probability given the covariates $\vec z$. Cox's PH model suggests that the hazard function given the covariates $\vec z$ takes the form
+\[
+h(x | \vec z) = h_0(x) \cdot \exp\left(\vec z^\top \vec\beta \right), \eqtag{eq:coxPH}
+\]
+where $h_0(x)$ is the \textbf{baseline hazard}, and $\vec\beta$ is the \textbf{coefficient vector}.  To estimate the coefficients vector $\vec\beta$, we assume for simplicity that there are no tied events (which means at each $t_j$ there is exactly one death observed). Suppose at time $t_0$ we have $m$ individuals with hazard function $h_1(t_0),\cdots,h_m(t_0)$ respectively, and we know there is exactly one death, then the probability that individual $j$ has the event is given by
+\[
+\P(\text{individual $j$ has the event} | t_0) = \frac{h_j(t_0)}{h_1(t_0)+\cdots+h_m(t_0)}.
+\]
+
+If we replace each $h_i(t_0)$ by equation \eqref{eq:coxPH}, we have
+\[
+\P(\text{individual $j$ has the event} | t_0) = \frac{\exp\left( \vec z_j^\top \vec\beta \right)}{\sum_{i=1}^m \exp\left( \vec z_i^\top \vec\beta \right)},
+\]
+where the baseline hazard is not required. We see that this probability is independent of the event time, and only depends on the order in which events occur. Based on this observation we specify a model where we assume individual $i$ fails at time $t_i$ exactly. Then by multiplying the probability of each individual, we get the \textbf{partial likelihood} as follows:
+\[
+\mathcal{L}(\vec\beta) = \prod_{i=1}^m \frac{\exp\left( \vec z_i^\top \vec\beta \right)}{\sum_{j \in R(t_i)} \exp\left( \vec z_j^\top \vec\beta \right)},
+\eqtag{eq:partiallikelihood}
+\]
+where $R(t_i)$ is the set of individuals at risk at time $t_i$. Likelihood inference can be based on equation \eqref{eq:partiallikelihood}, and one may estimate the coefficient vector $\beta$ by maximizing the function given by equation \eqref{eq:partiallikelihood}.
+\[
+\mathcal{L}(\hat{\vec\beta}) = \sup_{\vec\beta}\prod_{i=1}^m \frac{\exp\left( \vec z_i^\top \vec\beta \right)}{\sum_{j \in R(t_i)} \exp\left( \vec z_j^\top \vec\beta \right)}.
+\eqtag{eq:MLE}
+\]
+
+
+One advantage of Cox's PH model is that the exponential part is independent of time, and thus remains a constant under the ratio. If we choose two individuals with different covariates $\vec z_1, \vec z_2$, the ratio of the two hazard rates is a constant given by
+\[
+\frac{h(x| \vec z_1)}{h(x|\vec z_2)} = \exp( (\vec z_1 - \vec z_2)^\top \vec\beta).
+\]
+
+Hence despite not knowing the baseline hazard $h_0(x)$, we may compare the ratio of different covariates, and see the relative hazard rate among reference group and non-reference group.  
+
+We next present a study of 863 kidney transplant patients  where two different covariates were introduced: The patients' gender (male and female) and race (white and black). Then we have $4$ groups, namely black male; black female; white male; white female. We set $z_1 =1$ if we have a black male and $0$ otherwise; $z_2=1$ if we have a white male and $0$ otherwise; $z_3 = 1$ if we have a black female and $0$ otherwise. The white female is considered as the reference group and its covariate vector is simply $\vec z = \vec 0$, and its hazard function in Cox model is equal to the base line hazard $h_0(t)$, and we have
+\[
+h(t|\vec z) = h_0(t) \exp\Big( \beta_1 z_1 + \beta_2 z_2 + \beta_3 z_3 \Big).
+\]
+
+By solving equation \eqref{eq:MLE} numerically, we have
+$\beta_1 = 0.1596, \beta_2 = 0.2484, \beta_3 = 0.6567$. Now we can see the performances of non-reference group compared to the reference group:
+\[
+\frac{h(t| z_1)}{h_0(t)} = 1.17, \frac{h(t | z_2)}{h_0(t)} = 1.28, \frac{h(t|z_3)}{h_0(t)} = 1.93.
+\]
+
+Thus the relative hazard risks for black male, white male and black female compared to white female are given by $1.17,1.28,1.93$ respectively. One can also use this method to test if a certain treatment is effictive by defining the group with placebo as the reference group, and see the relative hazard risk for treatment group. If the hazard rate is greater than $1$, it means the treatment is somehow not effective, if less than $1$ it means the treatment is somehow effective. 
+
+
+
+
+
+
+
+
+
+
+
